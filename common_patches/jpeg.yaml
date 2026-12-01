@@ -3,3 +3,15 @@ JPEG:
     _modify:
       "T[0-3]_QNR_VAL":
         access: write-only
+  "DHT_TOTLEN_*":
+    _modify:
+      "DHT_TOTLEN_*":
+        access: write-only
+  "DHT_CODEMIN_*":
+    _modify:
+      "DHT_CODEMIN_*":
+        access: write-only
+  "DHT_VA[Ll]_*":
+    _modify:
+      "DHT_VA[Ll]_*":
+        access: write-only
