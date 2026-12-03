@@ -1,43 +1,43 @@
 #[doc = "Register `_3_MODE` reader"]
-pub type R = crate::R<_3_MODE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `_3_MODE` writer"]
-pub type W = crate::W<_3_MODE_SPEC>;
-#[doc = "Field `_3_MODE` reader - Sha3 mode"]
-pub type _3_MODE_R = crate::FieldReader;
-#[doc = "Field `_3_MODE` writer - Sha3 mode"]
-pub type _3_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:2 - Sha3 mode"]
     #[inline(always)]
-    pub fn _3_mode(&self) -> _3_MODE_R {
-        _3_MODE_R::new((self.bits & 7) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("_3_MODE")
-            .field("_3_mode", &self._3_mode())
-            .finish()
+    pub fn _3_mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 7) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:2 - Sha3 mode"]
     #[inline(always)]
-    pub fn _3_mode(&mut self) -> _3_MODE_W<'_, _3_MODE_SPEC> {
-        _3_MODE_W::new(self, 0)
+    pub fn _3_mode(&mut self) -> crate::FieldWriter<'_, _3_MODE_SPEC, 3> {
+        <crate::FieldWriter<'_, _3_MODE_SPEC, 3>>::new(self, 0)
     }
 }
-#[doc = "Initial configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`_3_mode::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`_3_mode::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`_3_MODE` register"]
 pub struct _3_MODE_SPEC;
-impl crate::RegisterSpec for _3_MODE_SPEC {
+unsafe impl crate::RegisterSpec for _3_MODE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`_3_mode::R`](R) reader structure"]
-impl crate::Readable for _3_MODE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`_3_mode::W`](W) writer structure"]
-impl crate::Writable for _3_MODE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets _3_MODE to value 0"]
-impl crate::Resettable for _3_MODE_SPEC {}

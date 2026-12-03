@@ -1,57 +1,53 @@
 #[doc = "Register `VAD_CONF` reader"]
-pub type R = crate::R<VAD_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `VAD_CONF` writer"]
-pub type W = crate::W<VAD_CONF_SPEC>;
-#[doc = "Field `VAD_EN` reader - VAD enable register"]
-pub type VAD_EN_R = crate::BitReader;
-#[doc = "Field `VAD_EN` writer - VAD enable register"]
-pub type VAD_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `VAD_RESET` writer - VAD reset register"]
-pub type VAD_RESET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `VAD_FORCE_START` writer - VAD force start register."]
-pub type VAD_FORCE_START_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - VAD enable register"]
     #[inline(always)]
-    pub fn vad_en(&self) -> VAD_EN_R {
-        VAD_EN_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("VAD_CONF")
-            .field("vad_en", &self.vad_en())
-            .finish()
+    pub fn vad_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - VAD enable register"]
     #[inline(always)]
-    pub fn vad_en(&mut self) -> VAD_EN_W<'_, VAD_CONF_SPEC> {
-        VAD_EN_W::new(self, 0)
+    pub fn vad_en(&mut self) -> crate::BitWriter<'_, VAD_CONF_SPEC> {
+        <crate::BitWriter<'_, VAD_CONF_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - VAD reset register"]
     #[inline(always)]
-    pub fn vad_reset(&mut self) -> VAD_RESET_W<'_, VAD_CONF_SPEC> {
-        VAD_RESET_W::new(self, 1)
+    pub fn vad_reset(&mut self) -> crate::BitWriter<'_, VAD_CONF_SPEC> {
+        <crate::BitWriter<'_, VAD_CONF_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - VAD force start register."]
     #[inline(always)]
-    pub fn vad_force_start(&mut self) -> VAD_FORCE_START_W<'_, VAD_CONF_SPEC> {
-        VAD_FORCE_START_W::new(self, 2)
+    pub fn vad_force_start(&mut self) -> crate::BitWriter<'_, VAD_CONF_SPEC> {
+        <crate::BitWriter<'_, VAD_CONF_SPEC>>::new(self, 2)
     }
 }
-#[doc = "I2S VAD Configure register\n\nYou can [`read`](crate::Reg::read) this register and get [`vad_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`vad_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`VAD_CONF` register"]
 pub struct VAD_CONF_SPEC;
-impl crate::RegisterSpec for VAD_CONF_SPEC {
+unsafe impl crate::RegisterSpec for VAD_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`vad_conf::R`](R) reader structure"]
-impl crate::Readable for VAD_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`vad_conf::W`](W) writer structure"]
-impl crate::Writable for VAD_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets VAD_CONF to value 0"]
-impl crate::Resettable for VAD_CONF_SPEC {}

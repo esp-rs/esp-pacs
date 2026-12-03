@@ -1,7 +1,13 @@
 #[doc = "Register `AES_SHA_SELECT` reader"]
-pub type R = crate::R<AES_SHA_SELECT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `AES_SHA_SELECT` writer"]
-pub type W = crate::W<AES_SHA_SELECT_SPEC>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 #[doc = "Select one between AES and SHA to use DMA. 0: AES. 1: SHA.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -17,9 +23,7 @@ impl From<SELECT> for bool {
         variant as u8 != 0
     }
 }
-#[doc = "Field `SELECT` reader - Select one between AES and SHA to use DMA. 0: AES. 1: SHA."]
-pub type SELECT_R = crate::BitReader<SELECT>;
-impl SELECT_R {
+impl crate::BitReader<SELECT> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> SELECT {
@@ -39,55 +43,51 @@ impl SELECT_R {
         *self == SELECT::Sha
     }
 }
-#[doc = "Field `SELECT` writer - Select one between AES and SHA to use DMA. 0: AES. 1: SHA."]
-pub type SELECT_W<'a, REG> = crate::BitWriter<'a, REG, SELECT>;
-impl<'a, REG> SELECT_W<'a, REG>
+impl<'a, REG> crate::BitWriter<'a, REG, SELECT>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
 {
     #[doc = "The AES peripheral uses the Crypto DMA"]
     #[inline(always)]
-    pub fn aes(self) -> &'a mut crate::W<REG> {
+    pub fn aes(self) -> &'a mut REG::W {
         self.variant(SELECT::Aes)
     }
     #[doc = "The SHA peripheral uses the Crypto DMA"]
     #[inline(always)]
-    pub fn sha(self) -> &'a mut crate::W<REG> {
+    pub fn sha(self) -> &'a mut REG::W {
         self.variant(SELECT::Sha)
     }
 }
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Select one between AES and SHA to use DMA. 0: AES. 1: SHA."]
     #[inline(always)]
-    pub fn select(&self) -> SELECT_R {
-        SELECT_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("AES_SHA_SELECT")
-            .field("select", &self.select())
-            .finish()
+    pub fn select(&self) -> crate::BitReader<SELECT> {
+        <crate::BitReader<SELECT>>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Select one between AES and SHA to use DMA. 0: AES. 1: SHA."]
     #[inline(always)]
-    pub fn select(&mut self) -> SELECT_W<'_, AES_SHA_SELECT_SPEC> {
-        SELECT_W::new(self, 0)
+    pub fn select(&mut self) -> crate::BitWriter<'_, AES_SHA_SELECT_SPEC, SELECT> {
+        <crate::BitWriter<'_, AES_SHA_SELECT_SPEC, SELECT>>::new(self, 0)
     }
 }
-#[doc = "AES/SHA select register\n\nYou can [`read`](crate::Reg::read) this register and get [`aes_sha_select::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`aes_sha_select::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`AES_SHA_SELECT` register"]
 pub struct AES_SHA_SELECT_SPEC;
-impl crate::RegisterSpec for AES_SHA_SELECT_SPEC {
+unsafe impl crate::RegisterSpec for AES_SHA_SELECT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`aes_sha_select::R`](R) reader structure"]
-impl crate::Readable for AES_SHA_SELECT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`aes_sha_select::W`](W) writer structure"]
-impl crate::Writable for AES_SHA_SELECT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets AES_SHA_SELECT to value 0"]
-impl crate::Resettable for AES_SHA_SELECT_SPEC {}

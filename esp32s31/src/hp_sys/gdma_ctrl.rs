@@ -1,43 +1,43 @@
 #[doc = "Register `GDMA_CTRL` reader"]
-pub type R = crate::R<GDMA_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `GDMA_CTRL` writer"]
-pub type W = crate::W<GDMA_CTRL_SPEC>;
-#[doc = "Field `DEBUG_CH_NUM` reader - N/A"]
-pub type DEBUG_CH_NUM_R = crate::FieldReader;
-#[doc = "Field `DEBUG_CH_NUM` writer - N/A"]
-pub type DEBUG_CH_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - N/A"]
     #[inline(always)]
-    pub fn debug_ch_num(&self) -> DEBUG_CH_NUM_R {
-        DEBUG_CH_NUM_R::new((self.bits & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GDMA_CTRL")
-            .field("debug_ch_num", &self.debug_ch_num())
-            .finish()
+    pub fn debug_ch_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1 - N/A"]
     #[inline(always)]
-    pub fn debug_ch_num(&mut self) -> DEBUG_CH_NUM_W<'_, GDMA_CTRL_SPEC> {
-        DEBUG_CH_NUM_W::new(self, 0)
+    pub fn debug_ch_num(&mut self) -> crate::FieldWriter<'_, GDMA_CTRL_SPEC, 2> {
+        <crate::FieldWriter<'_, GDMA_CTRL_SPEC, 2>>::new(self, 0)
     }
 }
-#[doc = "N/A\n\nYou can [`read`](crate::Reg::read) this register and get [`gdma_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gdma_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`GDMA_CTRL` register"]
 pub struct GDMA_CTRL_SPEC;
-impl crate::RegisterSpec for GDMA_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for GDMA_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`gdma_ctrl::R`](R) reader structure"]
-impl crate::Readable for GDMA_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`gdma_ctrl::W`](W) writer structure"]
-impl crate::Writable for GDMA_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets GDMA_CTRL to value 0"]
-impl crate::Resettable for GDMA_CTRL_SPEC {}

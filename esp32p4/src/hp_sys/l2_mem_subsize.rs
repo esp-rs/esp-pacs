@@ -1,43 +1,43 @@
 #[doc = "Register `L2_MEM_SUBSIZE` reader"]
-pub type R = crate::R<L2_MEM_SUBSIZE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `L2_MEM_SUBSIZE` writer"]
-pub type W = crate::W<L2_MEM_SUBSIZE_SPEC>;
-#[doc = "Field `REG_L2_MEM_SUB_BLKSIZE` reader - l2mem sub block size 00=>32 01=>64 10=>128 11=>256"]
-pub type REG_L2_MEM_SUB_BLKSIZE_R = crate::FieldReader;
-#[doc = "Field `REG_L2_MEM_SUB_BLKSIZE` writer - l2mem sub block size 00=>32 01=>64 10=>128 11=>256"]
-pub type REG_L2_MEM_SUB_BLKSIZE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - l2mem sub block size 00=>32 01=>64 10=>128 11=>256"]
     #[inline(always)]
-    pub fn reg_l2_mem_sub_blksize(&self) -> REG_L2_MEM_SUB_BLKSIZE_R {
-        REG_L2_MEM_SUB_BLKSIZE_R::new((self.bits & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L2_MEM_SUBSIZE")
-            .field("reg_l2_mem_sub_blksize", &self.reg_l2_mem_sub_blksize())
-            .finish()
+    pub fn reg_l2_mem_sub_blksize(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1 - l2mem sub block size 00=>32 01=>64 10=>128 11=>256"]
     #[inline(always)]
-    pub fn reg_l2_mem_sub_blksize(&mut self) -> REG_L2_MEM_SUB_BLKSIZE_W<'_, L2_MEM_SUBSIZE_SPEC> {
-        REG_L2_MEM_SUB_BLKSIZE_W::new(self, 0)
+    pub fn reg_l2_mem_sub_blksize(&mut self) -> crate::FieldWriter<'_, L2_MEM_SUBSIZE_SPEC, 2> {
+        <crate::FieldWriter<'_, L2_MEM_SUBSIZE_SPEC, 2>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`l2_mem_subsize::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`l2_mem_subsize::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L2_MEM_SUBSIZE` register"]
 pub struct L2_MEM_SUBSIZE_SPEC;
-impl crate::RegisterSpec for L2_MEM_SUBSIZE_SPEC {
+unsafe impl crate::RegisterSpec for L2_MEM_SUBSIZE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`l2_mem_subsize::R`](R) reader structure"]
-impl crate::Readable for L2_MEM_SUBSIZE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`l2_mem_subsize::W`](W) writer structure"]
-impl crate::Writable for L2_MEM_SUBSIZE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets L2_MEM_SUBSIZE to value 0"]
-impl crate::Resettable for L2_MEM_SUBSIZE_SPEC {}

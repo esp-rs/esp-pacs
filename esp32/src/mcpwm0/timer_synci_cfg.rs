@@ -1,153 +1,81 @@
 #[doc = "Register `TIMER_SYNCI_CFG` reader"]
-pub type R = crate::R<TIMER_SYNCI_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TIMER_SYNCI_CFG` writer"]
-pub type W = crate::W<TIMER_SYNCI_CFG_SPEC>;
-#[doc = "Field `TIMER_SYNCISEL(0-2)` reader - "]
-pub type TIMER_SYNCISEL_R = crate::FieldReader;
-#[doc = "Field `TIMER_SYNCISEL(0-2)` writer - "]
-pub type TIMER_SYNCISEL_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `EXTERNAL_SYNCI_INVERT(0-2)` reader - "]
-pub type EXTERNAL_SYNCI_INVERT_R = crate::BitReader;
-#[doc = "Field `EXTERNAL_SYNCI_INVERT(0-2)` writer - "]
-pub type EXTERNAL_SYNCI_INVERT_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = ""]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `TIMER0_SYNCISEL` field.</div>"]
     #[inline(always)]
-    pub fn timer_syncisel(&self, n: u8) -> TIMER_SYNCISEL_R {
+    pub fn timer_syncisel(&self, n: u8) -> crate::FieldReader {
         #[allow(clippy::no_effect)]
         [(); 3][n as usize];
-        TIMER_SYNCISEL_R::new(((self.bits >> (n * 3)) & 7) as u8)
+        <crate::FieldReader>::new(((self.bits >> (n * 3)) & 7) as u8)
     }
     #[doc = "Iterator for array of:"]
     #[doc = ""]
     #[inline(always)]
-    pub fn timer_syncisel_iter(&self) -> impl Iterator<Item = TIMER_SYNCISEL_R> + '_ {
-        (0..3).map(move |n| TIMER_SYNCISEL_R::new(((self.bits >> (n * 3)) & 7) as u8))
-    }
-    #[doc = "Bits 0:2 - TIMER0_SYNCISEL"]
-    #[inline(always)]
-    pub fn timer0_syncisel(&self) -> TIMER_SYNCISEL_R {
-        TIMER_SYNCISEL_R::new((self.bits & 7) as u8)
-    }
-    #[doc = "Bits 3:5 - TIMER1_SYNCISEL"]
-    #[inline(always)]
-    pub fn timer1_syncisel(&self) -> TIMER_SYNCISEL_R {
-        TIMER_SYNCISEL_R::new(((self.bits >> 3) & 7) as u8)
-    }
-    #[doc = "Bits 6:8 - TIMER2_SYNCISEL"]
-    #[inline(always)]
-    pub fn timer2_syncisel(&self) -> TIMER_SYNCISEL_R {
-        TIMER_SYNCISEL_R::new(((self.bits >> 6) & 7) as u8)
+    pub fn timer_syncisel_iter(&self) -> crate::FieldArrayIter<u32, crate::FieldReader> {
+        crate::FieldArrayIter::new(self.bits, 0, 3, 7, 3)
     }
     #[doc = ""]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `EXTERNAL_SYNCI0_INVERT` field.</div>"]
     #[inline(always)]
-    pub fn external_synci_invert(&self, n: u8) -> EXTERNAL_SYNCI_INVERT_R {
+    pub fn external_synci_invert(&self, n: u8) -> crate::BitReader {
         #[allow(clippy::no_effect)]
         [(); 3][n as usize];
-        EXTERNAL_SYNCI_INVERT_R::new(((self.bits >> (n + 9)) & 1) != 0)
+        <crate::BitReader>::new(((self.bits >> (n + 9)) & 1) != 0)
     }
     #[doc = "Iterator for array of:"]
     #[doc = ""]
     #[inline(always)]
-    pub fn external_synci_invert_iter(&self) -> impl Iterator<Item = EXTERNAL_SYNCI_INVERT_R> + '_ {
-        (0..3).map(move |n| EXTERNAL_SYNCI_INVERT_R::new(((self.bits >> (n + 9)) & 1) != 0))
-    }
-    #[doc = "Bit 9 - EXTERNAL_SYNCI0_INVERT"]
-    #[inline(always)]
-    pub fn external_synci0_invert(&self) -> EXTERNAL_SYNCI_INVERT_R {
-        EXTERNAL_SYNCI_INVERT_R::new(((self.bits >> 9) & 1) != 0)
-    }
-    #[doc = "Bit 10 - EXTERNAL_SYNCI1_INVERT"]
-    #[inline(always)]
-    pub fn external_synci1_invert(&self) -> EXTERNAL_SYNCI_INVERT_R {
-        EXTERNAL_SYNCI_INVERT_R::new(((self.bits >> 10) & 1) != 0)
-    }
-    #[doc = "Bit 11 - EXTERNAL_SYNCI2_INVERT"]
-    #[inline(always)]
-    pub fn external_synci2_invert(&self) -> EXTERNAL_SYNCI_INVERT_R {
-        EXTERNAL_SYNCI_INVERT_R::new(((self.bits >> 11) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TIMER_SYNCI_CFG")
-            .field("timer0_syncisel", &self.timer0_syncisel())
-            .field("timer1_syncisel", &self.timer1_syncisel())
-            .field("timer2_syncisel", &self.timer2_syncisel())
-            .field("external_synci0_invert", &self.external_synci0_invert())
-            .field("external_synci1_invert", &self.external_synci1_invert())
-            .field("external_synci2_invert", &self.external_synci2_invert())
-            .finish()
+    pub fn external_synci_invert_iter(&self) -> crate::FieldArrayIter<u32, crate::BitReader> {
+        crate::FieldArrayIter::new(self.bits, 9, 1, 1, 3)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = ""]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `TIMER0_SYNCISEL` field.</div>"]
     #[inline(always)]
-    pub fn timer_syncisel(&mut self, n: u8) -> TIMER_SYNCISEL_W<'_, TIMER_SYNCI_CFG_SPEC> {
+    pub fn timer_syncisel(&mut self, n: u8) -> crate::FieldWriter<'_, TIMER_SYNCI_CFG_SPEC, 3> {
         #[allow(clippy::no_effect)]
         [(); 3][n as usize];
-        TIMER_SYNCISEL_W::new(self, n * 3)
-    }
-    #[doc = "Bits 0:2 - TIMER0_SYNCISEL"]
-    #[inline(always)]
-    pub fn timer0_syncisel(&mut self) -> TIMER_SYNCISEL_W<'_, TIMER_SYNCI_CFG_SPEC> {
-        TIMER_SYNCISEL_W::new(self, 0)
-    }
-    #[doc = "Bits 3:5 - TIMER1_SYNCISEL"]
-    #[inline(always)]
-    pub fn timer1_syncisel(&mut self) -> TIMER_SYNCISEL_W<'_, TIMER_SYNCI_CFG_SPEC> {
-        TIMER_SYNCISEL_W::new(self, 3)
-    }
-    #[doc = "Bits 6:8 - TIMER2_SYNCISEL"]
-    #[inline(always)]
-    pub fn timer2_syncisel(&mut self) -> TIMER_SYNCISEL_W<'_, TIMER_SYNCI_CFG_SPEC> {
-        TIMER_SYNCISEL_W::new(self, 6)
+        <crate::FieldWriter<'_, TIMER_SYNCI_CFG_SPEC, 3>>::new(self, n * 3)
     }
     #[doc = ""]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `EXTERNAL_SYNCI0_INVERT` field.</div>"]
     #[inline(always)]
-    pub fn external_synci_invert(
-        &mut self,
-        n: u8,
-    ) -> EXTERNAL_SYNCI_INVERT_W<'_, TIMER_SYNCI_CFG_SPEC> {
+    pub fn external_synci_invert(&mut self, n: u8) -> crate::BitWriter<'_, TIMER_SYNCI_CFG_SPEC> {
         #[allow(clippy::no_effect)]
         [(); 3][n as usize];
-        EXTERNAL_SYNCI_INVERT_W::new(self, n + 9)
-    }
-    #[doc = "Bit 9 - EXTERNAL_SYNCI0_INVERT"]
-    #[inline(always)]
-    pub fn external_synci0_invert(&mut self) -> EXTERNAL_SYNCI_INVERT_W<'_, TIMER_SYNCI_CFG_SPEC> {
-        EXTERNAL_SYNCI_INVERT_W::new(self, 9)
-    }
-    #[doc = "Bit 10 - EXTERNAL_SYNCI1_INVERT"]
-    #[inline(always)]
-    pub fn external_synci1_invert(&mut self) -> EXTERNAL_SYNCI_INVERT_W<'_, TIMER_SYNCI_CFG_SPEC> {
-        EXTERNAL_SYNCI_INVERT_W::new(self, 10)
-    }
-    #[doc = "Bit 11 - EXTERNAL_SYNCI2_INVERT"]
-    #[inline(always)]
-    pub fn external_synci2_invert(&mut self) -> EXTERNAL_SYNCI_INVERT_W<'_, TIMER_SYNCI_CFG_SPEC> {
-        EXTERNAL_SYNCI_INVERT_W::new(self, 11)
+        <crate::BitWriter<'_, TIMER_SYNCI_CFG_SPEC>>::new(self, n + 9)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`timer_synci_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_synci_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TIMER_SYNCI_CFG` register"]
 pub struct TIMER_SYNCI_CFG_SPEC;
-impl crate::RegisterSpec for TIMER_SYNCI_CFG_SPEC {
+unsafe impl crate::RegisterSpec for TIMER_SYNCI_CFG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`timer_synci_cfg::R`](R) reader structure"]
-impl crate::Readable for TIMER_SYNCI_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`timer_synci_cfg::W`](W) writer structure"]
-impl crate::Writable for TIMER_SYNCI_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TIMER_SYNCI_CFG to value 0"]
-impl crate::Resettable for TIMER_SYNCI_CFG_SPEC {}

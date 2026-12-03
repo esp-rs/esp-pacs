@@ -1,45 +1,44 @@
 #[doc = "Register `L1_CACHE_ATOMIC_CONF` reader"]
-pub type R = crate::R<L1_CACHE_ATOMIC_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `L1_CACHE_ATOMIC_CONF` writer"]
-pub type W = crate::W<L1_CACHE_ATOMIC_CONF_SPEC>;
-#[doc = "Field `L1_CACHE_ATOMIC_EN` reader - The bit is used to enable atomic feature on L1-Cache when multiple cores access L1-Cache. 1: disable, 1: enable."]
-pub type L1_CACHE_ATOMIC_EN_R = crate::BitReader;
-#[doc = "Field `L1_CACHE_ATOMIC_EN` writer - The bit is used to enable atomic feature on L1-Cache when multiple cores access L1-Cache. 1: disable, 1: enable."]
-pub type L1_CACHE_ATOMIC_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - The bit is used to enable atomic feature on L1-Cache when multiple cores access L1-Cache. 1: disable, 1: enable."]
     #[inline(always)]
-    pub fn l1_cache_atomic_en(&self) -> L1_CACHE_ATOMIC_EN_R {
-        L1_CACHE_ATOMIC_EN_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L1_CACHE_ATOMIC_CONF")
-            .field("l1_cache_atomic_en", &self.l1_cache_atomic_en())
-            .finish()
+    pub fn l1_cache_atomic_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - The bit is used to enable atomic feature on L1-Cache when multiple cores access L1-Cache. 1: disable, 1: enable."]
     #[inline(always)]
-    pub fn l1_cache_atomic_en(&mut self) -> L1_CACHE_ATOMIC_EN_W<'_, L1_CACHE_ATOMIC_CONF_SPEC> {
-        L1_CACHE_ATOMIC_EN_W::new(self, 0)
+    pub fn l1_cache_atomic_en(&mut self) -> crate::BitWriter<'_, L1_CACHE_ATOMIC_CONF_SPEC> {
+        <crate::BitWriter<'_, L1_CACHE_ATOMIC_CONF_SPEC>>::new(self, 0)
     }
 }
-#[doc = "L1 Cache atomic feature configure register\n\nYou can [`read`](crate::Reg::read) this register and get [`l1_cache_atomic_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`l1_cache_atomic_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L1_CACHE_ATOMIC_CONF` register"]
 pub struct L1_CACHE_ATOMIC_CONF_SPEC;
-impl crate::RegisterSpec for L1_CACHE_ATOMIC_CONF_SPEC {
+unsafe impl crate::RegisterSpec for L1_CACHE_ATOMIC_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`l1_cache_atomic_conf::R`](R) reader structure"]
-impl crate::Readable for L1_CACHE_ATOMIC_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`l1_cache_atomic_conf::W`](W) writer structure"]
-impl crate::Writable for L1_CACHE_ATOMIC_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets L1_CACHE_ATOMIC_CONF to value 0x01"]
-impl crate::Resettable for L1_CACHE_ATOMIC_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x01;
 }

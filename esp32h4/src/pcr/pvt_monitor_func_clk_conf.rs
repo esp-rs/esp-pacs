@@ -1,84 +1,70 @@
 #[doc = "Register `PVT_MONITOR_FUNC_CLK_CONF` reader"]
-pub type R = crate::R<PVT_MONITOR_FUNC_CLK_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PVT_MONITOR_FUNC_CLK_CONF` writer"]
-pub type W = crate::W<PVT_MONITOR_FUNC_CLK_CONF_SPEC>;
-#[doc = "Field `PVT_MONITOR_FUNC_CLK_DIV_NUM` reader - The integral part of the frequency divider factor of the pvt_monitor function clock."]
-pub type PVT_MONITOR_FUNC_CLK_DIV_NUM_R = crate::FieldReader;
-#[doc = "Field `PVT_MONITOR_FUNC_CLK_DIV_NUM` writer - The integral part of the frequency divider factor of the pvt_monitor function clock."]
-pub type PVT_MONITOR_FUNC_CLK_DIV_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `PVT_MONITOR_FUNC_CLK_SEL` reader - Configures the clock source of PVT MONITER.\\\\ 0: XTAL_CLK\\\\ 1(default): PLL_F160M_CLK\\\\"]
-pub type PVT_MONITOR_FUNC_CLK_SEL_R = crate::BitReader;
-#[doc = "Field `PVT_MONITOR_FUNC_CLK_SEL` writer - Configures the clock source of PVT MONITER.\\\\ 0: XTAL_CLK\\\\ 1(default): PLL_F160M_CLK\\\\"]
-pub type PVT_MONITOR_FUNC_CLK_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PVT_MONITOR_FUNC_CLK_EN` reader - Set 1 to enable source clock of pvt sitex"]
-pub type PVT_MONITOR_FUNC_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PVT_MONITOR_FUNC_CLK_EN` writer - Set 1 to enable source clock of pvt sitex"]
-pub type PVT_MONITOR_FUNC_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - The integral part of the frequency divider factor of the pvt_monitor function clock."]
     #[inline(always)]
-    pub fn pvt_monitor_func_clk_div_num(&self) -> PVT_MONITOR_FUNC_CLK_DIV_NUM_R {
-        PVT_MONITOR_FUNC_CLK_DIV_NUM_R::new((self.bits & 0x0f) as u8)
+    pub fn pvt_monitor_func_clk_div_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
     #[doc = "Bit 20 - Configures the clock source of PVT MONITER.\\\\ 0: XTAL_CLK\\\\ 1(default): PLL_F160M_CLK\\\\"]
     #[inline(always)]
-    pub fn pvt_monitor_func_clk_sel(&self) -> PVT_MONITOR_FUNC_CLK_SEL_R {
-        PVT_MONITOR_FUNC_CLK_SEL_R::new(((self.bits >> 20) & 1) != 0)
+    pub fn pvt_monitor_func_clk_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 22 - Set 1 to enable source clock of pvt sitex"]
     #[inline(always)]
-    pub fn pvt_monitor_func_clk_en(&self) -> PVT_MONITOR_FUNC_CLK_EN_R {
-        PVT_MONITOR_FUNC_CLK_EN_R::new(((self.bits >> 22) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PVT_MONITOR_FUNC_CLK_CONF")
-            .field(
-                "pvt_monitor_func_clk_div_num",
-                &self.pvt_monitor_func_clk_div_num(),
-            )
-            .field("pvt_monitor_func_clk_sel", &self.pvt_monitor_func_clk_sel())
-            .field("pvt_monitor_func_clk_en", &self.pvt_monitor_func_clk_en())
-            .finish()
+    pub fn pvt_monitor_func_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 22) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - The integral part of the frequency divider factor of the pvt_monitor function clock."]
     #[inline(always)]
     pub fn pvt_monitor_func_clk_div_num(
         &mut self,
-    ) -> PVT_MONITOR_FUNC_CLK_DIV_NUM_W<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC> {
-        PVT_MONITOR_FUNC_CLK_DIV_NUM_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC, 4> {
+        <crate::FieldWriter<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC, 4>>::new(self, 0)
     }
     #[doc = "Bit 20 - Configures the clock source of PVT MONITER.\\\\ 0: XTAL_CLK\\\\ 1(default): PLL_F160M_CLK\\\\"]
     #[inline(always)]
     pub fn pvt_monitor_func_clk_sel(
         &mut self,
-    ) -> PVT_MONITOR_FUNC_CLK_SEL_W<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC> {
-        PVT_MONITOR_FUNC_CLK_SEL_W::new(self, 20)
+    ) -> crate::BitWriter<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable source clock of pvt sitex"]
     #[inline(always)]
     pub fn pvt_monitor_func_clk_en(
         &mut self,
-    ) -> PVT_MONITOR_FUNC_CLK_EN_W<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC> {
-        PVT_MONITOR_FUNC_CLK_EN_W::new(self, 22)
+    ) -> crate::BitWriter<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, PVT_MONITOR_FUNC_CLK_CONF_SPEC>>::new(self, 22)
     }
 }
-#[doc = "PVT_MONITOR function clock configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`pvt_monitor_func_clk_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pvt_monitor_func_clk_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PVT_MONITOR_FUNC_CLK_CONF` register"]
 pub struct PVT_MONITOR_FUNC_CLK_CONF_SPEC;
-impl crate::RegisterSpec for PVT_MONITOR_FUNC_CLK_CONF_SPEC {
+unsafe impl crate::RegisterSpec for PVT_MONITOR_FUNC_CLK_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`pvt_monitor_func_clk_conf::R`](R) reader structure"]
-impl crate::Readable for PVT_MONITOR_FUNC_CLK_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pvt_monitor_func_clk_conf::W`](W) writer structure"]
-impl crate::Writable for PVT_MONITOR_FUNC_CLK_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PVT_MONITOR_FUNC_CLK_CONF to value 0x0010_0000"]
-impl crate::Resettable for PVT_MONITOR_FUNC_CLK_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0010_0000;
 }

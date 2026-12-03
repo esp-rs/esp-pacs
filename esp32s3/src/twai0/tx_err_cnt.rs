@@ -1,43 +1,43 @@
 #[doc = "Register `TX_ERR_CNT` reader"]
-pub type R = crate::R<TX_ERR_CNT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TX_ERR_CNT` writer"]
-pub type W = crate::W<TX_ERR_CNT_SPEC>;
-#[doc = "Field `TX_ERR_CNT` reader - The TX error counter register, reflects value changes under transmission status."]
-pub type TX_ERR_CNT_R = crate::FieldReader;
-#[doc = "Field `TX_ERR_CNT` writer - The TX error counter register, reflects value changes under transmission status."]
-pub type TX_ERR_CNT_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - The TX error counter register, reflects value changes under transmission status."]
     #[inline(always)]
-    pub fn tx_err_cnt(&self) -> TX_ERR_CNT_R {
-        TX_ERR_CNT_R::new((self.bits & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TX_ERR_CNT")
-            .field("tx_err_cnt", &self.tx_err_cnt())
-            .finish()
+    pub fn tx_err_cnt(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - The TX error counter register, reflects value changes under transmission status."]
     #[inline(always)]
-    pub fn tx_err_cnt(&mut self) -> TX_ERR_CNT_W<'_, TX_ERR_CNT_SPEC> {
-        TX_ERR_CNT_W::new(self, 0)
+    pub fn tx_err_cnt(&mut self) -> crate::FieldWriter<'_, TX_ERR_CNT_SPEC, 8> {
+        <crate::FieldWriter<'_, TX_ERR_CNT_SPEC, 8>>::new(self, 0)
     }
 }
-#[doc = "Transmit Error Counter Register\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_err_cnt::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_err_cnt::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TX_ERR_CNT` register"]
 pub struct TX_ERR_CNT_SPEC;
-impl crate::RegisterSpec for TX_ERR_CNT_SPEC {
+unsafe impl crate::RegisterSpec for TX_ERR_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tx_err_cnt::R`](R) reader structure"]
-impl crate::Readable for TX_ERR_CNT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tx_err_cnt::W`](W) writer structure"]
-impl crate::Writable for TX_ERR_CNT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TX_ERR_CNT to value 0"]
-impl crate::Resettable for TX_ERR_CNT_SPEC {}

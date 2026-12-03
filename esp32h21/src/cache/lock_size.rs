@@ -1,43 +1,43 @@
 #[doc = "Register `LOCK_SIZE` reader"]
-pub type R = crate::R<LOCK_SIZE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LOCK_SIZE` writer"]
-pub type W = crate::W<LOCK_SIZE_SPEC>;
-#[doc = "Field `LOCK_SIZE` reader - Configures the size for the locking or unlocking operation. This field should be configured together with CACHE_LOCK_ADDR_REG."]
-pub type LOCK_SIZE_R = crate::FieldReader<u16>;
-#[doc = "Field `LOCK_SIZE` writer - Configures the size for the locking or unlocking operation. This field should be configured together with CACHE_LOCK_ADDR_REG."]
-pub type LOCK_SIZE_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - Configures the size for the locking or unlocking operation. This field should be configured together with CACHE_LOCK_ADDR_REG."]
     #[inline(always)]
-    pub fn lock_size(&self) -> LOCK_SIZE_R {
-        LOCK_SIZE_R::new((self.bits & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LOCK_SIZE")
-            .field("lock_size", &self.lock_size())
-            .finish()
+    pub fn lock_size(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - Configures the size for the locking or unlocking operation. This field should be configured together with CACHE_LOCK_ADDR_REG."]
     #[inline(always)]
-    pub fn lock_size(&mut self) -> LOCK_SIZE_W<'_, LOCK_SIZE_SPEC> {
-        LOCK_SIZE_W::new(self, 0)
+    pub fn lock_size(&mut self) -> crate::FieldWriter<'_, LOCK_SIZE_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, LOCK_SIZE_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "Locking size configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`lock_size::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lock_size::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LOCK_SIZE` register"]
 pub struct LOCK_SIZE_SPEC;
-impl crate::RegisterSpec for LOCK_SIZE_SPEC {
+unsafe impl crate::RegisterSpec for LOCK_SIZE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`lock_size::R`](R) reader structure"]
-impl crate::Readable for LOCK_SIZE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`lock_size::W`](W) writer structure"]
-impl crate::Writable for LOCK_SIZE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LOCK_SIZE to value 0"]
-impl crate::Resettable for LOCK_SIZE_SPEC {}

@@ -1,28 +1,25 @@
 #[doc = "Register `L2_DBUS0_ACS_HIT_CNT` reader"]
-pub type R = crate::R<L2_DBUS0_ACS_HIT_CNT_SPEC>;
-#[doc = "Field `L2_BUS0_HIT_CNT` reader - The register records the number of hits when L1-Cache accesses L2-Cache due to bus0 accessing L1-Cache."]
-pub type L2_BUS0_HIT_CNT_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The register records the number of hits when L1-Cache accesses L2-Cache due to bus0 accessing L1-Cache."]
     #[inline(always)]
-    pub fn l2_bus0_hit_cnt(&self) -> L2_BUS0_HIT_CNT_R {
-        L2_BUS0_HIT_CNT_R::new(self.bits)
+    pub fn l2_bus0_hit_cnt(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L2_DBUS0_ACS_HIT_CNT")
-            .field("l2_bus0_hit_cnt", &self.l2_bus0_hit_cnt())
-            .finish()
-    }
-}
-#[doc = "L2-Cache bus0 Hit-Access Counter register\n\nYou can [`read`](crate::Reg::read) this register and get [`l2_dbus0_acs_hit_cnt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L2_DBUS0_ACS_HIT_CNT` register"]
 pub struct L2_DBUS0_ACS_HIT_CNT_SPEC;
-impl crate::RegisterSpec for L2_DBUS0_ACS_HIT_CNT_SPEC {
+unsafe impl crate::RegisterSpec for L2_DBUS0_ACS_HIT_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`l2_dbus0_acs_hit_cnt::R`](R) reader structure"]
-impl crate::Readable for L2_DBUS0_ACS_HIT_CNT_SPEC {}
-#[doc = "`reset()` method sets L2_DBUS0_ACS_HIT_CNT to value 0"]
-impl crate::Resettable for L2_DBUS0_ACS_HIT_CNT_SPEC {}

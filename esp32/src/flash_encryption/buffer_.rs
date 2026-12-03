@@ -1,28 +1,26 @@
 #[doc = "Register `BUFFER_%s` writer"]
-pub type W = crate::W<BUFFER__SPEC>;
-#[doc = "Field `BUFFER` writer - Data buffers for encryption."]
-pub type BUFFER_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<BUFFER__SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - Data buffers for encryption."]
     #[inline(always)]
-    pub fn buffer(&mut self) -> BUFFER_W<'_, BUFFER__SPEC> {
-        BUFFER_W::new(self, 0)
+    pub fn buffer(&mut self) -> crate::FieldWriter<'_, BUFFER__SPEC, 8> {
+        <crate::FieldWriter<'_, BUFFER__SPEC, 8>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`buffer_::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BUFFER_%s` register"]
 pub struct BUFFER__SPEC;
-impl crate::RegisterSpec for BUFFER__SPEC {
+unsafe impl crate::RegisterSpec for BUFFER__SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`buffer_::W`](W) writer structure"]
-impl crate::Writable for BUFFER__SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BUFFER_%s to value 0"]
-impl crate::Resettable for BUFFER__SPEC {}

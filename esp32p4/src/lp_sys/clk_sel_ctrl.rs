@@ -1,58 +1,53 @@
 #[doc = "Register `CLK_SEL_CTRL` reader"]
-pub type R = crate::R<CLK_SEL_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CLK_SEL_CTRL` writer"]
-pub type W = crate::W<CLK_SEL_CTRL_SPEC>;
-#[doc = "Field `ENA_SW_SEL_SYS_CLK` reader - reserved"]
-pub type ENA_SW_SEL_SYS_CLK_R = crate::BitReader;
-#[doc = "Field `ENA_SW_SEL_SYS_CLK` writer - reserved"]
-pub type ENA_SW_SEL_SYS_CLK_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SW_SYS_CLK_SRC_SEL` reader - reserved"]
-pub type SW_SYS_CLK_SRC_SEL_R = crate::BitReader;
-#[doc = "Field `SW_SYS_CLK_SRC_SEL` writer - reserved"]
-pub type SW_SYS_CLK_SRC_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 16 - reserved"]
     #[inline(always)]
-    pub fn ena_sw_sel_sys_clk(&self) -> ENA_SW_SEL_SYS_CLK_R {
-        ENA_SW_SEL_SYS_CLK_R::new(((self.bits >> 16) & 1) != 0)
+    pub fn ena_sw_sel_sys_clk(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
     #[doc = "Bit 17 - reserved"]
     #[inline(always)]
-    pub fn sw_sys_clk_src_sel(&self) -> SW_SYS_CLK_SRC_SEL_R {
-        SW_SYS_CLK_SRC_SEL_R::new(((self.bits >> 17) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CLK_SEL_CTRL")
-            .field("ena_sw_sel_sys_clk", &self.ena_sw_sel_sys_clk())
-            .field("sw_sys_clk_src_sel", &self.sw_sys_clk_src_sel())
-            .finish()
+    pub fn sw_sys_clk_src_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 17) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 16 - reserved"]
     #[inline(always)]
-    pub fn ena_sw_sel_sys_clk(&mut self) -> ENA_SW_SEL_SYS_CLK_W<'_, CLK_SEL_CTRL_SPEC> {
-        ENA_SW_SEL_SYS_CLK_W::new(self, 16)
+    pub fn ena_sw_sel_sys_clk(&mut self) -> crate::BitWriter<'_, CLK_SEL_CTRL_SPEC> {
+        <crate::BitWriter<'_, CLK_SEL_CTRL_SPEC>>::new(self, 16)
     }
     #[doc = "Bit 17 - reserved"]
     #[inline(always)]
-    pub fn sw_sys_clk_src_sel(&mut self) -> SW_SYS_CLK_SRC_SEL_W<'_, CLK_SEL_CTRL_SPEC> {
-        SW_SYS_CLK_SRC_SEL_W::new(self, 17)
+    pub fn sw_sys_clk_src_sel(&mut self) -> crate::BitWriter<'_, CLK_SEL_CTRL_SPEC> {
+        <crate::BitWriter<'_, CLK_SEL_CTRL_SPEC>>::new(self, 17)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_sel_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_sel_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLK_SEL_CTRL` register"]
 pub struct CLK_SEL_CTRL_SPEC;
-impl crate::RegisterSpec for CLK_SEL_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for CLK_SEL_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`clk_sel_ctrl::R`](R) reader structure"]
-impl crate::Readable for CLK_SEL_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`clk_sel_ctrl::W`](W) writer structure"]
-impl crate::Writable for CLK_SEL_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CLK_SEL_CTRL to value 0"]
-impl crate::Resettable for CLK_SEL_CTRL_SPEC {}

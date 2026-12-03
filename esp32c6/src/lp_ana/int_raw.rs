@@ -1,43 +1,43 @@
 #[doc = "Register `INT_RAW` reader"]
-pub type R = crate::R<INT_RAW_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `INT_RAW` writer"]
-pub type W = crate::W<INT_RAW_SPEC>;
-#[doc = "Field `BOD_MODE0` reader - need_des"]
-pub type BOD_MODE0_R = crate::BitReader;
-#[doc = "Field `BOD_MODE0` writer - need_des"]
-pub type BOD_MODE0_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 31 - need_des"]
     #[inline(always)]
-    pub fn bod_mode0(&self) -> BOD_MODE0_R {
-        BOD_MODE0_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INT_RAW")
-            .field("bod_mode0", &self.bod_mode0())
-            .finish()
+    pub fn bod_mode0(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 31 - need_des"]
     #[inline(always)]
-    pub fn bod_mode0(&mut self) -> BOD_MODE0_W<'_, INT_RAW_SPEC> {
-        BOD_MODE0_W::new(self, 31)
+    pub fn bod_mode0(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
+        <crate::BitWriter<'_, INT_RAW_SPEC>>::new(self, 31)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_raw::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_RAW` register"]
 pub struct INT_RAW_SPEC;
-impl crate::RegisterSpec for INT_RAW_SPEC {
+unsafe impl crate::RegisterSpec for INT_RAW_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`int_raw::R`](R) reader structure"]
-impl crate::Readable for INT_RAW_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`int_raw::W`](W) writer structure"]
-impl crate::Writable for INT_RAW_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_RAW to value 0"]
-impl crate::Resettable for INT_RAW_SPEC {}

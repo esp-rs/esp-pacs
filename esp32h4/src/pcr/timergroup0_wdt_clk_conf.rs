@@ -1,60 +1,54 @@
 #[doc = "Register `TIMERGROUP0_WDT_CLK_CONF` reader"]
-pub type R = crate::R<TIMERGROUP0_WDT_CLK_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TIMERGROUP0_WDT_CLK_CONF` writer"]
-pub type W = crate::W<TIMERGROUP0_WDT_CLK_CONF_SPEC>;
-#[doc = "Field `TG0_WDT_CLK_SEL` reader - Configures the clock source of WDT in Timer Group 0.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\ 2: PLL_F80M_CLK\\\\"]
-pub type TG0_WDT_CLK_SEL_R = crate::FieldReader;
-#[doc = "Field `TG0_WDT_CLK_SEL` writer - Configures the clock source of WDT in Timer Group 0.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\ 2: PLL_F80M_CLK\\\\"]
-pub type TG0_WDT_CLK_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `TG0_WDT_CLK_EN` reader - Set 1 to enable timer_group0 wdt clock"]
-pub type TG0_WDT_CLK_EN_R = crate::BitReader;
-#[doc = "Field `TG0_WDT_CLK_EN` writer - Set 1 to enable timer_group0 wdt clock"]
-pub type TG0_WDT_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 20:21 - Configures the clock source of WDT in Timer Group 0.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\ 2: PLL_F80M_CLK\\\\"]
     #[inline(always)]
-    pub fn tg0_wdt_clk_sel(&self) -> TG0_WDT_CLK_SEL_R {
-        TG0_WDT_CLK_SEL_R::new(((self.bits >> 20) & 3) as u8)
+    pub fn tg0_wdt_clk_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bit 22 - Set 1 to enable timer_group0 wdt clock"]
     #[inline(always)]
-    pub fn tg0_wdt_clk_en(&self) -> TG0_WDT_CLK_EN_R {
-        TG0_WDT_CLK_EN_R::new(((self.bits >> 22) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TIMERGROUP0_WDT_CLK_CONF")
-            .field("tg0_wdt_clk_sel", &self.tg0_wdt_clk_sel())
-            .field("tg0_wdt_clk_en", &self.tg0_wdt_clk_en())
-            .finish()
+    pub fn tg0_wdt_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 22) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 20:21 - Configures the clock source of WDT in Timer Group 0.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\ 2: PLL_F80M_CLK\\\\"]
     #[inline(always)]
-    pub fn tg0_wdt_clk_sel(&mut self) -> TG0_WDT_CLK_SEL_W<'_, TIMERGROUP0_WDT_CLK_CONF_SPEC> {
-        TG0_WDT_CLK_SEL_W::new(self, 20)
+    pub fn tg0_wdt_clk_sel(&mut self) -> crate::FieldWriter<'_, TIMERGROUP0_WDT_CLK_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, TIMERGROUP0_WDT_CLK_CONF_SPEC, 2>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable timer_group0 wdt clock"]
     #[inline(always)]
-    pub fn tg0_wdt_clk_en(&mut self) -> TG0_WDT_CLK_EN_W<'_, TIMERGROUP0_WDT_CLK_CONF_SPEC> {
-        TG0_WDT_CLK_EN_W::new(self, 22)
+    pub fn tg0_wdt_clk_en(&mut self) -> crate::BitWriter<'_, TIMERGROUP0_WDT_CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, TIMERGROUP0_WDT_CLK_CONF_SPEC>>::new(self, 22)
     }
 }
-#[doc = "TIMERGROUP0_WDT_CLK configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`timergroup0_wdt_clk_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timergroup0_wdt_clk_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TIMERGROUP0_WDT_CLK_CONF` register"]
 pub struct TIMERGROUP0_WDT_CLK_CONF_SPEC;
-impl crate::RegisterSpec for TIMERGROUP0_WDT_CLK_CONF_SPEC {
+unsafe impl crate::RegisterSpec for TIMERGROUP0_WDT_CLK_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`timergroup0_wdt_clk_conf::R`](R) reader structure"]
-impl crate::Readable for TIMERGROUP0_WDT_CLK_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`timergroup0_wdt_clk_conf::W`](W) writer structure"]
-impl crate::Writable for TIMERGROUP0_WDT_CLK_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TIMERGROUP0_WDT_CLK_CONF to value 0x0040_0000"]
-impl crate::Resettable for TIMERGROUP0_WDT_CLK_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0040_0000;
 }

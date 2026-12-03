@@ -1,28 +1,25 @@
 #[doc = "Register `RX_CH5_COUNTER` reader"]
-pub type R = crate::R<RX_CH5_COUNTER_SPEC>;
-#[doc = "Field `RX_CH5_CNT` reader - rx ch5 counter register"]
-pub type RX_CH5_CNT_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:16 - rx ch5 counter register"]
     #[inline(always)]
-    pub fn rx_ch5_cnt(&self) -> RX_CH5_CNT_R {
-        RX_CH5_CNT_R::new(self.bits & 0x0001_ffff)
+    pub fn rx_ch5_cnt(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x0001_ffff)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RX_CH5_COUNTER")
-            .field("rx_ch5_cnt", &self.rx_ch5_cnt())
-            .finish()
-    }
-}
-#[doc = "rx ch5 counter register\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_ch5_counter::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RX_CH5_COUNTER` register"]
 pub struct RX_CH5_COUNTER_SPEC;
-impl crate::RegisterSpec for RX_CH5_COUNTER_SPEC {
+unsafe impl crate::RegisterSpec for RX_CH5_COUNTER_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`rx_ch5_counter::R`](R) reader structure"]
-impl crate::Readable for RX_CH5_COUNTER_SPEC {}
-#[doc = "`reset()` method sets RX_CH5_COUNTER to value 0"]
-impl crate::Resettable for RX_CH5_COUNTER_SPEC {}

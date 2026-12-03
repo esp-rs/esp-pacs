@@ -1,43 +1,43 @@
 #[doc = "Register `ENDIAN` reader"]
-pub type R = crate::R<ENDIAN_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ENDIAN` writer"]
-pub type W = crate::W<ENDIAN_SPEC>;
-#[doc = "Field `ENDIAN` reader - Defines the endianness of input and output texts. & \\[1:0\\] key endian # \\[3:2\\] text_in endian or in_stream endian # \\[5:4\\] text_out endian or out_stream endian # &"]
-pub type ENDIAN_R = crate::FieldReader;
-#[doc = "Field `ENDIAN` writer - Defines the endianness of input and output texts. & \\[1:0\\] key endian # \\[3:2\\] text_in endian or in_stream endian # \\[5:4\\] text_out endian or out_stream endian # &"]
-pub type ENDIAN_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:5 - Defines the endianness of input and output texts. & \\[1:0\\] key endian # \\[3:2\\] text_in endian or in_stream endian # \\[5:4\\] text_out endian or out_stream endian # &"]
     #[inline(always)]
-    pub fn endian(&self) -> ENDIAN_R {
-        ENDIAN_R::new((self.bits & 0x3f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ENDIAN")
-            .field("endian", &self.endian())
-            .finish()
+    pub fn endian(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x3f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:5 - Defines the endianness of input and output texts. & \\[1:0\\] key endian # \\[3:2\\] text_in endian or in_stream endian # \\[5:4\\] text_out endian or out_stream endian # &"]
     #[inline(always)]
-    pub fn endian(&mut self) -> ENDIAN_W<'_, ENDIAN_SPEC> {
-        ENDIAN_W::new(self, 0)
+    pub fn endian(&mut self) -> crate::FieldWriter<'_, ENDIAN_SPEC, 6> {
+        <crate::FieldWriter<'_, ENDIAN_SPEC, 6>>::new(self, 0)
     }
 }
-#[doc = "Endian configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`endian::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`endian::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ENDIAN` register"]
 pub struct ENDIAN_SPEC;
-impl crate::RegisterSpec for ENDIAN_SPEC {
+unsafe impl crate::RegisterSpec for ENDIAN_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`endian::R`](R) reader structure"]
-impl crate::Readable for ENDIAN_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`endian::W`](W) writer structure"]
-impl crate::Writable for ENDIAN_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ENDIAN to value 0"]
-impl crate::Resettable for ENDIAN_SPEC {}

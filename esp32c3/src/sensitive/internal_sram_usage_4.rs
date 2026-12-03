@@ -1,48 +1,45 @@
 #[doc = "Register `INTERNAL_SRAM_USAGE_4` reader"]
-pub type R = crate::R<INTERNAL_SRAM_USAGE_4_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `INTERNAL_SRAM_USAGE_4` writer"]
-pub type W = crate::W<INTERNAL_SRAM_USAGE_4_SPEC>;
-#[doc = "Field `INTERNAL_SRAM_USAGE_LOG_SRAM` reader - internal_sram_usage_log_sram"]
-pub type INTERNAL_SRAM_USAGE_LOG_SRAM_R = crate::BitReader;
-#[doc = "Field `INTERNAL_SRAM_USAGE_LOG_SRAM` writer - internal_sram_usage_log_sram"]
-pub type INTERNAL_SRAM_USAGE_LOG_SRAM_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - internal_sram_usage_log_sram"]
     #[inline(always)]
-    pub fn internal_sram_usage_log_sram(&self) -> INTERNAL_SRAM_USAGE_LOG_SRAM_R {
-        INTERNAL_SRAM_USAGE_LOG_SRAM_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INTERNAL_SRAM_USAGE_4")
-            .field(
-                "internal_sram_usage_log_sram",
-                &self.internal_sram_usage_log_sram(),
-            )
-            .finish()
+    pub fn internal_sram_usage_log_sram(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - internal_sram_usage_log_sram"]
     #[inline(always)]
     pub fn internal_sram_usage_log_sram(
         &mut self,
-    ) -> INTERNAL_SRAM_USAGE_LOG_SRAM_W<'_, INTERNAL_SRAM_USAGE_4_SPEC> {
-        INTERNAL_SRAM_USAGE_LOG_SRAM_W::new(self, 0)
+    ) -> crate::BitWriter<'_, INTERNAL_SRAM_USAGE_4_SPEC> {
+        <crate::BitWriter<'_, INTERNAL_SRAM_USAGE_4_SPEC>>::new(self, 0)
     }
 }
-#[doc = "SENSITIVE_INTERNAL_SRAM_USAGE_4_REG\n\nYou can [`read`](crate::Reg::read) this register and get [`internal_sram_usage_4::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`internal_sram_usage_4::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INTERNAL_SRAM_USAGE_4` register"]
 pub struct INTERNAL_SRAM_USAGE_4_SPEC;
-impl crate::RegisterSpec for INTERNAL_SRAM_USAGE_4_SPEC {
+unsafe impl crate::RegisterSpec for INTERNAL_SRAM_USAGE_4_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`internal_sram_usage_4::R`](R) reader structure"]
-impl crate::Readable for INTERNAL_SRAM_USAGE_4_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`internal_sram_usage_4::W`](W) writer structure"]
-impl crate::Writable for INTERNAL_SRAM_USAGE_4_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INTERNAL_SRAM_USAGE_4 to value 0"]
-impl crate::Resettable for INTERNAL_SRAM_USAGE_4_SPEC {}

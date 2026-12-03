@@ -1,294 +1,276 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    external_device_encrypt_decrypt_control: EXTERNAL_DEVICE_ENCRYPT_DECRYPT_CONTROL,
-    sram_usage_conf: SRAM_USAGE_CONF,
-    sec_dpa_conf: SEC_DPA_CONF,
-    cpu_peri_timeout_conf: CPU_PERI_TIMEOUT_CONF,
-    cpu_peri_timeout_addr: CPU_PERI_TIMEOUT_ADDR,
-    cpu_peri_timeout_uid: CPU_PERI_TIMEOUT_UID,
-    hp_peri_timeout_conf: HP_PERI_TIMEOUT_CONF,
-    hp_peri_timeout_addr: HP_PERI_TIMEOUT_ADDR,
-    hp_peri_timeout_uid: HP_PERI_TIMEOUT_UID,
-    modem_peri_timeout_conf: MODEM_PERI_TIMEOUT_CONF,
-    modem_peri_timeout_addr: MODEM_PERI_TIMEOUT_ADDR,
-    modem_peri_timeout_uid: MODEM_PERI_TIMEOUT_UID,
-    sdio_ctrl: SDIO_CTRL,
-    _reserved13: [u8; 0x04],
-    rom_table_lock: ROM_TABLE_LOCK,
-    rom_table: ROM_TABLE,
-    core_debug_runstall_conf: CORE_DEBUG_RUNSTALL_CONF,
-    mem_test_conf: MEM_TEST_CONF,
-    _reserved17: [u8; 0x28],
-    sprom_ctrl: SPROM_CTRL,
-    spram_ctrl: SPRAM_CTRL,
-    sprf_ctrl: SPRF_CTRL,
-    sdprf_ctrl: SDPRF_CTRL,
-    bitscrambler_peri_sel: BITSCRAMBLER_PERI_SEL,
-    _reserved22: [u8; 0x035c],
-    rnd_eco: RND_ECO,
-    rnd_eco_low: RND_ECO_LOW,
-    rnd_eco_high: RND_ECO_HIGH,
-    _reserved25: [u8; 0x08],
-    debug: DEBUG,
-    clock_gate: CLOCK_GATE,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - External device encryption/decryption configuration register"]
     #[inline(always)]
     pub const fn external_device_encrypt_decrypt_control(
-        &self,
-    ) -> &EXTERNAL_DEVICE_ENCRYPT_DECRYPT_CONTROL {
-        &self.external_device_encrypt_decrypt_control
+        self,
+    ) -> EXTERNAL_DEVICE_ENCRYPT_DECRYPT_CONTROL {
+        unsafe {
+            <EXTERNAL_DEVICE_ENCRYPT_DECRYPT_CONTROL>::from_ptr(self.ptr.wrapping_add(0).cast())
+        }
     }
     #[doc = "0x04 - HP memory usage configuration register"]
     #[inline(always)]
-    pub const fn sram_usage_conf(&self) -> &SRAM_USAGE_CONF {
-        &self.sram_usage_conf
+    pub const fn sram_usage_conf(self) -> SRAM_USAGE_CONF {
+        unsafe { <SRAM_USAGE_CONF>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - HP anti-DPA security configuration register"]
     #[inline(always)]
-    pub const fn sec_dpa_conf(&self) -> &SEC_DPA_CONF {
-        &self.sec_dpa_conf
+    pub const fn sec_dpa_conf(self) -> SEC_DPA_CONF {
+        unsafe { <SEC_DPA_CONF>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - CPU_PERI_TIMEOUT configuration register"]
     #[inline(always)]
-    pub const fn cpu_peri_timeout_conf(&self) -> &CPU_PERI_TIMEOUT_CONF {
-        &self.cpu_peri_timeout_conf
+    pub const fn cpu_peri_timeout_conf(self) -> CPU_PERI_TIMEOUT_CONF {
+        unsafe { <CPU_PERI_TIMEOUT_CONF>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - CPU_PERI_TIMEOUT_ADDR register"]
     #[inline(always)]
-    pub const fn cpu_peri_timeout_addr(&self) -> &CPU_PERI_TIMEOUT_ADDR {
-        &self.cpu_peri_timeout_addr
+    pub const fn cpu_peri_timeout_addr(self) -> CPU_PERI_TIMEOUT_ADDR {
+        unsafe { <CPU_PERI_TIMEOUT_ADDR>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - CPU_PERI_TIMEOUT_UID register"]
     #[inline(always)]
-    pub const fn cpu_peri_timeout_uid(&self) -> &CPU_PERI_TIMEOUT_UID {
-        &self.cpu_peri_timeout_uid
+    pub const fn cpu_peri_timeout_uid(self) -> CPU_PERI_TIMEOUT_UID {
+        unsafe { <CPU_PERI_TIMEOUT_UID>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - HP_PERI_TIMEOUT configuration register"]
     #[inline(always)]
-    pub const fn hp_peri_timeout_conf(&self) -> &HP_PERI_TIMEOUT_CONF {
-        &self.hp_peri_timeout_conf
+    pub const fn hp_peri_timeout_conf(self) -> HP_PERI_TIMEOUT_CONF {
+        unsafe { <HP_PERI_TIMEOUT_CONF>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - HP_PERI_TIMEOUT_ADDR register"]
     #[inline(always)]
-    pub const fn hp_peri_timeout_addr(&self) -> &HP_PERI_TIMEOUT_ADDR {
-        &self.hp_peri_timeout_addr
+    pub const fn hp_peri_timeout_addr(self) -> HP_PERI_TIMEOUT_ADDR {
+        unsafe { <HP_PERI_TIMEOUT_ADDR>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - HP_PERI_TIMEOUT_UID register"]
     #[inline(always)]
-    pub const fn hp_peri_timeout_uid(&self) -> &HP_PERI_TIMEOUT_UID {
-        &self.hp_peri_timeout_uid
+    pub const fn hp_peri_timeout_uid(self) -> HP_PERI_TIMEOUT_UID {
+        unsafe { <HP_PERI_TIMEOUT_UID>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - MODEM_PERI_TIMEOUT configuration register"]
     #[inline(always)]
-    pub const fn modem_peri_timeout_conf(&self) -> &MODEM_PERI_TIMEOUT_CONF {
-        &self.modem_peri_timeout_conf
+    pub const fn modem_peri_timeout_conf(self) -> MODEM_PERI_TIMEOUT_CONF {
+        unsafe { <MODEM_PERI_TIMEOUT_CONF>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - MODEM_PERI_TIMEOUT_ADDR register"]
     #[inline(always)]
-    pub const fn modem_peri_timeout_addr(&self) -> &MODEM_PERI_TIMEOUT_ADDR {
-        &self.modem_peri_timeout_addr
+    pub const fn modem_peri_timeout_addr(self) -> MODEM_PERI_TIMEOUT_ADDR {
+        unsafe { <MODEM_PERI_TIMEOUT_ADDR>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - MODEM_PERI_TIMEOUT_UID register"]
     #[inline(always)]
-    pub const fn modem_peri_timeout_uid(&self) -> &MODEM_PERI_TIMEOUT_UID {
-        &self.modem_peri_timeout_uid
+    pub const fn modem_peri_timeout_uid(self) -> MODEM_PERI_TIMEOUT_UID {
+        unsafe { <MODEM_PERI_TIMEOUT_UID>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - SDIO Control configuration register"]
     #[inline(always)]
-    pub const fn sdio_ctrl(&self) -> &SDIO_CTRL {
-        &self.sdio_ctrl
+    pub const fn sdio_ctrl(self) -> SDIO_CTRL {
+        unsafe { <SDIO_CTRL>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x38 - ROM-Table lock register"]
     #[inline(always)]
-    pub const fn rom_table_lock(&self) -> &ROM_TABLE_LOCK {
-        &self.rom_table_lock
+    pub const fn rom_table_lock(self) -> ROM_TABLE_LOCK {
+        unsafe { <ROM_TABLE_LOCK>::from_ptr(self.ptr.wrapping_add(56).cast()) }
     }
     #[doc = "0x3c - ROM-Table register"]
     #[inline(always)]
-    pub const fn rom_table(&self) -> &ROM_TABLE {
-        &self.rom_table
+    pub const fn rom_table(self) -> ROM_TABLE {
+        unsafe { <ROM_TABLE>::from_ptr(self.ptr.wrapping_add(60).cast()) }
     }
     #[doc = "0x40 - Core Debug RunStall configurion register"]
     #[inline(always)]
-    pub const fn core_debug_runstall_conf(&self) -> &CORE_DEBUG_RUNSTALL_CONF {
-        &self.core_debug_runstall_conf
+    pub const fn core_debug_runstall_conf(self) -> CORE_DEBUG_RUNSTALL_CONF {
+        unsafe { <CORE_DEBUG_RUNSTALL_CONF>::from_ptr(self.ptr.wrapping_add(64).cast()) }
     }
     #[doc = "0x44 - MEM_TEST configuration register"]
     #[inline(always)]
-    pub const fn mem_test_conf(&self) -> &MEM_TEST_CONF {
-        &self.mem_test_conf
+    pub const fn mem_test_conf(self) -> MEM_TEST_CONF {
+        unsafe { <MEM_TEST_CONF>::from_ptr(self.ptr.wrapping_add(68).cast()) }
     }
     #[doc = "0x70 - reserved"]
     #[inline(always)]
-    pub const fn sprom_ctrl(&self) -> &SPROM_CTRL {
-        &self.sprom_ctrl
+    pub const fn sprom_ctrl(self) -> SPROM_CTRL {
+        unsafe { <SPROM_CTRL>::from_ptr(self.ptr.wrapping_add(112).cast()) }
     }
     #[doc = "0x74 - reserved"]
     #[inline(always)]
-    pub const fn spram_ctrl(&self) -> &SPRAM_CTRL {
-        &self.spram_ctrl
+    pub const fn spram_ctrl(self) -> SPRAM_CTRL {
+        unsafe { <SPRAM_CTRL>::from_ptr(self.ptr.wrapping_add(116).cast()) }
     }
     #[doc = "0x78 - reserved"]
     #[inline(always)]
-    pub const fn sprf_ctrl(&self) -> &SPRF_CTRL {
-        &self.sprf_ctrl
+    pub const fn sprf_ctrl(self) -> SPRF_CTRL {
+        unsafe { <SPRF_CTRL>::from_ptr(self.ptr.wrapping_add(120).cast()) }
     }
     #[doc = "0x7c - reserved"]
     #[inline(always)]
-    pub const fn sdprf_ctrl(&self) -> &SDPRF_CTRL {
-        &self.sdprf_ctrl
+    pub const fn sdprf_ctrl(self) -> SDPRF_CTRL {
+        unsafe { <SDPRF_CTRL>::from_ptr(self.ptr.wrapping_add(124).cast()) }
     }
     #[doc = "0x80 - reserved"]
     #[inline(always)]
-    pub const fn bitscrambler_peri_sel(&self) -> &BITSCRAMBLER_PERI_SEL {
-        &self.bitscrambler_peri_sel
+    pub const fn bitscrambler_peri_sel(self) -> BITSCRAMBLER_PERI_SEL {
+        unsafe { <BITSCRAMBLER_PERI_SEL>::from_ptr(self.ptr.wrapping_add(128).cast()) }
     }
     #[doc = "0x3e0 - redcy eco register."]
     #[inline(always)]
-    pub const fn rnd_eco(&self) -> &RND_ECO {
-        &self.rnd_eco
+    pub const fn rnd_eco(self) -> RND_ECO {
+        unsafe { <RND_ECO>::from_ptr(self.ptr.wrapping_add(992).cast()) }
     }
     #[doc = "0x3e4 - redcy eco low register."]
     #[inline(always)]
-    pub const fn rnd_eco_low(&self) -> &RND_ECO_LOW {
-        &self.rnd_eco_low
+    pub const fn rnd_eco_low(self) -> RND_ECO_LOW {
+        unsafe { <RND_ECO_LOW>::from_ptr(self.ptr.wrapping_add(996).cast()) }
     }
     #[doc = "0x3e8 - redcy eco high register."]
     #[inline(always)]
-    pub const fn rnd_eco_high(&self) -> &RND_ECO_HIGH {
-        &self.rnd_eco_high
+    pub const fn rnd_eco_high(self) -> RND_ECO_HIGH {
+        unsafe { <RND_ECO_HIGH>::from_ptr(self.ptr.wrapping_add(1000).cast()) }
     }
     #[doc = "0x3f4 - HP-SYSTEM debug register"]
     #[inline(always)]
-    pub const fn debug(&self) -> &DEBUG {
-        &self.debug
+    pub const fn debug(self) -> DEBUG {
+        unsafe { <DEBUG>::from_ptr(self.ptr.wrapping_add(1012).cast()) }
     }
     #[doc = "0x3f8 - HP-SYSTEM clock gating configure register"]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(1016).cast()) }
     }
     #[doc = "0x3fc - Date control and version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "EXTERNAL_DEVICE_ENCRYPT_DECRYPT_CONTROL (rw) register accessor: External device encryption/decryption configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`external_device_encrypt_decrypt_control::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`external_device_encrypt_decrypt_control::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@external_device_encrypt_decrypt_control`] module"]
+#[doc = "External device encryption/decryption configuration register\n\nRead-write, reset value `0`. Fields: [`R`](external_device_encrypt_decrypt_control::R), [`W`](external_device_encrypt_decrypt_control::W)."]
 pub type EXTERNAL_DEVICE_ENCRYPT_DECRYPT_CONTROL = crate::Reg<
     external_device_encrypt_decrypt_control::EXTERNAL_DEVICE_ENCRYPT_DECRYPT_CONTROL_SPEC,
 >;
 #[doc = "External device encryption/decryption configuration register"]
 pub mod external_device_encrypt_decrypt_control;
-#[doc = "SRAM_USAGE_CONF (rw) register accessor: HP memory usage configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`sram_usage_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sram_usage_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sram_usage_conf`] module"]
+#[doc = "HP memory usage configuration register\n\nRead-write, reset value `0`. Fields: [`R`](sram_usage_conf::R), [`W`](sram_usage_conf::W)."]
 pub type SRAM_USAGE_CONF = crate::Reg<sram_usage_conf::SRAM_USAGE_CONF_SPEC>;
 #[doc = "HP memory usage configuration register"]
 pub mod sram_usage_conf;
-#[doc = "SEC_DPA_CONF (rw) register accessor: HP anti-DPA security configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`sec_dpa_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sec_dpa_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sec_dpa_conf`] module"]
+#[doc = "HP anti-DPA security configuration register\n\nRead-write, reset value `0`. Fields: [`R`](sec_dpa_conf::R), [`W`](sec_dpa_conf::W)."]
 pub type SEC_DPA_CONF = crate::Reg<sec_dpa_conf::SEC_DPA_CONF_SPEC>;
 #[doc = "HP anti-DPA security configuration register"]
 pub mod sec_dpa_conf;
-#[doc = "CPU_PERI_TIMEOUT_CONF (rw) register accessor: CPU_PERI_TIMEOUT configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_peri_timeout_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu_peri_timeout_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cpu_peri_timeout_conf`] module"]
+#[doc = "CPU_PERI_TIMEOUT configuration register\n\nRead-write, reset value `0x0002_ffff`. Fields: [`R`](cpu_peri_timeout_conf::R), [`W`](cpu_peri_timeout_conf::W)."]
 pub type CPU_PERI_TIMEOUT_CONF = crate::Reg<cpu_peri_timeout_conf::CPU_PERI_TIMEOUT_CONF_SPEC>;
 #[doc = "CPU_PERI_TIMEOUT configuration register"]
 pub mod cpu_peri_timeout_conf;
-#[doc = "CPU_PERI_TIMEOUT_ADDR (r) register accessor: CPU_PERI_TIMEOUT_ADDR register\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_peri_timeout_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cpu_peri_timeout_addr`] module"]
+#[doc = "CPU_PERI_TIMEOUT_ADDR register\n\nRead-only, reset value `0`. Fields: [`R`](cpu_peri_timeout_addr::R)."]
 pub type CPU_PERI_TIMEOUT_ADDR = crate::Reg<cpu_peri_timeout_addr::CPU_PERI_TIMEOUT_ADDR_SPEC>;
 #[doc = "CPU_PERI_TIMEOUT_ADDR register"]
 pub mod cpu_peri_timeout_addr;
-#[doc = "CPU_PERI_TIMEOUT_UID (r) register accessor: CPU_PERI_TIMEOUT_UID register\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_peri_timeout_uid::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cpu_peri_timeout_uid`] module"]
+#[doc = "CPU_PERI_TIMEOUT_UID register\n\nRead-only, reset value `0`. Fields: [`R`](cpu_peri_timeout_uid::R)."]
 pub type CPU_PERI_TIMEOUT_UID = crate::Reg<cpu_peri_timeout_uid::CPU_PERI_TIMEOUT_UID_SPEC>;
 #[doc = "CPU_PERI_TIMEOUT_UID register"]
 pub mod cpu_peri_timeout_uid;
-#[doc = "HP_PERI_TIMEOUT_CONF (rw) register accessor: HP_PERI_TIMEOUT configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`hp_peri_timeout_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hp_peri_timeout_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hp_peri_timeout_conf`] module"]
+#[doc = "HP_PERI_TIMEOUT configuration register\n\nRead-write, reset value `0x0002_ffff`. Fields: [`R`](hp_peri_timeout_conf::R), [`W`](hp_peri_timeout_conf::W)."]
 pub type HP_PERI_TIMEOUT_CONF = crate::Reg<hp_peri_timeout_conf::HP_PERI_TIMEOUT_CONF_SPEC>;
 #[doc = "HP_PERI_TIMEOUT configuration register"]
 pub mod hp_peri_timeout_conf;
-#[doc = "HP_PERI_TIMEOUT_ADDR (r) register accessor: HP_PERI_TIMEOUT_ADDR register\n\nYou can [`read`](crate::Reg::read) this register and get [`hp_peri_timeout_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hp_peri_timeout_addr`] module"]
+#[doc = "HP_PERI_TIMEOUT_ADDR register\n\nRead-only, reset value `0`. Fields: [`R`](hp_peri_timeout_addr::R)."]
 pub type HP_PERI_TIMEOUT_ADDR = crate::Reg<hp_peri_timeout_addr::HP_PERI_TIMEOUT_ADDR_SPEC>;
 #[doc = "HP_PERI_TIMEOUT_ADDR register"]
 pub mod hp_peri_timeout_addr;
-#[doc = "HP_PERI_TIMEOUT_UID (r) register accessor: HP_PERI_TIMEOUT_UID register\n\nYou can [`read`](crate::Reg::read) this register and get [`hp_peri_timeout_uid::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hp_peri_timeout_uid`] module"]
+#[doc = "HP_PERI_TIMEOUT_UID register\n\nRead-only, reset value `0`. Fields: [`R`](hp_peri_timeout_uid::R)."]
 pub type HP_PERI_TIMEOUT_UID = crate::Reg<hp_peri_timeout_uid::HP_PERI_TIMEOUT_UID_SPEC>;
 #[doc = "HP_PERI_TIMEOUT_UID register"]
 pub mod hp_peri_timeout_uid;
-#[doc = "MODEM_PERI_TIMEOUT_CONF (rw) register accessor: MODEM_PERI_TIMEOUT configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`modem_peri_timeout_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`modem_peri_timeout_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@modem_peri_timeout_conf`] module"]
+#[doc = "MODEM_PERI_TIMEOUT configuration register\n\nRead-write, reset value `0x0002_ffff`. Fields: [`R`](modem_peri_timeout_conf::R), [`W`](modem_peri_timeout_conf::W)."]
 pub type MODEM_PERI_TIMEOUT_CONF =
     crate::Reg<modem_peri_timeout_conf::MODEM_PERI_TIMEOUT_CONF_SPEC>;
 #[doc = "MODEM_PERI_TIMEOUT configuration register"]
 pub mod modem_peri_timeout_conf;
-#[doc = "MODEM_PERI_TIMEOUT_ADDR (r) register accessor: MODEM_PERI_TIMEOUT_ADDR register\n\nYou can [`read`](crate::Reg::read) this register and get [`modem_peri_timeout_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@modem_peri_timeout_addr`] module"]
+#[doc = "MODEM_PERI_TIMEOUT_ADDR register\n\nRead-only, reset value `0`. Fields: [`R`](modem_peri_timeout_addr::R)."]
 pub type MODEM_PERI_TIMEOUT_ADDR =
     crate::Reg<modem_peri_timeout_addr::MODEM_PERI_TIMEOUT_ADDR_SPEC>;
 #[doc = "MODEM_PERI_TIMEOUT_ADDR register"]
 pub mod modem_peri_timeout_addr;
-#[doc = "MODEM_PERI_TIMEOUT_UID (r) register accessor: MODEM_PERI_TIMEOUT_UID register\n\nYou can [`read`](crate::Reg::read) this register and get [`modem_peri_timeout_uid::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@modem_peri_timeout_uid`] module"]
+#[doc = "MODEM_PERI_TIMEOUT_UID register\n\nRead-only, reset value `0`. Fields: [`R`](modem_peri_timeout_uid::R)."]
 pub type MODEM_PERI_TIMEOUT_UID = crate::Reg<modem_peri_timeout_uid::MODEM_PERI_TIMEOUT_UID_SPEC>;
 #[doc = "MODEM_PERI_TIMEOUT_UID register"]
 pub mod modem_peri_timeout_uid;
-#[doc = "SDIO_CTRL (rw) register accessor: SDIO Control configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`sdio_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sdio_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sdio_ctrl`] module"]
+#[doc = "SDIO Control configuration register\n\nRead-write, reset value `0x03`. Fields: [`R`](sdio_ctrl::R), [`W`](sdio_ctrl::W)."]
 pub type SDIO_CTRL = crate::Reg<sdio_ctrl::SDIO_CTRL_SPEC>;
 #[doc = "SDIO Control configuration register"]
 pub mod sdio_ctrl;
-#[doc = "ROM_TABLE_LOCK (rw) register accessor: ROM-Table lock register\n\nYou can [`read`](crate::Reg::read) this register and get [`rom_table_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rom_table_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rom_table_lock`] module"]
+#[doc = "ROM-Table lock register\n\nRead-write, reset value `0`. Fields: [`R`](rom_table_lock::R), [`W`](rom_table_lock::W)."]
 pub type ROM_TABLE_LOCK = crate::Reg<rom_table_lock::ROM_TABLE_LOCK_SPEC>;
 #[doc = "ROM-Table lock register"]
 pub mod rom_table_lock;
-#[doc = "ROM_TABLE (rw) register accessor: ROM-Table register\n\nYou can [`read`](crate::Reg::read) this register and get [`rom_table::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rom_table::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rom_table`] module"]
+#[doc = "ROM-Table register\n\nRead-write, reset value `0`. Fields: [`R`](rom_table::R), [`W`](rom_table::W)."]
 pub type ROM_TABLE = crate::Reg<rom_table::ROM_TABLE_SPEC>;
 #[doc = "ROM-Table register"]
 pub mod rom_table;
-#[doc = "CORE_DEBUG_RUNSTALL_CONF (rw) register accessor: Core Debug RunStall configurion register\n\nYou can [`read`](crate::Reg::read) this register and get [`core_debug_runstall_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_debug_runstall_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_debug_runstall_conf`] module"]
+#[doc = "Core Debug RunStall configurion register\n\nRead-write, reset value `0`. Fields: [`R`](core_debug_runstall_conf::R), [`W`](core_debug_runstall_conf::W)."]
 pub type CORE_DEBUG_RUNSTALL_CONF =
     crate::Reg<core_debug_runstall_conf::CORE_DEBUG_RUNSTALL_CONF_SPEC>;
 #[doc = "Core Debug RunStall configurion register"]
 pub mod core_debug_runstall_conf;
-#[doc = "MEM_TEST_CONF (rw) register accessor: MEM_TEST configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_test_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_test_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mem_test_conf`] module"]
+#[doc = "MEM_TEST configuration register\n\nRead-write, reset value `0x20`. Fields: [`R`](mem_test_conf::R), [`W`](mem_test_conf::W)."]
 pub type MEM_TEST_CONF = crate::Reg<mem_test_conf::MEM_TEST_CONF_SPEC>;
 #[doc = "MEM_TEST configuration register"]
 pub mod mem_test_conf;
-#[doc = "SPROM_CTRL (rw) register accessor: reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`sprom_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sprom_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sprom_ctrl`] module"]
+#[doc = "reserved\n\nRead-write, reset value `0x70`. Fields: [`R`](sprom_ctrl::R), [`W`](sprom_ctrl::W)."]
 pub type SPROM_CTRL = crate::Reg<sprom_ctrl::SPROM_CTRL_SPEC>;
 #[doc = "reserved"]
 pub mod sprom_ctrl;
-#[doc = "SPRAM_CTRL (rw) register accessor: reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`spram_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`spram_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@spram_ctrl`] module"]
+#[doc = "reserved\n\nRead-write, reset value `0x2070`. Fields: [`R`](spram_ctrl::R), [`W`](spram_ctrl::W)."]
 pub type SPRAM_CTRL = crate::Reg<spram_ctrl::SPRAM_CTRL_SPEC>;
 #[doc = "reserved"]
 pub mod spram_ctrl;
-#[doc = "SPRF_CTRL (rw) register accessor: reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`sprf_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sprf_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sprf_ctrl`] module"]
+#[doc = "reserved\n\nRead-write, reset value `0x2070`. Fields: [`R`](sprf_ctrl::R), [`W`](sprf_ctrl::W)."]
 pub type SPRF_CTRL = crate::Reg<sprf_ctrl::SPRF_CTRL_SPEC>;
 #[doc = "reserved"]
 pub mod sprf_ctrl;
-#[doc = "SDPRF_CTRL (rw) register accessor: reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`sdprf_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sdprf_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sdprf_ctrl`] module"]
+#[doc = "reserved\n\nRead-write, reset value `0`. Fields: [`R`](sdprf_ctrl::R), [`W`](sdprf_ctrl::W)."]
 pub type SDPRF_CTRL = crate::Reg<sdprf_ctrl::SDPRF_CTRL_SPEC>;
 #[doc = "reserved"]
 pub mod sdprf_ctrl;
-#[doc = "BITSCRAMBLER_PERI_SEL (rw) register accessor: reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`bitscrambler_peri_sel::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bitscrambler_peri_sel::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bitscrambler_peri_sel`] module"]
+#[doc = "reserved\n\nRead-write, reset value `0`. Fields: [`R`](bitscrambler_peri_sel::R), [`W`](bitscrambler_peri_sel::W)."]
 pub type BITSCRAMBLER_PERI_SEL = crate::Reg<bitscrambler_peri_sel::BITSCRAMBLER_PERI_SEL_SPEC>;
 #[doc = "reserved"]
 pub mod bitscrambler_peri_sel;
-#[doc = "RND_ECO (rw) register accessor: redcy eco register.\n\nYou can [`read`](crate::Reg::read) this register and get [`rnd_eco::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rnd_eco::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rnd_eco`] module"]
+#[doc = "redcy eco register.\n\nRead-write, reset value `0`. Fields: [`R`](rnd_eco::R), [`W`](rnd_eco::W)."]
 pub type RND_ECO = crate::Reg<rnd_eco::RND_ECO_SPEC>;
 #[doc = "redcy eco register."]
 pub mod rnd_eco;
-#[doc = "RND_ECO_LOW (rw) register accessor: redcy eco low register.\n\nYou can [`read`](crate::Reg::read) this register and get [`rnd_eco_low::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rnd_eco_low::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rnd_eco_low`] module"]
+#[doc = "redcy eco low register.\n\nRead-write, reset value `0`. Fields: [`R`](rnd_eco_low::R), [`W`](rnd_eco_low::W)."]
 pub type RND_ECO_LOW = crate::Reg<rnd_eco_low::RND_ECO_LOW_SPEC>;
 #[doc = "redcy eco low register."]
 pub mod rnd_eco_low;
-#[doc = "RND_ECO_HIGH (rw) register accessor: redcy eco high register.\n\nYou can [`read`](crate::Reg::read) this register and get [`rnd_eco_high::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rnd_eco_high::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rnd_eco_high`] module"]
+#[doc = "redcy eco high register.\n\nRead-write, reset value `0xffff_ffff`. Fields: [`R`](rnd_eco_high::R), [`W`](rnd_eco_high::W)."]
 pub type RND_ECO_HIGH = crate::Reg<rnd_eco_high::RND_ECO_HIGH_SPEC>;
 #[doc = "redcy eco high register."]
 pub mod rnd_eco_high;
-#[doc = "DEBUG (rw) register accessor: HP-SYSTEM debug register\n\nYou can [`read`](crate::Reg::read) this register and get [`debug::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`debug::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@debug`] module"]
+#[doc = "HP-SYSTEM debug register\n\nRead-write, reset value `0x01`. Fields: [`R`](debug::R), [`W`](debug::W)."]
 pub type DEBUG = crate::Reg<debug::DEBUG_SPEC>;
 #[doc = "HP-SYSTEM debug register"]
 pub mod debug;
-#[doc = "CLOCK_GATE (rw) register accessor: HP-SYSTEM clock gating configure register\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "HP-SYSTEM clock gating configure register\n\nRead-write, reset value `0`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "HP-SYSTEM clock gating configure register"]
 pub mod clock_gate;

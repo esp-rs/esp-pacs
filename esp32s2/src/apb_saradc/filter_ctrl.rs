@@ -1,120 +1,94 @@
 #[doc = "Register `FILTER_CTRL` reader"]
-pub type R = crate::R<FILTER_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `FILTER_CTRL` writer"]
-pub type W = crate::W<FILTER_CTRL_SPEC>;
-#[doc = "Field `ADC2_FILTER_RESET` reader - Reset ADC2 filter."]
-pub type ADC2_FILTER_RESET_R = crate::BitReader;
-#[doc = "Field `ADC2_FILTER_RESET` writer - Reset ADC2 filter."]
-pub type ADC2_FILTER_RESET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ADC1_FILTER_RESET` reader - Reset ADC1 filter."]
-pub type ADC1_FILTER_RESET_R = crate::BitReader;
-#[doc = "Field `ADC1_FILTER_RESET` writer - Reset ADC1 filter."]
-pub type ADC1_FILTER_RESET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ADC2_FILTER_FACTOR` reader - Set filter factor for DIG ADC2 CRTL."]
-pub type ADC2_FILTER_FACTOR_R = crate::FieldReader;
-#[doc = "Field `ADC2_FILTER_FACTOR` writer - Set filter factor for DIG ADC2 CRTL."]
-pub type ADC2_FILTER_FACTOR_W<'a, REG> = crate::FieldWriter<'a, REG, 7>;
-#[doc = "Field `ADC1_FILTER_FACTOR` reader - Set filter factor for DIG ADC1 CRTL."]
-pub type ADC1_FILTER_FACTOR_R = crate::FieldReader;
-#[doc = "Field `ADC1_FILTER_FACTOR` writer - Set filter factor for DIG ADC1 CRTL."]
-pub type ADC1_FILTER_FACTOR_W<'a, REG> = crate::FieldWriter<'a, REG, 7>;
-#[doc = "Field `ADC2_FILTER_EN` reader - Enable DIG ADC2 CRTL filter."]
-pub type ADC2_FILTER_EN_R = crate::BitReader;
-#[doc = "Field `ADC2_FILTER_EN` writer - Enable DIG ADC2 CRTL filter."]
-pub type ADC2_FILTER_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ADC1_FILTER_EN` reader - Enable DIG ADC1 CRTL filter."]
-pub type ADC1_FILTER_EN_R = crate::BitReader;
-#[doc = "Field `ADC1_FILTER_EN` writer - Enable DIG ADC1 CRTL filter."]
-pub type ADC1_FILTER_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Reset ADC2 filter."]
     #[inline(always)]
-    pub fn adc2_filter_reset(&self) -> ADC2_FILTER_RESET_R {
-        ADC2_FILTER_RESET_R::new((self.bits & 1) != 0)
+    pub fn adc2_filter_reset(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Reset ADC1 filter."]
     #[inline(always)]
-    pub fn adc1_filter_reset(&self) -> ADC1_FILTER_RESET_R {
-        ADC1_FILTER_RESET_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn adc1_filter_reset(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bits 16:22 - Set filter factor for DIG ADC2 CRTL."]
     #[inline(always)]
-    pub fn adc2_filter_factor(&self) -> ADC2_FILTER_FACTOR_R {
-        ADC2_FILTER_FACTOR_R::new(((self.bits >> 16) & 0x7f) as u8)
+    pub fn adc2_filter_factor(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 0x7f) as u8)
     }
     #[doc = "Bits 23:29 - Set filter factor for DIG ADC1 CRTL."]
     #[inline(always)]
-    pub fn adc1_filter_factor(&self) -> ADC1_FILTER_FACTOR_R {
-        ADC1_FILTER_FACTOR_R::new(((self.bits >> 23) & 0x7f) as u8)
+    pub fn adc1_filter_factor(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 23) & 0x7f) as u8)
     }
     #[doc = "Bit 30 - Enable DIG ADC2 CRTL filter."]
     #[inline(always)]
-    pub fn adc2_filter_en(&self) -> ADC2_FILTER_EN_R {
-        ADC2_FILTER_EN_R::new(((self.bits >> 30) & 1) != 0)
+    pub fn adc2_filter_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - Enable DIG ADC1 CRTL filter."]
     #[inline(always)]
-    pub fn adc1_filter_en(&self) -> ADC1_FILTER_EN_R {
-        ADC1_FILTER_EN_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FILTER_CTRL")
-            .field("adc2_filter_reset", &self.adc2_filter_reset())
-            .field("adc1_filter_reset", &self.adc1_filter_reset())
-            .field("adc2_filter_factor", &self.adc2_filter_factor())
-            .field("adc1_filter_factor", &self.adc1_filter_factor())
-            .field("adc2_filter_en", &self.adc2_filter_en())
-            .field("adc1_filter_en", &self.adc1_filter_en())
-            .finish()
+    pub fn adc1_filter_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Reset ADC2 filter."]
     #[inline(always)]
-    pub fn adc2_filter_reset(&mut self) -> ADC2_FILTER_RESET_W<'_, FILTER_CTRL_SPEC> {
-        ADC2_FILTER_RESET_W::new(self, 0)
+    pub fn adc2_filter_reset(&mut self) -> crate::BitWriter<'_, FILTER_CTRL_SPEC> {
+        <crate::BitWriter<'_, FILTER_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Reset ADC1 filter."]
     #[inline(always)]
-    pub fn adc1_filter_reset(&mut self) -> ADC1_FILTER_RESET_W<'_, FILTER_CTRL_SPEC> {
-        ADC1_FILTER_RESET_W::new(self, 1)
+    pub fn adc1_filter_reset(&mut self) -> crate::BitWriter<'_, FILTER_CTRL_SPEC> {
+        <crate::BitWriter<'_, FILTER_CTRL_SPEC>>::new(self, 1)
     }
     #[doc = "Bits 16:22 - Set filter factor for DIG ADC2 CRTL."]
     #[inline(always)]
-    pub fn adc2_filter_factor(&mut self) -> ADC2_FILTER_FACTOR_W<'_, FILTER_CTRL_SPEC> {
-        ADC2_FILTER_FACTOR_W::new(self, 16)
+    pub fn adc2_filter_factor(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL_SPEC, 7> {
+        <crate::FieldWriter<'_, FILTER_CTRL_SPEC, 7>>::new(self, 16)
     }
     #[doc = "Bits 23:29 - Set filter factor for DIG ADC1 CRTL."]
     #[inline(always)]
-    pub fn adc1_filter_factor(&mut self) -> ADC1_FILTER_FACTOR_W<'_, FILTER_CTRL_SPEC> {
-        ADC1_FILTER_FACTOR_W::new(self, 23)
+    pub fn adc1_filter_factor(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL_SPEC, 7> {
+        <crate::FieldWriter<'_, FILTER_CTRL_SPEC, 7>>::new(self, 23)
     }
     #[doc = "Bit 30 - Enable DIG ADC2 CRTL filter."]
     #[inline(always)]
-    pub fn adc2_filter_en(&mut self) -> ADC2_FILTER_EN_W<'_, FILTER_CTRL_SPEC> {
-        ADC2_FILTER_EN_W::new(self, 30)
+    pub fn adc2_filter_en(&mut self) -> crate::BitWriter<'_, FILTER_CTRL_SPEC> {
+        <crate::BitWriter<'_, FILTER_CTRL_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - Enable DIG ADC1 CRTL filter."]
     #[inline(always)]
-    pub fn adc1_filter_en(&mut self) -> ADC1_FILTER_EN_W<'_, FILTER_CTRL_SPEC> {
-        ADC1_FILTER_EN_W::new(self, 31)
+    pub fn adc1_filter_en(&mut self) -> crate::BitWriter<'_, FILTER_CTRL_SPEC> {
+        <crate::BitWriter<'_, FILTER_CTRL_SPEC>>::new(self, 31)
     }
 }
-#[doc = "Configure the settings of DIG ADC2 filter\n\nYou can [`read`](crate::Reg::read) this register and get [`filter_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`filter_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`FILTER_CTRL` register"]
 pub struct FILTER_CTRL_SPEC;
-impl crate::RegisterSpec for FILTER_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for FILTER_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`filter_ctrl::R`](R) reader structure"]
-impl crate::Readable for FILTER_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`filter_ctrl::W`](W) writer structure"]
-impl crate::Writable for FILTER_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets FILTER_CTRL to value 0x2040_0000"]
-impl crate::Resettable for FILTER_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x2040_0000;
 }

@@ -1,90 +1,74 @@
 #[doc = "Register `HPCORE1_CTRL0` reader"]
-pub type R = crate::R<HPCORE1_CTRL0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `HPCORE1_CTRL0` writer"]
-pub type W = crate::W<HPCORE1_CTRL0_SPEC>;
-#[doc = "Field `CORE1_CLIC_CLK_EN` reader - need_des"]
-pub type CORE1_CLIC_CLK_EN_R = crate::BitReader;
-#[doc = "Field `CORE1_CLIC_CLK_EN` writer - need_des"]
-pub type CORE1_CLIC_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE1_CPU_CLK_EN` reader - need_des"]
-pub type CORE1_CPU_CLK_EN_R = crate::BitReader;
-#[doc = "Field `CORE1_CPU_CLK_EN` writer - need_des"]
-pub type CORE1_CPU_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE1_GLOBAL_RST_EN` reader - need_des"]
-pub type CORE1_GLOBAL_RST_EN_R = crate::BitReader;
-#[doc = "Field `CORE1_GLOBAL_RST_EN` writer - need_des"]
-pub type CORE1_GLOBAL_RST_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE1_FORCE_NORST` reader - need_des"]
-pub type CORE1_FORCE_NORST_R = crate::BitReader;
-#[doc = "Field `CORE1_FORCE_NORST` writer - need_des"]
-pub type CORE1_FORCE_NORST_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - need_des"]
     #[inline(always)]
-    pub fn core1_clic_clk_en(&self) -> CORE1_CLIC_CLK_EN_R {
-        CORE1_CLIC_CLK_EN_R::new((self.bits & 1) != 0)
+    pub fn core1_clic_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - need_des"]
     #[inline(always)]
-    pub fn core1_cpu_clk_en(&self) -> CORE1_CPU_CLK_EN_R {
-        CORE1_CPU_CLK_EN_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn core1_cpu_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - need_des"]
     #[inline(always)]
-    pub fn core1_global_rst_en(&self) -> CORE1_GLOBAL_RST_EN_R {
-        CORE1_GLOBAL_RST_EN_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn core1_global_rst_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - need_des"]
     #[inline(always)]
-    pub fn core1_force_norst(&self) -> CORE1_FORCE_NORST_R {
-        CORE1_FORCE_NORST_R::new(((self.bits >> 3) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HPCORE1_CTRL0")
-            .field("core1_clic_clk_en", &self.core1_clic_clk_en())
-            .field("core1_cpu_clk_en", &self.core1_cpu_clk_en())
-            .field("core1_global_rst_en", &self.core1_global_rst_en())
-            .field("core1_force_norst", &self.core1_force_norst())
-            .finish()
+    pub fn core1_force_norst(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - need_des"]
     #[inline(always)]
-    pub fn core1_clic_clk_en(&mut self) -> CORE1_CLIC_CLK_EN_W<'_, HPCORE1_CTRL0_SPEC> {
-        CORE1_CLIC_CLK_EN_W::new(self, 0)
+    pub fn core1_clic_clk_en(&mut self) -> crate::BitWriter<'_, HPCORE1_CTRL0_SPEC> {
+        <crate::BitWriter<'_, HPCORE1_CTRL0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - need_des"]
     #[inline(always)]
-    pub fn core1_cpu_clk_en(&mut self) -> CORE1_CPU_CLK_EN_W<'_, HPCORE1_CTRL0_SPEC> {
-        CORE1_CPU_CLK_EN_W::new(self, 1)
+    pub fn core1_cpu_clk_en(&mut self) -> crate::BitWriter<'_, HPCORE1_CTRL0_SPEC> {
+        <crate::BitWriter<'_, HPCORE1_CTRL0_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - need_des"]
     #[inline(always)]
-    pub fn core1_global_rst_en(&mut self) -> CORE1_GLOBAL_RST_EN_W<'_, HPCORE1_CTRL0_SPEC> {
-        CORE1_GLOBAL_RST_EN_W::new(self, 2)
+    pub fn core1_global_rst_en(&mut self) -> crate::BitWriter<'_, HPCORE1_CTRL0_SPEC> {
+        <crate::BitWriter<'_, HPCORE1_CTRL0_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - need_des"]
     #[inline(always)]
-    pub fn core1_force_norst(&mut self) -> CORE1_FORCE_NORST_W<'_, HPCORE1_CTRL0_SPEC> {
-        CORE1_FORCE_NORST_W::new(self, 3)
+    pub fn core1_force_norst(&mut self) -> crate::BitWriter<'_, HPCORE1_CTRL0_SPEC> {
+        <crate::BitWriter<'_, HPCORE1_CTRL0_SPEC>>::new(self, 3)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`hpcore1_ctrl0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hpcore1_ctrl0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HPCORE1_CTRL0` register"]
 pub struct HPCORE1_CTRL0_SPEC;
-impl crate::RegisterSpec for HPCORE1_CTRL0_SPEC {
+unsafe impl crate::RegisterSpec for HPCORE1_CTRL0_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`hpcore1_ctrl0::R`](R) reader structure"]
-impl crate::Readable for HPCORE1_CTRL0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`hpcore1_ctrl0::W`](W) writer structure"]
-impl crate::Writable for HPCORE1_CTRL0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HPCORE1_CTRL0 to value 0x04"]
-impl crate::Resettable for HPCORE1_CTRL0_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x04;
 }

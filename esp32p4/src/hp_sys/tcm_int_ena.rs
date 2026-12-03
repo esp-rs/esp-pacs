@@ -1,43 +1,43 @@
 #[doc = "Register `TCM_INT_ENA` reader"]
-pub type R = crate::R<TCM_INT_ENA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TCM_INT_ENA` writer"]
-pub type W = crate::W<TCM_INT_ENA_SPEC>;
-#[doc = "Field `TCM_PARITY_ERR_INT_ENA` reader - need_des"]
-pub type TCM_PARITY_ERR_INT_ENA_R = crate::BitReader;
-#[doc = "Field `TCM_PARITY_ERR_INT_ENA` writer - need_des"]
-pub type TCM_PARITY_ERR_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 31 - need_des"]
     #[inline(always)]
-    pub fn tcm_parity_err_int_ena(&self) -> TCM_PARITY_ERR_INT_ENA_R {
-        TCM_PARITY_ERR_INT_ENA_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TCM_INT_ENA")
-            .field("tcm_parity_err_int_ena", &self.tcm_parity_err_int_ena())
-            .finish()
+    pub fn tcm_parity_err_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 31 - need_des"]
     #[inline(always)]
-    pub fn tcm_parity_err_int_ena(&mut self) -> TCM_PARITY_ERR_INT_ENA_W<'_, TCM_INT_ENA_SPEC> {
-        TCM_PARITY_ERR_INT_ENA_W::new(self, 31)
+    pub fn tcm_parity_err_int_ena(&mut self) -> crate::BitWriter<'_, TCM_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, TCM_INT_ENA_SPEC>>::new(self, 31)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`tcm_int_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tcm_int_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TCM_INT_ENA` register"]
 pub struct TCM_INT_ENA_SPEC;
-impl crate::RegisterSpec for TCM_INT_ENA_SPEC {
+unsafe impl crate::RegisterSpec for TCM_INT_ENA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tcm_int_ena::R`](R) reader structure"]
-impl crate::Readable for TCM_INT_ENA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tcm_int_ena::W`](W) writer structure"]
-impl crate::Writable for TCM_INT_ENA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TCM_INT_ENA to value 0"]
-impl crate::Resettable for TCM_INT_ENA_SPEC {}

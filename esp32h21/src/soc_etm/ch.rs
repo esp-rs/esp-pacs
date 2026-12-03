@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster CH%s, containing CH*_EVT_ID, CH*_TASK_ID"]
 pub struct CH {
-    evt_id: EVT_ID,
-    task_id: TASK_ID,
+    ptr: *mut u8,
+}
+unsafe impl Send for CH {}
+unsafe impl crate::FromPtr for CH {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl CH {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Channel0 event ID register"]
     #[inline(always)]
-    pub const fn evt_id(&self) -> &EVT_ID {
-        &self.evt_id
+    pub const fn evt_id(self) -> EVT_ID {
+        unsafe { <EVT_ID>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Channel0 task ID register"]
     #[inline(always)]
-    pub const fn task_id(&self) -> &TASK_ID {
-        &self.task_id
+    pub const fn task_id(self) -> TASK_ID {
+        unsafe { <TASK_ID>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "EVT_ID (rw) register accessor: Channel0 event ID register\n\nYou can [`read`](crate::Reg::read) this register and get [`evt_id::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`evt_id::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@evt_id`] module"]
+#[doc = "Channel0 event ID register\n\nRead-write, reset value `0`. Fields: [`R`](evt_id::R), [`W`](evt_id::W)."]
 pub type EVT_ID = crate::Reg<evt_id::EVT_ID_SPEC>;
 #[doc = "Channel0 event ID register"]
 pub mod evt_id;
-#[doc = "TASK_ID (rw) register accessor: Channel0 task ID register\n\nYou can [`read`](crate::Reg::read) this register and get [`task_id::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`task_id::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@task_id`] module"]
+#[doc = "Channel0 task ID register\n\nRead-write, reset value `0`. Fields: [`R`](task_id::R), [`W`](task_id::W)."]
 pub type TASK_ID = crate::Reg<task_id::TASK_ID_SPEC>;
 #[doc = "Channel0 task ID register"]
 pub mod task_id;

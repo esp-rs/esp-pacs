@@ -1,43 +1,43 @@
 #[doc = "Register `SFD_WAIT_SYMBOL` reader"]
-pub type R = crate::R<SFD_WAIT_SYMBOL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SFD_WAIT_SYMBOL` writer"]
-pub type W = crate::W<SFD_WAIT_SYMBOL_SPEC>;
-#[doc = "Field `SFD_WAIT_SYMBOL_NUM` reader - "]
-pub type SFD_WAIT_SYMBOL_NUM_R = crate::FieldReader;
-#[doc = "Field `SFD_WAIT_SYMBOL_NUM` writer - "]
-pub type SFD_WAIT_SYMBOL_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn sfd_wait_symbol_num(&self) -> SFD_WAIT_SYMBOL_NUM_R {
-        SFD_WAIT_SYMBOL_NUM_R::new((self.bits & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SFD_WAIT_SYMBOL")
-            .field("sfd_wait_symbol_num", &self.sfd_wait_symbol_num())
-            .finish()
+    pub fn sfd_wait_symbol_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn sfd_wait_symbol_num(&mut self) -> SFD_WAIT_SYMBOL_NUM_W<'_, SFD_WAIT_SYMBOL_SPEC> {
-        SFD_WAIT_SYMBOL_NUM_W::new(self, 0)
+    pub fn sfd_wait_symbol_num(&mut self) -> crate::FieldWriter<'_, SFD_WAIT_SYMBOL_SPEC, 4> {
+        <crate::FieldWriter<'_, SFD_WAIT_SYMBOL_SPEC, 4>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`sfd_wait_symbol::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sfd_wait_symbol::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SFD_WAIT_SYMBOL` register"]
 pub struct SFD_WAIT_SYMBOL_SPEC;
-impl crate::RegisterSpec for SFD_WAIT_SYMBOL_SPEC {
+unsafe impl crate::RegisterSpec for SFD_WAIT_SYMBOL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sfd_wait_symbol::R`](R) reader structure"]
-impl crate::Readable for SFD_WAIT_SYMBOL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sfd_wait_symbol::W`](W) writer structure"]
-impl crate::Writable for SFD_WAIT_SYMBOL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SFD_WAIT_SYMBOL to value 0"]
-impl crate::Resettable for SFD_WAIT_SYMBOL_SPEC {}

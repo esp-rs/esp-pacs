@@ -1,90 +1,74 @@
 #[doc = "Register `CPU_PER_CONF` reader"]
-pub type R = crate::R<CPU_PER_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CPU_PER_CONF` writer"]
-pub type W = crate::W<CPU_PER_CONF_SPEC>;
-#[doc = "Field `CPUPERIOD_SEL` reader - This field used to sel cpu clock frequent."]
-pub type CPUPERIOD_SEL_R = crate::FieldReader;
-#[doc = "Field `CPUPERIOD_SEL` writer - This field used to sel cpu clock frequent."]
-pub type CPUPERIOD_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `PLL_FREQ_SEL` reader - This field used to sel pll frequent."]
-pub type PLL_FREQ_SEL_R = crate::BitReader;
-#[doc = "Field `PLL_FREQ_SEL` writer - This field used to sel pll frequent."]
-pub type PLL_FREQ_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CPU_WAIT_MODE_FORCE_ON` reader - Set 1 to force cpu_waiti_clk enable."]
-pub type CPU_WAIT_MODE_FORCE_ON_R = crate::BitReader;
-#[doc = "Field `CPU_WAIT_MODE_FORCE_ON` writer - Set 1 to force cpu_waiti_clk enable."]
-pub type CPU_WAIT_MODE_FORCE_ON_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CPU_WAITI_DELAY_NUM` reader - This field used to set delay cycle when cpu enter waiti mode, after delay waiti_clk will close"]
-pub type CPU_WAITI_DELAY_NUM_R = crate::FieldReader;
-#[doc = "Field `CPU_WAITI_DELAY_NUM` writer - This field used to set delay cycle when cpu enter waiti mode, after delay waiti_clk will close"]
-pub type CPU_WAITI_DELAY_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - This field used to sel cpu clock frequent."]
     #[inline(always)]
-    pub fn cpuperiod_sel(&self) -> CPUPERIOD_SEL_R {
-        CPUPERIOD_SEL_R::new((self.bits & 3) as u8)
+    pub fn cpuperiod_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - This field used to sel pll frequent."]
     #[inline(always)]
-    pub fn pll_freq_sel(&self) -> PLL_FREQ_SEL_R {
-        PLL_FREQ_SEL_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn pll_freq_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - Set 1 to force cpu_waiti_clk enable."]
     #[inline(always)]
-    pub fn cpu_wait_mode_force_on(&self) -> CPU_WAIT_MODE_FORCE_ON_R {
-        CPU_WAIT_MODE_FORCE_ON_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn cpu_wait_mode_force_on(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bits 4:7 - This field used to set delay cycle when cpu enter waiti mode, after delay waiti_clk will close"]
     #[inline(always)]
-    pub fn cpu_waiti_delay_num(&self) -> CPU_WAITI_DELAY_NUM_R {
-        CPU_WAITI_DELAY_NUM_R::new(((self.bits >> 4) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CPU_PER_CONF")
-            .field("cpuperiod_sel", &self.cpuperiod_sel())
-            .field("pll_freq_sel", &self.pll_freq_sel())
-            .field("cpu_wait_mode_force_on", &self.cpu_wait_mode_force_on())
-            .field("cpu_waiti_delay_num", &self.cpu_waiti_delay_num())
-            .finish()
+    pub fn cpu_waiti_delay_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1 - This field used to sel cpu clock frequent."]
     #[inline(always)]
-    pub fn cpuperiod_sel(&mut self) -> CPUPERIOD_SEL_W<'_, CPU_PER_CONF_SPEC> {
-        CPUPERIOD_SEL_W::new(self, 0)
+    pub fn cpuperiod_sel(&mut self) -> crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2>>::new(self, 0)
     }
     #[doc = "Bit 2 - This field used to sel pll frequent."]
     #[inline(always)]
-    pub fn pll_freq_sel(&mut self) -> PLL_FREQ_SEL_W<'_, CPU_PER_CONF_SPEC> {
-        PLL_FREQ_SEL_W::new(self, 2)
+    pub fn pll_freq_sel(&mut self) -> crate::BitWriter<'_, CPU_PER_CONF_SPEC> {
+        <crate::BitWriter<'_, CPU_PER_CONF_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - Set 1 to force cpu_waiti_clk enable."]
     #[inline(always)]
-    pub fn cpu_wait_mode_force_on(&mut self) -> CPU_WAIT_MODE_FORCE_ON_W<'_, CPU_PER_CONF_SPEC> {
-        CPU_WAIT_MODE_FORCE_ON_W::new(self, 3)
+    pub fn cpu_wait_mode_force_on(&mut self) -> crate::BitWriter<'_, CPU_PER_CONF_SPEC> {
+        <crate::BitWriter<'_, CPU_PER_CONF_SPEC>>::new(self, 3)
     }
     #[doc = "Bits 4:7 - This field used to set delay cycle when cpu enter waiti mode, after delay waiti_clk will close"]
     #[inline(always)]
-    pub fn cpu_waiti_delay_num(&mut self) -> CPU_WAITI_DELAY_NUM_W<'_, CPU_PER_CONF_SPEC> {
-        CPU_WAITI_DELAY_NUM_W::new(self, 4)
+    pub fn cpu_waiti_delay_num(&mut self) -> crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 4> {
+        <crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 4>>::new(self, 4)
     }
 }
-#[doc = "cpu peripheral clock configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_per_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu_per_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CPU_PER_CONF` register"]
 pub struct CPU_PER_CONF_SPEC;
-impl crate::RegisterSpec for CPU_PER_CONF_SPEC {
+unsafe impl crate::RegisterSpec for CPU_PER_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`cpu_per_conf::R`](R) reader structure"]
-impl crate::Readable for CPU_PER_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cpu_per_conf::W`](W) writer structure"]
-impl crate::Writable for CPU_PER_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CPU_PER_CONF to value 0x0c"]
-impl crate::Resettable for CPU_PER_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0c;
 }

@@ -1,30 +1,26 @@
 #[doc = "Register `INT_ENA_W1TC` writer"]
-pub type W = crate::W<INT_ENA_W1TC_SPEC>;
-#[doc = "Field `COCPU_TSENS_WAKE_INT_ENA_W1TC` writer - Write 1 to this field to deassert interrupt enable."]
-pub type COCPU_TSENS_WAKE_INT_ENA_W1TC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<INT_ENA_W1TC_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Write 1 to this field to deassert interrupt enable."]
     #[inline(always)]
-    pub fn cocpu_tsens_wake_int_ena_w1tc(
-        &mut self,
-    ) -> COCPU_TSENS_WAKE_INT_ENA_W1TC_W<'_, INT_ENA_W1TC_SPEC> {
-        COCPU_TSENS_WAKE_INT_ENA_W1TC_W::new(self, 0)
+    pub fn cocpu_tsens_wake_int_ena_w1tc(&mut self) -> crate::BitWriter<'_, INT_ENA_W1TC_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_W1TC_SPEC>>::new(self, 0)
     }
 }
-#[doc = "Tsens wakeup interrupt enable deassert.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena_w1tc::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_ENA_W1TC` register"]
 pub struct INT_ENA_W1TC_SPEC;
-impl crate::RegisterSpec for INT_ENA_W1TC_SPEC {
+unsafe impl crate::RegisterSpec for INT_ENA_W1TC_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`int_ena_w1tc::W`](W) writer structure"]
-impl crate::Writable for INT_ENA_W1TC_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_ENA_W1TC to value 0"]
-impl crate::Resettable for INT_ENA_W1TC_SPEC {}

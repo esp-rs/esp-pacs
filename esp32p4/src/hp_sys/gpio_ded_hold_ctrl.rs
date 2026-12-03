@@ -1,43 +1,45 @@
 #[doc = "Register `GPIO_DED_HOLD_CTRL` reader"]
-pub type R = crate::R<GPIO_DED_HOLD_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `GPIO_DED_HOLD_CTRL` writer"]
-pub type W = crate::W<GPIO_DED_HOLD_CTRL_SPEC>;
-#[doc = "Field `REG_GPIO_DED_HOLD` reader - hold control for gpio63~56"]
-pub type REG_GPIO_DED_HOLD_R = crate::FieldReader<u32>;
-#[doc = "Field `REG_GPIO_DED_HOLD` writer - hold control for gpio63~56"]
-pub type REG_GPIO_DED_HOLD_W<'a, REG> = crate::FieldWriter<'a, REG, 26, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:25 - hold control for gpio63~56"]
     #[inline(always)]
-    pub fn reg_gpio_ded_hold(&self) -> REG_GPIO_DED_HOLD_R {
-        REG_GPIO_DED_HOLD_R::new(self.bits & 0x03ff_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPIO_DED_HOLD_CTRL")
-            .field("reg_gpio_ded_hold", &self.reg_gpio_ded_hold())
-            .finish()
+    pub fn reg_gpio_ded_hold(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x03ff_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:25 - hold control for gpio63~56"]
     #[inline(always)]
-    pub fn reg_gpio_ded_hold(&mut self) -> REG_GPIO_DED_HOLD_W<'_, GPIO_DED_HOLD_CTRL_SPEC> {
-        REG_GPIO_DED_HOLD_W::new(self, 0)
+    pub fn reg_gpio_ded_hold(
+        &mut self,
+    ) -> crate::FieldWriter<'_, GPIO_DED_HOLD_CTRL_SPEC, 26, u32> {
+        <crate::FieldWriter<'_, GPIO_DED_HOLD_CTRL_SPEC, 26, u32>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`gpio_ded_hold_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gpio_ded_hold_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`GPIO_DED_HOLD_CTRL` register"]
 pub struct GPIO_DED_HOLD_CTRL_SPEC;
-impl crate::RegisterSpec for GPIO_DED_HOLD_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for GPIO_DED_HOLD_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`gpio_ded_hold_ctrl::R`](R) reader structure"]
-impl crate::Readable for GPIO_DED_HOLD_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`gpio_ded_hold_ctrl::W`](W) writer structure"]
-impl crate::Writable for GPIO_DED_HOLD_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets GPIO_DED_HOLD_CTRL to value 0"]
-impl crate::Resettable for GPIO_DED_HOLD_CTRL_SPEC {}

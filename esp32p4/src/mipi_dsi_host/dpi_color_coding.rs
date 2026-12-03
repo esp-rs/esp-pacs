@@ -1,58 +1,53 @@
 #[doc = "Register `DPI_COLOR_CODING` reader"]
-pub type R = crate::R<DPI_COLOR_CODING_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DPI_COLOR_CODING` writer"]
-pub type W = crate::W<DPI_COLOR_CODING_SPEC>;
-#[doc = "Field `DPI_COLOR_CODING` reader - NA"]
-pub type DPI_COLOR_CODING_R = crate::FieldReader;
-#[doc = "Field `DPI_COLOR_CODING` writer - NA"]
-pub type DPI_COLOR_CODING_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `LOOSELY18_EN` reader - NA"]
-pub type LOOSELY18_EN_R = crate::BitReader;
-#[doc = "Field `LOOSELY18_EN` writer - NA"]
-pub type LOOSELY18_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - NA"]
     #[inline(always)]
-    pub fn dpi_color_coding(&self) -> DPI_COLOR_CODING_R {
-        DPI_COLOR_CODING_R::new((self.bits & 0x0f) as u8)
+    pub fn dpi_color_coding(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
     #[doc = "Bit 8 - NA"]
     #[inline(always)]
-    pub fn loosely18_en(&self) -> LOOSELY18_EN_R {
-        LOOSELY18_EN_R::new(((self.bits >> 8) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DPI_COLOR_CODING")
-            .field("dpi_color_coding", &self.dpi_color_coding())
-            .field("loosely18_en", &self.loosely18_en())
-            .finish()
+    pub fn loosely18_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - NA"]
     #[inline(always)]
-    pub fn dpi_color_coding(&mut self) -> DPI_COLOR_CODING_W<'_, DPI_COLOR_CODING_SPEC> {
-        DPI_COLOR_CODING_W::new(self, 0)
+    pub fn dpi_color_coding(&mut self) -> crate::FieldWriter<'_, DPI_COLOR_CODING_SPEC, 4> {
+        <crate::FieldWriter<'_, DPI_COLOR_CODING_SPEC, 4>>::new(self, 0)
     }
     #[doc = "Bit 8 - NA"]
     #[inline(always)]
-    pub fn loosely18_en(&mut self) -> LOOSELY18_EN_W<'_, DPI_COLOR_CODING_SPEC> {
-        LOOSELY18_EN_W::new(self, 8)
+    pub fn loosely18_en(&mut self) -> crate::BitWriter<'_, DPI_COLOR_CODING_SPEC> {
+        <crate::BitWriter<'_, DPI_COLOR_CODING_SPEC>>::new(self, 8)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`dpi_color_coding::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dpi_color_coding::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DPI_COLOR_CODING` register"]
 pub struct DPI_COLOR_CODING_SPEC;
-impl crate::RegisterSpec for DPI_COLOR_CODING_SPEC {
+unsafe impl crate::RegisterSpec for DPI_COLOR_CODING_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`dpi_color_coding::R`](R) reader structure"]
-impl crate::Readable for DPI_COLOR_CODING_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dpi_color_coding::W`](W) writer structure"]
-impl crate::Writable for DPI_COLOR_CODING_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DPI_COLOR_CODING to value 0"]
-impl crate::Resettable for DPI_COLOR_CODING_SPEC {}

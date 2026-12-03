@@ -1,47 +1,55 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    verid_fileds: VERID_FILEDS,
-    hw_cfg: HW_CFG,
-    cmd: CMD,
-    data: DATA,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - QoS block version ID (typo matches IDF symbol)"]
     #[inline(always)]
-    pub const fn verid_fileds(&self) -> &VERID_FILEDS {
-        &self.verid_fileds
+    pub const fn verid_fileds(self) -> VERID_FILEDS {
+        unsafe { <VERID_FILEDS>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - QoS hardware configuration"]
     #[inline(always)]
-    pub const fn hw_cfg(&self) -> &HW_CFG {
-        &self.hw_cfg
+    pub const fn hw_cfg(self) -> HW_CFG {
+        unsafe { <HW_CFG>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - QoS indirect command"]
     #[inline(always)]
-    pub const fn cmd(&self) -> &CMD {
-        &self.cmd
+    pub const fn cmd(self) -> CMD {
+        unsafe { <CMD>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - QoS indirect data"]
     #[inline(always)]
-    pub const fn data(&self) -> &DATA {
-        &self.data
+    pub const fn data(self) -> DATA {
+        unsafe { <DATA>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
 }
-#[doc = "VERID_FILEDS (r) register accessor: QoS block version ID (typo matches IDF symbol)\n\nYou can [`read`](crate::Reg::read) this register and get [`verid_fileds::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@verid_fileds`] module"]
+#[doc = "QoS block version ID (typo matches IDF symbol)\n\nRead-only, reset value `0`. Fields: [`R`](verid_fileds::R)."]
 pub type VERID_FILEDS = crate::Reg<verid_fileds::VERID_FILEDS_SPEC>;
 #[doc = "QoS block version ID (typo matches IDF symbol)"]
 pub mod verid_fileds;
-#[doc = "HW_CFG (r) register accessor: QoS hardware configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`hw_cfg::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hw_cfg`] module"]
+#[doc = "QoS hardware configuration\n\nRead-only, reset value `0`. Fields: [`R`](hw_cfg::R)."]
 pub type HW_CFG = crate::Reg<hw_cfg::HW_CFG_SPEC>;
 #[doc = "QoS hardware configuration"]
 pub mod hw_cfg;
-#[doc = "CMD (rw) register accessor: QoS indirect command\n\nYou can [`read`](crate::Reg::read) this register and get [`cmd::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cmd::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cmd`] module"]
+#[doc = "QoS indirect command\n\nRead-write, reset value `0`. Fields: [`R`](cmd::R), [`W`](cmd::W)."]
 pub type CMD = crate::Reg<cmd::CMD_SPEC>;
 #[doc = "QoS indirect command"]
 pub mod cmd;
-#[doc = "DATA (rw) register accessor: QoS indirect data\n\nYou can [`read`](crate::Reg::read) this register and get [`data::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`data::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@data`] module"]
+#[doc = "QoS indirect data\n\nRead-write, reset value `0`. Fields: [`R`](data::R), [`W`](data::W)."]
 pub type DATA = crate::Reg<data::DATA_SPEC>;
 #[doc = "QoS indirect data"]
 pub mod data;

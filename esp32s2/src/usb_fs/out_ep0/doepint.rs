@@ -1,238 +1,173 @@
 #[doc = "Register `DOEPINT` reader"]
-pub type R = crate::R<DOEPINT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DOEPINT` writer"]
-pub type W = crate::W<DOEPINT_SPEC>;
-#[doc = "Field `XFERCOMPL` reader - "]
-pub type XFERCOMPL_R = crate::BitReader;
-#[doc = "Field `XFERCOMPL` writer - "]
-pub type XFERCOMPL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `EPDISBLD` reader - "]
-pub type EPDISBLD_R = crate::BitReader;
-#[doc = "Field `EPDISBLD` writer - "]
-pub type EPDISBLD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHBERR` reader - "]
-pub type AHBERR_R = crate::BitReader;
-#[doc = "Field `AHBERR` writer - "]
-pub type AHBERR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SETUP` reader - "]
-pub type SETUP_R = crate::BitReader;
-#[doc = "Field `SETUP` writer - "]
-pub type SETUP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUTTKNEPDIS` reader - "]
-pub type OUTTKNEPDIS_R = crate::BitReader;
-#[doc = "Field `OUTTKNEPDIS` writer - "]
-pub type OUTTKNEPDIS_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `STSPHSERCVD` reader - "]
-pub type STSPHSERCVD_R = crate::BitReader;
-#[doc = "Field `STSPHSERCVD` writer - "]
-pub type STSPHSERCVD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BACK2BACKSETUP` reader - "]
-pub type BACK2BACKSETUP_R = crate::BitReader;
-#[doc = "Field `BACK2BACKSETUP` writer - "]
-pub type BACK2BACKSETUP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUTPKTERR` reader - "]
-pub type OUTPKTERR_R = crate::BitReader;
-#[doc = "Field `OUTPKTERR` writer - "]
-pub type OUTPKTERR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BNAINTR` reader - "]
-pub type BNAINTR_R = crate::BitReader;
-#[doc = "Field `BNAINTR` writer - "]
-pub type BNAINTR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PKTDRPSTS` reader - "]
-pub type PKTDRPSTS_R = crate::BitReader;
-#[doc = "Field `PKTDRPSTS` writer - "]
-pub type PKTDRPSTS_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BBLEERR` reader - "]
-pub type BBLEERR_R = crate::BitReader;
-#[doc = "Field `BBLEERR` writer - "]
-pub type BBLEERR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `NAKINTRPT` reader - "]
-pub type NAKINTRPT_R = crate::BitReader;
-#[doc = "Field `NAKINTRPT` writer - "]
-pub type NAKINTRPT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `NYEPINTRPT` reader - "]
-pub type NYEPINTRPT_R = crate::BitReader;
-#[doc = "Field `NYEPINTRPT` writer - "]
-pub type NYEPINTRPT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `STUPPKTRCVD` reader - "]
-pub type STUPPKTRCVD_R = crate::BitReader;
-#[doc = "Field `STUPPKTRCVD` writer - "]
-pub type STUPPKTRCVD_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn xfercompl(&self) -> XFERCOMPL_R {
-        XFERCOMPL_R::new((self.bits & 1) != 0)
+    pub fn xfercompl(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn epdisbld(&self) -> EPDISBLD_R {
-        EPDISBLD_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn epdisbld(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn ahberr(&self) -> AHBERR_R {
-        AHBERR_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn ahberr(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn setup(&self) -> SETUP_R {
-        SETUP_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn setup(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn outtknepdis(&self) -> OUTTKNEPDIS_R {
-        OUTTKNEPDIS_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn outtknepdis(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn stsphsercvd(&self) -> STSPHSERCVD_R {
-        STSPHSERCVD_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn stsphsercvd(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
-    pub fn back2backsetup(&self) -> BACK2BACKSETUP_R {
-        BACK2BACKSETUP_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn back2backsetup(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn outpkterr(&self) -> OUTPKTERR_R {
-        OUTPKTERR_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn outpkterr(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn bnaintr(&self) -> BNAINTR_R {
-        BNAINTR_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn bnaintr(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn pktdrpsts(&self) -> PKTDRPSTS_R {
-        PKTDRPSTS_R::new(((self.bits >> 11) & 1) != 0)
+    pub fn pktdrpsts(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn bbleerr(&self) -> BBLEERR_R {
-        BBLEERR_R::new(((self.bits >> 12) & 1) != 0)
+    pub fn bbleerr(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
     #[doc = "Bit 13"]
     #[inline(always)]
-    pub fn nakintrpt(&self) -> NAKINTRPT_R {
-        NAKINTRPT_R::new(((self.bits >> 13) & 1) != 0)
+    pub fn nakintrpt(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 13) & 1) != 0)
     }
     #[doc = "Bit 14"]
     #[inline(always)]
-    pub fn nyepintrpt(&self) -> NYEPINTRPT_R {
-        NYEPINTRPT_R::new(((self.bits >> 14) & 1) != 0)
+    pub fn nyepintrpt(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 14) & 1) != 0)
     }
     #[doc = "Bit 15"]
     #[inline(always)]
-    pub fn stuppktrcvd(&self) -> STUPPKTRCVD_R {
-        STUPPKTRCVD_R::new(((self.bits >> 15) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DOEPINT")
-            .field("xfercompl", &self.xfercompl())
-            .field("epdisbld", &self.epdisbld())
-            .field("ahberr", &self.ahberr())
-            .field("setup", &self.setup())
-            .field("outtknepdis", &self.outtknepdis())
-            .field("stsphsercvd", &self.stsphsercvd())
-            .field("back2backsetup", &self.back2backsetup())
-            .field("outpkterr", &self.outpkterr())
-            .field("bnaintr", &self.bnaintr())
-            .field("pktdrpsts", &self.pktdrpsts())
-            .field("bbleerr", &self.bbleerr())
-            .field("nakintrpt", &self.nakintrpt())
-            .field("nyepintrpt", &self.nyepintrpt())
-            .field("stuppktrcvd", &self.stuppktrcvd())
-            .finish()
+    pub fn stuppktrcvd(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 15) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn xfercompl(&mut self) -> XFERCOMPL_W<'_, DOEPINT_SPEC> {
-        XFERCOMPL_W::new(self, 0)
+    pub fn xfercompl(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn epdisbld(&mut self) -> EPDISBLD_W<'_, DOEPINT_SPEC> {
-        EPDISBLD_W::new(self, 1)
+    pub fn epdisbld(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn ahberr(&mut self) -> AHBERR_W<'_, DOEPINT_SPEC> {
-        AHBERR_W::new(self, 2)
+    pub fn ahberr(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn setup(&mut self) -> SETUP_W<'_, DOEPINT_SPEC> {
-        SETUP_W::new(self, 3)
+    pub fn setup(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn outtknepdis(&mut self) -> OUTTKNEPDIS_W<'_, DOEPINT_SPEC> {
-        OUTTKNEPDIS_W::new(self, 4)
+    pub fn outtknepdis(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn stsphsercvd(&mut self) -> STSPHSERCVD_W<'_, DOEPINT_SPEC> {
-        STSPHSERCVD_W::new(self, 5)
+    pub fn stsphsercvd(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
-    pub fn back2backsetup(&mut self) -> BACK2BACKSETUP_W<'_, DOEPINT_SPEC> {
-        BACK2BACKSETUP_W::new(self, 6)
+    pub fn back2backsetup(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn outpkterr(&mut self) -> OUTPKTERR_W<'_, DOEPINT_SPEC> {
-        OUTPKTERR_W::new(self, 8)
+    pub fn outpkterr(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn bnaintr(&mut self) -> BNAINTR_W<'_, DOEPINT_SPEC> {
-        BNAINTR_W::new(self, 9)
+    pub fn bnaintr(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn pktdrpsts(&mut self) -> PKTDRPSTS_W<'_, DOEPINT_SPEC> {
-        PKTDRPSTS_W::new(self, 11)
+    pub fn pktdrpsts(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 11)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn bbleerr(&mut self) -> BBLEERR_W<'_, DOEPINT_SPEC> {
-        BBLEERR_W::new(self, 12)
+    pub fn bbleerr(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 12)
     }
     #[doc = "Bit 13"]
     #[inline(always)]
-    pub fn nakintrpt(&mut self) -> NAKINTRPT_W<'_, DOEPINT_SPEC> {
-        NAKINTRPT_W::new(self, 13)
+    pub fn nakintrpt(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 13)
     }
     #[doc = "Bit 14"]
     #[inline(always)]
-    pub fn nyepintrpt(&mut self) -> NYEPINTRPT_W<'_, DOEPINT_SPEC> {
-        NYEPINTRPT_W::new(self, 14)
+    pub fn nyepintrpt(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 14)
     }
     #[doc = "Bit 15"]
     #[inline(always)]
-    pub fn stuppktrcvd(&mut self) -> STUPPKTRCVD_W<'_, DOEPINT_SPEC> {
-        STUPPKTRCVD_W::new(self, 15)
+    pub fn stuppktrcvd(&mut self) -> crate::BitWriter<'_, DOEPINT_SPEC> {
+        <crate::BitWriter<'_, DOEPINT_SPEC>>::new(self, 15)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`doepint::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`doepint::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DOEPINT` register"]
 pub struct DOEPINT_SPEC;
-impl crate::RegisterSpec for DOEPINT_SPEC {
+unsafe impl crate::RegisterSpec for DOEPINT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`doepint::R`](R) reader structure"]
-impl crate::Readable for DOEPINT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`doepint::W`](W) writer structure"]
-impl crate::Writable for DOEPINT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DOEPINT to value 0"]
-impl crate::Resettable for DOEPINT_SPEC {}

@@ -1,75 +1,64 @@
 #[doc = "Register `ECC_PD_CTRL` reader"]
-pub type R = crate::R<ECC_PD_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ECC_PD_CTRL` writer"]
-pub type W = crate::W<ECC_PD_CTRL_SPEC>;
-#[doc = "Field `ECC_MEM_FORCE_PD` reader - Set this bit to power down ecc internal memory."]
-pub type ECC_MEM_FORCE_PD_R = crate::BitReader;
-#[doc = "Field `ECC_MEM_FORCE_PD` writer - Set this bit to power down ecc internal memory."]
-pub type ECC_MEM_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ECC_MEM_FORCE_PU` reader - Set this bit to force power up ecc internal memory"]
-pub type ECC_MEM_FORCE_PU_R = crate::BitReader;
-#[doc = "Field `ECC_MEM_FORCE_PU` writer - Set this bit to force power up ecc internal memory"]
-pub type ECC_MEM_FORCE_PU_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ECC_MEM_PD` reader - Set this bit to force power down ecc internal memory."]
-pub type ECC_MEM_PD_R = crate::BitReader;
-#[doc = "Field `ECC_MEM_PD` writer - Set this bit to force power down ecc internal memory."]
-pub type ECC_MEM_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set this bit to power down ecc internal memory."]
     #[inline(always)]
-    pub fn ecc_mem_force_pd(&self) -> ECC_MEM_FORCE_PD_R {
-        ECC_MEM_FORCE_PD_R::new((self.bits & 1) != 0)
+    pub fn ecc_mem_force_pd(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Set this bit to force power up ecc internal memory"]
     #[inline(always)]
-    pub fn ecc_mem_force_pu(&self) -> ECC_MEM_FORCE_PU_R {
-        ECC_MEM_FORCE_PU_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn ecc_mem_force_pu(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - Set this bit to force power down ecc internal memory."]
     #[inline(always)]
-    pub fn ecc_mem_pd(&self) -> ECC_MEM_PD_R {
-        ECC_MEM_PD_R::new(((self.bits >> 2) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ECC_PD_CTRL")
-            .field("ecc_mem_force_pd", &self.ecc_mem_force_pd())
-            .field("ecc_mem_force_pu", &self.ecc_mem_force_pu())
-            .field("ecc_mem_pd", &self.ecc_mem_pd())
-            .finish()
+    pub fn ecc_mem_pd(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set this bit to power down ecc internal memory."]
     #[inline(always)]
-    pub fn ecc_mem_force_pd(&mut self) -> ECC_MEM_FORCE_PD_W<'_, ECC_PD_CTRL_SPEC> {
-        ECC_MEM_FORCE_PD_W::new(self, 0)
+    pub fn ecc_mem_force_pd(&mut self) -> crate::BitWriter<'_, ECC_PD_CTRL_SPEC> {
+        <crate::BitWriter<'_, ECC_PD_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Set this bit to force power up ecc internal memory"]
     #[inline(always)]
-    pub fn ecc_mem_force_pu(&mut self) -> ECC_MEM_FORCE_PU_W<'_, ECC_PD_CTRL_SPEC> {
-        ECC_MEM_FORCE_PU_W::new(self, 1)
+    pub fn ecc_mem_force_pu(&mut self) -> crate::BitWriter<'_, ECC_PD_CTRL_SPEC> {
+        <crate::BitWriter<'_, ECC_PD_CTRL_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - Set this bit to force power down ecc internal memory."]
     #[inline(always)]
-    pub fn ecc_mem_pd(&mut self) -> ECC_MEM_PD_W<'_, ECC_PD_CTRL_SPEC> {
-        ECC_MEM_PD_W::new(self, 2)
+    pub fn ecc_mem_pd(&mut self) -> crate::BitWriter<'_, ECC_PD_CTRL_SPEC> {
+        <crate::BitWriter<'_, ECC_PD_CTRL_SPEC>>::new(self, 2)
     }
 }
-#[doc = "ecc pd ctrl register\n\nYou can [`read`](crate::Reg::read) this register and get [`ecc_pd_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ecc_pd_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ECC_PD_CTRL` register"]
 pub struct ECC_PD_CTRL_SPEC;
-impl crate::RegisterSpec for ECC_PD_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for ECC_PD_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`ecc_pd_ctrl::R`](R) reader structure"]
-impl crate::Readable for ECC_PD_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ecc_pd_ctrl::W`](W) writer structure"]
-impl crate::Writable for ECC_PD_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ECC_PD_CTRL to value 0x02"]
-impl crate::Resettable for ECC_PD_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x02;
 }

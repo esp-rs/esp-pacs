@@ -1,30 +1,26 @@
 #[doc = "Register `SAR2_STATUS` reader"]
-pub type R = crate::R<SAR2_STATUS_SPEC>;
-#[doc = "Field `SARADC_SAR2_STATUS` reader - saradc2 status about data and channel"]
-pub type SARADC_SAR2_STATUS_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - saradc2 status about data and channel"]
     #[inline(always)]
-    pub fn saradc_sar2_status(&self) -> SARADC_SAR2_STATUS_R {
-        SARADC_SAR2_STATUS_R::new(self.bits)
+    pub fn saradc_sar2_status(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SAR2_STATUS")
-            .field("saradc_sar2_status", &self.saradc_sar2_status())
-            .finish()
-    }
-}
-#[doc = "digital saradc configure register\n\nYou can [`read`](crate::Reg::read) this register and get [`sar2_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SAR2_STATUS` register"]
 pub struct SAR2_STATUS_SPEC;
-impl crate::RegisterSpec for SAR2_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for SAR2_STATUS_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`sar2_status::R`](R) reader structure"]
-impl crate::Readable for SAR2_STATUS_SPEC {}
-#[doc = "`reset()` method sets SAR2_STATUS to value 0x2000_0000"]
-impl crate::Resettable for SAR2_STATUS_SPEC {
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
     const RESET_VALUE: u32 = 0x2000_0000;
 }

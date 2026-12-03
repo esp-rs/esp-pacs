@@ -1,28 +1,25 @@
 #[doc = "Register `QUERY_IDLE` reader"]
-pub type R = crate::R<QUERY_IDLE_SPEC>;
-#[doc = "Field `QUERY_IDLE` reader - Represents the RSA status. 0: Busy 1: Idle"]
-pub type QUERY_IDLE_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Represents the RSA status. 0: Busy 1: Idle"]
     #[inline(always)]
-    pub fn query_idle(&self) -> QUERY_IDLE_R {
-        QUERY_IDLE_R::new((self.bits & 1) != 0)
+    pub fn query_idle(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("QUERY_IDLE")
-            .field("query_idle", &self.query_idle())
-            .finish()
-    }
-}
-#[doc = "Represents the RSA status\n\nYou can [`read`](crate::Reg::read) this register and get [`query_idle::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`QUERY_IDLE` register"]
 pub struct QUERY_IDLE_SPEC;
-impl crate::RegisterSpec for QUERY_IDLE_SPEC {
+unsafe impl crate::RegisterSpec for QUERY_IDLE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`query_idle::R`](R) reader structure"]
-impl crate::Readable for QUERY_IDLE_SPEC {}
-#[doc = "`reset()` method sets QUERY_IDLE to value 0"]
-impl crate::Resettable for QUERY_IDLE_SPEC {}

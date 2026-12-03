@@ -1,28 +1,26 @@
 #[doc = "Register `DPI_CONFIG_UPDATE` writer"]
-pub type W = crate::W<DPI_CONFIG_UPDATE_SPEC>;
-#[doc = "Field `DPI_CONFIG_UPDATE` writer - write 1 to this bit to update dpi config register MIPI_DSI_BRG_DPI_*"]
-pub type DPI_CONFIG_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<DPI_CONFIG_UPDATE_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - write 1 to this bit to update dpi config register MIPI_DSI_BRG_DPI_*"]
     #[inline(always)]
-    pub fn dpi_config_update(&mut self) -> DPI_CONFIG_UPDATE_W<'_, DPI_CONFIG_UPDATE_SPEC> {
-        DPI_CONFIG_UPDATE_W::new(self, 0)
+    pub fn dpi_config_update(&mut self) -> crate::BitWriter<'_, DPI_CONFIG_UPDATE_SPEC> {
+        <crate::BitWriter<'_, DPI_CONFIG_UPDATE_SPEC>>::new(self, 0)
     }
 }
-#[doc = "dsi_bridge dpi config update register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dpi_config_update::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DPI_CONFIG_UPDATE` register"]
 pub struct DPI_CONFIG_UPDATE_SPEC;
-impl crate::RegisterSpec for DPI_CONFIG_UPDATE_SPEC {
+unsafe impl crate::RegisterSpec for DPI_CONFIG_UPDATE_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`dpi_config_update::W`](W) writer structure"]
-impl crate::Writable for DPI_CONFIG_UPDATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DPI_CONFIG_UPDATE to value 0"]
-impl crate::Resettable for DPI_CONFIG_UPDATE_SPEC {}

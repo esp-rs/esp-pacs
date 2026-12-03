@@ -1,49 +1,59 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Device OUT endpoints 1-6"]
 pub struct OUT_EP {
-    doepctl: DOEPCTL,
-    _reserved1: [u8; 0x04],
-    doepint: DOEPINT,
-    _reserved2: [u8; 0x04],
-    doeptsiz: DOEPTSIZ,
-    doepdma: DOEPDMA,
-    _reserved4: [u8; 0x04],
-    doepdmab: DOEPDMAB,
+    ptr: *mut u8,
+}
+unsafe impl Send for OUT_EP {}
+unsafe impl crate::FromPtr for OUT_EP {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl OUT_EP {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn doepctl(&self) -> &DOEPCTL {
-        &self.doepctl
+    pub const fn doepctl(self) -> DOEPCTL {
+        unsafe { <DOEPCTL>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x08 - "]
     #[inline(always)]
-    pub const fn doepint(&self) -> &DOEPINT {
-        &self.doepint
+    pub const fn doepint(self) -> DOEPINT {
+        unsafe { <DOEPINT>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x10 - "]
     #[inline(always)]
-    pub const fn doeptsiz(&self) -> &DOEPTSIZ {
-        &self.doeptsiz
+    pub const fn doeptsiz(self) -> DOEPTSIZ {
+        unsafe { <DOEPTSIZ>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - "]
     #[inline(always)]
-    pub const fn doepdma(&self) -> &DOEPDMA {
-        &self.doepdma
+    pub const fn doepdma(self) -> DOEPDMA {
+        unsafe { <DOEPDMA>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x1c - "]
     #[inline(always)]
-    pub const fn doepdmab(&self) -> &DOEPDMAB {
-        &self.doepdmab
+    pub const fn doepdmab(self) -> DOEPDMAB {
+        unsafe { <DOEPDMAB>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
 }
-#[doc = "DOEPCTL (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`doepctl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`doepctl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@doepctl`] module"]
+#[doc = "Read-write, reset value `0x8000`. Fields: [`R`](doepctl::R), [`W`](doepctl::W)."]
 pub type DOEPCTL = crate::Reg<doepctl::DOEPCTL_SPEC>;
 #[doc = ""]
 pub mod doepctl;
 pub use crate::usb_fs::out_ep0::{doepint, DOEPINT};
-#[doc = "DOEPTSIZ (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`doeptsiz::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`doeptsiz::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@doeptsiz`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](doeptsiz::R), [`W`](doeptsiz::W)."]
 pub type DOEPTSIZ = crate::Reg<doeptsiz::DOEPTSIZ_SPEC>;
 #[doc = ""]
 pub mod doeptsiz;

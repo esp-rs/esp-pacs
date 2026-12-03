@@ -1,142 +1,80 @@
 #[doc = "Register `SAR_COCPU_INT_RAW` reader"]
-pub type R = crate::R<SAR_COCPU_INT_RAW_SPEC>;
-#[doc = "Field `SAR_COCPU_TOUCH_DONE_INT_RAW` reader - int from touch done"]
-pub type SAR_COCPU_TOUCH_DONE_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_TOUCH_INACTIVE_INT_RAW` reader - int from touch inactive"]
-pub type SAR_COCPU_TOUCH_INACTIVE_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_TOUCH_ACTIVE_INT_RAW` reader - int from touch active"]
-pub type SAR_COCPU_TOUCH_ACTIVE_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_SARADC1_INT_RAW` reader - int from saradc1"]
-pub type SAR_COCPU_SARADC1_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_SARADC2_INT_RAW` reader - int from saradc2"]
-pub type SAR_COCPU_SARADC2_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_TSENS_INT_RAW` reader - int from tsens"]
-pub type SAR_COCPU_TSENS_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_START_INT_RAW` reader - int from start"]
-pub type SAR_COCPU_START_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_SW_INT_RAW` reader - int from software"]
-pub type SAR_COCPU_SW_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_SWD_INT_RAW` reader - int from super watch dog"]
-pub type SAR_COCPU_SWD_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_TOUCH_TIMEOUT_INT_RAW` reader - int from timeout done"]
-pub type SAR_COCPU_TOUCH_TIMEOUT_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_RAW` reader - int from approach loop done"]
-pub type SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_RAW_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_TOUCH_SCAN_DONE_INT_RAW` reader - int from touch scan done"]
-pub type SAR_COCPU_TOUCH_SCAN_DONE_INT_RAW_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - int from touch done"]
     #[inline(always)]
-    pub fn sar_cocpu_touch_done_int_raw(&self) -> SAR_COCPU_TOUCH_DONE_INT_RAW_R {
-        SAR_COCPU_TOUCH_DONE_INT_RAW_R::new((self.bits & 1) != 0)
+    pub fn sar_cocpu_touch_done_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - int from touch inactive"]
     #[inline(always)]
-    pub fn sar_cocpu_touch_inactive_int_raw(&self) -> SAR_COCPU_TOUCH_INACTIVE_INT_RAW_R {
-        SAR_COCPU_TOUCH_INACTIVE_INT_RAW_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn sar_cocpu_touch_inactive_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - int from touch active"]
     #[inline(always)]
-    pub fn sar_cocpu_touch_active_int_raw(&self) -> SAR_COCPU_TOUCH_ACTIVE_INT_RAW_R {
-        SAR_COCPU_TOUCH_ACTIVE_INT_RAW_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn sar_cocpu_touch_active_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - int from saradc1"]
     #[inline(always)]
-    pub fn sar_cocpu_saradc1_int_raw(&self) -> SAR_COCPU_SARADC1_INT_RAW_R {
-        SAR_COCPU_SARADC1_INT_RAW_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn sar_cocpu_saradc1_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - int from saradc2"]
     #[inline(always)]
-    pub fn sar_cocpu_saradc2_int_raw(&self) -> SAR_COCPU_SARADC2_INT_RAW_R {
-        SAR_COCPU_SARADC2_INT_RAW_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn sar_cocpu_saradc2_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - int from tsens"]
     #[inline(always)]
-    pub fn sar_cocpu_tsens_int_raw(&self) -> SAR_COCPU_TSENS_INT_RAW_R {
-        SAR_COCPU_TSENS_INT_RAW_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn sar_cocpu_tsens_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - int from start"]
     #[inline(always)]
-    pub fn sar_cocpu_start_int_raw(&self) -> SAR_COCPU_START_INT_RAW_R {
-        SAR_COCPU_START_INT_RAW_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn sar_cocpu_start_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - int from software"]
     #[inline(always)]
-    pub fn sar_cocpu_sw_int_raw(&self) -> SAR_COCPU_SW_INT_RAW_R {
-        SAR_COCPU_SW_INT_RAW_R::new(((self.bits >> 7) & 1) != 0)
+    pub fn sar_cocpu_sw_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - int from super watch dog"]
     #[inline(always)]
-    pub fn sar_cocpu_swd_int_raw(&self) -> SAR_COCPU_SWD_INT_RAW_R {
-        SAR_COCPU_SWD_INT_RAW_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn sar_cocpu_swd_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - int from timeout done"]
     #[inline(always)]
-    pub fn sar_cocpu_touch_timeout_int_raw(&self) -> SAR_COCPU_TOUCH_TIMEOUT_INT_RAW_R {
-        SAR_COCPU_TOUCH_TIMEOUT_INT_RAW_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn sar_cocpu_touch_timeout_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - int from approach loop done"]
     #[inline(always)]
-    pub fn sar_cocpu_touch_approach_loop_done_int_raw(
-        &self,
-    ) -> SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_RAW_R {
-        SAR_COCPU_TOUCH_APPROACH_LOOP_DONE_INT_RAW_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn sar_cocpu_touch_approach_loop_done_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11 - int from touch scan done"]
     #[inline(always)]
-    pub fn sar_cocpu_touch_scan_done_int_raw(&self) -> SAR_COCPU_TOUCH_SCAN_DONE_INT_RAW_R {
-        SAR_COCPU_TOUCH_SCAN_DONE_INT_RAW_R::new(((self.bits >> 11) & 1) != 0)
+    pub fn sar_cocpu_touch_scan_done_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SAR_COCPU_INT_RAW")
-            .field(
-                "sar_cocpu_touch_done_int_raw",
-                &self.sar_cocpu_touch_done_int_raw(),
-            )
-            .field(
-                "sar_cocpu_touch_inactive_int_raw",
-                &self.sar_cocpu_touch_inactive_int_raw(),
-            )
-            .field(
-                "sar_cocpu_touch_active_int_raw",
-                &self.sar_cocpu_touch_active_int_raw(),
-            )
-            .field(
-                "sar_cocpu_saradc1_int_raw",
-                &self.sar_cocpu_saradc1_int_raw(),
-            )
-            .field(
-                "sar_cocpu_saradc2_int_raw",
-                &self.sar_cocpu_saradc2_int_raw(),
-            )
-            .field("sar_cocpu_tsens_int_raw", &self.sar_cocpu_tsens_int_raw())
-            .field("sar_cocpu_start_int_raw", &self.sar_cocpu_start_int_raw())
-            .field("sar_cocpu_sw_int_raw", &self.sar_cocpu_sw_int_raw())
-            .field("sar_cocpu_swd_int_raw", &self.sar_cocpu_swd_int_raw())
-            .field(
-                "sar_cocpu_touch_timeout_int_raw",
-                &self.sar_cocpu_touch_timeout_int_raw(),
-            )
-            .field(
-                "sar_cocpu_touch_approach_loop_done_int_raw",
-                &self.sar_cocpu_touch_approach_loop_done_int_raw(),
-            )
-            .field(
-                "sar_cocpu_touch_scan_done_int_raw",
-                &self.sar_cocpu_touch_scan_done_int_raw(),
-            )
-            .finish()
-    }
-}
-#[doc = "the interrupt raw of ulp\n\nYou can [`read`](crate::Reg::read) this register and get [`sar_cocpu_int_raw::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SAR_COCPU_INT_RAW` register"]
 pub struct SAR_COCPU_INT_RAW_SPEC;
-impl crate::RegisterSpec for SAR_COCPU_INT_RAW_SPEC {
+unsafe impl crate::RegisterSpec for SAR_COCPU_INT_RAW_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`sar_cocpu_int_raw::R`](R) reader structure"]
-impl crate::Readable for SAR_COCPU_INT_RAW_SPEC {}
-#[doc = "`reset()` method sets SAR_COCPU_INT_RAW to value 0"]
-impl crate::Resettable for SAR_COCPU_INT_RAW_SPEC {}

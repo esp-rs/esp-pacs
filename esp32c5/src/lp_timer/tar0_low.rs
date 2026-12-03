@@ -1,43 +1,43 @@
 #[doc = "Register `TAR0_LOW` reader"]
-pub type R = crate::R<TAR0_LOW_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TAR0_LOW` writer"]
-pub type W = crate::W<TAR0_LOW_SPEC>;
-#[doc = "Field `MAIN_TIMER_TAR_LOW0` reader - Configures the lower 32 bits of the trigger threshold for the RTC timer compare0."]
-pub type MAIN_TIMER_TAR_LOW0_R = crate::FieldReader<u32>;
-#[doc = "Field `MAIN_TIMER_TAR_LOW0` writer - Configures the lower 32 bits of the trigger threshold for the RTC timer compare0."]
-pub type MAIN_TIMER_TAR_LOW0_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Configures the lower 32 bits of the trigger threshold for the RTC timer compare0."]
     #[inline(always)]
-    pub fn main_timer_tar_low0(&self) -> MAIN_TIMER_TAR_LOW0_R {
-        MAIN_TIMER_TAR_LOW0_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TAR0_LOW")
-            .field("main_timer_tar_low0", &self.main_timer_tar_low0())
-            .finish()
+    pub fn main_timer_tar_low0(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Configures the lower 32 bits of the trigger threshold for the RTC timer compare0."]
     #[inline(always)]
-    pub fn main_timer_tar_low0(&mut self) -> MAIN_TIMER_TAR_LOW0_W<'_, TAR0_LOW_SPEC> {
-        MAIN_TIMER_TAR_LOW0_W::new(self, 0)
+    pub fn main_timer_tar_low0(&mut self) -> crate::FieldWriter<'_, TAR0_LOW_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, TAR0_LOW_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "RTC timer threshold low bits register0\n\nYou can [`read`](crate::Reg::read) this register and get [`tar0_low::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tar0_low::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TAR0_LOW` register"]
 pub struct TAR0_LOW_SPEC;
-impl crate::RegisterSpec for TAR0_LOW_SPEC {
+unsafe impl crate::RegisterSpec for TAR0_LOW_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tar0_low::R`](R) reader structure"]
-impl crate::Readable for TAR0_LOW_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tar0_low::W`](W) writer structure"]
-impl crate::Writable for TAR0_LOW_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TAR0_LOW to value 0"]
-impl crate::Resettable for TAR0_LOW_SPEC {}

@@ -1,128 +1,127 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    csr_cfg: CSR_CFG,
-    arg1: ARG1,
-    arg2: ARG2,
-    res1: RES1,
-    res2: RES2,
-    _reserved5: [u8; 0x14],
-    io_int_ena: IO_INT_ENA,
-    io_int_raw: IO_INT_RAW,
-    io_int_st: IO_INT_ST,
-    io_int_clr: IO_INT_CLR,
-    fifo_cfg: FIFO_CFG,
-    clk: CLK,
-    version: VERSION,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Cordic model config register"]
     #[inline(always)]
-    pub const fn csr_cfg(&self) -> &CSR_CFG {
-        &self.csr_cfg
+    pub const fn csr_cfg(self) -> CSR_CFG {
+        unsafe { <CSR_CFG>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Cordic argument 1 config register"]
     #[inline(always)]
-    pub const fn arg1(&self) -> &ARG1 {
-        &self.arg1
+    pub const fn arg1(self) -> ARG1 {
+        unsafe { <ARG1>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - Cordic argument 2 config register"]
     #[inline(always)]
-    pub const fn arg2(&self) -> &ARG2 {
-        &self.arg2
+    pub const fn arg2(self) -> ARG2 {
+        unsafe { <ARG2>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - Cordic result 1 receive register"]
     #[inline(always)]
-    pub const fn res1(&self) -> &RES1 {
-        &self.res1
+    pub const fn res1(self) -> RES1 {
+        unsafe { <RES1>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Cordic result 2 receive register"]
     #[inline(always)]
-    pub const fn res2(&self) -> &RES2 {
-        &self.res2
+    pub const fn res2(self) -> RES2 {
+        unsafe { <RES2>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x28 - Cordic interrupt enable singal configuration register."]
     #[inline(always)]
-    pub const fn io_int_ena(&self) -> &IO_INT_ENA {
-        &self.io_int_ena
+    pub const fn io_int_ena(self) -> IO_INT_ENA {
+        unsafe { <IO_INT_ENA>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - Cordic interrupt raw singal status register."]
     #[inline(always)]
-    pub const fn io_int_raw(&self) -> &IO_INT_RAW {
-        &self.io_int_raw
+    pub const fn io_int_raw(self) -> IO_INT_RAW {
+        unsafe { <IO_INT_RAW>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - Cordic interrupt singal status register."]
     #[inline(always)]
-    pub const fn io_int_st(&self) -> &IO_INT_ST {
-        &self.io_int_st
+    pub const fn io_int_st(self) -> IO_INT_ST {
+        unsafe { <IO_INT_ST>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x34 - Cordic interrupt clear singal configuration register."]
     #[inline(always)]
-    pub const fn io_int_clr(&self) -> &IO_INT_CLR {
-        &self.io_int_clr
+    pub const fn io_int_clr(self) -> IO_INT_CLR {
+        unsafe { <IO_INT_CLR>::from_ptr(self.ptr.wrapping_add(52).cast()) }
     }
     #[doc = "0x38 - Cordic FIFO configuration register."]
     #[inline(always)]
-    pub const fn fifo_cfg(&self) -> &FIFO_CFG {
-        &self.fifo_cfg
+    pub const fn fifo_cfg(self) -> FIFO_CFG {
+        unsafe { <FIFO_CFG>::from_ptr(self.ptr.wrapping_add(56).cast()) }
     }
     #[doc = "0x3c - Cordic clk configuration register."]
     #[inline(always)]
-    pub const fn clk(&self) -> &CLK {
-        &self.clk
+    pub const fn clk(self) -> CLK {
+        unsafe { <CLK>::from_ptr(self.ptr.wrapping_add(60).cast()) }
     }
     #[doc = "0x40 - Version register."]
     #[inline(always)]
-    pub const fn version(&self) -> &VERSION {
-        &self.version
+    pub const fn version(self) -> VERSION {
+        unsafe { <VERSION>::from_ptr(self.ptr.wrapping_add(64).cast()) }
     }
 }
-#[doc = "CSR_CFG (rw) register accessor: Cordic model config register\n\nYou can [`read`](crate::Reg::read) this register and get [`csr_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`csr_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@csr_cfg`] module"]
+#[doc = "Cordic model config register\n\nRead-write, reset value `0`. Fields: [`R`](csr_cfg::R), [`W`](csr_cfg::W)."]
 pub type CSR_CFG = crate::Reg<csr_cfg::CSR_CFG_SPEC>;
 #[doc = "Cordic model config register"]
 pub mod csr_cfg;
-#[doc = "ARG1 (rw) register accessor: Cordic argument 1 config register\n\nYou can [`read`](crate::Reg::read) this register and get [`arg1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`arg1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@arg1`] module"]
+#[doc = "Cordic argument 1 config register\n\nRead-write, reset value `0`. Fields: [`R`](arg1::R), [`W`](arg1::W)."]
 pub type ARG1 = crate::Reg<arg1::ARG1_SPEC>;
 #[doc = "Cordic argument 1 config register"]
 pub mod arg1;
-#[doc = "ARG2 (rw) register accessor: Cordic argument 2 config register\n\nYou can [`read`](crate::Reg::read) this register and get [`arg2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`arg2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@arg2`] module"]
+#[doc = "Cordic argument 2 config register\n\nRead-write, reset value `0`. Fields: [`R`](arg2::R), [`W`](arg2::W)."]
 pub type ARG2 = crate::Reg<arg2::ARG2_SPEC>;
 #[doc = "Cordic argument 2 config register"]
 pub mod arg2;
-#[doc = "RES1 (r) register accessor: Cordic result 1 receive register\n\nYou can [`read`](crate::Reg::read) this register and get [`res1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@res1`] module"]
+#[doc = "Cordic result 1 receive register\n\nRead-only, reset value `0`. Fields: [`R`](res1::R)."]
 pub type RES1 = crate::Reg<res1::RES1_SPEC>;
 #[doc = "Cordic result 1 receive register"]
 pub mod res1;
-#[doc = "RES2 (r) register accessor: Cordic result 2 receive register\n\nYou can [`read`](crate::Reg::read) this register and get [`res2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@res2`] module"]
+#[doc = "Cordic result 2 receive register\n\nRead-only, reset value `0`. Fields: [`R`](res2::R)."]
 pub type RES2 = crate::Reg<res2::RES2_SPEC>;
 #[doc = "Cordic result 2 receive register"]
 pub mod res2;
-#[doc = "IO_INT_ENA (rw) register accessor: Cordic interrupt enable singal configuration register.\n\nYou can [`read`](crate::Reg::read) this register and get [`io_int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`io_int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@io_int_ena`] module"]
+#[doc = "Cordic interrupt enable singal configuration register.\n\nRead-write, reset value `0`. Fields: [`R`](io_int_ena::R), [`W`](io_int_ena::W)."]
 pub type IO_INT_ENA = crate::Reg<io_int_ena::IO_INT_ENA_SPEC>;
 #[doc = "Cordic interrupt enable singal configuration register."]
 pub mod io_int_ena;
-#[doc = "IO_INT_RAW (r) register accessor: Cordic interrupt raw singal status register.\n\nYou can [`read`](crate::Reg::read) this register and get [`io_int_raw::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@io_int_raw`] module"]
+#[doc = "Cordic interrupt raw singal status register.\n\nRead-only, reset value `0`. Fields: [`R`](io_int_raw::R)."]
 pub type IO_INT_RAW = crate::Reg<io_int_raw::IO_INT_RAW_SPEC>;
 #[doc = "Cordic interrupt raw singal status register."]
 pub mod io_int_raw;
-#[doc = "IO_INT_ST (r) register accessor: Cordic interrupt singal status register.\n\nYou can [`read`](crate::Reg::read) this register and get [`io_int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@io_int_st`] module"]
+#[doc = "Cordic interrupt singal status register.\n\nRead-only, reset value `0`. Fields: [`R`](io_int_st::R)."]
 pub type IO_INT_ST = crate::Reg<io_int_st::IO_INT_ST_SPEC>;
 #[doc = "Cordic interrupt singal status register."]
 pub mod io_int_st;
-#[doc = "IO_INT_CLR (w) register accessor: Cordic interrupt clear singal configuration register.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`io_int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@io_int_clr`] module"]
+#[doc = "Cordic interrupt clear singal configuration register.\n\nWrite-only, reset value `0`. Fields: [`W`](io_int_clr::W)."]
 pub type IO_INT_CLR = crate::Reg<io_int_clr::IO_INT_CLR_SPEC>;
 #[doc = "Cordic interrupt clear singal configuration register."]
 pub mod io_int_clr;
-#[doc = "FIFO_CFG (w) register accessor: Cordic FIFO configuration register.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`fifo_cfg::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@fifo_cfg`] module"]
+#[doc = "Cordic FIFO configuration register.\n\nWrite-only, reset value `0`. Fields: [`W`](fifo_cfg::W)."]
 pub type FIFO_CFG = crate::Reg<fifo_cfg::FIFO_CFG_SPEC>;
 #[doc = "Cordic FIFO configuration register."]
 pub mod fifo_cfg;
-#[doc = "CLK (rw) register accessor: Cordic clk configuration register.\n\nYou can [`read`](crate::Reg::read) this register and get [`clk::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk`] module"]
+#[doc = "Cordic clk configuration register.\n\nRead-write, reset value `0`. Fields: [`R`](clk::R), [`W`](clk::W)."]
 pub type CLK = crate::Reg<clk::CLK_SPEC>;
 #[doc = "Cordic clk configuration register."]
 pub mod clk;
-#[doc = "VERSION (rw) register accessor: Version register.\n\nYou can [`read`](crate::Reg::read) this register and get [`version::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`version::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@version`] module"]
+#[doc = "Version register.\n\nRead-write, reset value `0x0241_1250`. Fields: [`R`](version::R), [`W`](version::W)."]
 pub type VERSION = crate::Reg<version::VERSION_SPEC>;
 #[doc = "Version register."]
 pub mod version;

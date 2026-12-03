@@ -1,105 +1,84 @@
 #[doc = "Register `CLK_CONF` reader"]
-pub type R = crate::R<CLK_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CLK_CONF` writer"]
-pub type W = crate::W<CLK_CONF_SPEC>;
-#[doc = "Field `CLK_WIFIPWR_EN` reader - "]
-pub type CLK_WIFIPWR_EN_R = crate::BitReader;
-#[doc = "Field `CLK_WIFIPWR_EN` writer - "]
-pub type CLK_WIFIPWR_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CLK_COEX_EN` reader - "]
-pub type CLK_COEX_EN_R = crate::BitReader;
-#[doc = "Field `CLK_COEX_EN` writer - "]
-pub type CLK_COEX_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CLK_I2C_MST_EN` reader - "]
-pub type CLK_I2C_MST_EN_R = crate::BitReader;
-#[doc = "Field `CLK_I2C_MST_EN` writer - "]
-pub type CLK_I2C_MST_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CLK_LP_TIMER_EN` reader - "]
-pub type CLK_LP_TIMER_EN_R = crate::BitReader;
-#[doc = "Field `CLK_LP_TIMER_EN` writer - "]
-pub type CLK_LP_TIMER_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CLK_ANA_XTAL_EN` reader - "]
-pub type CLK_ANA_XTAL_EN_R = crate::BitReader;
-#[doc = "Field `CLK_ANA_XTAL_EN` writer - "]
-pub type CLK_ANA_XTAL_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn clk_wifipwr_en(&self) -> CLK_WIFIPWR_EN_R {
-        CLK_WIFIPWR_EN_R::new((self.bits & 1) != 0)
+    pub fn clk_wifipwr_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn clk_coex_en(&self) -> CLK_COEX_EN_R {
-        CLK_COEX_EN_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn clk_coex_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn clk_i2c_mst_en(&self) -> CLK_I2C_MST_EN_R {
-        CLK_I2C_MST_EN_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn clk_i2c_mst_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn clk_lp_timer_en(&self) -> CLK_LP_TIMER_EN_R {
-        CLK_LP_TIMER_EN_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn clk_lp_timer_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn clk_ana_xtal_en(&self) -> CLK_ANA_XTAL_EN_R {
-        CLK_ANA_XTAL_EN_R::new(((self.bits >> 4) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CLK_CONF")
-            .field("clk_wifipwr_en", &self.clk_wifipwr_en())
-            .field("clk_coex_en", &self.clk_coex_en())
-            .field("clk_i2c_mst_en", &self.clk_i2c_mst_en())
-            .field("clk_lp_timer_en", &self.clk_lp_timer_en())
-            .field("clk_ana_xtal_en", &self.clk_ana_xtal_en())
-            .finish()
+    pub fn clk_ana_xtal_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn clk_wifipwr_en(&mut self) -> CLK_WIFIPWR_EN_W<'_, CLK_CONF_SPEC> {
-        CLK_WIFIPWR_EN_W::new(self, 0)
+    pub fn clk_wifipwr_en(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn clk_coex_en(&mut self) -> CLK_COEX_EN_W<'_, CLK_CONF_SPEC> {
-        CLK_COEX_EN_W::new(self, 1)
+    pub fn clk_coex_en(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn clk_i2c_mst_en(&mut self) -> CLK_I2C_MST_EN_W<'_, CLK_CONF_SPEC> {
-        CLK_I2C_MST_EN_W::new(self, 2)
+    pub fn clk_i2c_mst_en(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn clk_lp_timer_en(&mut self) -> CLK_LP_TIMER_EN_W<'_, CLK_CONF_SPEC> {
-        CLK_LP_TIMER_EN_W::new(self, 3)
+    pub fn clk_lp_timer_en(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn clk_ana_xtal_en(&mut self) -> CLK_ANA_XTAL_EN_W<'_, CLK_CONF_SPEC> {
-        CLK_ANA_XTAL_EN_W::new(self, 4)
+    pub fn clk_ana_xtal_en(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 4)
     }
 }
-#[doc = "CLK_CONF\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLK_CONF` register"]
 pub struct CLK_CONF_SPEC;
-impl crate::RegisterSpec for CLK_CONF_SPEC {
+unsafe impl crate::RegisterSpec for CLK_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`clk_conf::R`](R) reader structure"]
-impl crate::Readable for CLK_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`clk_conf::W`](W) writer structure"]
-impl crate::Writable for CLK_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CLK_CONF to value 0x10"]
-impl crate::Resettable for CLK_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x10;
 }

@@ -1,41 +1,43 @@
 #[doc = "Register `MSIP` reader"]
-pub type R = crate::R<MSIP_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MSIP` writer"]
-pub type W = crate::W<MSIP_SPEC>;
-#[doc = "Field `MSIP` reader - Configures the pending status of the machine software interrupt."]
-pub type MSIP_R = crate::BitReader;
-#[doc = "Field `MSIP` writer - Configures the pending status of the machine software interrupt."]
-pub type MSIP_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Configures the pending status of the machine software interrupt."]
     #[inline(always)]
-    pub fn msip(&self) -> MSIP_R {
-        MSIP_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MSIP").field("msip", &self.msip()).finish()
+    pub fn msip(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configures the pending status of the machine software interrupt."]
     #[inline(always)]
-    pub fn msip(&mut self) -> MSIP_W<'_, MSIP_SPEC> {
-        MSIP_W::new(self, 0)
+    pub fn msip(&mut self) -> crate::BitWriter<'_, MSIP_SPEC> {
+        <crate::BitWriter<'_, MSIP_SPEC>>::new(self, 0)
     }
 }
-#[doc = "Core-local machine software interrupt pending register\n\nYou can [`read`](crate::Reg::read) this register and get [`msip::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`msip::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MSIP` register"]
 pub struct MSIP_SPEC;
-impl crate::RegisterSpec for MSIP_SPEC {
+unsafe impl crate::RegisterSpec for MSIP_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`msip::R`](R) reader structure"]
-impl crate::Readable for MSIP_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`msip::W`](W) writer structure"]
-impl crate::Writable for MSIP_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MSIP to value 0"]
-impl crate::Resettable for MSIP_SPEC {}

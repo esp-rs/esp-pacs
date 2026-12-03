@@ -1,58 +1,53 @@
 #[doc = "Register `GEN_CTRL` reader"]
-pub type R = crate::R<GEN_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u8,
+}
 #[doc = "Register `GEN_CTRL` writer"]
-pub type W = crate::W<GEN_CTRL_SPEC>;
-#[doc = "Field `IQ_EST_FORCE_PD` reader - Force Power Down for IQ Estimation"]
-pub type IQ_EST_FORCE_PD_R = crate::BitReader;
-#[doc = "Field `IQ_EST_FORCE_PD` writer - Force Power Down for IQ Estimation"]
-pub type IQ_EST_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `IQ_EST_FORCE_PU` reader - Force Power Up for IQ Estimation"]
-pub type IQ_EST_FORCE_PU_R = crate::BitReader;
-#[doc = "Field `IQ_EST_FORCE_PU` writer - Force Power Up for IQ Estimation"]
-pub type IQ_EST_FORCE_PU_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u8,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u8 {
+        self.bits
+    }
     #[doc = "Bit 4 - Force Power Down for IQ Estimation"]
     #[inline(always)]
-    pub fn iq_est_force_pd(&self) -> IQ_EST_FORCE_PD_R {
-        IQ_EST_FORCE_PD_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn iq_est_force_pd(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - Force Power Up for IQ Estimation"]
     #[inline(always)]
-    pub fn iq_est_force_pu(&self) -> IQ_EST_FORCE_PU_R {
-        IQ_EST_FORCE_PU_R::new(((self.bits >> 5) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GEN_CTRL")
-            .field("iq_est_force_pu", &self.iq_est_force_pu())
-            .field("iq_est_force_pd", &self.iq_est_force_pd())
-            .finish()
+    pub fn iq_est_force_pu(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u8) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 4 - Force Power Down for IQ Estimation"]
     #[inline(always)]
-    pub fn iq_est_force_pd(&mut self) -> IQ_EST_FORCE_PD_W<'_, GEN_CTRL_SPEC> {
-        IQ_EST_FORCE_PD_W::new(self, 4)
+    pub fn iq_est_force_pd(&mut self) -> crate::BitWriter<'_, GEN_CTRL_SPEC> {
+        <crate::BitWriter<'_, GEN_CTRL_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - Force Power Up for IQ Estimation"]
     #[inline(always)]
-    pub fn iq_est_force_pu(&mut self) -> IQ_EST_FORCE_PU_W<'_, GEN_CTRL_SPEC> {
-        IQ_EST_FORCE_PU_W::new(self, 5)
+    pub fn iq_est_force_pu(&mut self) -> crate::BitWriter<'_, GEN_CTRL_SPEC> {
+        <crate::BitWriter<'_, GEN_CTRL_SPEC>>::new(self, 5)
     }
 }
-#[doc = "FE General Control Register\n\nYou can [`read`](crate::Reg::read) this register and get [`gen_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gen_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`GEN_CTRL` register"]
 pub struct GEN_CTRL_SPEC;
-impl crate::RegisterSpec for GEN_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for GEN_CTRL_SPEC {
     type Ux = u8;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`gen_ctrl::R`](R) reader structure"]
-impl crate::Readable for GEN_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`gen_ctrl::W`](W) writer structure"]
-impl crate::Writable for GEN_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets GEN_CTRL to value 0"]
-impl crate::Resettable for GEN_CTRL_SPEC {}

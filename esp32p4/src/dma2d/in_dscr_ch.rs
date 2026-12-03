@@ -1,28 +1,25 @@
 #[doc = "Register `IN_DSCR_CH%s` reader"]
-pub type R = crate::R<IN_DSCR_CH_SPEC>;
-#[doc = "Field `INLINK_DSCR_CH` reader - The address of the next inlink descriptor address x."]
-pub type INLINK_DSCR_CH_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The address of the next inlink descriptor address x."]
     #[inline(always)]
-    pub fn inlink_dscr_ch(&self) -> INLINK_DSCR_CH_R {
-        INLINK_DSCR_CH_R::new(self.bits)
+    pub fn inlink_dscr_ch(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("IN_DSCR_CH")
-            .field("inlink_dscr_ch", &self.inlink_dscr_ch())
-            .finish()
-    }
-}
-#[doc = "Represents the address associated with the inlink descriptor of channel %s\n\nYou can [`read`](crate::Reg::read) this register and get [`in_dscr_ch::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`IN_DSCR_CH%s` register"]
 pub struct IN_DSCR_CH_SPEC;
-impl crate::RegisterSpec for IN_DSCR_CH_SPEC {
+unsafe impl crate::RegisterSpec for IN_DSCR_CH_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`in_dscr_ch::R`](R) reader structure"]
-impl crate::Readable for IN_DSCR_CH_SPEC {}
-#[doc = "`reset()` method sets IN_DSCR_CH%s to value 0"]
-impl crate::Resettable for IN_DSCR_CH_SPEC {}

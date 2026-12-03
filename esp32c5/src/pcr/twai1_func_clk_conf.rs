@@ -1,58 +1,53 @@
 #[doc = "Register `TWAI1_FUNC_CLK_CONF` reader"]
-pub type R = crate::R<TWAI1_FUNC_CLK_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TWAI1_FUNC_CLK_CONF` writer"]
-pub type W = crate::W<TWAI1_FUNC_CLK_CONF_SPEC>;
-#[doc = "Field `TWAI1_FUNC_CLK_SEL` reader - Configures the clock source of TWAI1.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
-pub type TWAI1_FUNC_CLK_SEL_R = crate::BitReader;
-#[doc = "Field `TWAI1_FUNC_CLK_SEL` writer - Configures the clock source of TWAI1.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
-pub type TWAI1_FUNC_CLK_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `TWAI1_FUNC_CLK_EN` reader - Set 1 to enable twai1 function clock"]
-pub type TWAI1_FUNC_CLK_EN_R = crate::BitReader;
-#[doc = "Field `TWAI1_FUNC_CLK_EN` writer - Set 1 to enable twai1 function clock"]
-pub type TWAI1_FUNC_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 20 - Configures the clock source of TWAI1.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn twai1_func_clk_sel(&self) -> TWAI1_FUNC_CLK_SEL_R {
-        TWAI1_FUNC_CLK_SEL_R::new(((self.bits >> 20) & 1) != 0)
+    pub fn twai1_func_clk_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 22 - Set 1 to enable twai1 function clock"]
     #[inline(always)]
-    pub fn twai1_func_clk_en(&self) -> TWAI1_FUNC_CLK_EN_R {
-        TWAI1_FUNC_CLK_EN_R::new(((self.bits >> 22) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TWAI1_FUNC_CLK_CONF")
-            .field("twai1_func_clk_sel", &self.twai1_func_clk_sel())
-            .field("twai1_func_clk_en", &self.twai1_func_clk_en())
-            .finish()
+    pub fn twai1_func_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 22) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 20 - Configures the clock source of TWAI1.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn twai1_func_clk_sel(&mut self) -> TWAI1_FUNC_CLK_SEL_W<'_, TWAI1_FUNC_CLK_CONF_SPEC> {
-        TWAI1_FUNC_CLK_SEL_W::new(self, 20)
+    pub fn twai1_func_clk_sel(&mut self) -> crate::BitWriter<'_, TWAI1_FUNC_CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, TWAI1_FUNC_CLK_CONF_SPEC>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable twai1 function clock"]
     #[inline(always)]
-    pub fn twai1_func_clk_en(&mut self) -> TWAI1_FUNC_CLK_EN_W<'_, TWAI1_FUNC_CLK_CONF_SPEC> {
-        TWAI1_FUNC_CLK_EN_W::new(self, 22)
+    pub fn twai1_func_clk_en(&mut self) -> crate::BitWriter<'_, TWAI1_FUNC_CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, TWAI1_FUNC_CLK_CONF_SPEC>>::new(self, 22)
     }
 }
-#[doc = "TWAI1_FUNC_CLK configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`twai1_func_clk_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`twai1_func_clk_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TWAI1_FUNC_CLK_CONF` register"]
 pub struct TWAI1_FUNC_CLK_CONF_SPEC;
-impl crate::RegisterSpec for TWAI1_FUNC_CLK_CONF_SPEC {
+unsafe impl crate::RegisterSpec for TWAI1_FUNC_CLK_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`twai1_func_clk_conf::R`](R) reader structure"]
-impl crate::Readable for TWAI1_FUNC_CLK_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`twai1_func_clk_conf::W`](W) writer structure"]
-impl crate::Writable for TWAI1_FUNC_CLK_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TWAI1_FUNC_CLK_CONF to value 0"]
-impl crate::Resettable for TWAI1_FUNC_CLK_CONF_SPEC {}

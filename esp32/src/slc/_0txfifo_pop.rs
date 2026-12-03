@@ -1,51 +1,48 @@
 #[doc = "Register `_0TXFIFO_POP` reader"]
-pub type R = crate::R<_0TXFIFO_POP_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `_0TXFIFO_POP` writer"]
-pub type W = crate::W<_0TXFIFO_POP_SPEC>;
-#[doc = "Field `SLC0_TXFIFO_RDATA` reader - "]
-pub type SLC0_TXFIFO_RDATA_R = crate::FieldReader<u16>;
-#[doc = "Field `SLC0_TXFIFO_POP` reader - "]
-pub type SLC0_TXFIFO_POP_R = crate::BitReader;
-#[doc = "Field `SLC0_TXFIFO_POP` writer - "]
-pub type SLC0_TXFIFO_POP_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:10"]
     #[inline(always)]
-    pub fn slc0_txfifo_rdata(&self) -> SLC0_TXFIFO_RDATA_R {
-        SLC0_TXFIFO_RDATA_R::new((self.bits & 0x07ff) as u16)
+    pub fn slc0_txfifo_rdata(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x07ff) as u16)
     }
     #[doc = "Bit 16"]
     #[inline(always)]
-    pub fn slc0_txfifo_pop(&self) -> SLC0_TXFIFO_POP_R {
-        SLC0_TXFIFO_POP_R::new(((self.bits >> 16) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("_0TXFIFO_POP")
-            .field("slc0_txfifo_rdata", &self.slc0_txfifo_rdata())
-            .field("slc0_txfifo_pop", &self.slc0_txfifo_pop())
-            .finish()
+    pub fn slc0_txfifo_pop(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 16"]
     #[inline(always)]
-    pub fn slc0_txfifo_pop(&mut self) -> SLC0_TXFIFO_POP_W<'_, _0TXFIFO_POP_SPEC> {
-        SLC0_TXFIFO_POP_W::new(self, 16)
+    pub fn slc0_txfifo_pop(&mut self) -> crate::BitWriter<'_, _0TXFIFO_POP_SPEC> {
+        <crate::BitWriter<'_, _0TXFIFO_POP_SPEC>>::new(self, 16)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`_0txfifo_pop::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`_0txfifo_pop::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`_0TXFIFO_POP` register"]
 pub struct _0TXFIFO_POP_SPEC;
-impl crate::RegisterSpec for _0TXFIFO_POP_SPEC {
+unsafe impl crate::RegisterSpec for _0TXFIFO_POP_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`_0txfifo_pop::R`](R) reader structure"]
-impl crate::Readable for _0TXFIFO_POP_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`_0txfifo_pop::W`](W) writer structure"]
-impl crate::Writable for _0TXFIFO_POP_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets _0TXFIFO_POP to value 0"]
-impl crate::Resettable for _0TXFIFO_POP_SPEC {}

@@ -1,60 +1,54 @@
 #[doc = "Register `DPI_H_CFG1` reader"]
-pub type R = crate::R<DPI_H_CFG1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DPI_H_CFG1` writer"]
-pub type W = crate::W<DPI_H_CFG1_SPEC>;
-#[doc = "Field `HBANK` reader - this field configures the length between hsync and pixel data valid (by pixel num) for dpi output"]
-pub type HBANK_R = crate::FieldReader<u16>;
-#[doc = "Field `HBANK` writer - this field configures the length between hsync and pixel data valid (by pixel num) for dpi output"]
-pub type HBANK_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `HSYNC` reader - this field configures the length of hsync (by pixel num) for dpi output"]
-pub type HSYNC_R = crate::FieldReader<u16>;
-#[doc = "Field `HSYNC` writer - this field configures the length of hsync (by pixel num) for dpi output"]
-pub type HSYNC_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:11 - this field configures the length between hsync and pixel data valid (by pixel num) for dpi output"]
     #[inline(always)]
-    pub fn hbank(&self) -> HBANK_R {
-        HBANK_R::new((self.bits & 0x0fff) as u16)
+    pub fn hbank(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
     #[doc = "Bits 16:27 - this field configures the length of hsync (by pixel num) for dpi output"]
     #[inline(always)]
-    pub fn hsync(&self) -> HSYNC_R {
-        HSYNC_R::new(((self.bits >> 16) & 0x0fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DPI_H_CFG1")
-            .field("hbank", &self.hbank())
-            .field("hsync", &self.hsync())
-            .finish()
+    pub fn hsync(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0x0fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:11 - this field configures the length between hsync and pixel data valid (by pixel num) for dpi output"]
     #[inline(always)]
-    pub fn hbank(&mut self) -> HBANK_W<'_, DPI_H_CFG1_SPEC> {
-        HBANK_W::new(self, 0)
+    pub fn hbank(&mut self) -> crate::FieldWriter<'_, DPI_H_CFG1_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, DPI_H_CFG1_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bits 16:27 - this field configures the length of hsync (by pixel num) for dpi output"]
     #[inline(always)]
-    pub fn hsync(&mut self) -> HSYNC_W<'_, DPI_H_CFG1_SPEC> {
-        HSYNC_W::new(self, 16)
+    pub fn hsync(&mut self) -> crate::FieldWriter<'_, DPI_H_CFG1_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, DPI_H_CFG1_SPEC, 12, u16>>::new(self, 16)
     }
 }
-#[doc = "dsi bridge dpi h config register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`dpi_h_cfg1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dpi_h_cfg1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DPI_H_CFG1` register"]
 pub struct DPI_H_CFG1_SPEC;
-impl crate::RegisterSpec for DPI_H_CFG1_SPEC {
+unsafe impl crate::RegisterSpec for DPI_H_CFG1_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`dpi_h_cfg1::R`](R) reader structure"]
-impl crate::Readable for DPI_H_CFG1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dpi_h_cfg1::W`](W) writer structure"]
-impl crate::Writable for DPI_H_CFG1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DPI_H_CFG1 to value 0x0060_0030"]
-impl crate::Resettable for DPI_H_CFG1_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0060_0030;
 }

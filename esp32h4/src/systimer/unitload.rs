@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster UNIT%sLOAD, containing UNIT?_LOAD_HI, UNIT?_LOAD_LO"]
 pub struct UNITLOAD {
-    hi: HI,
-    lo: LO,
+    ptr: *mut u8,
+}
+unsafe impl Send for UNITLOAD {}
+unsafe impl crate::FromPtr for UNITLOAD {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl UNITLOAD {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - High 20 bits to be loaded to UNIT0"]
     #[inline(always)]
-    pub const fn hi(&self) -> &HI {
-        &self.hi
+    pub const fn hi(self) -> HI {
+        unsafe { <HI>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Low 32 bits to be loaded to UNIT0"]
     #[inline(always)]
-    pub const fn lo(&self) -> &LO {
-        &self.lo
+    pub const fn lo(self) -> LO {
+        unsafe { <LO>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "HI (rw) register accessor: High 20 bits to be loaded to UNIT0\n\nYou can [`read`](crate::Reg::read) this register and get [`hi::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hi::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hi`] module"]
+#[doc = "High 20 bits to be loaded to UNIT0\n\nRead-write, reset value `0`. Fields: [`R`](hi::R), [`W`](hi::W)."]
 pub type HI = crate::Reg<hi::HI_SPEC>;
 #[doc = "High 20 bits to be loaded to UNIT0"]
 pub mod hi;
-#[doc = "LO (rw) register accessor: Low 32 bits to be loaded to UNIT0\n\nYou can [`read`](crate::Reg::read) this register and get [`lo::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lo::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lo`] module"]
+#[doc = "Low 32 bits to be loaded to UNIT0\n\nRead-write, reset value `0`. Fields: [`R`](lo::R), [`W`](lo::W)."]
 pub type LO = crate::Reg<lo::LO_SPEC>;
 #[doc = "Low 32 bits to be loaded to UNIT0"]
 pub mod lo;

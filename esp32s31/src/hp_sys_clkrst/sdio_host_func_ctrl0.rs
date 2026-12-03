@@ -1,170 +1,128 @@
 #[doc = "Register `SDIO_HOST_FUNC_CTRL0` reader"]
-pub type R = crate::R<SDIO_HOST_FUNC_CTRL0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SDIO_HOST_FUNC_CTRL0` writer"]
-pub type W = crate::W<SDIO_HOST_FUNC_CTRL0_SPEC>;
-#[doc = "Field `CLK_EDGE_CFG_UPDATE` writer - need_des"]
-pub type CLK_EDGE_CFG_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CLK_EDGE_L` reader - need_des"]
-pub type CLK_EDGE_L_R = crate::FieldReader;
-#[doc = "Field `CLK_EDGE_L` writer - need_des"]
-pub type CLK_EDGE_L_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `CLK_EDGE_H` reader - need_des"]
-pub type CLK_EDGE_H_R = crate::FieldReader;
-#[doc = "Field `CLK_EDGE_H` writer - need_des"]
-pub type CLK_EDGE_H_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `CLK_EDGE_N` reader - need_des"]
-pub type CLK_EDGE_N_R = crate::FieldReader;
-#[doc = "Field `CLK_EDGE_N` writer - need_des"]
-pub type CLK_EDGE_N_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `SLF_CLK_EDGE_SEL` reader - need_des"]
-pub type SLF_CLK_EDGE_SEL_R = crate::FieldReader;
-#[doc = "Field `SLF_CLK_EDGE_SEL` writer - need_des"]
-pub type SLF_CLK_EDGE_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `DRV_CLK_EDGE_SEL` reader - need_des"]
-pub type DRV_CLK_EDGE_SEL_R = crate::FieldReader;
-#[doc = "Field `DRV_CLK_EDGE_SEL` writer - need_des"]
-pub type DRV_CLK_EDGE_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `SAM_CLK_EDGE_SEL` reader - need_des"]
-pub type SAM_CLK_EDGE_SEL_R = crate::FieldReader;
-#[doc = "Field `SAM_CLK_EDGE_SEL` writer - need_des"]
-pub type SAM_CLK_EDGE_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `SLF_CLK_EN` reader - need_des"]
-pub type SLF_CLK_EN_R = crate::BitReader;
-#[doc = "Field `SLF_CLK_EN` writer - need_des"]
-pub type SLF_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DRV_CLK_EN` reader - need_des"]
-pub type DRV_CLK_EN_R = crate::BitReader;
-#[doc = "Field `DRV_CLK_EN` writer - need_des"]
-pub type DRV_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SAM_CLK_EN` reader - need_des"]
-pub type SAM_CLK_EN_R = crate::BitReader;
-#[doc = "Field `SAM_CLK_EN` writer - need_des"]
-pub type SAM_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 1:4 - need_des"]
     #[inline(always)]
-    pub fn clk_edge_l(&self) -> CLK_EDGE_L_R {
-        CLK_EDGE_L_R::new(((self.bits >> 1) & 0x0f) as u8)
+    pub fn clk_edge_l(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 1) & 0x0f) as u8)
     }
     #[doc = "Bits 5:8 - need_des"]
     #[inline(always)]
-    pub fn clk_edge_h(&self) -> CLK_EDGE_H_R {
-        CLK_EDGE_H_R::new(((self.bits >> 5) & 0x0f) as u8)
+    pub fn clk_edge_h(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 5) & 0x0f) as u8)
     }
     #[doc = "Bits 9:12 - need_des"]
     #[inline(always)]
-    pub fn clk_edge_n(&self) -> CLK_EDGE_N_R {
-        CLK_EDGE_N_R::new(((self.bits >> 9) & 0x0f) as u8)
+    pub fn clk_edge_n(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 9) & 0x0f) as u8)
     }
     #[doc = "Bits 13:15 - need_des"]
     #[inline(always)]
-    pub fn slf_clk_edge_sel(&self) -> SLF_CLK_EDGE_SEL_R {
-        SLF_CLK_EDGE_SEL_R::new(((self.bits >> 13) & 7) as u8)
+    pub fn slf_clk_edge_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 13) & 7) as u8)
     }
     #[doc = "Bits 16:18 - need_des"]
     #[inline(always)]
-    pub fn drv_clk_edge_sel(&self) -> DRV_CLK_EDGE_SEL_R {
-        DRV_CLK_EDGE_SEL_R::new(((self.bits >> 16) & 7) as u8)
+    pub fn drv_clk_edge_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 7) as u8)
     }
     #[doc = "Bits 19:21 - need_des"]
     #[inline(always)]
-    pub fn sam_clk_edge_sel(&self) -> SAM_CLK_EDGE_SEL_R {
-        SAM_CLK_EDGE_SEL_R::new(((self.bits >> 19) & 7) as u8)
+    pub fn sam_clk_edge_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 19) & 7) as u8)
     }
     #[doc = "Bit 22 - need_des"]
     #[inline(always)]
-    pub fn slf_clk_en(&self) -> SLF_CLK_EN_R {
-        SLF_CLK_EN_R::new(((self.bits >> 22) & 1) != 0)
+    pub fn slf_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 22) & 1) != 0)
     }
     #[doc = "Bit 23 - need_des"]
     #[inline(always)]
-    pub fn drv_clk_en(&self) -> DRV_CLK_EN_R {
-        DRV_CLK_EN_R::new(((self.bits >> 23) & 1) != 0)
+    pub fn drv_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 23) & 1) != 0)
     }
     #[doc = "Bit 24 - need_des"]
     #[inline(always)]
-    pub fn sam_clk_en(&self) -> SAM_CLK_EN_R {
-        SAM_CLK_EN_R::new(((self.bits >> 24) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SDIO_HOST_FUNC_CTRL0")
-            .field("clk_edge_l", &self.clk_edge_l())
-            .field("clk_edge_h", &self.clk_edge_h())
-            .field("clk_edge_n", &self.clk_edge_n())
-            .field("slf_clk_edge_sel", &self.slf_clk_edge_sel())
-            .field("drv_clk_edge_sel", &self.drv_clk_edge_sel())
-            .field("sam_clk_edge_sel", &self.sam_clk_edge_sel())
-            .field("slf_clk_en", &self.slf_clk_en())
-            .field("drv_clk_en", &self.drv_clk_en())
-            .field("sam_clk_en", &self.sam_clk_en())
-            .finish()
+    pub fn sam_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 24) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - need_des"]
     #[inline(always)]
-    pub fn clk_edge_cfg_update(&mut self) -> CLK_EDGE_CFG_UPDATE_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        CLK_EDGE_CFG_UPDATE_W::new(self, 0)
+    pub fn clk_edge_cfg_update(&mut self) -> crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
+        <crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:4 - need_des"]
     #[inline(always)]
-    pub fn clk_edge_l(&mut self) -> CLK_EDGE_L_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        CLK_EDGE_L_W::new(self, 1)
+    pub fn clk_edge_l(&mut self) -> crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 4> {
+        <crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 4>>::new(self, 1)
     }
     #[doc = "Bits 5:8 - need_des"]
     #[inline(always)]
-    pub fn clk_edge_h(&mut self) -> CLK_EDGE_H_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        CLK_EDGE_H_W::new(self, 5)
+    pub fn clk_edge_h(&mut self) -> crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 4> {
+        <crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 4>>::new(self, 5)
     }
     #[doc = "Bits 9:12 - need_des"]
     #[inline(always)]
-    pub fn clk_edge_n(&mut self) -> CLK_EDGE_N_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        CLK_EDGE_N_W::new(self, 9)
+    pub fn clk_edge_n(&mut self) -> crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 4> {
+        <crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 4>>::new(self, 9)
     }
     #[doc = "Bits 13:15 - need_des"]
     #[inline(always)]
-    pub fn slf_clk_edge_sel(&mut self) -> SLF_CLK_EDGE_SEL_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        SLF_CLK_EDGE_SEL_W::new(self, 13)
+    pub fn slf_clk_edge_sel(&mut self) -> crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 3> {
+        <crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 3>>::new(self, 13)
     }
     #[doc = "Bits 16:18 - need_des"]
     #[inline(always)]
-    pub fn drv_clk_edge_sel(&mut self) -> DRV_CLK_EDGE_SEL_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        DRV_CLK_EDGE_SEL_W::new(self, 16)
+    pub fn drv_clk_edge_sel(&mut self) -> crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 3> {
+        <crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 3>>::new(self, 16)
     }
     #[doc = "Bits 19:21 - need_des"]
     #[inline(always)]
-    pub fn sam_clk_edge_sel(&mut self) -> SAM_CLK_EDGE_SEL_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        SAM_CLK_EDGE_SEL_W::new(self, 19)
+    pub fn sam_clk_edge_sel(&mut self) -> crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 3> {
+        <crate::FieldWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC, 3>>::new(self, 19)
     }
     #[doc = "Bit 22 - need_des"]
     #[inline(always)]
-    pub fn slf_clk_en(&mut self) -> SLF_CLK_EN_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        SLF_CLK_EN_W::new(self, 22)
+    pub fn slf_clk_en(&mut self) -> crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
+        <crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC>>::new(self, 22)
     }
     #[doc = "Bit 23 - need_des"]
     #[inline(always)]
-    pub fn drv_clk_en(&mut self) -> DRV_CLK_EN_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        DRV_CLK_EN_W::new(self, 23)
+    pub fn drv_clk_en(&mut self) -> crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
+        <crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC>>::new(self, 23)
     }
     #[doc = "Bit 24 - need_des"]
     #[inline(always)]
-    pub fn sam_clk_en(&mut self) -> SAM_CLK_EN_W<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
-        SAM_CLK_EN_W::new(self, 24)
+    pub fn sam_clk_en(&mut self) -> crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC> {
+        <crate::BitWriter<'_, SDIO_HOST_FUNC_CTRL0_SPEC>>::new(self, 24)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`sdio_host_func_ctrl0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sdio_host_func_ctrl0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SDIO_HOST_FUNC_CTRL0` register"]
 pub struct SDIO_HOST_FUNC_CTRL0_SPEC;
-impl crate::RegisterSpec for SDIO_HOST_FUNC_CTRL0_SPEC {
+unsafe impl crate::RegisterSpec for SDIO_HOST_FUNC_CTRL0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sdio_host_func_ctrl0::R`](R) reader structure"]
-impl crate::Readable for SDIO_HOST_FUNC_CTRL0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sdio_host_func_ctrl0::W`](W) writer structure"]
-impl crate::Writable for SDIO_HOST_FUNC_CTRL0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SDIO_HOST_FUNC_CTRL0 to value 0"]
-impl crate::Resettable for SDIO_HOST_FUNC_CTRL0_SPEC {}

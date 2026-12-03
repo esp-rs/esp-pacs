@@ -1,43 +1,43 @@
 #[doc = "Register `USRID` reader"]
-pub type R = crate::R<USRID_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `USRID` writer"]
-pub type W = crate::W<USRID_SPEC>;
-#[doc = "Field `USRID` reader - User identification register, value set by user. Can also be used as a scratchpad register by user."]
-pub type USRID_R = crate::FieldReader<u32>;
-#[doc = "Field `USRID` writer - User identification register, value set by user. Can also be used as a scratchpad register by user."]
-pub type USRID_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - User identification register, value set by user. Can also be used as a scratchpad register by user."]
     #[inline(always)]
-    pub fn usrid(&self) -> USRID_R {
-        USRID_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USRID")
-            .field("usrid", &self.usrid())
-            .finish()
+    pub fn usrid(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - User identification register, value set by user. Can also be used as a scratchpad register by user."]
     #[inline(always)]
-    pub fn usrid(&mut self) -> USRID_W<'_, USRID_SPEC> {
-        USRID_W::new(self, 0)
+    pub fn usrid(&mut self) -> crate::FieldWriter<'_, USRID_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, USRID_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "User ID (scratchpad) register\n\nYou can [`read`](crate::Reg::read) this register and get [`usrid::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`usrid::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`USRID` register"]
 pub struct USRID_SPEC;
-impl crate::RegisterSpec for USRID_SPEC {
+unsafe impl crate::RegisterSpec for USRID_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`usrid::R`](R) reader structure"]
-impl crate::Readable for USRID_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`usrid::W`](W) writer structure"]
-impl crate::Writable for USRID_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets USRID to value 0"]
-impl crate::Resettable for USRID_SPEC {}

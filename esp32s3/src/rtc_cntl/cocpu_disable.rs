@@ -1,43 +1,43 @@
 #[doc = "Register `COCPU_DISABLE` reader"]
-pub type R = crate::R<COCPU_DISABLE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `COCPU_DISABLE` writer"]
-pub type W = crate::W<COCPU_DISABLE_SPEC>;
-#[doc = "Field `DISABLE_RTC_CPU` reader - configure ulp diable"]
-pub type DISABLE_RTC_CPU_R = crate::BitReader;
-#[doc = "Field `DISABLE_RTC_CPU` writer - configure ulp diable"]
-pub type DISABLE_RTC_CPU_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 31 - configure ulp diable"]
     #[inline(always)]
-    pub fn disable_rtc_cpu(&self) -> DISABLE_RTC_CPU_R {
-        DISABLE_RTC_CPU_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("COCPU_DISABLE")
-            .field("disable_rtc_cpu", &self.disable_rtc_cpu())
-            .finish()
+    pub fn disable_rtc_cpu(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 31 - configure ulp diable"]
     #[inline(always)]
-    pub fn disable_rtc_cpu(&mut self) -> DISABLE_RTC_CPU_W<'_, COCPU_DISABLE_SPEC> {
-        DISABLE_RTC_CPU_W::new(self, 31)
+    pub fn disable_rtc_cpu(&mut self) -> crate::BitWriter<'_, COCPU_DISABLE_SPEC> {
+        <crate::BitWriter<'_, COCPU_DISABLE_SPEC>>::new(self, 31)
     }
 }
-#[doc = "configure ulp diable\n\nYou can [`read`](crate::Reg::read) this register and get [`cocpu_disable::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cocpu_disable::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`COCPU_DISABLE` register"]
 pub struct COCPU_DISABLE_SPEC;
-impl crate::RegisterSpec for COCPU_DISABLE_SPEC {
+unsafe impl crate::RegisterSpec for COCPU_DISABLE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cocpu_disable::R`](R) reader structure"]
-impl crate::Readable for COCPU_DISABLE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cocpu_disable::W`](W) writer structure"]
-impl crate::Writable for COCPU_DISABLE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets COCPU_DISABLE to value 0"]
-impl crate::Resettable for COCPU_DISABLE_SPEC {}

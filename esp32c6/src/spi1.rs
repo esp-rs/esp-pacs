@@ -1,606 +1,448 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    cmd: CMD,
-    addr: ADDR,
-    ctrl: CTRL,
-    ctrl1: CTRL1,
-    ctrl2: CTRL2,
-    clock: CLOCK,
-    user: USER,
-    user1: USER1,
-    user2: USER2,
-    mosi_dlen: MOSI_DLEN,
-    miso_dlen: MISO_DLEN,
-    rd_status: RD_STATUS,
-    _reserved12: [u8; 0x04],
-    misc: MISC,
-    tx_crc: TX_CRC,
-    cache_fctrl: CACHE_FCTRL,
-    _reserved15: [u8; 0x18],
-    w: [W; 16],
-    flash_waiti_ctrl: FLASH_WAITI_CTRL,
-    flash_sus_ctrl: FLASH_SUS_CTRL,
-    flash_sus_cmd: FLASH_SUS_CMD,
-    sus_status: SUS_STATUS,
-    _reserved20: [u8; 0x18],
-    int_ena: INT_ENA,
-    int_clr: INT_CLR,
-    int_raw: INT_RAW,
-    int_st: INT_ST,
-    _reserved24: [u8; 0x04],
-    ddr: DDR,
-    spi_smem_ddr: SPI_SMEM_DDR,
-    _reserved26: [u8; 0x24],
-    spi_fmem_pms_attr: [SPI_FMEM_PMS_ATTR; 4],
-    spi_fmem_pms_addr: [SPI_FMEM_PMS_ADDR; 4],
-    spi_fmem_pms_size: [SPI_FMEM_PMS_SIZE; 4],
-    spi_smem_pms_attr: [SPI_SMEM_PMS_ATTR; 4],
-    spi_smem_pms_addr: [SPI_SMEM_PMS_ADDR; 4],
-    spi_smem_pms_size: [SPI_SMEM_PMS_SIZE; 4],
-    _reserved32: [u8; 0x04],
-    pms_reject: PMS_REJECT,
-    ecc_ctrl: ECC_CTRL,
-    ecc_err_addr: ECC_ERR_ADDR,
-    axi_err_addr: AXI_ERR_ADDR,
-    spi_smem_ecc_ctrl: SPI_SMEM_ECC_CTRL,
-    _reserved37: [u8; 0x08],
-    timing_cali: TIMING_CALI,
-    din_mode: DIN_MODE,
-    din_num: DIN_NUM,
-    dout_mode: DOUT_MODE,
-    spi_smem_timing_cali: SPI_SMEM_TIMING_CALI,
-    spi_smem_din_mode: SPI_SMEM_DIN_MODE,
-    spi_smem_din_num: SPI_SMEM_DIN_NUM,
-    spi_smem_dout_mode: SPI_SMEM_DOUT_MODE,
-    spi_smem_ac: SPI_SMEM_AC,
-    _reserved46: [u8; 0x5c],
-    clock_gate: CLOCK_GATE,
-    _reserved47: [u8; 0x0178],
-    mmu_item_content: MMU_ITEM_CONTENT,
-    mmu_item_index: MMU_ITEM_INDEX,
-    mmu_power_ctrl: MMU_POWER_CTRL,
-    _reserved50: [u8; 0x68],
-    registerrnd_eco_high: REGISTERRND_ECO_HIGH,
-    registerrnd_eco_low: REGISTERRND_ECO_LOW,
-    _reserved52: [u8; 0x04],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - SPI1 memory command register"]
     #[inline(always)]
-    pub const fn cmd(&self) -> &CMD {
-        &self.cmd
+    pub const fn cmd(self) -> CMD {
+        unsafe { <CMD>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - SPI1 address register"]
     #[inline(always)]
-    pub const fn addr(&self) -> &ADDR {
-        &self.addr
+    pub const fn addr(self) -> ADDR {
+        unsafe { <ADDR>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - SPI1 control register."]
     #[inline(always)]
-    pub const fn ctrl(&self) -> &CTRL {
-        &self.ctrl
+    pub const fn ctrl(self) -> CTRL {
+        unsafe { <CTRL>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - SPI1 control1 register."]
     #[inline(always)]
-    pub const fn ctrl1(&self) -> &CTRL1 {
-        &self.ctrl1
+    pub const fn ctrl1(self) -> CTRL1 {
+        unsafe { <CTRL1>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - SPI1 control2 register."]
     #[inline(always)]
-    pub const fn ctrl2(&self) -> &CTRL2 {
-        &self.ctrl2
+    pub const fn ctrl2(self) -> CTRL2 {
+        unsafe { <CTRL2>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - SPI1 clock division control register."]
     #[inline(always)]
-    pub const fn clock(&self) -> &CLOCK {
-        &self.clock
+    pub const fn clock(self) -> CLOCK {
+        unsafe { <CLOCK>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - SPI1 user register."]
     #[inline(always)]
-    pub const fn user(&self) -> &USER {
-        &self.user
+    pub const fn user(self) -> USER {
+        unsafe { <USER>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - SPI1 user1 register."]
     #[inline(always)]
-    pub const fn user1(&self) -> &USER1 {
-        &self.user1
+    pub const fn user1(self) -> USER1 {
+        unsafe { <USER1>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - SPI1 user2 register."]
     #[inline(always)]
-    pub const fn user2(&self) -> &USER2 {
-        &self.user2
+    pub const fn user2(self) -> USER2 {
+        unsafe { <USER2>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - SPI1 send data bit length control register."]
     #[inline(always)]
-    pub const fn mosi_dlen(&self) -> &MOSI_DLEN {
-        &self.mosi_dlen
+    pub const fn mosi_dlen(self) -> MOSI_DLEN {
+        unsafe { <MOSI_DLEN>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - SPI1 receive data bit length control register."]
     #[inline(always)]
-    pub const fn miso_dlen(&self) -> &MISO_DLEN {
-        &self.miso_dlen
+    pub const fn miso_dlen(self) -> MISO_DLEN {
+        unsafe { <MISO_DLEN>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - SPI1 status register."]
     #[inline(always)]
-    pub const fn rd_status(&self) -> &RD_STATUS {
-        &self.rd_status
+    pub const fn rd_status(self) -> RD_STATUS {
+        unsafe { <RD_STATUS>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x34 - SPI1 misc register"]
     #[inline(always)]
-    pub const fn misc(&self) -> &MISC {
-        &self.misc
+    pub const fn misc(self) -> MISC {
+        unsafe { <MISC>::from_ptr(self.ptr.wrapping_add(52).cast()) }
     }
     #[doc = "0x38 - SPI1 TX CRC data register."]
     #[inline(always)]
-    pub const fn tx_crc(&self) -> &TX_CRC {
-        &self.tx_crc
+    pub const fn tx_crc(self) -> TX_CRC {
+        unsafe { <TX_CRC>::from_ptr(self.ptr.wrapping_add(56).cast()) }
     }
     #[doc = "0x3c - SPI1 bit mode control register."]
     #[inline(always)]
-    pub const fn cache_fctrl(&self) -> &CACHE_FCTRL {
-        &self.cache_fctrl
+    pub const fn cache_fctrl(self) -> CACHE_FCTRL {
+        unsafe { <CACHE_FCTRL>::from_ptr(self.ptr.wrapping_add(60).cast()) }
     }
     #[doc = "0x58..0x98 - SPI1 memory data buffer%s"]
     #[inline(always)]
-    pub const fn w(&self, n: usize) -> &W {
-        &self.w[n]
+    pub const fn w(self, n: usize) -> W {
+        #[allow(clippy::no_effect)]
+        [(); 16][n];
+        unsafe { <W>::from_ptr(self.ptr.wrapping_add(88 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x58..0x98 - SPI1 memory data buffer%s"]
     #[inline(always)]
-    pub fn w_iter(&self) -> impl Iterator<Item = &W> {
-        self.w.iter()
+    pub fn w_iter(self) -> crate::ArrayIter<W> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(88), 4, 16) }
     }
     #[doc = "0x98 - SPI1 wait idle control register"]
     #[inline(always)]
-    pub const fn flash_waiti_ctrl(&self) -> &FLASH_WAITI_CTRL {
-        &self.flash_waiti_ctrl
+    pub const fn flash_waiti_ctrl(self) -> FLASH_WAITI_CTRL {
+        unsafe { <FLASH_WAITI_CTRL>::from_ptr(self.ptr.wrapping_add(152).cast()) }
     }
     #[doc = "0x9c - SPI1 flash suspend control register"]
     #[inline(always)]
-    pub const fn flash_sus_ctrl(&self) -> &FLASH_SUS_CTRL {
-        &self.flash_sus_ctrl
+    pub const fn flash_sus_ctrl(self) -> FLASH_SUS_CTRL {
+        unsafe { <FLASH_SUS_CTRL>::from_ptr(self.ptr.wrapping_add(156).cast()) }
     }
     #[doc = "0xa0 - SPI1 flash suspend command register"]
     #[inline(always)]
-    pub const fn flash_sus_cmd(&self) -> &FLASH_SUS_CMD {
-        &self.flash_sus_cmd
+    pub const fn flash_sus_cmd(self) -> FLASH_SUS_CMD {
+        unsafe { <FLASH_SUS_CMD>::from_ptr(self.ptr.wrapping_add(160).cast()) }
     }
     #[doc = "0xa4 - SPI1 flash suspend status register"]
     #[inline(always)]
-    pub const fn sus_status(&self) -> &SUS_STATUS {
-        &self.sus_status
+    pub const fn sus_status(self) -> SUS_STATUS {
+        unsafe { <SUS_STATUS>::from_ptr(self.ptr.wrapping_add(164).cast()) }
     }
     #[doc = "0xc0 - SPI1 interrupt enable register"]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(192).cast()) }
     }
     #[doc = "0xc4 - SPI1 interrupt clear register"]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(196).cast()) }
     }
     #[doc = "0xc8 - SPI1 interrupt raw register"]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(200).cast()) }
     }
     #[doc = "0xcc - SPI1 interrupt status register"]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(204).cast()) }
     }
     #[doc = "0xd4 - SPI1 DDR control register"]
     #[inline(always)]
-    pub const fn ddr(&self) -> &DDR {
-        &self.ddr
+    pub const fn ddr(self) -> DDR {
+        unsafe { <DDR>::from_ptr(self.ptr.wrapping_add(212).cast()) }
     }
     #[doc = "0xd8 - MSPI external RAM DDR mode control register"]
     #[inline(always)]
-    pub const fn spi_smem_ddr(&self) -> &SPI_SMEM_DDR {
-        &self.spi_smem_ddr
+    pub const fn spi_smem_ddr(self) -> SPI_SMEM_DDR {
+        unsafe { <SPI_SMEM_DDR>::from_ptr(self.ptr.wrapping_add(216).cast()) }
     }
     #[doc = "0x100..0x110 - MSPI flash ACE section %s attribute register"]
     #[inline(always)]
-    pub const fn spi_fmem_pms_attr(&self, n: usize) -> &SPI_FMEM_PMS_ATTR {
-        &self.spi_fmem_pms_attr[n]
+    pub const fn spi_fmem_pms_attr(self, n: usize) -> SPI_FMEM_PMS_ATTR {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <SPI_FMEM_PMS_ATTR>::from_ptr(self.ptr.wrapping_add(256 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x100..0x110 - MSPI flash ACE section %s attribute register"]
     #[inline(always)]
-    pub fn spi_fmem_pms_attr_iter(&self) -> impl Iterator<Item = &SPI_FMEM_PMS_ATTR> {
-        self.spi_fmem_pms_attr.iter()
-    }
-    #[doc = "0x100 - MSPI flash ACE section 0 attribute register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms0_attr(&self) -> &SPI_FMEM_PMS_ATTR {
-        self.spi_fmem_pms_attr(0)
-    }
-    #[doc = "0x104 - MSPI flash ACE section 1 attribute register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms1_attr(&self) -> &SPI_FMEM_PMS_ATTR {
-        self.spi_fmem_pms_attr(1)
-    }
-    #[doc = "0x108 - MSPI flash ACE section 2 attribute register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms2_attr(&self) -> &SPI_FMEM_PMS_ATTR {
-        self.spi_fmem_pms_attr(2)
-    }
-    #[doc = "0x10c - MSPI flash ACE section 3 attribute register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms3_attr(&self) -> &SPI_FMEM_PMS_ATTR {
-        self.spi_fmem_pms_attr(3)
+    pub fn spi_fmem_pms_attr_iter(self) -> crate::ArrayIter<SPI_FMEM_PMS_ATTR> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(256), 4, 4) }
     }
     #[doc = "0x110..0x120 - SPI1 flash ACE section %s start address register"]
     #[inline(always)]
-    pub const fn spi_fmem_pms_addr(&self, n: usize) -> &SPI_FMEM_PMS_ADDR {
-        &self.spi_fmem_pms_addr[n]
+    pub const fn spi_fmem_pms_addr(self, n: usize) -> SPI_FMEM_PMS_ADDR {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <SPI_FMEM_PMS_ADDR>::from_ptr(self.ptr.wrapping_add(272 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x110..0x120 - SPI1 flash ACE section %s start address register"]
     #[inline(always)]
-    pub fn spi_fmem_pms_addr_iter(&self) -> impl Iterator<Item = &SPI_FMEM_PMS_ADDR> {
-        self.spi_fmem_pms_addr.iter()
-    }
-    #[doc = "0x110 - SPI1 flash ACE section 0 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms0_addr(&self) -> &SPI_FMEM_PMS_ADDR {
-        self.spi_fmem_pms_addr(0)
-    }
-    #[doc = "0x114 - SPI1 flash ACE section 1 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms1_addr(&self) -> &SPI_FMEM_PMS_ADDR {
-        self.spi_fmem_pms_addr(1)
-    }
-    #[doc = "0x118 - SPI1 flash ACE section 2 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms2_addr(&self) -> &SPI_FMEM_PMS_ADDR {
-        self.spi_fmem_pms_addr(2)
-    }
-    #[doc = "0x11c - SPI1 flash ACE section 3 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms3_addr(&self) -> &SPI_FMEM_PMS_ADDR {
-        self.spi_fmem_pms_addr(3)
+    pub fn spi_fmem_pms_addr_iter(self) -> crate::ArrayIter<SPI_FMEM_PMS_ADDR> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(272), 4, 4) }
     }
     #[doc = "0x120..0x130 - SPI1 flash ACE section %s start address register"]
     #[inline(always)]
-    pub const fn spi_fmem_pms_size(&self, n: usize) -> &SPI_FMEM_PMS_SIZE {
-        &self.spi_fmem_pms_size[n]
+    pub const fn spi_fmem_pms_size(self, n: usize) -> SPI_FMEM_PMS_SIZE {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <SPI_FMEM_PMS_SIZE>::from_ptr(self.ptr.wrapping_add(288 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x120..0x130 - SPI1 flash ACE section %s start address register"]
     #[inline(always)]
-    pub fn spi_fmem_pms_size_iter(&self) -> impl Iterator<Item = &SPI_FMEM_PMS_SIZE> {
-        self.spi_fmem_pms_size.iter()
-    }
-    #[doc = "0x120 - SPI1 flash ACE section 0 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms0_size(&self) -> &SPI_FMEM_PMS_SIZE {
-        self.spi_fmem_pms_size(0)
-    }
-    #[doc = "0x124 - SPI1 flash ACE section 1 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms1_size(&self) -> &SPI_FMEM_PMS_SIZE {
-        self.spi_fmem_pms_size(1)
-    }
-    #[doc = "0x128 - SPI1 flash ACE section 2 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms2_size(&self) -> &SPI_FMEM_PMS_SIZE {
-        self.spi_fmem_pms_size(2)
-    }
-    #[doc = "0x12c - SPI1 flash ACE section 3 start address register"]
-    #[inline(always)]
-    pub const fn spi_fmem_pms3_size(&self) -> &SPI_FMEM_PMS_SIZE {
-        self.spi_fmem_pms_size(3)
+    pub fn spi_fmem_pms_size_iter(self) -> crate::ArrayIter<SPI_FMEM_PMS_SIZE> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(288), 4, 4) }
     }
     #[doc = "0x130..0x140 - SPI1 flash ACE section %s start address register"]
     #[inline(always)]
-    pub const fn spi_smem_pms_attr(&self, n: usize) -> &SPI_SMEM_PMS_ATTR {
-        &self.spi_smem_pms_attr[n]
+    pub const fn spi_smem_pms_attr(self, n: usize) -> SPI_SMEM_PMS_ATTR {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <SPI_SMEM_PMS_ATTR>::from_ptr(self.ptr.wrapping_add(304 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x130..0x140 - SPI1 flash ACE section %s start address register"]
     #[inline(always)]
-    pub fn spi_smem_pms_attr_iter(&self) -> impl Iterator<Item = &SPI_SMEM_PMS_ATTR> {
-        self.spi_smem_pms_attr.iter()
-    }
-    #[doc = "0x130 - SPI1 flash ACE section 0 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms0_attr(&self) -> &SPI_SMEM_PMS_ATTR {
-        self.spi_smem_pms_attr(0)
-    }
-    #[doc = "0x134 - SPI1 flash ACE section 1 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms1_attr(&self) -> &SPI_SMEM_PMS_ATTR {
-        self.spi_smem_pms_attr(1)
-    }
-    #[doc = "0x138 - SPI1 flash ACE section 2 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms2_attr(&self) -> &SPI_SMEM_PMS_ATTR {
-        self.spi_smem_pms_attr(2)
-    }
-    #[doc = "0x13c - SPI1 flash ACE section 3 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms3_attr(&self) -> &SPI_SMEM_PMS_ATTR {
-        self.spi_smem_pms_attr(3)
+    pub fn spi_smem_pms_attr_iter(self) -> crate::ArrayIter<SPI_SMEM_PMS_ATTR> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(304), 4, 4) }
     }
     #[doc = "0x140..0x150 - SPI1 external RAM ACE section %s start address register"]
     #[inline(always)]
-    pub const fn spi_smem_pms_addr(&self, n: usize) -> &SPI_SMEM_PMS_ADDR {
-        &self.spi_smem_pms_addr[n]
+    pub const fn spi_smem_pms_addr(self, n: usize) -> SPI_SMEM_PMS_ADDR {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <SPI_SMEM_PMS_ADDR>::from_ptr(self.ptr.wrapping_add(320 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x140..0x150 - SPI1 external RAM ACE section %s start address register"]
     #[inline(always)]
-    pub fn spi_smem_pms_addr_iter(&self) -> impl Iterator<Item = &SPI_SMEM_PMS_ADDR> {
-        self.spi_smem_pms_addr.iter()
-    }
-    #[doc = "0x140 - SPI1 external RAM ACE section 0 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms0_addr(&self) -> &SPI_SMEM_PMS_ADDR {
-        self.spi_smem_pms_addr(0)
-    }
-    #[doc = "0x144 - SPI1 external RAM ACE section 1 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms1_addr(&self) -> &SPI_SMEM_PMS_ADDR {
-        self.spi_smem_pms_addr(1)
-    }
-    #[doc = "0x148 - SPI1 external RAM ACE section 2 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms2_addr(&self) -> &SPI_SMEM_PMS_ADDR {
-        self.spi_smem_pms_addr(2)
-    }
-    #[doc = "0x14c - SPI1 external RAM ACE section 3 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms3_addr(&self) -> &SPI_SMEM_PMS_ADDR {
-        self.spi_smem_pms_addr(3)
+    pub fn spi_smem_pms_addr_iter(self) -> crate::ArrayIter<SPI_SMEM_PMS_ADDR> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(320), 4, 4) }
     }
     #[doc = "0x150..0x160 - SPI1 external RAM ACE section %s start address register"]
     #[inline(always)]
-    pub const fn spi_smem_pms_size(&self, n: usize) -> &SPI_SMEM_PMS_SIZE {
-        &self.spi_smem_pms_size[n]
+    pub const fn spi_smem_pms_size(self, n: usize) -> SPI_SMEM_PMS_SIZE {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <SPI_SMEM_PMS_SIZE>::from_ptr(self.ptr.wrapping_add(336 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x150..0x160 - SPI1 external RAM ACE section %s start address register"]
     #[inline(always)]
-    pub fn spi_smem_pms_size_iter(&self) -> impl Iterator<Item = &SPI_SMEM_PMS_SIZE> {
-        self.spi_smem_pms_size.iter()
-    }
-    #[doc = "0x150 - SPI1 external RAM ACE section 0 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms0_size(&self) -> &SPI_SMEM_PMS_SIZE {
-        self.spi_smem_pms_size(0)
-    }
-    #[doc = "0x154 - SPI1 external RAM ACE section 1 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms1_size(&self) -> &SPI_SMEM_PMS_SIZE {
-        self.spi_smem_pms_size(1)
-    }
-    #[doc = "0x158 - SPI1 external RAM ACE section 2 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms2_size(&self) -> &SPI_SMEM_PMS_SIZE {
-        self.spi_smem_pms_size(2)
-    }
-    #[doc = "0x15c - SPI1 external RAM ACE section 3 start address register"]
-    #[inline(always)]
-    pub const fn spi_smem_pms3_size(&self) -> &SPI_SMEM_PMS_SIZE {
-        self.spi_smem_pms_size(3)
+    pub fn spi_smem_pms_size_iter(self) -> crate::ArrayIter<SPI_SMEM_PMS_SIZE> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(336), 4, 4) }
     }
     #[doc = "0x164 - SPI1 access reject register"]
     #[inline(always)]
-    pub const fn pms_reject(&self) -> &PMS_REJECT {
-        &self.pms_reject
+    pub const fn pms_reject(self) -> PMS_REJECT {
+        unsafe { <PMS_REJECT>::from_ptr(self.ptr.wrapping_add(356).cast()) }
     }
     #[doc = "0x168 - MSPI ECC control register"]
     #[inline(always)]
-    pub const fn ecc_ctrl(&self) -> &ECC_CTRL {
-        &self.ecc_ctrl
+    pub const fn ecc_ctrl(self) -> ECC_CTRL {
+        unsafe { <ECC_CTRL>::from_ptr(self.ptr.wrapping_add(360).cast()) }
     }
     #[doc = "0x16c - MSPI ECC error address register"]
     #[inline(always)]
-    pub const fn ecc_err_addr(&self) -> &ECC_ERR_ADDR {
-        &self.ecc_err_addr
+    pub const fn ecc_err_addr(self) -> ECC_ERR_ADDR {
+        unsafe { <ECC_ERR_ADDR>::from_ptr(self.ptr.wrapping_add(364).cast()) }
     }
     #[doc = "0x170 - MSPI AXI request error address"]
     #[inline(always)]
-    pub const fn axi_err_addr(&self) -> &AXI_ERR_ADDR {
-        &self.axi_err_addr
+    pub const fn axi_err_addr(self) -> AXI_ERR_ADDR {
+        unsafe { <AXI_ERR_ADDR>::from_ptr(self.ptr.wrapping_add(368).cast()) }
     }
     #[doc = "0x174 - MSPI ECC control register"]
     #[inline(always)]
-    pub const fn spi_smem_ecc_ctrl(&self) -> &SPI_SMEM_ECC_CTRL {
-        &self.spi_smem_ecc_ctrl
+    pub const fn spi_smem_ecc_ctrl(self) -> SPI_SMEM_ECC_CTRL {
+        unsafe { <SPI_SMEM_ECC_CTRL>::from_ptr(self.ptr.wrapping_add(372).cast()) }
     }
     #[doc = "0x180 - SPI1 timing control register"]
     #[inline(always)]
-    pub const fn timing_cali(&self) -> &TIMING_CALI {
-        &self.timing_cali
+    pub const fn timing_cali(self) -> TIMING_CALI {
+        unsafe { <TIMING_CALI>::from_ptr(self.ptr.wrapping_add(384).cast()) }
     }
     #[doc = "0x184 - MSPI flash input timing delay mode control register"]
     #[inline(always)]
-    pub const fn din_mode(&self) -> &DIN_MODE {
-        &self.din_mode
+    pub const fn din_mode(self) -> DIN_MODE {
+        unsafe { <DIN_MODE>::from_ptr(self.ptr.wrapping_add(388).cast()) }
     }
     #[doc = "0x188 - MSPI flash input timing delay number control register"]
     #[inline(always)]
-    pub const fn din_num(&self) -> &DIN_NUM {
-        &self.din_num
+    pub const fn din_num(self) -> DIN_NUM {
+        unsafe { <DIN_NUM>::from_ptr(self.ptr.wrapping_add(392).cast()) }
     }
     #[doc = "0x18c - MSPI flash output timing adjustment control register"]
     #[inline(always)]
-    pub const fn dout_mode(&self) -> &DOUT_MODE {
-        &self.dout_mode
+    pub const fn dout_mode(self) -> DOUT_MODE {
+        unsafe { <DOUT_MODE>::from_ptr(self.ptr.wrapping_add(396).cast()) }
     }
     #[doc = "0x190 - MSPI external RAM timing calibration register"]
     #[inline(always)]
-    pub const fn spi_smem_timing_cali(&self) -> &SPI_SMEM_TIMING_CALI {
-        &self.spi_smem_timing_cali
+    pub const fn spi_smem_timing_cali(self) -> SPI_SMEM_TIMING_CALI {
+        unsafe { <SPI_SMEM_TIMING_CALI>::from_ptr(self.ptr.wrapping_add(400).cast()) }
     }
     #[doc = "0x194 - MSPI external RAM input timing delay mode control register"]
     #[inline(always)]
-    pub const fn spi_smem_din_mode(&self) -> &SPI_SMEM_DIN_MODE {
-        &self.spi_smem_din_mode
+    pub const fn spi_smem_din_mode(self) -> SPI_SMEM_DIN_MODE {
+        unsafe { <SPI_SMEM_DIN_MODE>::from_ptr(self.ptr.wrapping_add(404).cast()) }
     }
     #[doc = "0x198 - MSPI external RAM input timing delay number control register"]
     #[inline(always)]
-    pub const fn spi_smem_din_num(&self) -> &SPI_SMEM_DIN_NUM {
-        &self.spi_smem_din_num
+    pub const fn spi_smem_din_num(self) -> SPI_SMEM_DIN_NUM {
+        unsafe { <SPI_SMEM_DIN_NUM>::from_ptr(self.ptr.wrapping_add(408).cast()) }
     }
     #[doc = "0x19c - MSPI external RAM output timing adjustment control register"]
     #[inline(always)]
-    pub const fn spi_smem_dout_mode(&self) -> &SPI_SMEM_DOUT_MODE {
-        &self.spi_smem_dout_mode
+    pub const fn spi_smem_dout_mode(self) -> SPI_SMEM_DOUT_MODE {
+        unsafe { <SPI_SMEM_DOUT_MODE>::from_ptr(self.ptr.wrapping_add(412).cast()) }
     }
     #[doc = "0x1a0 - MSPI external RAM ECC and SPI CS timing control register"]
     #[inline(always)]
-    pub const fn spi_smem_ac(&self) -> &SPI_SMEM_AC {
-        &self.spi_smem_ac
+    pub const fn spi_smem_ac(self) -> SPI_SMEM_AC {
+        unsafe { <SPI_SMEM_AC>::from_ptr(self.ptr.wrapping_add(416).cast()) }
     }
     #[doc = "0x200 - SPI1 clk_gate register"]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(512).cast()) }
     }
     #[doc = "0x37c - MSPI-MMU item content register"]
     #[inline(always)]
-    pub const fn mmu_item_content(&self) -> &MMU_ITEM_CONTENT {
-        &self.mmu_item_content
+    pub const fn mmu_item_content(self) -> MMU_ITEM_CONTENT {
+        unsafe { <MMU_ITEM_CONTENT>::from_ptr(self.ptr.wrapping_add(892).cast()) }
     }
     #[doc = "0x380 - MSPI-MMU item index register"]
     #[inline(always)]
-    pub const fn mmu_item_index(&self) -> &MMU_ITEM_INDEX {
-        &self.mmu_item_index
+    pub const fn mmu_item_index(self) -> MMU_ITEM_INDEX {
+        unsafe { <MMU_ITEM_INDEX>::from_ptr(self.ptr.wrapping_add(896).cast()) }
     }
     #[doc = "0x384 - MSPI MMU power control register"]
     #[inline(always)]
-    pub const fn mmu_power_ctrl(&self) -> &MMU_POWER_CTRL {
-        &self.mmu_power_ctrl
+    pub const fn mmu_power_ctrl(self) -> MMU_POWER_CTRL {
+        unsafe { <MMU_POWER_CTRL>::from_ptr(self.ptr.wrapping_add(900).cast()) }
     }
     #[doc = "0x3f0 - MSPI ECO high register"]
     #[inline(always)]
-    pub const fn registerrnd_eco_high(&self) -> &REGISTERRND_ECO_HIGH {
-        &self.registerrnd_eco_high
+    pub const fn registerrnd_eco_high(self) -> REGISTERRND_ECO_HIGH {
+        unsafe { <REGISTERRND_ECO_HIGH>::from_ptr(self.ptr.wrapping_add(1008).cast()) }
     }
     #[doc = "0x3f4 - MSPI ECO low register"]
     #[inline(always)]
-    pub const fn registerrnd_eco_low(&self) -> &REGISTERRND_ECO_LOW {
-        &self.registerrnd_eco_low
+    pub const fn registerrnd_eco_low(self) -> REGISTERRND_ECO_LOW {
+        unsafe { <REGISTERRND_ECO_LOW>::from_ptr(self.ptr.wrapping_add(1012).cast()) }
     }
     #[doc = "0x3fc - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "CMD (rw) register accessor: SPI1 memory command register\n\nYou can [`read`](crate::Reg::read) this register and get [`cmd::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cmd::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cmd`] module"]
+#[doc = "SPI1 memory command register\n\nRead-write, reset value `0`. Fields: [`R`](cmd::R), [`W`](cmd::W)."]
 pub type CMD = crate::Reg<cmd::CMD_SPEC>;
 #[doc = "SPI1 memory command register"]
 pub mod cmd;
-#[doc = "ADDR (rw) register accessor: SPI1 address register\n\nYou can [`read`](crate::Reg::read) this register and get [`addr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`addr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@addr`] module"]
+#[doc = "SPI1 address register\n\nRead-write, reset value `0`. Fields: [`R`](addr::R), [`W`](addr::W)."]
 pub type ADDR = crate::Reg<addr::ADDR_SPEC>;
 #[doc = "SPI1 address register"]
 pub mod addr;
-#[doc = "CTRL (rw) register accessor: SPI1 control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl`] module"]
+#[doc = "SPI1 control register.\n\nRead-write, reset value `0x002c_a00c`. Fields: [`R`](ctrl::R), [`W`](ctrl::W)."]
 pub type CTRL = crate::Reg<ctrl::CTRL_SPEC>;
 #[doc = "SPI1 control register."]
 pub mod ctrl;
-#[doc = "CTRL1 (rw) register accessor: SPI1 control1 register.\n\nYou can [`read`](crate::Reg::read) this register and get [`ctrl1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl1`] module"]
+#[doc = "SPI1 control1 register.\n\nRead-write, reset value `0x0ffc`. Fields: [`R`](ctrl1::R), [`W`](ctrl1::W)."]
 pub type CTRL1 = crate::Reg<ctrl1::CTRL1_SPEC>;
 #[doc = "SPI1 control1 register."]
 pub mod ctrl1;
-#[doc = "CTRL2 (w) register accessor: SPI1 control2 register.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl2::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl2`] module"]
+#[doc = "SPI1 control2 register.\n\nWrite-only, reset value `0`. Fields: [`W`](ctrl2::W)."]
 pub type CTRL2 = crate::Reg<ctrl2::CTRL2_SPEC>;
 #[doc = "SPI1 control2 register."]
 pub mod ctrl2;
-#[doc = "CLOCK (rw) register accessor: SPI1 clock division control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`clock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock`] module"]
+#[doc = "SPI1 clock division control register.\n\nRead-write, reset value `0x0003_0103`. Fields: [`R`](clock::R), [`W`](clock::W)."]
 pub type CLOCK = crate::Reg<clock::CLOCK_SPEC>;
 #[doc = "SPI1 clock division control register."]
 pub mod clock;
-#[doc = "USER (rw) register accessor: SPI1 user register.\n\nYou can [`read`](crate::Reg::read) this register and get [`user::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`user::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@user`] module"]
+#[doc = "SPI1 user register.\n\nRead-write, reset value `0x8000_0000`. Fields: [`R`](user::R), [`W`](user::W)."]
 pub type USER = crate::Reg<user::USER_SPEC>;
 #[doc = "SPI1 user register."]
 pub mod user;
-#[doc = "USER1 (rw) register accessor: SPI1 user1 register.\n\nYou can [`read`](crate::Reg::read) this register and get [`user1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`user1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@user1`] module"]
+#[doc = "SPI1 user1 register.\n\nRead-write, reset value `0x5c00_0007`. Fields: [`R`](user1::R), [`W`](user1::W)."]
 pub type USER1 = crate::Reg<user1::USER1_SPEC>;
 #[doc = "SPI1 user1 register."]
 pub mod user1;
-#[doc = "USER2 (rw) register accessor: SPI1 user2 register.\n\nYou can [`read`](crate::Reg::read) this register and get [`user2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`user2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@user2`] module"]
+#[doc = "SPI1 user2 register.\n\nRead-write, reset value `0x7000_0000`. Fields: [`R`](user2::R), [`W`](user2::W)."]
 pub type USER2 = crate::Reg<user2::USER2_SPEC>;
 #[doc = "SPI1 user2 register."]
 pub mod user2;
-#[doc = "MOSI_DLEN (rw) register accessor: SPI1 send data bit length control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`mosi_dlen::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mosi_dlen::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mosi_dlen`] module"]
+#[doc = "SPI1 send data bit length control register.\n\nRead-write, reset value `0`. Fields: [`R`](mosi_dlen::R), [`W`](mosi_dlen::W)."]
 pub type MOSI_DLEN = crate::Reg<mosi_dlen::MOSI_DLEN_SPEC>;
 #[doc = "SPI1 send data bit length control register."]
 pub mod mosi_dlen;
-#[doc = "MISO_DLEN (rw) register accessor: SPI1 receive data bit length control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`miso_dlen::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`miso_dlen::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@miso_dlen`] module"]
+#[doc = "SPI1 receive data bit length control register.\n\nRead-write, reset value `0`. Fields: [`R`](miso_dlen::R), [`W`](miso_dlen::W)."]
 pub type MISO_DLEN = crate::Reg<miso_dlen::MISO_DLEN_SPEC>;
 #[doc = "SPI1 receive data bit length control register."]
 pub mod miso_dlen;
-#[doc = "RD_STATUS (rw) register accessor: SPI1 status register.\n\nYou can [`read`](crate::Reg::read) this register and get [`rd_status::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rd_status::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rd_status`] module"]
+#[doc = "SPI1 status register.\n\nRead-write, reset value `0`. Fields: [`R`](rd_status::R), [`W`](rd_status::W)."]
 pub type RD_STATUS = crate::Reg<rd_status::RD_STATUS_SPEC>;
 #[doc = "SPI1 status register."]
 pub mod rd_status;
-#[doc = "MISC (rw) register accessor: SPI1 misc register\n\nYou can [`read`](crate::Reg::read) this register and get [`misc::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`misc::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@misc`] module"]
+#[doc = "SPI1 misc register\n\nRead-write, reset value `0x02`. Fields: [`R`](misc::R), [`W`](misc::W)."]
 pub type MISC = crate::Reg<misc::MISC_SPEC>;
 #[doc = "SPI1 misc register"]
 pub mod misc;
-#[doc = "TX_CRC (r) register accessor: SPI1 TX CRC data register.\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_crc::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_crc`] module"]
+#[doc = "SPI1 TX CRC data register.\n\nRead-only, reset value `0xffff_ffff`. Fields: [`R`](tx_crc::R)."]
 pub type TX_CRC = crate::Reg<tx_crc::TX_CRC_SPEC>;
 #[doc = "SPI1 TX CRC data register."]
 pub mod tx_crc;
-#[doc = "CACHE_FCTRL (rw) register accessor: SPI1 bit mode control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_fctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_fctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cache_fctrl`] module"]
+#[doc = "SPI1 bit mode control register.\n\nRead-write, reset value `0`. Fields: [`R`](cache_fctrl::R), [`W`](cache_fctrl::W)."]
 pub type CACHE_FCTRL = crate::Reg<cache_fctrl::CACHE_FCTRL_SPEC>;
 #[doc = "SPI1 bit mode control register."]
 pub mod cache_fctrl;
-#[doc = "W (rw) register accessor: SPI1 memory data buffer%s\n\nYou can [`read`](crate::Reg::read) this register and get [`w::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`w::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@w`] module"]
+#[doc = "SPI1 memory data buffer%s\n\nRead-write, reset value `0`. Fields: [`R`](w::R), [`W`](w::W)."]
 pub type W = crate::Reg<w::W_SPEC>;
 #[doc = "SPI1 memory data buffer%s"]
 pub mod w;
-#[doc = "FLASH_WAITI_CTRL (rw) register accessor: SPI1 wait idle control register\n\nYou can [`read`](crate::Reg::read) this register and get [`flash_waiti_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`flash_waiti_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@flash_waiti_ctrl`] module"]
+#[doc = "SPI1 wait idle control register\n\nRead-write, reset value `0x0005_0001`. Fields: [`R`](flash_waiti_ctrl::R), [`W`](flash_waiti_ctrl::W)."]
 pub type FLASH_WAITI_CTRL = crate::Reg<flash_waiti_ctrl::FLASH_WAITI_CTRL_SPEC>;
 #[doc = "SPI1 wait idle control register"]
 pub mod flash_waiti_ctrl;
-#[doc = "FLASH_SUS_CTRL (rw) register accessor: SPI1 flash suspend control register\n\nYou can [`read`](crate::Reg::read) this register and get [`flash_sus_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`flash_sus_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@flash_sus_ctrl`] module"]
+#[doc = "SPI1 flash suspend control register\n\nRead-write, reset value `0x0800_2000`. Fields: [`R`](flash_sus_ctrl::R), [`W`](flash_sus_ctrl::W)."]
 pub type FLASH_SUS_CTRL = crate::Reg<flash_sus_ctrl::FLASH_SUS_CTRL_SPEC>;
 #[doc = "SPI1 flash suspend control register"]
 pub mod flash_sus_ctrl;
-#[doc = "FLASH_SUS_CMD (rw) register accessor: SPI1 flash suspend command register\n\nYou can [`read`](crate::Reg::read) this register and get [`flash_sus_cmd::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`flash_sus_cmd::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@flash_sus_cmd`] module"]
+#[doc = "SPI1 flash suspend command register\n\nRead-write, reset value `0x0005_7575`. Fields: [`R`](flash_sus_cmd::R), [`W`](flash_sus_cmd::W)."]
 pub type FLASH_SUS_CMD = crate::Reg<flash_sus_cmd::FLASH_SUS_CMD_SPEC>;
 #[doc = "SPI1 flash suspend command register"]
 pub mod flash_sus_cmd;
-#[doc = "SUS_STATUS (rw) register accessor: SPI1 flash suspend status register\n\nYou can [`read`](crate::Reg::read) this register and get [`sus_status::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sus_status::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sus_status`] module"]
+#[doc = "SPI1 flash suspend status register\n\nRead-write, reset value `0x7a7a_0000`. Fields: [`R`](sus_status::R), [`W`](sus_status::W)."]
 pub type SUS_STATUS = crate::Reg<sus_status::SUS_STATUS_SPEC>;
 #[doc = "SPI1 flash suspend status register"]
 pub mod sus_status;
-#[doc = "INT_ENA (rw) register accessor: SPI1 interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "SPI1 interrupt enable register\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "SPI1 interrupt enable register"]
 pub mod int_ena;
-#[doc = "INT_CLR (w) register accessor: SPI1 interrupt clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "SPI1 interrupt clear register\n\nWrite-only, reset value `0`. Fields: [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "SPI1 interrupt clear register"]
 pub mod int_clr;
-#[doc = "INT_RAW (rw) register accessor: SPI1 interrupt raw register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "SPI1 interrupt raw register\n\nRead-write, reset value `0`. Fields: [`R`](int_raw::R), [`W`](int_raw::W)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "SPI1 interrupt raw register"]
 pub mod int_raw;
-#[doc = "INT_ST (r) register accessor: SPI1 interrupt status register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "SPI1 interrupt status register\n\nRead-only, reset value `0`. Fields: [`R`](int_st::R)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = "SPI1 interrupt status register"]
 pub mod int_st;
-#[doc = "DDR (r) register accessor: SPI1 DDR control register\n\nYou can [`read`](crate::Reg::read) this register and get [`ddr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ddr`] module"]
+#[doc = "SPI1 DDR control register\n\nRead-only, reset value `0x20`. Fields: [`R`](ddr::R)."]
 pub type DDR = crate::Reg<ddr::DDR_SPEC>;
 #[doc = "SPI1 DDR control register"]
 pub mod ddr;
-#[doc = "TIMING_CALI (rw) register accessor: SPI1 timing control register\n\nYou can [`read`](crate::Reg::read) this register and get [`timing_cali::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timing_cali::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timing_cali`] module"]
+#[doc = "SPI1 timing control register\n\nRead-write, reset value `0`. Fields: [`R`](timing_cali::R), [`W`](timing_cali::W)."]
 pub type TIMING_CALI = crate::Reg<timing_cali::TIMING_CALI_SPEC>;
 #[doc = "SPI1 timing control register"]
 pub mod timing_cali;
-#[doc = "CLOCK_GATE (rw) register accessor: SPI1 clk_gate register\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "SPI1 clk_gate register\n\nRead-write, reset value `0x01`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "SPI1 clk_gate register"]
 pub mod clock_gate;

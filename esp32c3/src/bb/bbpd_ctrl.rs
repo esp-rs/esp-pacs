@@ -1,88 +1,73 @@
 #[doc = "Register `BBPD_CTRL` reader"]
-pub type R = crate::R<BBPD_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BBPD_CTRL` writer"]
-pub type W = crate::W<BBPD_CTRL_SPEC>;
-#[doc = "Field `DC_EST_FORCE_PD` reader - "]
-pub type DC_EST_FORCE_PD_R = crate::BitReader;
-#[doc = "Field `DC_EST_FORCE_PD` writer - "]
-pub type DC_EST_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DC_EST_FORCE_PU` reader - "]
-pub type DC_EST_FORCE_PU_R = crate::BitReader;
-#[doc = "Field `DC_EST_FORCE_PU` writer - "]
-pub type DC_EST_FORCE_PU_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `FFT_FORCE_PD` reader - "]
-pub type FFT_FORCE_PD_R = crate::BitReader;
-#[doc = "Field `FFT_FORCE_PD` writer - "]
-pub type FFT_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `FFT_FORCE_PU` reader - "]
-pub type FFT_FORCE_PU_R = crate::BitReader;
-#[doc = "Field `FFT_FORCE_PU` writer - "]
-pub type FFT_FORCE_PU_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn dc_est_force_pd(&self) -> DC_EST_FORCE_PD_R {
-        DC_EST_FORCE_PD_R::new((self.bits & 1) != 0)
+    pub fn dc_est_force_pd(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn dc_est_force_pu(&self) -> DC_EST_FORCE_PU_R {
-        DC_EST_FORCE_PU_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn dc_est_force_pu(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn fft_force_pd(&self) -> FFT_FORCE_PD_R {
-        FFT_FORCE_PD_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn fft_force_pd(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn fft_force_pu(&self) -> FFT_FORCE_PU_R {
-        FFT_FORCE_PU_R::new(((self.bits >> 3) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BBPD_CTRL")
-            .field("dc_est_force_pd", &self.dc_est_force_pd())
-            .field("dc_est_force_pu", &self.dc_est_force_pu())
-            .field("fft_force_pd", &self.fft_force_pd())
-            .field("fft_force_pu", &self.fft_force_pu())
-            .finish()
+    pub fn fft_force_pu(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn dc_est_force_pd(&mut self) -> DC_EST_FORCE_PD_W<'_, BBPD_CTRL_SPEC> {
-        DC_EST_FORCE_PD_W::new(self, 0)
+    pub fn dc_est_force_pd(&mut self) -> crate::BitWriter<'_, BBPD_CTRL_SPEC> {
+        <crate::BitWriter<'_, BBPD_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn dc_est_force_pu(&mut self) -> DC_EST_FORCE_PU_W<'_, BBPD_CTRL_SPEC> {
-        DC_EST_FORCE_PU_W::new(self, 1)
+    pub fn dc_est_force_pu(&mut self) -> crate::BitWriter<'_, BBPD_CTRL_SPEC> {
+        <crate::BitWriter<'_, BBPD_CTRL_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn fft_force_pd(&mut self) -> FFT_FORCE_PD_W<'_, BBPD_CTRL_SPEC> {
-        FFT_FORCE_PD_W::new(self, 2)
+    pub fn fft_force_pd(&mut self) -> crate::BitWriter<'_, BBPD_CTRL_SPEC> {
+        <crate::BitWriter<'_, BBPD_CTRL_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn fft_force_pu(&mut self) -> FFT_FORCE_PU_W<'_, BBPD_CTRL_SPEC> {
-        FFT_FORCE_PU_W::new(self, 3)
+    pub fn fft_force_pu(&mut self) -> crate::BitWriter<'_, BBPD_CTRL_SPEC> {
+        <crate::BitWriter<'_, BBPD_CTRL_SPEC>>::new(self, 3)
     }
 }
-#[doc = "Baseband control register\n\nYou can [`read`](crate::Reg::read) this register and get [`bbpd_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bbpd_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BBPD_CTRL` register"]
 pub struct BBPD_CTRL_SPEC;
-impl crate::RegisterSpec for BBPD_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for BBPD_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`bbpd_ctrl::R`](R) reader structure"]
-impl crate::Readable for BBPD_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`bbpd_ctrl::W`](W) writer structure"]
-impl crate::Writable for BBPD_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BBPD_CTRL to value 0"]
-impl crate::Resettable for BBPD_CTRL_SPEC {}

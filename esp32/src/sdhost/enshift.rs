@@ -1,43 +1,43 @@
 #[doc = "Register `ENSHIFT` reader"]
-pub type R = crate::R<ENSHIFT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ENSHIFT` writer"]
-pub type W = crate::W<ENSHIFT_SPEC>;
-#[doc = "Field `ENABLE_SHIFT` reader - Control for the amount of phase shift provided on the default enables in the design.Two bits assigned for each card. 2'b00-Default phase shift. 2'b01-Enables shifted to next immediate positive edge. 2'b10-Enables shifted to next immediate negative edge. 2'b11-Reserved."]
-pub type ENABLE_SHIFT_R = crate::FieldReader;
-#[doc = "Field `ENABLE_SHIFT` writer - Control for the amount of phase shift provided on the default enables in the design.Two bits assigned for each card. 2'b00-Default phase shift. 2'b01-Enables shifted to next immediate positive edge. 2'b10-Enables shifted to next immediate negative edge. 2'b11-Reserved."]
-pub type ENABLE_SHIFT_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - Control for the amount of phase shift provided on the default enables in the design.Two bits assigned for each card. 2'b00-Default phase shift. 2'b01-Enables shifted to next immediate positive edge. 2'b10-Enables shifted to next immediate negative edge. 2'b11-Reserved."]
     #[inline(always)]
-    pub fn enable_shift(&self) -> ENABLE_SHIFT_R {
-        ENABLE_SHIFT_R::new((self.bits & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ENSHIFT")
-            .field("enable_shift", &self.enable_shift())
-            .finish()
+    pub fn enable_shift(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - Control for the amount of phase shift provided on the default enables in the design.Two bits assigned for each card. 2'b00-Default phase shift. 2'b01-Enables shifted to next immediate positive edge. 2'b10-Enables shifted to next immediate negative edge. 2'b11-Reserved."]
     #[inline(always)]
-    pub fn enable_shift(&mut self) -> ENABLE_SHIFT_W<'_, ENSHIFT_SPEC> {
-        ENABLE_SHIFT_W::new(self, 0)
+    pub fn enable_shift(&mut self) -> crate::FieldWriter<'_, ENSHIFT_SPEC, 4> {
+        <crate::FieldWriter<'_, ENSHIFT_SPEC, 4>>::new(self, 0)
     }
 }
-#[doc = "Enable Phase Shift register\n\nYou can [`read`](crate::Reg::read) this register and get [`enshift::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`enshift::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ENSHIFT` register"]
 pub struct ENSHIFT_SPEC;
-impl crate::RegisterSpec for ENSHIFT_SPEC {
+unsafe impl crate::RegisterSpec for ENSHIFT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`enshift::R`](R) reader structure"]
-impl crate::Readable for ENSHIFT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`enshift::W`](W) writer structure"]
-impl crate::Writable for ENSHIFT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ENSHIFT to value 0"]
-impl crate::Resettable for ENSHIFT_SPEC {}

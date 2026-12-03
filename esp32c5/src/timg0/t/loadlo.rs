@@ -1,43 +1,43 @@
 #[doc = "Register `LOADLO` reader"]
-pub type R = crate::R<LOADLO_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LOADLO` writer"]
-pub type W = crate::W<LOADLO_SPEC>;
-#[doc = "Field `LOAD_LO` reader - Configures low 32 bits of the value that a reload will load onto timer 0 time-base counter. \\\\ Measurement unit: T0_clk \\\\"]
-pub type LOAD_LO_R = crate::FieldReader<u32>;
-#[doc = "Field `LOAD_LO` writer - Configures low 32 bits of the value that a reload will load onto timer 0 time-base counter. \\\\ Measurement unit: T0_clk \\\\"]
-pub type LOAD_LO_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Configures low 32 bits of the value that a reload will load onto timer 0 time-base counter. \\\\ Measurement unit: T0_clk \\\\"]
     #[inline(always)]
-    pub fn load_lo(&self) -> LOAD_LO_R {
-        LOAD_LO_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LOADLO")
-            .field("load_lo", &self.load_lo())
-            .finish()
+    pub fn load_lo(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Configures low 32 bits of the value that a reload will load onto timer 0 time-base counter. \\\\ Measurement unit: T0_clk \\\\"]
     #[inline(always)]
-    pub fn load_lo(&mut self) -> LOAD_LO_W<'_, LOADLO_SPEC> {
-        LOAD_LO_W::new(self, 0)
+    pub fn load_lo(&mut self) -> crate::FieldWriter<'_, LOADLO_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, LOADLO_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "Timer 0 reload value, low 32 bits\n\nYou can [`read`](crate::Reg::read) this register and get [`loadlo::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`loadlo::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LOADLO` register"]
 pub struct LOADLO_SPEC;
-impl crate::RegisterSpec for LOADLO_SPEC {
+unsafe impl crate::RegisterSpec for LOADLO_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`loadlo::R`](R) reader structure"]
-impl crate::Readable for LOADLO_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`loadlo::W`](W) writer structure"]
-impl crate::Writable for LOADLO_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LOADLO to value 0"]
-impl crate::Resettable for LOADLO_SPEC {}

@@ -1,28 +1,26 @@
 #[doc = "Register `SHA256_START` writer"]
-pub type W = crate::W<SHA256_START_SPEC>;
-#[doc = "Field `SHA256_START` writer - Write 1 to start an SHA-256 operation on the first message block."]
-pub type SHA256_START_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<SHA256_START_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Write 1 to start an SHA-256 operation on the first message block."]
     #[inline(always)]
-    pub fn sha256_start(&mut self) -> SHA256_START_W<'_, SHA256_START_SPEC> {
-        SHA256_START_W::new(self, 0)
+    pub fn sha256_start(&mut self) -> crate::BitWriter<'_, SHA256_START_SPEC> {
+        <crate::BitWriter<'_, SHA256_START_SPEC>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sha256_start::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SHA256_START` register"]
 pub struct SHA256_START_SPEC;
-impl crate::RegisterSpec for SHA256_START_SPEC {
+unsafe impl crate::RegisterSpec for SHA256_START_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`sha256_start::W`](W) writer structure"]
-impl crate::Writable for SHA256_START_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SHA256_START to value 0"]
-impl crate::Resettable for SHA256_START_SPEC {}

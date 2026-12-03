@@ -1,49 +1,55 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x38],
-    cfg0: CFG0,
-    cfg1: CFG1,
-    cfg2: CFG2,
-    _reserved3: [u8; 0x03b8],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x38 - need_des"]
     #[inline(always)]
-    pub const fn cfg0(&self) -> &CFG0 {
-        &self.cfg0
+    pub const fn cfg0(self) -> CFG0 {
+        unsafe { <CFG0>::from_ptr(self.ptr.wrapping_add(56).cast()) }
     }
     #[doc = "0x3c - need_des"]
     #[inline(always)]
-    pub const fn cfg1(&self) -> &CFG1 {
-        &self.cfg1
+    pub const fn cfg1(self) -> CFG1 {
+        unsafe { <CFG1>::from_ptr(self.ptr.wrapping_add(60).cast()) }
     }
     #[doc = "0x40 - need_des"]
     #[inline(always)]
-    pub const fn cfg2(&self) -> &CFG2 {
-        &self.cfg2
+    pub const fn cfg2(self) -> CFG2 {
+        unsafe { <CFG2>::from_ptr(self.ptr.wrapping_add(64).cast()) }
     }
     #[doc = "0x3fc - Configure register."]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "CFG0 (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`cfg0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cfg0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cfg0`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x01`. Fields: [`R`](cfg0::R), [`W`](cfg0::W)."]
 pub type CFG0 = crate::Reg<cfg0::CFG0_SPEC>;
 #[doc = "need_des"]
 pub mod cfg0;
-#[doc = "CFG1 (r) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`cfg1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cfg1`] module"]
+#[doc = "need_des\n\nRead-only, reset value `0`. Fields: [`R`](cfg1::R)."]
 pub type CFG1 = crate::Reg<cfg1::CFG1_SPEC>;
 #[doc = "need_des"]
 pub mod cfg1;
-#[doc = "CFG2 (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`cfg2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cfg2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cfg2`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x80ff`. Fields: [`R`](cfg2::R), [`W`](cfg2::W)."]
 pub type CFG2 = crate::Reg<cfg2::CFG2_SPEC>;
 #[doc = "need_des"]
 pub mod cfg2;
-#[doc = "DATE (rw) register accessor: Configure register.\n\nYou can [`read`](crate::Reg::read) this register and get [`date::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`date::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@date`] module"]
+#[doc = "Configure register.\n\nRead-write, reset value `0x0250_2050`. Fields: [`R`](date::R), [`W`](date::W)."]
 pub type DATE = crate::Reg<date::DATE_SPEC>;
 #[doc = "Configure register."]
 pub mod date;

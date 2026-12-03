@@ -1,148 +1,113 @@
 #[doc = "Register `LPPERI` reader"]
-pub type R = crate::R<LPPERI_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LPPERI` writer"]
-pub type W = crate::W<LPPERI_SPEC>;
-#[doc = "Field `LP_BLETIMER_DIV_NUM` reader - need_des"]
-pub type LP_BLETIMER_DIV_NUM_R = crate::FieldReader<u16>;
-#[doc = "Field `LP_BLETIMER_DIV_NUM` writer - need_des"]
-pub type LP_BLETIMER_DIV_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `LP_BLETIMER_32K_SEL` reader - need_des"]
-pub type LP_BLETIMER_32K_SEL_R = crate::FieldReader;
-#[doc = "Field `LP_BLETIMER_32K_SEL` writer - need_des"]
-pub type LP_BLETIMER_32K_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `LP_SEL_OSC_SLOW` reader - need_des"]
-pub type LP_SEL_OSC_SLOW_R = crate::BitReader;
-#[doc = "Field `LP_SEL_OSC_SLOW` writer - need_des"]
-pub type LP_SEL_OSC_SLOW_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LP_SEL_OSC_FAST` reader - need_des"]
-pub type LP_SEL_OSC_FAST_R = crate::BitReader;
-#[doc = "Field `LP_SEL_OSC_FAST` writer - need_des"]
-pub type LP_SEL_OSC_FAST_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LP_SEL_XTAL` reader - need_des"]
-pub type LP_SEL_XTAL_R = crate::BitReader;
-#[doc = "Field `LP_SEL_XTAL` writer - need_des"]
-pub type LP_SEL_XTAL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LP_SEL_XTAL32K` reader - need_des"]
-pub type LP_SEL_XTAL32K_R = crate::BitReader;
-#[doc = "Field `LP_SEL_XTAL32K` writer - need_des"]
-pub type LP_SEL_XTAL32K_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LP_I2C_CLK_SEL` reader - need_des"]
-pub type LP_I2C_CLK_SEL_R = crate::BitReader;
-#[doc = "Field `LP_I2C_CLK_SEL` writer - need_des"]
-pub type LP_I2C_CLK_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LP_UART_CLK_SEL` reader - need_des"]
-pub type LP_UART_CLK_SEL_R = crate::BitReader;
-#[doc = "Field `LP_UART_CLK_SEL` writer - need_des"]
-pub type LP_UART_CLK_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 12:23 - need_des"]
     #[inline(always)]
-    pub fn lp_bletimer_div_num(&self) -> LP_BLETIMER_DIV_NUM_R {
-        LP_BLETIMER_DIV_NUM_R::new(((self.bits >> 12) & 0x0fff) as u16)
+    pub fn lp_bletimer_div_num(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 12) & 0x0fff) as u16)
     }
     #[doc = "Bits 24:25 - need_des"]
     #[inline(always)]
-    pub fn lp_bletimer_32k_sel(&self) -> LP_BLETIMER_32K_SEL_R {
-        LP_BLETIMER_32K_SEL_R::new(((self.bits >> 24) & 3) as u8)
+    pub fn lp_bletimer_32k_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 24) & 3) as u8)
     }
     #[doc = "Bit 26 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_osc_slow(&self) -> LP_SEL_OSC_SLOW_R {
-        LP_SEL_OSC_SLOW_R::new(((self.bits >> 26) & 1) != 0)
+    pub fn lp_sel_osc_slow(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_osc_fast(&self) -> LP_SEL_OSC_FAST_R {
-        LP_SEL_OSC_FAST_R::new(((self.bits >> 27) & 1) != 0)
+    pub fn lp_sel_osc_fast(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bit 28 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_xtal(&self) -> LP_SEL_XTAL_R {
-        LP_SEL_XTAL_R::new(((self.bits >> 28) & 1) != 0)
+    pub fn lp_sel_xtal(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bit 29 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_xtal32k(&self) -> LP_SEL_XTAL32K_R {
-        LP_SEL_XTAL32K_R::new(((self.bits >> 29) & 1) != 0)
+    pub fn lp_sel_xtal32k(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - need_des"]
     #[inline(always)]
-    pub fn lp_i2c_clk_sel(&self) -> LP_I2C_CLK_SEL_R {
-        LP_I2C_CLK_SEL_R::new(((self.bits >> 30) & 1) != 0)
+    pub fn lp_i2c_clk_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - need_des"]
     #[inline(always)]
-    pub fn lp_uart_clk_sel(&self) -> LP_UART_CLK_SEL_R {
-        LP_UART_CLK_SEL_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LPPERI")
-            .field("lp_bletimer_div_num", &self.lp_bletimer_div_num())
-            .field("lp_bletimer_32k_sel", &self.lp_bletimer_32k_sel())
-            .field("lp_sel_osc_slow", &self.lp_sel_osc_slow())
-            .field("lp_sel_osc_fast", &self.lp_sel_osc_fast())
-            .field("lp_sel_xtal", &self.lp_sel_xtal())
-            .field("lp_sel_xtal32k", &self.lp_sel_xtal32k())
-            .field("lp_i2c_clk_sel", &self.lp_i2c_clk_sel())
-            .field("lp_uart_clk_sel", &self.lp_uart_clk_sel())
-            .finish()
+    pub fn lp_uart_clk_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 12:23 - need_des"]
     #[inline(always)]
-    pub fn lp_bletimer_div_num(&mut self) -> LP_BLETIMER_DIV_NUM_W<'_, LPPERI_SPEC> {
-        LP_BLETIMER_DIV_NUM_W::new(self, 12)
+    pub fn lp_bletimer_div_num(&mut self) -> crate::FieldWriter<'_, LPPERI_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, LPPERI_SPEC, 12, u16>>::new(self, 12)
     }
     #[doc = "Bits 24:25 - need_des"]
     #[inline(always)]
-    pub fn lp_bletimer_32k_sel(&mut self) -> LP_BLETIMER_32K_SEL_W<'_, LPPERI_SPEC> {
-        LP_BLETIMER_32K_SEL_W::new(self, 24)
+    pub fn lp_bletimer_32k_sel(&mut self) -> crate::FieldWriter<'_, LPPERI_SPEC, 2> {
+        <crate::FieldWriter<'_, LPPERI_SPEC, 2>>::new(self, 24)
     }
     #[doc = "Bit 26 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_osc_slow(&mut self) -> LP_SEL_OSC_SLOW_W<'_, LPPERI_SPEC> {
-        LP_SEL_OSC_SLOW_W::new(self, 26)
+    pub fn lp_sel_osc_slow(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC> {
+        <crate::BitWriter<'_, LPPERI_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_osc_fast(&mut self) -> LP_SEL_OSC_FAST_W<'_, LPPERI_SPEC> {
-        LP_SEL_OSC_FAST_W::new(self, 27)
+    pub fn lp_sel_osc_fast(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC> {
+        <crate::BitWriter<'_, LPPERI_SPEC>>::new(self, 27)
     }
     #[doc = "Bit 28 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_xtal(&mut self) -> LP_SEL_XTAL_W<'_, LPPERI_SPEC> {
-        LP_SEL_XTAL_W::new(self, 28)
+    pub fn lp_sel_xtal(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC> {
+        <crate::BitWriter<'_, LPPERI_SPEC>>::new(self, 28)
     }
     #[doc = "Bit 29 - need_des"]
     #[inline(always)]
-    pub fn lp_sel_xtal32k(&mut self) -> LP_SEL_XTAL32K_W<'_, LPPERI_SPEC> {
-        LP_SEL_XTAL32K_W::new(self, 29)
+    pub fn lp_sel_xtal32k(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC> {
+        <crate::BitWriter<'_, LPPERI_SPEC>>::new(self, 29)
     }
     #[doc = "Bit 30 - need_des"]
     #[inline(always)]
-    pub fn lp_i2c_clk_sel(&mut self) -> LP_I2C_CLK_SEL_W<'_, LPPERI_SPEC> {
-        LP_I2C_CLK_SEL_W::new(self, 30)
+    pub fn lp_i2c_clk_sel(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC> {
+        <crate::BitWriter<'_, LPPERI_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - need_des"]
     #[inline(always)]
-    pub fn lp_uart_clk_sel(&mut self) -> LP_UART_CLK_SEL_W<'_, LPPERI_SPEC> {
-        LP_UART_CLK_SEL_W::new(self, 31)
+    pub fn lp_uart_clk_sel(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC> {
+        <crate::BitWriter<'_, LPPERI_SPEC>>::new(self, 31)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`lpperi::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lpperi::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LPPERI` register"]
 pub struct LPPERI_SPEC;
-impl crate::RegisterSpec for LPPERI_SPEC {
+unsafe impl crate::RegisterSpec for LPPERI_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`lpperi::R`](R) reader structure"]
-impl crate::Readable for LPPERI_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`lpperi::W`](W) writer structure"]
-impl crate::Writable for LPPERI_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LPPERI to value 0"]
-impl crate::Resettable for LPPERI_SPEC {}

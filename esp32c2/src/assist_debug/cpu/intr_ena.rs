@@ -1,58 +1,53 @@
 #[doc = "Register `INTR_ENA` reader"]
-pub type R = crate::R<INTR_ENA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `INTR_ENA` writer"]
-pub type W = crate::W<INTR_ENA_SPEC>;
-#[doc = "Field `SP_SPILL_MIN_INTR_ENA` reader - enbale sp underlow monitor interrupt"]
-pub type SP_SPILL_MIN_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `SP_SPILL_MIN_INTR_ENA` writer - enbale sp underlow monitor interrupt"]
-pub type SP_SPILL_MIN_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SP_SPILL_MAX_INTR_ENA` reader - enbale sp overflow monitor interrupt"]
-pub type SP_SPILL_MAX_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `SP_SPILL_MAX_INTR_ENA` writer - enbale sp overflow monitor interrupt"]
-pub type SP_SPILL_MAX_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - enbale sp underlow monitor interrupt"]
     #[inline(always)]
-    pub fn sp_spill_min_intr_ena(&self) -> SP_SPILL_MIN_INTR_ENA_R {
-        SP_SPILL_MIN_INTR_ENA_R::new((self.bits & 1) != 0)
+    pub fn sp_spill_min_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - enbale sp overflow monitor interrupt"]
     #[inline(always)]
-    pub fn sp_spill_max_intr_ena(&self) -> SP_SPILL_MAX_INTR_ENA_R {
-        SP_SPILL_MAX_INTR_ENA_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INTR_ENA")
-            .field("sp_spill_min_intr_ena", &self.sp_spill_min_intr_ena())
-            .field("sp_spill_max_intr_ena", &self.sp_spill_max_intr_ena())
-            .finish()
+    pub fn sp_spill_max_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - enbale sp underlow monitor interrupt"]
     #[inline(always)]
-    pub fn sp_spill_min_intr_ena(&mut self) -> SP_SPILL_MIN_INTR_ENA_W<'_, INTR_ENA_SPEC> {
-        SP_SPILL_MIN_INTR_ENA_W::new(self, 0)
+    pub fn sp_spill_min_intr_ena(&mut self) -> crate::BitWriter<'_, INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, INTR_ENA_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - enbale sp overflow monitor interrupt"]
     #[inline(always)]
-    pub fn sp_spill_max_intr_ena(&mut self) -> SP_SPILL_MAX_INTR_ENA_W<'_, INTR_ENA_SPEC> {
-        SP_SPILL_MAX_INTR_ENA_W::new(self, 1)
+    pub fn sp_spill_max_intr_ena(&mut self) -> crate::BitWriter<'_, INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, INTR_ENA_SPEC>>::new(self, 1)
     }
 }
-#[doc = "core0 monitor interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`intr_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`intr_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INTR_ENA` register"]
 pub struct INTR_ENA_SPEC;
-impl crate::RegisterSpec for INTR_ENA_SPEC {
+unsafe impl crate::RegisterSpec for INTR_ENA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`intr_ena::R`](R) reader structure"]
-impl crate::Readable for INTR_ENA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`intr_ena::W`](W) writer structure"]
-impl crate::Writable for INTR_ENA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INTR_ENA to value 0"]
-impl crate::Resettable for INTR_ENA_SPEC {}

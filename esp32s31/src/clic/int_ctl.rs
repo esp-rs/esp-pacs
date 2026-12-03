@@ -1,41 +1,43 @@
 #[doc = "Register `INT_CTL%s` reader"]
-pub type R = crate::R<INT_CTL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u8,
+}
 #[doc = "Register `INT_CTL%s` writer"]
-pub type W = crate::W<INT_CTL_SPEC>;
-#[doc = "Field `CTL` reader - Configures the level and priority of the interrupt."]
-pub type CTL_R = crate::FieldReader;
-#[doc = "Field `CTL` writer - Configures the level and priority of the interrupt."]
-pub type CTL_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+#[repr(transparent)]
+pub struct W {
+    bits: u8,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u8 {
+        self.bits
+    }
     #[doc = "Bits 5:7 - Configures the level and priority of the interrupt."]
     #[inline(always)]
-    pub fn ctl(&self) -> CTL_R {
-        CTL_R::new((self.bits >> 5) & 7)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INT_CTL").field("ctl", &self.ctl()).finish()
+    pub fn ctl(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits >> 5) & 7)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u8) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 5:7 - Configures the level and priority of the interrupt."]
     #[inline(always)]
-    pub fn ctl(&mut self) -> CTL_W<'_, INT_CTL_SPEC> {
-        CTL_W::new(self, 5)
+    pub fn ctl(&mut self) -> crate::FieldWriter<'_, INT_CTL_SPEC, 3> {
+        <crate::FieldWriter<'_, INT_CTL_SPEC, 3>>::new(self, 5)
     }
 }
-#[doc = "Interrupt level control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ctl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ctl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_CTL%s` register"]
 pub struct INT_CTL_SPEC;
-impl crate::RegisterSpec for INT_CTL_SPEC {
+unsafe impl crate::RegisterSpec for INT_CTL_SPEC {
     type Ux = u8;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`int_ctl::R`](R) reader structure"]
-impl crate::Readable for INT_CTL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`int_ctl::W`](W) writer structure"]
-impl crate::Writable for INT_CTL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_CTL%s to value 0"]
-impl crate::Resettable for INT_CTL_SPEC {}

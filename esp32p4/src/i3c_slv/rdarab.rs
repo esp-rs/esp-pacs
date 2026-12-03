@@ -1,28 +1,25 @@
 #[doc = "Register `RDARAB` reader"]
-pub type R = crate::R<RDARAB_SPEC>;
-#[doc = "Field `DATA0` reader - This register allows reading a byte from the bus unless external FIFO is used. A byte should not be read unless there is data waiting, as indicated by the RXPEND bit being set in the STATUS register"]
-pub type DATA0_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - This register allows reading a byte from the bus unless external FIFO is used. A byte should not be read unless there is data waiting, as indicated by the RXPEND bit being set in the STATUS register"]
     #[inline(always)]
-    pub fn data0(&self) -> DATA0_R {
-        DATA0_R::new((self.bits & 0xff) as u8)
+    pub fn data0(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RDARAB")
-            .field("data0", &self.data0())
-            .finish()
-    }
-}
-#[doc = "Read Byte Data (from-bus) register\n\nYou can [`read`](crate::Reg::read) this register and get [`rdarab::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RDARAB` register"]
 pub struct RDARAB_SPEC;
-impl crate::RegisterSpec for RDARAB_SPEC {
+unsafe impl crate::RegisterSpec for RDARAB_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`rdarab::R`](R) reader structure"]
-impl crate::Readable for RDARAB_SPEC {}
-#[doc = "`reset()` method sets RDARAB to value 0"]
-impl crate::Resettable for RDARAB_SPEC {}

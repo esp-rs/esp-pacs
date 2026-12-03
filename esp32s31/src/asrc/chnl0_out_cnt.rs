@@ -1,28 +1,25 @@
 #[doc = "Register `CHNL0_OUT_CNT` reader"]
-pub type R = crate::R<CHNL0_OUT_CNT_SPEC>;
-#[doc = "Field `CHNL0_OUT_CNT` reader - Represents the bytes numbers send to the DMA when EOF occurs."]
-pub type CHNL0_OUT_CNT_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:23 - Represents the bytes numbers send to the DMA when EOF occurs."]
     #[inline(always)]
-    pub fn chnl0_out_cnt(&self) -> CHNL0_OUT_CNT_R {
-        CHNL0_OUT_CNT_R::new(self.bits & 0x00ff_ffff)
+    pub fn chnl0_out_cnt(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x00ff_ffff)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CHNL0_OUT_CNT")
-            .field("chnl0_out_cnt", &self.chnl0_out_cnt())
-            .finish()
-    }
-}
-#[doc = "Status Registers\n\nYou can [`read`](crate::Reg::read) this register and get [`chnl0_out_cnt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CHNL0_OUT_CNT` register"]
 pub struct CHNL0_OUT_CNT_SPEC;
-impl crate::RegisterSpec for CHNL0_OUT_CNT_SPEC {
+unsafe impl crate::RegisterSpec for CHNL0_OUT_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`chnl0_out_cnt::R`](R) reader structure"]
-impl crate::Readable for CHNL0_OUT_CNT_SPEC {}
-#[doc = "`reset()` method sets CHNL0_OUT_CNT to value 0"]
-impl crate::Resettable for CHNL0_OUT_CNT_SPEC {}

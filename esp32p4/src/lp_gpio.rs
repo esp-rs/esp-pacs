@@ -1,336 +1,187 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    clk_en: CLK_EN,
-    ver_date: VER_DATE,
-    out: OUT,
-    out_w1ts: OUT_W1TS,
-    out_w1tc: OUT_W1TC,
-    enable: ENABLE,
-    enable_w1ts: ENABLE_W1TS,
-    enable_w1tc: ENABLE_W1TC,
-    status: STATUS,
-    status_w1ts: STATUS_W1TS,
-    status_w1tc: STATUS_W1TC,
-    status_next: STATUS_NEXT,
-    in_: IN,
-    pin: [PIN; 16],
-    func_in_sel_cfg: [FUNC_IN_SEL_CFG; 14],
-    _reserved15: [u8; 0x48],
-    func_out_sel_cfg: [FUNC_OUT_SEL_CFG; 16],
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Reserved"]
     #[inline(always)]
-    pub const fn clk_en(&self) -> &CLK_EN {
-        &self.clk_en
+    pub const fn clk_en(self) -> CLK_EN {
+        unsafe { <CLK_EN>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Reserved"]
     #[inline(always)]
-    pub const fn ver_date(&self) -> &VER_DATE {
-        &self.ver_date
+    pub const fn ver_date(self) -> VER_DATE {
+        unsafe { <VER_DATE>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - Reserved"]
     #[inline(always)]
-    pub const fn out(&self) -> &OUT {
-        &self.out
+    pub const fn out(self) -> OUT {
+        unsafe { <OUT>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - Reserved"]
     #[inline(always)]
-    pub const fn out_w1ts(&self) -> &OUT_W1TS {
-        &self.out_w1ts
+    pub const fn out_w1ts(self) -> OUT_W1TS {
+        unsafe { <OUT_W1TS>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Reserved"]
     #[inline(always)]
-    pub const fn out_w1tc(&self) -> &OUT_W1TC {
-        &self.out_w1tc
+    pub const fn out_w1tc(self) -> OUT_W1TC {
+        unsafe { <OUT_W1TC>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - Reserved"]
     #[inline(always)]
-    pub const fn enable(&self) -> &ENABLE {
-        &self.enable
+    pub const fn enable(self) -> ENABLE {
+        unsafe { <ENABLE>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - Reserved"]
     #[inline(always)]
-    pub const fn enable_w1ts(&self) -> &ENABLE_W1TS {
-        &self.enable_w1ts
+    pub const fn enable_w1ts(self) -> ENABLE_W1TS {
+        unsafe { <ENABLE_W1TS>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Reserved"]
     #[inline(always)]
-    pub const fn enable_w1tc(&self) -> &ENABLE_W1TC {
-        &self.enable_w1tc
+    pub const fn enable_w1tc(self) -> ENABLE_W1TC {
+        unsafe { <ENABLE_W1TC>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - Reserved"]
     #[inline(always)]
-    pub const fn status(&self) -> &STATUS {
-        &self.status
+    pub const fn status(self) -> STATUS {
+        unsafe { <STATUS>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - Reserved"]
     #[inline(always)]
-    pub const fn status_w1ts(&self) -> &STATUS_W1TS {
-        &self.status_w1ts
+    pub const fn status_w1ts(self) -> STATUS_W1TS {
+        unsafe { <STATUS_W1TS>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - Reserved"]
     #[inline(always)]
-    pub const fn status_w1tc(&self) -> &STATUS_W1TC {
-        &self.status_w1tc
+    pub const fn status_w1tc(self) -> STATUS_W1TC {
+        unsafe { <STATUS_W1TC>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - Reserved"]
     #[inline(always)]
-    pub const fn status_next(&self) -> &STATUS_NEXT {
-        &self.status_next
+    pub const fn status_next(self) -> STATUS_NEXT {
+        unsafe { <STATUS_NEXT>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - Reserved"]
     #[inline(always)]
-    pub const fn in_(&self) -> &IN {
-        &self.in_
+    pub const fn in_(self) -> IN {
+        unsafe { <IN>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x34..0x74 - LP GPIO pin configuration register"]
     #[inline(always)]
-    pub const fn pin(&self, n: usize) -> &PIN {
-        &self.pin[n]
+    pub const fn pin(self, n: usize) -> PIN {
+        #[allow(clippy::no_effect)]
+        [(); 16][n];
+        unsafe { <PIN>::from_ptr(self.ptr.wrapping_add(52 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x34..0x74 - LP GPIO pin configuration register"]
     #[inline(always)]
-    pub fn pin_iter(&self) -> impl Iterator<Item = &PIN> {
-        self.pin.iter()
+    pub fn pin_iter(self) -> crate::ArrayIter<PIN> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(52), 4, 16) }
     }
     #[doc = "0x74..0xac - LP GPIO input function configuration register"]
     #[inline(always)]
-    pub const fn func_in_sel_cfg(&self, n: usize) -> &FUNC_IN_SEL_CFG {
-        &self.func_in_sel_cfg[n]
+    pub const fn func_in_sel_cfg(self, n: usize) -> FUNC_IN_SEL_CFG {
+        #[allow(clippy::no_effect)]
+        [(); 14][n];
+        unsafe { <FUNC_IN_SEL_CFG>::from_ptr(self.ptr.wrapping_add(116 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x74..0xac - LP GPIO input function configuration register"]
     #[inline(always)]
-    pub fn func_in_sel_cfg_iter(&self) -> impl Iterator<Item = &FUNC_IN_SEL_CFG> {
-        self.func_in_sel_cfg.iter()
-    }
-    #[doc = "0x74 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func0_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(0)
-    }
-    #[doc = "0x78 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func1_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(1)
-    }
-    #[doc = "0x7c - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func2_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(2)
-    }
-    #[doc = "0x80 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func3_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(3)
-    }
-    #[doc = "0x84 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func4_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(4)
-    }
-    #[doc = "0x88 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func5_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(5)
-    }
-    #[doc = "0x8c - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func6_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(6)
-    }
-    #[doc = "0x90 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func7_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(7)
-    }
-    #[doc = "0x94 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func8_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(8)
-    }
-    #[doc = "0x98 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func9_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(9)
-    }
-    #[doc = "0x9c - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func10_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(10)
-    }
-    #[doc = "0xa0 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func11_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(11)
-    }
-    #[doc = "0xa4 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func12_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(12)
-    }
-    #[doc = "0xa8 - LP GPIO input function configuration register"]
-    #[inline(always)]
-    pub const fn func13_in_sel_cfg(&self) -> &FUNC_IN_SEL_CFG {
-        self.func_in_sel_cfg(13)
+    pub fn func_in_sel_cfg_iter(self) -> crate::ArrayIter<FUNC_IN_SEL_CFG> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(116), 4, 14) }
     }
     #[doc = "0xf4..0x134 - LP GPIO output function configuration register"]
     #[inline(always)]
-    pub const fn func_out_sel_cfg(&self, n: usize) -> &FUNC_OUT_SEL_CFG {
-        &self.func_out_sel_cfg[n]
+    pub const fn func_out_sel_cfg(self, n: usize) -> FUNC_OUT_SEL_CFG {
+        #[allow(clippy::no_effect)]
+        [(); 16][n];
+        unsafe { <FUNC_OUT_SEL_CFG>::from_ptr(self.ptr.wrapping_add(244 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0xf4..0x134 - LP GPIO output function configuration register"]
     #[inline(always)]
-    pub fn func_out_sel_cfg_iter(&self) -> impl Iterator<Item = &FUNC_OUT_SEL_CFG> {
-        self.func_out_sel_cfg.iter()
-    }
-    #[doc = "0xf4 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func0_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(0)
-    }
-    #[doc = "0xf8 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func1_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(1)
-    }
-    #[doc = "0xfc - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func2_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(2)
-    }
-    #[doc = "0x100 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func3_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(3)
-    }
-    #[doc = "0x104 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func4_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(4)
-    }
-    #[doc = "0x108 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func5_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(5)
-    }
-    #[doc = "0x10c - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func6_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(6)
-    }
-    #[doc = "0x110 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func7_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(7)
-    }
-    #[doc = "0x114 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func8_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(8)
-    }
-    #[doc = "0x118 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func9_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(9)
-    }
-    #[doc = "0x11c - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func10_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(10)
-    }
-    #[doc = "0x120 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func11_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(11)
-    }
-    #[doc = "0x124 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func12_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(12)
-    }
-    #[doc = "0x128 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func13_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(13)
-    }
-    #[doc = "0x12c - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func14_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(14)
-    }
-    #[doc = "0x130 - LP GPIO output function configuration register"]
-    #[inline(always)]
-    pub const fn func15_out_sel_cfg(&self) -> &FUNC_OUT_SEL_CFG {
-        self.func_out_sel_cfg(15)
+    pub fn func_out_sel_cfg_iter(self) -> crate::ArrayIter<FUNC_OUT_SEL_CFG> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(244), 4, 16) }
     }
 }
-#[doc = "CLK_EN (rw) register accessor: Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk_en`] module"]
+#[doc = "Reserved\n\nRead-write, reset value `0x01`. Fields: [`R`](clk_en::R), [`W`](clk_en::W)."]
 pub type CLK_EN = crate::Reg<clk_en::CLK_EN_SPEC>;
 #[doc = "Reserved"]
 pub mod clk_en;
-#[doc = "VER_DATE (rw) register accessor: Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`ver_date::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ver_date::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ver_date`] module"]
+#[doc = "Reserved\n\nRead-write, reset value `0x0023_0323`. Fields: [`R`](ver_date::R), [`W`](ver_date::W)."]
 pub type VER_DATE = crate::Reg<ver_date::VER_DATE_SPEC>;
 #[doc = "Reserved"]
 pub mod ver_date;
-#[doc = "OUT (rw) register accessor: Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`out::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out`] module"]
+#[doc = "Reserved\n\nRead-write, reset value `0`. Fields: [`R`](out::R), [`W`](out::W)."]
 pub type OUT = crate::Reg<out::OUT_SPEC>;
 #[doc = "Reserved"]
 pub mod out;
-#[doc = "OUT_W1TS (w) register accessor: Reserved\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_w1ts::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_w1ts`] module"]
+#[doc = "Reserved\n\nWrite-only, reset value `0`. Fields: [`W`](out_w1ts::W)."]
 pub type OUT_W1TS = crate::Reg<out_w1ts::OUT_W1TS_SPEC>;
 #[doc = "Reserved"]
 pub mod out_w1ts;
-#[doc = "OUT_W1TC (w) register accessor: Reserved\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_w1tc::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_w1tc`] module"]
+#[doc = "Reserved\n\nWrite-only, reset value `0`. Fields: [`W`](out_w1tc::W)."]
 pub type OUT_W1TC = crate::Reg<out_w1tc::OUT_W1TC_SPEC>;
 #[doc = "Reserved"]
 pub mod out_w1tc;
-#[doc = "ENABLE (rw) register accessor: Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`enable::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`enable::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@enable`] module"]
+#[doc = "Reserved\n\nRead-write, reset value `0`. Fields: [`R`](enable::R), [`W`](enable::W)."]
 pub type ENABLE = crate::Reg<enable::ENABLE_SPEC>;
 #[doc = "Reserved"]
 pub mod enable;
-#[doc = "ENABLE_W1TS (w) register accessor: Reserved\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`enable_w1ts::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@enable_w1ts`] module"]
+#[doc = "Reserved\n\nWrite-only, reset value `0`. Fields: [`W`](enable_w1ts::W)."]
 pub type ENABLE_W1TS = crate::Reg<enable_w1ts::ENABLE_W1TS_SPEC>;
 #[doc = "Reserved"]
 pub mod enable_w1ts;
-#[doc = "ENABLE_W1TC (w) register accessor: Reserved\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`enable_w1tc::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@enable_w1tc`] module"]
+#[doc = "Reserved\n\nWrite-only, reset value `0`. Fields: [`W`](enable_w1tc::W)."]
 pub type ENABLE_W1TC = crate::Reg<enable_w1tc::ENABLE_W1TC_SPEC>;
 #[doc = "Reserved"]
 pub mod enable_w1tc;
-#[doc = "STATUS (rw) register accessor: Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`status::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status`] module"]
+#[doc = "Reserved\n\nRead-write, reset value `0`. Fields: [`R`](status::R), [`W`](status::W)."]
 pub type STATUS = crate::Reg<status::STATUS_SPEC>;
 #[doc = "Reserved"]
 pub mod status;
-#[doc = "STATUS_W1TS (w) register accessor: Reserved\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status_w1ts::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status_w1ts`] module"]
+#[doc = "Reserved\n\nWrite-only, reset value `0`. Fields: [`W`](status_w1ts::W)."]
 pub type STATUS_W1TS = crate::Reg<status_w1ts::STATUS_W1TS_SPEC>;
 #[doc = "Reserved"]
 pub mod status_w1ts;
-#[doc = "STATUS_W1TC (w) register accessor: Reserved\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status_w1tc::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status_w1tc`] module"]
+#[doc = "Reserved\n\nWrite-only, reset value `0`. Fields: [`W`](status_w1tc::W)."]
 pub type STATUS_W1TC = crate::Reg<status_w1tc::STATUS_W1TC_SPEC>;
 #[doc = "Reserved"]
 pub mod status_w1tc;
-#[doc = "STATUS_NEXT (r) register accessor: Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`status_next::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status_next`] module"]
+#[doc = "Reserved\n\nRead-only, reset value `0`. Fields: [`R`](status_next::R)."]
 pub type STATUS_NEXT = crate::Reg<status_next::STATUS_NEXT_SPEC>;
 #[doc = "Reserved"]
 pub mod status_next;
-#[doc = "IN (r) register accessor: Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`in_::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_`] module"]
+#[doc = "Reserved\n\nRead-only, reset value `0`. Fields: [`R`](in_::R)."]
 pub type IN = crate::Reg<in_::IN_SPEC>;
 #[doc = "Reserved"]
 pub mod in_;
-#[doc = "PIN (rw) register accessor: LP GPIO pin configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`pin::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pin::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pin`] module"]
+#[doc = "LP GPIO pin configuration register\n\nRead-write, reset value `0`. Fields: [`R`](pin::R), [`W`](pin::W)."]
 pub type PIN = crate::Reg<pin::PIN_SPEC>;
 #[doc = "LP GPIO pin configuration register"]
 pub mod pin;
-#[doc = "FUNC_IN_SEL_CFG (rw) register accessor: LP GPIO input function configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`func_in_sel_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`func_in_sel_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@func_in_sel_cfg`] module"]
+#[doc = "LP GPIO input function configuration register\n\nRead-write, reset value `0`. Fields: [`R`](func_in_sel_cfg::R), [`W`](func_in_sel_cfg::W)."]
 pub type FUNC_IN_SEL_CFG = crate::Reg<func_in_sel_cfg::FUNC_IN_SEL_CFG_SPEC>;
 #[doc = "LP GPIO input function configuration register"]
 pub mod func_in_sel_cfg;
-#[doc = "FUNC_OUT_SEL_CFG (rw) register accessor: LP GPIO output function configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`func_out_sel_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`func_out_sel_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@func_out_sel_cfg`] module"]
+#[doc = "LP GPIO output function configuration register\n\nRead-write, reset value `0`. Fields: [`R`](func_out_sel_cfg::R), [`W`](func_out_sel_cfg::W)."]
 pub type FUNC_OUT_SEL_CFG = crate::Reg<func_out_sel_cfg::FUNC_OUT_SEL_CFG_SPEC>;
 #[doc = "LP GPIO output function configuration register"]
 pub mod func_out_sel_cfg;

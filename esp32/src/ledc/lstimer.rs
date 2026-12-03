@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster LSTIMER%s, containing LSTIMER?_CONF, LSTIMER?_VALUE"]
 pub struct LSTIMER {
-    conf: CONF,
-    value: VALUE,
+    ptr: *mut u8,
+}
+unsafe impl Send for LSTIMER {}
+unsafe impl crate::FromPtr for LSTIMER {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl LSTIMER {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn conf(&self) -> &CONF {
-        &self.conf
+    pub const fn conf(self) -> CONF {
+        unsafe { <CONF>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn value(&self) -> &VALUE {
-        &self.value
+    pub const fn value(self) -> VALUE {
+        unsafe { <VALUE>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf`] module"]
+#[doc = "Read-write, reset value `0x0100_0000`. Fields: [`R`](conf::R), [`W`](conf::W)."]
 pub type CONF = crate::Reg<conf::CONF_SPEC>;
 #[doc = ""]
 pub mod conf;
-#[doc = "VALUE (r) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`value::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@value`] module"]
+#[doc = "Read-only, reset value `0`. Fields: [`R`](value::R)."]
 pub type VALUE = crate::Reg<value::VALUE_SPEC>;
 #[doc = ""]
 pub mod value;

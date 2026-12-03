@@ -1,28 +1,26 @@
 #[doc = "Register `LOG_MEM_ADDR_UPDATE` writer"]
-pub type W = crate::W<LOG_MEM_ADDR_UPDATE_SPEC>;
-#[doc = "Field `LOG_MEM_ADDR_UPDATE` writer - Configures whether to update the value in MEM_MONITOR_LOG_MEM_START_REG to MEM_MONITOR_LOG_MEM_CURRENT_ADDR_REG.\\raggedright1: Update \\\\ 0: Not update (default) \\\\"]
-pub type LOG_MEM_ADDR_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<LOG_MEM_ADDR_UPDATE_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configures whether to update the value in MEM_MONITOR_LOG_MEM_START_REG to MEM_MONITOR_LOG_MEM_CURRENT_ADDR_REG.\\raggedright1: Update \\\\ 0: Not update (default) \\\\"]
     #[inline(always)]
-    pub fn log_mem_addr_update(&mut self) -> LOG_MEM_ADDR_UPDATE_W<'_, LOG_MEM_ADDR_UPDATE_SPEC> {
-        LOG_MEM_ADDR_UPDATE_W::new(self, 0)
+    pub fn log_mem_addr_update(&mut self) -> crate::BitWriter<'_, LOG_MEM_ADDR_UPDATE_SPEC> {
+        <crate::BitWriter<'_, LOG_MEM_ADDR_UPDATE_SPEC>>::new(self, 0)
     }
 }
-#[doc = "Updates the address for the next write with the starting address for the recorded data\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`log_mem_addr_update::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LOG_MEM_ADDR_UPDATE` register"]
 pub struct LOG_MEM_ADDR_UPDATE_SPEC;
-impl crate::RegisterSpec for LOG_MEM_ADDR_UPDATE_SPEC {
+unsafe impl crate::RegisterSpec for LOG_MEM_ADDR_UPDATE_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`log_mem_addr_update::W`](W) writer structure"]
-impl crate::Writable for LOG_MEM_ADDR_UPDATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LOG_MEM_ADDR_UPDATE to value 0"]
-impl crate::Resettable for LOG_MEM_ADDR_UPDATE_SPEC {}

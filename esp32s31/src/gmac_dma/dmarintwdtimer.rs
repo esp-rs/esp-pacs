@@ -1,43 +1,43 @@
 #[doc = "Register `DMARINTWDTIMER` reader"]
-pub type R = crate::R<DMARINTWDTIMER_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DMARINTWDTIMER` writer"]
-pub type W = crate::W<DMARINTWDTIMER_SPEC>;
-#[doc = "Field `RIWT` reader - RI Watchdog Timer Count This bit indicates the number of system clock cycles multiplied by 256 for which the watchdog timer is set The watchdog timer gets triggered with the programmed value after the Rx DMA completes the transfer of a frame for which the RI status bit is not set because of the setting in the corresponding descriptor RDES1\\[31\\] When the watchdog timer runs out, the RI bit is set and the timer is stopped The watchdog timer is reset when the RI bit is set high because of automatic setting of RI as per RDES1\\[31\\] of any received frame"]
-pub type RIWT_R = crate::FieldReader;
-#[doc = "Field `RIWT` writer - RI Watchdog Timer Count This bit indicates the number of system clock cycles multiplied by 256 for which the watchdog timer is set The watchdog timer gets triggered with the programmed value after the Rx DMA completes the transfer of a frame for which the RI status bit is not set because of the setting in the corresponding descriptor RDES1\\[31\\] When the watchdog timer runs out, the RI bit is set and the timer is stopped The watchdog timer is reset when the RI bit is set high because of automatic setting of RI as per RDES1\\[31\\] of any received frame"]
-pub type RIWT_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - RI Watchdog Timer Count This bit indicates the number of system clock cycles multiplied by 256 for which the watchdog timer is set The watchdog timer gets triggered with the programmed value after the Rx DMA completes the transfer of a frame for which the RI status bit is not set because of the setting in the corresponding descriptor RDES1\\[31\\] When the watchdog timer runs out, the RI bit is set and the timer is stopped The watchdog timer is reset when the RI bit is set high because of automatic setting of RI as per RDES1\\[31\\] of any received frame"]
     #[inline(always)]
-    pub fn riwt(&self) -> RIWT_R {
-        RIWT_R::new((self.bits & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DMARINTWDTIMER")
-            .field("riwt", &self.riwt())
-            .finish()
+    pub fn riwt(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - RI Watchdog Timer Count This bit indicates the number of system clock cycles multiplied by 256 for which the watchdog timer is set The watchdog timer gets triggered with the programmed value after the Rx DMA completes the transfer of a frame for which the RI status bit is not set because of the setting in the corresponding descriptor RDES1\\[31\\] When the watchdog timer runs out, the RI bit is set and the timer is stopped The watchdog timer is reset when the RI bit is set high because of automatic setting of RI as per RDES1\\[31\\] of any received frame"]
     #[inline(always)]
-    pub fn riwt(&mut self) -> RIWT_W<'_, DMARINTWDTIMER_SPEC> {
-        RIWT_W::new(self, 0)
+    pub fn riwt(&mut self) -> crate::FieldWriter<'_, DMARINTWDTIMER_SPEC, 8> {
+        <crate::FieldWriter<'_, DMARINTWDTIMER_SPEC, 8>>::new(self, 0)
     }
 }
-#[doc = "Watchdog timer count on receive\n\nYou can [`read`](crate::Reg::read) this register and get [`dmarintwdtimer::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dmarintwdtimer::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DMARINTWDTIMER` register"]
 pub struct DMARINTWDTIMER_SPEC;
-impl crate::RegisterSpec for DMARINTWDTIMER_SPEC {
+unsafe impl crate::RegisterSpec for DMARINTWDTIMER_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`dmarintwdtimer::R`](R) reader structure"]
-impl crate::Readable for DMARINTWDTIMER_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dmarintwdtimer::W`](W) writer structure"]
-impl crate::Writable for DMARINTWDTIMER_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DMARINTWDTIMER to value 0"]
-impl crate::Resettable for DMARINTWDTIMER_SPEC {}

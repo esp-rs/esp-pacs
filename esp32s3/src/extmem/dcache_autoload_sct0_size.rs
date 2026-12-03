@@ -1,48 +1,45 @@
 #[doc = "Register `DCACHE_AUTOLOAD_SCT0_SIZE` reader"]
-pub type R = crate::R<DCACHE_AUTOLOAD_SCT0_SIZE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DCACHE_AUTOLOAD_SCT0_SIZE` writer"]
-pub type W = crate::W<DCACHE_AUTOLOAD_SCT0_SIZE_SPEC>;
-#[doc = "Field `DCACHE_AUTOLOAD_SCT0_SIZE` reader - The bits are used to configure the length of the first section for autoload operation. It should be combined with dcache_autoload_sct0_ena."]
-pub type DCACHE_AUTOLOAD_SCT0_SIZE_R = crate::FieldReader<u32>;
-#[doc = "Field `DCACHE_AUTOLOAD_SCT0_SIZE` writer - The bits are used to configure the length of the first section for autoload operation. It should be combined with dcache_autoload_sct0_ena."]
-pub type DCACHE_AUTOLOAD_SCT0_SIZE_W<'a, REG> = crate::FieldWriter<'a, REG, 27, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:26 - The bits are used to configure the length of the first section for autoload operation. It should be combined with dcache_autoload_sct0_ena."]
     #[inline(always)]
-    pub fn dcache_autoload_sct0_size(&self) -> DCACHE_AUTOLOAD_SCT0_SIZE_R {
-        DCACHE_AUTOLOAD_SCT0_SIZE_R::new(self.bits & 0x07ff_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DCACHE_AUTOLOAD_SCT0_SIZE")
-            .field(
-                "dcache_autoload_sct0_size",
-                &self.dcache_autoload_sct0_size(),
-            )
-            .finish()
+    pub fn dcache_autoload_sct0_size(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x07ff_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:26 - The bits are used to configure the length of the first section for autoload operation. It should be combined with dcache_autoload_sct0_ena."]
     #[inline(always)]
     pub fn dcache_autoload_sct0_size(
         &mut self,
-    ) -> DCACHE_AUTOLOAD_SCT0_SIZE_W<'_, DCACHE_AUTOLOAD_SCT0_SIZE_SPEC> {
-        DCACHE_AUTOLOAD_SCT0_SIZE_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, DCACHE_AUTOLOAD_SCT0_SIZE_SPEC, 27, u32> {
+        <crate::FieldWriter<'_, DCACHE_AUTOLOAD_SCT0_SIZE_SPEC, 27, u32>>::new(self, 0)
     }
 }
-#[doc = "******* Description ***********\n\nYou can [`read`](crate::Reg::read) this register and get [`dcache_autoload_sct0_size::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dcache_autoload_sct0_size::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DCACHE_AUTOLOAD_SCT0_SIZE` register"]
 pub struct DCACHE_AUTOLOAD_SCT0_SIZE_SPEC;
-impl crate::RegisterSpec for DCACHE_AUTOLOAD_SCT0_SIZE_SPEC {
+unsafe impl crate::RegisterSpec for DCACHE_AUTOLOAD_SCT0_SIZE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`dcache_autoload_sct0_size::R`](R) reader structure"]
-impl crate::Readable for DCACHE_AUTOLOAD_SCT0_SIZE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dcache_autoload_sct0_size::W`](W) writer structure"]
-impl crate::Writable for DCACHE_AUTOLOAD_SCT0_SIZE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DCACHE_AUTOLOAD_SCT0_SIZE to value 0"]
-impl crate::Resettable for DCACHE_AUTOLOAD_SCT0_SIZE_SPEC {}

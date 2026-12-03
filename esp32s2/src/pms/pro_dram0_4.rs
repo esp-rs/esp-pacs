@@ -1,28 +1,25 @@
 #[doc = "Register `PRO_DRAM0_4` reader"]
-pub type R = crate::R<PRO_DRAM0_4_SPEC>;
-#[doc = "Field `PRO_DRAM0_ILG_ST` reader - Record the illegitimate information of DBUS. \\[25:6\\]: store the bits \\[21:2\\] of DBUS address. \\[5\\]: 1 means atomic access, 0 means nonatomic access. \\[4\\]: 1 means write operation, 0 means read operation. \\[3:0\\]: DBUS0 bus byte enables."]
-pub type PRO_DRAM0_ILG_ST_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:25 - Record the illegitimate information of DBUS. \\[25:6\\]: store the bits \\[21:2\\] of DBUS address. \\[5\\]: 1 means atomic access, 0 means nonatomic access. \\[4\\]: 1 means write operation, 0 means read operation. \\[3:0\\]: DBUS0 bus byte enables."]
     #[inline(always)]
-    pub fn pro_dram0_ilg_st(&self) -> PRO_DRAM0_ILG_ST_R {
-        PRO_DRAM0_ILG_ST_R::new(self.bits & 0x03ff_ffff)
+    pub fn pro_dram0_ilg_st(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x03ff_ffff)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PRO_DRAM0_4")
-            .field("pro_dram0_ilg_st", &self.pro_dram0_ilg_st())
-            .finish()
-    }
-}
-#[doc = "DBUS status register.\n\nYou can [`read`](crate::Reg::read) this register and get [`pro_dram0_4::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PRO_DRAM0_4` register"]
 pub struct PRO_DRAM0_4_SPEC;
-impl crate::RegisterSpec for PRO_DRAM0_4_SPEC {
+unsafe impl crate::RegisterSpec for PRO_DRAM0_4_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`pro_dram0_4::R`](R) reader structure"]
-impl crate::Readable for PRO_DRAM0_4_SPEC {}
-#[doc = "`reset()` method sets PRO_DRAM0_4 to value 0"]
-impl crate::Resettable for PRO_DRAM0_4_SPEC {}

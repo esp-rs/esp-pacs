@@ -1,28 +1,25 @@
 #[doc = "Register `CORE_0_RCD_PDEBUGSP` reader"]
-pub type R = crate::R<CORE_0_RCD_PDEBUGSP_SPEC>;
-#[doc = "Field `CORE_0_RCD_PDEBUGSP` reader - recorded sp"]
-pub type CORE_0_RCD_PDEBUGSP_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - recorded sp"]
     #[inline(always)]
-    pub fn core_0_rcd_pdebugsp(&self) -> CORE_0_RCD_PDEBUGSP_R {
-        CORE_0_RCD_PDEBUGSP_R::new(self.bits)
+    pub fn core_0_rcd_pdebugsp(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_0_RCD_PDEBUGSP")
-            .field("core_0_rcd_pdebugsp", &self.core_0_rcd_pdebugsp())
-            .finish()
-    }
-}
-#[doc = "record status regsiter\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_rcd_pdebugsp::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_0_RCD_PDEBUGSP` register"]
 pub struct CORE_0_RCD_PDEBUGSP_SPEC;
-impl crate::RegisterSpec for CORE_0_RCD_PDEBUGSP_SPEC {
+unsafe impl crate::RegisterSpec for CORE_0_RCD_PDEBUGSP_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`core_0_rcd_pdebugsp::R`](R) reader structure"]
-impl crate::Readable for CORE_0_RCD_PDEBUGSP_SPEC {}
-#[doc = "`reset()` method sets CORE_0_RCD_PDEBUGSP to value 0"]
-impl crate::Resettable for CORE_0_RCD_PDEBUGSP_SPEC {}

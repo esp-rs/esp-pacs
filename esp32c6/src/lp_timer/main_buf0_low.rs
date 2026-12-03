@@ -1,28 +1,25 @@
 #[doc = "Register `MAIN_BUF0_LOW` reader"]
-pub type R = crate::R<MAIN_BUF0_LOW_SPEC>;
-#[doc = "Field `MAIN_TIMER_BUF0_LOW` reader - need_des"]
-pub type MAIN_TIMER_BUF0_LOW_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - need_des"]
     #[inline(always)]
-    pub fn main_timer_buf0_low(&self) -> MAIN_TIMER_BUF0_LOW_R {
-        MAIN_TIMER_BUF0_LOW_R::new(self.bits)
+    pub fn main_timer_buf0_low(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MAIN_BUF0_LOW")
-            .field("main_timer_buf0_low", &self.main_timer_buf0_low())
-            .finish()
-    }
-}
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`main_buf0_low::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MAIN_BUF0_LOW` register"]
 pub struct MAIN_BUF0_LOW_SPEC;
-impl crate::RegisterSpec for MAIN_BUF0_LOW_SPEC {
+unsafe impl crate::RegisterSpec for MAIN_BUF0_LOW_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`main_buf0_low::R`](R) reader structure"]
-impl crate::Readable for MAIN_BUF0_LOW_SPEC {}
-#[doc = "`reset()` method sets MAIN_BUF0_LOW to value 0"]
-impl crate::Resettable for MAIN_BUF0_LOW_SPEC {}

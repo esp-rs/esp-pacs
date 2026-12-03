@@ -1,43 +1,43 @@
 #[doc = "Register `DEBUG_DMA_SEL` reader"]
-pub type R = crate::R<DEBUG_DMA_SEL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DEBUG_DMA_SEL` writer"]
-pub type W = crate::W<DEBUG_DMA_SEL_SPEC>;
-#[doc = "Field `DBG_DMA_SEL` reader - Every bit represents a dma in h264"]
-pub type DBG_DMA_SEL_R = crate::FieldReader;
-#[doc = "Field `DBG_DMA_SEL` writer - Every bit represents a dma in h264"]
-pub type DBG_DMA_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - Every bit represents a dma in h264"]
     #[inline(always)]
-    pub fn dbg_dma_sel(&self) -> DBG_DMA_SEL_R {
-        DBG_DMA_SEL_R::new((self.bits & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DEBUG_DMA_SEL")
-            .field("dbg_dma_sel", &self.dbg_dma_sel())
-            .finish()
+    pub fn dbg_dma_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - Every bit represents a dma in h264"]
     #[inline(always)]
-    pub fn dbg_dma_sel(&mut self) -> DBG_DMA_SEL_W<'_, DEBUG_DMA_SEL_SPEC> {
-        DBG_DMA_SEL_W::new(self, 0)
+    pub fn dbg_dma_sel(&mut self) -> crate::FieldWriter<'_, DEBUG_DMA_SEL_SPEC, 8> {
+        <crate::FieldWriter<'_, DEBUG_DMA_SEL_SPEC, 8>>::new(self, 0)
     }
 }
-#[doc = "Debug H264 DMA select register\n\nYou can [`read`](crate::Reg::read) this register and get [`debug_dma_sel::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`debug_dma_sel::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DEBUG_DMA_SEL` register"]
 pub struct DEBUG_DMA_SEL_SPEC;
-impl crate::RegisterSpec for DEBUG_DMA_SEL_SPEC {
+unsafe impl crate::RegisterSpec for DEBUG_DMA_SEL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`debug_dma_sel::R`](R) reader structure"]
-impl crate::Readable for DEBUG_DMA_SEL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`debug_dma_sel::W`](W) writer structure"]
-impl crate::Writable for DEBUG_DMA_SEL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DEBUG_DMA_SEL to value 0"]
-impl crate::Resettable for DEBUG_DMA_SEL_SPEC {}

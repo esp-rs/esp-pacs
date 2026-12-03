@@ -1,23 +1,13 @@
 #[doc = "Register `COMD%s` reader"]
-pub type R = crate::R<COMD_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `COMD%s` writer"]
-pub type W = crate::W<COMD_SPEC>;
-#[doc = "Field `BYTE_NUM` reader - Number of bytes to be sent or received for command %s."]
-pub type BYTE_NUM_R = crate::FieldReader;
-#[doc = "Field `BYTE_NUM` writer - Number of bytes to be sent or received for command %s."]
-pub type BYTE_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `ACK_CHECK_EN` reader - Acknowledge check enable for command %s."]
-pub type ACK_CHECK_EN_R = crate::BitReader;
-#[doc = "Field `ACK_CHECK_EN` writer - Acknowledge check enable for command %s."]
-pub type ACK_CHECK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ACK_EXP` reader - Acknowledge expected for command %s."]
-pub type ACK_EXP_R = crate::BitReader;
-#[doc = "Field `ACK_EXP` writer - Acknowledge expected for command %s."]
-pub type ACK_EXP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ACK_VALUE` reader - Acknowledge value for command %s."]
-pub type ACK_VALUE_R = crate::BitReader;
-#[doc = "Field `ACK_VALUE` writer - Acknowledge value for command %s."]
-pub type ACK_VALUE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 #[doc = "Opcode part of command %s.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -44,9 +34,7 @@ impl crate::FieldSpec for OPCODE {
     type Ux = u8;
 }
 impl crate::IsEnum for OPCODE {}
-#[doc = "Field `OPCODE` reader - Opcode part of command %s."]
-pub type OPCODE_R = crate::FieldReader<OPCODE>;
-impl OPCODE_R {
+impl crate::FieldReader<OPCODE> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> Option<OPCODE> {
@@ -85,130 +73,117 @@ impl OPCODE_R {
         *self == OPCODE::End
     }
 }
-#[doc = "Field `OPCODE` writer - Opcode part of command %s."]
-pub type OPCODE_W<'a, REG> = crate::FieldWriter<'a, REG, 3, OPCODE>;
-impl<'a, REG> OPCODE_W<'a, REG>
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, OPCODE>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
     REG::Ux: From<u8>,
 {
     #[doc = "RSTART opcode"]
     #[inline(always)]
-    pub fn rstart(self) -> &'a mut crate::W<REG> {
+    pub fn rstart(self) -> &'a mut REG::W {
         self.variant(OPCODE::Rstart)
     }
     #[doc = "WRITE opcode"]
     #[inline(always)]
-    pub fn write(self) -> &'a mut crate::W<REG> {
+    pub fn write(self) -> &'a mut REG::W {
         self.variant(OPCODE::Write)
     }
     #[doc = "READ opcode"]
     #[inline(always)]
-    pub fn read(self) -> &'a mut crate::W<REG> {
+    pub fn read(self) -> &'a mut REG::W {
         self.variant(OPCODE::Read)
     }
     #[doc = "STOP opcode"]
     #[inline(always)]
-    pub fn stop(self) -> &'a mut crate::W<REG> {
+    pub fn stop(self) -> &'a mut REG::W {
         self.variant(OPCODE::Stop)
     }
     #[doc = "END opcode"]
     #[inline(always)]
-    pub fn end(self) -> &'a mut crate::W<REG> {
+    pub fn end(self) -> &'a mut REG::W {
         self.variant(OPCODE::End)
     }
 }
-#[doc = "Field `COMMAND_DONE` reader - When command0 is done in I2C Master mode this bit changes to high level."]
-pub type COMMAND_DONE_R = crate::BitReader;
-#[doc = "Field `COMMAND_DONE` writer - When command0 is done in I2C Master mode this bit changes to high level."]
-pub type COMMAND_DONE_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - Number of bytes to be sent or received for command %s."]
     #[inline(always)]
-    pub fn byte_num(&self) -> BYTE_NUM_R {
-        BYTE_NUM_R::new((self.bits & 0xff) as u8)
+    pub fn byte_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
     #[doc = "Bit 8 - Acknowledge check enable for command %s."]
     #[inline(always)]
-    pub fn ack_check_en(&self) -> ACK_CHECK_EN_R {
-        ACK_CHECK_EN_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn ack_check_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - Acknowledge expected for command %s."]
     #[inline(always)]
-    pub fn ack_exp(&self) -> ACK_EXP_R {
-        ACK_EXP_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn ack_exp(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - Acknowledge value for command %s."]
     #[inline(always)]
-    pub fn ack_value(&self) -> ACK_VALUE_R {
-        ACK_VALUE_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn ack_value(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bits 11:13 - Opcode part of command %s."]
     #[inline(always)]
-    pub fn opcode(&self) -> OPCODE_R {
-        OPCODE_R::new(((self.bits >> 11) & 7) as u8)
+    pub fn opcode(&self) -> crate::FieldReader<OPCODE> {
+        <crate::FieldReader<OPCODE>>::new(((self.bits >> 11) & 7) as u8)
     }
     #[doc = "Bit 31 - When command0 is done in I2C Master mode this bit changes to high level."]
     #[inline(always)]
-    pub fn command_done(&self) -> COMMAND_DONE_R {
-        COMMAND_DONE_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("COMD")
-            .field("command_done", &self.command_done())
-            .field("opcode", &self.opcode())
-            .field("ack_value", &self.ack_value())
-            .field("ack_exp", &self.ack_exp())
-            .field("ack_check_en", &self.ack_check_en())
-            .field("byte_num", &self.byte_num())
-            .finish()
+    pub fn command_done(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - Number of bytes to be sent or received for command %s."]
     #[inline(always)]
-    pub fn byte_num(&mut self) -> BYTE_NUM_W<'_, COMD_SPEC> {
-        BYTE_NUM_W::new(self, 0)
+    pub fn byte_num(&mut self) -> crate::FieldWriter<'_, COMD_SPEC, 8> {
+        <crate::FieldWriter<'_, COMD_SPEC, 8>>::new(self, 0)
     }
     #[doc = "Bit 8 - Acknowledge check enable for command %s."]
     #[inline(always)]
-    pub fn ack_check_en(&mut self) -> ACK_CHECK_EN_W<'_, COMD_SPEC> {
-        ACK_CHECK_EN_W::new(self, 8)
+    pub fn ack_check_en(&mut self) -> crate::BitWriter<'_, COMD_SPEC> {
+        <crate::BitWriter<'_, COMD_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9 - Acknowledge expected for command %s."]
     #[inline(always)]
-    pub fn ack_exp(&mut self) -> ACK_EXP_W<'_, COMD_SPEC> {
-        ACK_EXP_W::new(self, 9)
+    pub fn ack_exp(&mut self) -> crate::BitWriter<'_, COMD_SPEC> {
+        <crate::BitWriter<'_, COMD_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10 - Acknowledge value for command %s."]
     #[inline(always)]
-    pub fn ack_value(&mut self) -> ACK_VALUE_W<'_, COMD_SPEC> {
-        ACK_VALUE_W::new(self, 10)
+    pub fn ack_value(&mut self) -> crate::BitWriter<'_, COMD_SPEC> {
+        <crate::BitWriter<'_, COMD_SPEC>>::new(self, 10)
     }
     #[doc = "Bits 11:13 - Opcode part of command %s."]
     #[inline(always)]
-    pub fn opcode(&mut self) -> OPCODE_W<'_, COMD_SPEC> {
-        OPCODE_W::new(self, 11)
+    pub fn opcode(&mut self) -> crate::FieldWriter<'_, COMD_SPEC, 3, OPCODE> {
+        <crate::FieldWriter<'_, COMD_SPEC, 3, OPCODE>>::new(self, 11)
     }
     #[doc = "Bit 31 - When command0 is done in I2C Master mode this bit changes to high level."]
     #[inline(always)]
-    pub fn command_done(&mut self) -> COMMAND_DONE_W<'_, COMD_SPEC> {
-        COMMAND_DONE_W::new(self, 31)
+    pub fn command_done(&mut self) -> crate::BitWriter<'_, COMD_SPEC> {
+        <crate::BitWriter<'_, COMD_SPEC>>::new(self, 31)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`comd::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`comd::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`COMD%s` register"]
 pub struct COMD_SPEC;
-impl crate::RegisterSpec for COMD_SPEC {
+unsafe impl crate::RegisterSpec for COMD_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`comd::R`](R) reader structure"]
-impl crate::Readable for COMD_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`comd::W`](W) writer structure"]
-impl crate::Writable for COMD_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets COMD%s to value 0"]
-impl crate::Resettable for COMD_SPEC {}

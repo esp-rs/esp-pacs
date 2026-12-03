@@ -1,18 +1,28 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x54],
-    bbpd_ctrl: BBPD_CTRL,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x54 - Baseband control register"]
     #[inline(always)]
-    pub const fn bbpd_ctrl(&self) -> &BBPD_CTRL {
-        &self.bbpd_ctrl
+    pub const fn bbpd_ctrl(self) -> BBPD_CTRL {
+        unsafe { <BBPD_CTRL>::from_ptr(self.ptr.wrapping_add(84).cast()) }
     }
 }
-#[doc = "BBPD_CTRL (rw) register accessor: Baseband control register\n\nYou can [`read`](crate::Reg::read) this register and get [`bbpd_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bbpd_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bbpd_ctrl`] module"]
+#[doc = "Baseband control register\n\nRead-write, reset value `0`. Fields: [`R`](bbpd_ctrl::R), [`W`](bbpd_ctrl::W)."]
 pub type BBPD_CTRL = crate::Reg<bbpd_ctrl::BBPD_CTRL_SPEC>;
 #[doc = "Baseband control register"]
 pub mod bbpd_ctrl;

@@ -1,28 +1,25 @@
 #[doc = "Register `WRTPRT` reader"]
-pub type R = crate::R<WRTPRT_SPEC>;
-#[doc = "Field `WRITE_PROTECT` reader - Value on sdhost_card_write_prt input ports (1 bit per card). 1 represents write protection. Only NUM_CARDS number of bits are implemented."]
-pub type WRITE_PROTECT_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - Value on sdhost_card_write_prt input ports (1 bit per card). 1 represents write protection. Only NUM_CARDS number of bits are implemented."]
     #[inline(always)]
-    pub fn write_protect(&self) -> WRITE_PROTECT_R {
-        WRITE_PROTECT_R::new((self.bits & 3) as u8)
+    pub fn write_protect(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("WRTPRT")
-            .field("write_protect", &self.write_protect())
-            .finish()
-    }
-}
-#[doc = "Card write protection (WP) status register\n\nYou can [`read`](crate::Reg::read) this register and get [`wrtprt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`WRTPRT` register"]
 pub struct WRTPRT_SPEC;
-impl crate::RegisterSpec for WRTPRT_SPEC {
+unsafe impl crate::RegisterSpec for WRTPRT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`wrtprt::R`](R) reader structure"]
-impl crate::Readable for WRTPRT_SPEC {}
-#[doc = "`reset()` method sets WRTPRT to value 0"]
-impl crate::Resettable for WRTPRT_SPEC {}

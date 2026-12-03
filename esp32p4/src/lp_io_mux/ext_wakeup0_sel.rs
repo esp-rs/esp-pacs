@@ -1,58 +1,53 @@
 #[doc = "Register `EXT_WAKEUP0_SEL` reader"]
-pub type R = crate::R<EXT_WAKEUP0_SEL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `EXT_WAKEUP0_SEL` writer"]
-pub type W = crate::W<EXT_WAKEUP0_SEL_SPEC>;
-#[doc = "Field `REG_XTL_EXT_CTR_SEL` reader - select LP GPIO 0 ~ 15 to control XTAL"]
-pub type REG_XTL_EXT_CTR_SEL_R = crate::FieldReader;
-#[doc = "Field `REG_XTL_EXT_CTR_SEL` writer - select LP GPIO 0 ~ 15 to control XTAL"]
-pub type REG_XTL_EXT_CTR_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
-#[doc = "Field `REG_EXT_WAKEUP0_SEL` reader - Reserved"]
-pub type REG_EXT_WAKEUP0_SEL_R = crate::FieldReader;
-#[doc = "Field `REG_EXT_WAKEUP0_SEL` writer - Reserved"]
-pub type REG_EXT_WAKEUP0_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:4 - select LP GPIO 0 ~ 15 to control XTAL"]
     #[inline(always)]
-    pub fn reg_xtl_ext_ctr_sel(&self) -> REG_XTL_EXT_CTR_SEL_R {
-        REG_XTL_EXT_CTR_SEL_R::new((self.bits & 0x1f) as u8)
+    pub fn reg_xtl_ext_ctr_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x1f) as u8)
     }
     #[doc = "Bits 5:9 - Reserved"]
     #[inline(always)]
-    pub fn reg_ext_wakeup0_sel(&self) -> REG_EXT_WAKEUP0_SEL_R {
-        REG_EXT_WAKEUP0_SEL_R::new(((self.bits >> 5) & 0x1f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("EXT_WAKEUP0_SEL")
-            .field("reg_xtl_ext_ctr_sel", &self.reg_xtl_ext_ctr_sel())
-            .field("reg_ext_wakeup0_sel", &self.reg_ext_wakeup0_sel())
-            .finish()
+    pub fn reg_ext_wakeup0_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 5) & 0x1f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:4 - select LP GPIO 0 ~ 15 to control XTAL"]
     #[inline(always)]
-    pub fn reg_xtl_ext_ctr_sel(&mut self) -> REG_XTL_EXT_CTR_SEL_W<'_, EXT_WAKEUP0_SEL_SPEC> {
-        REG_XTL_EXT_CTR_SEL_W::new(self, 0)
+    pub fn reg_xtl_ext_ctr_sel(&mut self) -> crate::FieldWriter<'_, EXT_WAKEUP0_SEL_SPEC, 5> {
+        <crate::FieldWriter<'_, EXT_WAKEUP0_SEL_SPEC, 5>>::new(self, 0)
     }
     #[doc = "Bits 5:9 - Reserved"]
     #[inline(always)]
-    pub fn reg_ext_wakeup0_sel(&mut self) -> REG_EXT_WAKEUP0_SEL_W<'_, EXT_WAKEUP0_SEL_SPEC> {
-        REG_EXT_WAKEUP0_SEL_W::new(self, 5)
+    pub fn reg_ext_wakeup0_sel(&mut self) -> crate::FieldWriter<'_, EXT_WAKEUP0_SEL_SPEC, 5> {
+        <crate::FieldWriter<'_, EXT_WAKEUP0_SEL_SPEC, 5>>::new(self, 5)
     }
 }
-#[doc = "Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`ext_wakeup0_sel::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ext_wakeup0_sel::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`EXT_WAKEUP0_SEL` register"]
 pub struct EXT_WAKEUP0_SEL_SPEC;
-impl crate::RegisterSpec for EXT_WAKEUP0_SEL_SPEC {
+unsafe impl crate::RegisterSpec for EXT_WAKEUP0_SEL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`ext_wakeup0_sel::R`](R) reader structure"]
-impl crate::Readable for EXT_WAKEUP0_SEL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ext_wakeup0_sel::W`](W) writer structure"]
-impl crate::Writable for EXT_WAKEUP0_SEL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets EXT_WAKEUP0_SEL to value 0"]
-impl crate::Resettable for EXT_WAKEUP0_SEL_SPEC {}

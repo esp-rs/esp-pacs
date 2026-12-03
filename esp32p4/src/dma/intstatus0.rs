@@ -1,60 +1,45 @@
 #[doc = "Register `INTSTATUS0` reader"]
-pub type R = crate::R<INTSTATUS0_SPEC>;
-#[doc = "Field `CH1_INTSTAT` reader - NA"]
-pub type CH1_INTSTAT_R = crate::BitReader;
-#[doc = "Field `CH2_INTSTAT` reader - NA"]
-pub type CH2_INTSTAT_R = crate::BitReader;
-#[doc = "Field `CH3_INTSTAT` reader - NA"]
-pub type CH3_INTSTAT_R = crate::BitReader;
-#[doc = "Field `CH4_INTSTAT` reader - NA"]
-pub type CH4_INTSTAT_R = crate::BitReader;
-#[doc = "Field `COMMONREG_INTSTAT` reader - NA"]
-pub type COMMONREG_INTSTAT_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn ch1_intstat(&self) -> CH1_INTSTAT_R {
-        CH1_INTSTAT_R::new((self.bits & 1) != 0)
+    pub fn ch1_intstat(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
-    pub fn ch2_intstat(&self) -> CH2_INTSTAT_R {
-        CH2_INTSTAT_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn ch2_intstat(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn ch3_intstat(&self) -> CH3_INTSTAT_R {
-        CH3_INTSTAT_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn ch3_intstat(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
-    pub fn ch4_intstat(&self) -> CH4_INTSTAT_R {
-        CH4_INTSTAT_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn ch4_intstat(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 16 - NA"]
     #[inline(always)]
-    pub fn commonreg_intstat(&self) -> COMMONREG_INTSTAT_R {
-        COMMONREG_INTSTAT_R::new(((self.bits >> 16) & 1) != 0)
+    pub fn commonreg_intstat(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INTSTATUS0")
-            .field("ch1_intstat", &self.ch1_intstat())
-            .field("ch2_intstat", &self.ch2_intstat())
-            .field("ch3_intstat", &self.ch3_intstat())
-            .field("ch4_intstat", &self.ch4_intstat())
-            .field("commonreg_intstat", &self.commonreg_intstat())
-            .finish()
-    }
-}
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`intstatus0::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INTSTATUS0` register"]
 pub struct INTSTATUS0_SPEC;
-impl crate::RegisterSpec for INTSTATUS0_SPEC {
+unsafe impl crate::RegisterSpec for INTSTATUS0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`intstatus0::R`](R) reader structure"]
-impl crate::Readable for INTSTATUS0_SPEC {}
-#[doc = "`reset()` method sets INTSTATUS0 to value 0"]
-impl crate::Resettable for INTSTATUS0_SPEC {}

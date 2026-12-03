@@ -1,43 +1,43 @@
 #[doc = "Register `EXT_WAKEUP0` reader"]
-pub type R = crate::R<EXT_WAKEUP0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `EXT_WAKEUP0` writer"]
-pub type W = crate::W<EXT_WAKEUP0_SPEC>;
-#[doc = "Field `SEL` reader - ******* Description configure***"]
-pub type SEL_R = crate::FieldReader;
-#[doc = "Field `SEL` writer - ******* Description configure***"]
-pub type SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 27:31 - ******* Description configure***"]
     #[inline(always)]
-    pub fn sel(&self) -> SEL_R {
-        SEL_R::new(((self.bits >> 27) & 0x1f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("EXT_WAKEUP0")
-            .field("sel", &self.sel())
-            .finish()
+    pub fn sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 27) & 0x1f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 27:31 - ******* Description configure***"]
     #[inline(always)]
-    pub fn sel(&mut self) -> SEL_W<'_, EXT_WAKEUP0_SPEC> {
-        SEL_W::new(self, 27)
+    pub fn sel(&mut self) -> crate::FieldWriter<'_, EXT_WAKEUP0_SPEC, 5> {
+        <crate::FieldWriter<'_, EXT_WAKEUP0_SPEC, 5>>::new(self, 27)
     }
 }
-#[doc = "configure EXT0 wakeup\n\nYou can [`read`](crate::Reg::read) this register and get [`ext_wakeup0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ext_wakeup0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`EXT_WAKEUP0` register"]
 pub struct EXT_WAKEUP0_SPEC;
-impl crate::RegisterSpec for EXT_WAKEUP0_SPEC {
+unsafe impl crate::RegisterSpec for EXT_WAKEUP0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`ext_wakeup0::R`](R) reader structure"]
-impl crate::Readable for EXT_WAKEUP0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ext_wakeup0::W`](W) writer structure"]
-impl crate::Writable for EXT_WAKEUP0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets EXT_WAKEUP0 to value 0"]
-impl crate::Resettable for EXT_WAKEUP0_SPEC {}

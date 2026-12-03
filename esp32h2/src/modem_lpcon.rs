@@ -1,83 +1,87 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    test_conf: TEST_CONF,
-    coex_lp_clk_conf: COEX_LP_CLK_CONF,
-    clk_conf: CLK_CONF,
-    clk_conf_force_on: CLK_CONF_FORCE_ON,
-    tick_conf: TICK_CONF,
-    rst_conf: RST_CONF,
-    mem_conf: MEM_CONF,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn test_conf(&self) -> &TEST_CONF {
-        &self.test_conf
+    pub const fn test_conf(self) -> TEST_CONF {
+        unsafe { <TEST_CONF>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn coex_lp_clk_conf(&self) -> &COEX_LP_CLK_CONF {
-        &self.coex_lp_clk_conf
+    pub const fn coex_lp_clk_conf(self) -> COEX_LP_CLK_CONF {
+        unsafe { <COEX_LP_CLK_CONF>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - "]
     #[inline(always)]
-    pub const fn clk_conf(&self) -> &CLK_CONF {
-        &self.clk_conf
+    pub const fn clk_conf(self) -> CLK_CONF {
+        unsafe { <CLK_CONF>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - "]
     #[inline(always)]
-    pub const fn clk_conf_force_on(&self) -> &CLK_CONF_FORCE_ON {
-        &self.clk_conf_force_on
+    pub const fn clk_conf_force_on(self) -> CLK_CONF_FORCE_ON {
+        unsafe { <CLK_CONF_FORCE_ON>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - "]
     #[inline(always)]
-    pub const fn tick_conf(&self) -> &TICK_CONF {
-        &self.tick_conf
+    pub const fn tick_conf(self) -> TICK_CONF {
+        unsafe { <TICK_CONF>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - "]
     #[inline(always)]
-    pub const fn rst_conf(&self) -> &RST_CONF {
-        &self.rst_conf
+    pub const fn rst_conf(self) -> RST_CONF {
+        unsafe { <RST_CONF>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - "]
     #[inline(always)]
-    pub const fn mem_conf(&self) -> &MEM_CONF {
-        &self.mem_conf
+    pub const fn mem_conf(self) -> MEM_CONF {
+        unsafe { <MEM_CONF>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
 }
-#[doc = "TEST_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`test_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`test_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@test_conf`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](test_conf::R), [`W`](test_conf::W)."]
 pub type TEST_CONF = crate::Reg<test_conf::TEST_CONF_SPEC>;
 #[doc = ""]
 pub mod test_conf;
-#[doc = "COEX_LP_CLK_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`coex_lp_clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_lp_clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_lp_clk_conf`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](coex_lp_clk_conf::R), [`W`](coex_lp_clk_conf::W)."]
 pub type COEX_LP_CLK_CONF = crate::Reg<coex_lp_clk_conf::COEX_LP_CLK_CONF_SPEC>;
 #[doc = ""]
 pub mod coex_lp_clk_conf;
-#[doc = "CLK_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk_conf`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](clk_conf::R), [`W`](clk_conf::W)."]
 pub type CLK_CONF = crate::Reg<clk_conf::CLK_CONF_SPEC>;
 #[doc = ""]
 pub mod clk_conf;
-#[doc = "CLK_CONF_FORCE_ON (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`clk_conf_force_on::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_conf_force_on::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk_conf_force_on`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](clk_conf_force_on::R), [`W`](clk_conf_force_on::W)."]
 pub type CLK_CONF_FORCE_ON = crate::Reg<clk_conf_force_on::CLK_CONF_FORCE_ON_SPEC>;
 #[doc = ""]
 pub mod clk_conf_force_on;
-#[doc = "TICK_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`tick_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tick_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tick_conf`] module"]
+#[doc = "Read-write, reset value `0x1f`. Fields: [`R`](tick_conf::R), [`W`](tick_conf::W)."]
 pub type TICK_CONF = crate::Reg<tick_conf::TICK_CONF_SPEC>;
 #[doc = ""]
 pub mod tick_conf;
-#[doc = "RST_CONF (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rst_conf::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rst_conf`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](rst_conf::W)."]
 pub type RST_CONF = crate::Reg<rst_conf::RST_CONF_SPEC>;
 #[doc = ""]
 pub mod rst_conf;
-#[doc = "MEM_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`mem_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mem_conf`] module"]
+#[doc = "Read-write, reset value `0x0022_8014`. Fields: [`R`](mem_conf::R), [`W`](mem_conf::W)."]
 pub type MEM_CONF = crate::Reg<mem_conf::MEM_CONF_SPEC>;
 #[doc = ""]
 pub mod mem_conf;

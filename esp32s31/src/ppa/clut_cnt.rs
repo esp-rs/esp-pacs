@@ -1,36 +1,30 @@
 #[doc = "Register `CLUT_CNT` reader"]
-pub type R = crate::R<CLUT_CNT_SPEC>;
-#[doc = "Field `BLEND0_CLUT_CNT` reader - The write data counter of BLEND0 CLUT in fifo mode."]
-pub type BLEND0_CLUT_CNT_R = crate::FieldReader<u16>;
-#[doc = "Field `BLEND1_CLUT_CNT` reader - The write data counter of BLEND1 CLUT in fifo mode."]
-pub type BLEND1_CLUT_CNT_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:8 - The write data counter of BLEND0 CLUT in fifo mode."]
     #[inline(always)]
-    pub fn blend0_clut_cnt(&self) -> BLEND0_CLUT_CNT_R {
-        BLEND0_CLUT_CNT_R::new((self.bits & 0x01ff) as u16)
+    pub fn blend0_clut_cnt(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x01ff) as u16)
     }
     #[doc = "Bits 9:17 - The write data counter of BLEND1 CLUT in fifo mode."]
     #[inline(always)]
-    pub fn blend1_clut_cnt(&self) -> BLEND1_CLUT_CNT_R {
-        BLEND1_CLUT_CNT_R::new(((self.bits >> 9) & 0x01ff) as u16)
+    pub fn blend1_clut_cnt(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 9) & 0x01ff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CLUT_CNT")
-            .field("blend0_clut_cnt", &self.blend0_clut_cnt())
-            .field("blend1_clut_cnt", &self.blend1_clut_cnt())
-            .finish()
-    }
-}
-#[doc = "BLEND CLUT write counter register\n\nYou can [`read`](crate::Reg::read) this register and get [`clut_cnt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLUT_CNT` register"]
 pub struct CLUT_CNT_SPEC;
-impl crate::RegisterSpec for CLUT_CNT_SPEC {
+unsafe impl crate::RegisterSpec for CLUT_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`clut_cnt::R`](R) reader structure"]
-impl crate::Readable for CLUT_CNT_SPEC {}
-#[doc = "`reset()` method sets CLUT_CNT to value 0"]
-impl crate::Resettable for CLUT_CNT_SPEC {}

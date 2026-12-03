@@ -1,62 +1,54 @@
 #[doc = "Register `BLE_TIMER_CLK_CONF` reader"]
-pub type R = crate::R<BLE_TIMER_CLK_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BLE_TIMER_CLK_CONF` writer"]
-pub type W = crate::W<BLE_TIMER_CLK_CONF_SPEC>;
-#[doc = "Field `BLETIMER_USE_XTAL` reader - ."]
-pub type BLETIMER_USE_XTAL_R = crate::BitReader;
-#[doc = "Field `BLETIMER_USE_XTAL` writer - ."]
-pub type BLETIMER_USE_XTAL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BLETIMER_CLK_IS_ACTIVE` reader - ."]
-pub type BLETIMER_CLK_IS_ACTIVE_R = crate::BitReader;
-#[doc = "Field `BLETIMER_CLK_IS_ACTIVE` writer - ."]
-pub type BLETIMER_CLK_IS_ACTIVE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - ."]
     #[inline(always)]
-    pub fn bletimer_use_xtal(&self) -> BLETIMER_USE_XTAL_R {
-        BLETIMER_USE_XTAL_R::new((self.bits & 1) != 0)
+    pub fn bletimer_use_xtal(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - ."]
     #[inline(always)]
-    pub fn bletimer_clk_is_active(&self) -> BLETIMER_CLK_IS_ACTIVE_R {
-        BLETIMER_CLK_IS_ACTIVE_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BLE_TIMER_CLK_CONF")
-            .field("bletimer_use_xtal", &self.bletimer_use_xtal())
-            .field("bletimer_clk_is_active", &self.bletimer_clk_is_active())
-            .finish()
+    pub fn bletimer_clk_is_active(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - ."]
     #[inline(always)]
-    pub fn bletimer_use_xtal(&mut self) -> BLETIMER_USE_XTAL_W<'_, BLE_TIMER_CLK_CONF_SPEC> {
-        BLETIMER_USE_XTAL_W::new(self, 0)
+    pub fn bletimer_use_xtal(&mut self) -> crate::BitWriter<'_, BLE_TIMER_CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, BLE_TIMER_CLK_CONF_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - ."]
     #[inline(always)]
-    pub fn bletimer_clk_is_active(
-        &mut self,
-    ) -> BLETIMER_CLK_IS_ACTIVE_W<'_, BLE_TIMER_CLK_CONF_SPEC> {
-        BLETIMER_CLK_IS_ACTIVE_W::new(self, 1)
+    pub fn bletimer_clk_is_active(&mut self) -> crate::BitWriter<'_, BLE_TIMER_CLK_CONF_SPEC> {
+        <crate::BitWriter<'_, BLE_TIMER_CLK_CONF_SPEC>>::new(self, 1)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`ble_timer_clk_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ble_timer_clk_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BLE_TIMER_CLK_CONF` register"]
 pub struct BLE_TIMER_CLK_CONF_SPEC;
-impl crate::RegisterSpec for BLE_TIMER_CLK_CONF_SPEC {
+unsafe impl crate::RegisterSpec for BLE_TIMER_CLK_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`ble_timer_clk_conf::R`](R) reader structure"]
-impl crate::Readable for BLE_TIMER_CLK_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ble_timer_clk_conf::W`](W) writer structure"]
-impl crate::Writable for BLE_TIMER_CLK_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BLE_TIMER_CLK_CONF to value 0x03"]
-impl crate::Resettable for BLE_TIMER_CLK_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x03;
 }

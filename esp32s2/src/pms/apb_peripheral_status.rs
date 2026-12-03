@@ -1,28 +1,25 @@
 #[doc = "Register `APB_PERIPHERAL_STATUS` reader"]
-pub type R = crate::R<APB_PERIPHERAL_STATUS_SPEC>;
-#[doc = "Field `APB_PERI_BYTE_ERROR_ADDR` reader - Record the illegitimate address of APB peripheral."]
-pub type APB_PERI_BYTE_ERROR_ADDR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Record the illegitimate address of APB peripheral."]
     #[inline(always)]
-    pub fn apb_peri_byte_error_addr(&self) -> APB_PERI_BYTE_ERROR_ADDR_R {
-        APB_PERI_BYTE_ERROR_ADDR_R::new(self.bits)
+    pub fn apb_peri_byte_error_addr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("APB_PERIPHERAL_STATUS")
-            .field("apb_peri_byte_error_addr", &self.apb_peri_byte_error_addr())
-            .finish()
-    }
-}
-#[doc = "PeribBus2 peripheral access status register.\n\nYou can [`read`](crate::Reg::read) this register and get [`apb_peripheral_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`APB_PERIPHERAL_STATUS` register"]
 pub struct APB_PERIPHERAL_STATUS_SPEC;
-impl crate::RegisterSpec for APB_PERIPHERAL_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for APB_PERIPHERAL_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`apb_peripheral_status::R`](R) reader structure"]
-impl crate::Readable for APB_PERIPHERAL_STATUS_SPEC {}
-#[doc = "`reset()` method sets APB_PERIPHERAL_STATUS to value 0"]
-impl crate::Resettable for APB_PERIPHERAL_STATUS_SPEC {}

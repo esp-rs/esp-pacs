@@ -1,28 +1,25 @@
 #[doc = "Register `RD_MAC_SPI_SYS_5` reader"]
-pub type R = crate::R<RD_MAC_SPI_SYS_5_SPEC>;
-#[doc = "Field `SYS_DATA_PART0_2` reader - Stores the second part of the zeroth part of system data."]
-pub type SYS_DATA_PART0_2_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Stores the second part of the zeroth part of system data."]
     #[inline(always)]
-    pub fn sys_data_part0_2(&self) -> SYS_DATA_PART0_2_R {
-        SYS_DATA_PART0_2_R::new(self.bits)
+    pub fn sys_data_part0_2(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RD_MAC_SPI_SYS_5")
-            .field("sys_data_part0_2", &self.sys_data_part0_2())
-            .finish()
-    }
-}
-#[doc = "Register 5 of BLOCK1.\n\nYou can [`read`](crate::Reg::read) this register and get [`rd_mac_spi_sys_5::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RD_MAC_SPI_SYS_5` register"]
 pub struct RD_MAC_SPI_SYS_5_SPEC;
-impl crate::RegisterSpec for RD_MAC_SPI_SYS_5_SPEC {
+unsafe impl crate::RegisterSpec for RD_MAC_SPI_SYS_5_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`rd_mac_spi_sys_5::R`](R) reader structure"]
-impl crate::Readable for RD_MAC_SPI_SYS_5_SPEC {}
-#[doc = "`reset()` method sets RD_MAC_SPI_SYS_5 to value 0"]
-impl crate::Resettable for RD_MAC_SPI_SYS_5_SPEC {}

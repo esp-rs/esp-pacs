@@ -1,90 +1,74 @@
 #[doc = "Register `FUNC%s_OUT_SEL_CFG` reader"]
-pub type R = crate::R<FUNC_OUT_SEL_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `FUNC%s_OUT_SEL_CFG` writer"]
-pub type W = crate::W<FUNC_OUT_SEL_CFG_SPEC>;
-#[doc = "Field `OUT_SEL` reader - Select a peripheral signal for GPIO%s output."]
-pub type OUT_SEL_R = crate::FieldReader<u16>;
-#[doc = "Field `OUT_SEL` writer - Select a peripheral signal for GPIO%s output."]
-pub type OUT_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 9, u16>;
-#[doc = "Field `INV_SEL` reader - Invert the output value."]
-pub type INV_SEL_R = crate::BitReader;
-#[doc = "Field `INV_SEL` writer - Invert the output value."]
-pub type INV_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OEN_SEL` reader - Select output-enable source."]
-pub type OEN_SEL_R = crate::BitReader;
-#[doc = "Field `OEN_SEL` writer - Select output-enable source."]
-pub type OEN_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OEN_INV_SEL` reader - Invert the output-enable signal."]
-pub type OEN_INV_SEL_R = crate::BitReader;
-#[doc = "Field `OEN_INV_SEL` writer - Invert the output-enable signal."]
-pub type OEN_INV_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:8 - Select a peripheral signal for GPIO%s output."]
     #[inline(always)]
-    pub fn out_sel(&self) -> OUT_SEL_R {
-        OUT_SEL_R::new((self.bits & 0x01ff) as u16)
+    pub fn out_sel(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x01ff) as u16)
     }
     #[doc = "Bit 9 - Invert the output value."]
     #[inline(always)]
-    pub fn inv_sel(&self) -> INV_SEL_R {
-        INV_SEL_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn inv_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - Select output-enable source."]
     #[inline(always)]
-    pub fn oen_sel(&self) -> OEN_SEL_R {
-        OEN_SEL_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn oen_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11 - Invert the output-enable signal."]
     #[inline(always)]
-    pub fn oen_inv_sel(&self) -> OEN_INV_SEL_R {
-        OEN_INV_SEL_R::new(((self.bits >> 11) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FUNC_OUT_SEL_CFG")
-            .field("out_sel", &self.out_sel())
-            .field("inv_sel", &self.inv_sel())
-            .field("oen_sel", &self.oen_sel())
-            .field("oen_inv_sel", &self.oen_inv_sel())
-            .finish()
+    pub fn oen_inv_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:8 - Select a peripheral signal for GPIO%s output."]
     #[inline(always)]
-    pub fn out_sel(&mut self) -> OUT_SEL_W<'_, FUNC_OUT_SEL_CFG_SPEC> {
-        OUT_SEL_W::new(self, 0)
+    pub fn out_sel(&mut self) -> crate::FieldWriter<'_, FUNC_OUT_SEL_CFG_SPEC, 9, u16> {
+        <crate::FieldWriter<'_, FUNC_OUT_SEL_CFG_SPEC, 9, u16>>::new(self, 0)
     }
     #[doc = "Bit 9 - Invert the output value."]
     #[inline(always)]
-    pub fn inv_sel(&mut self) -> INV_SEL_W<'_, FUNC_OUT_SEL_CFG_SPEC> {
-        INV_SEL_W::new(self, 9)
+    pub fn inv_sel(&mut self) -> crate::BitWriter<'_, FUNC_OUT_SEL_CFG_SPEC> {
+        <crate::BitWriter<'_, FUNC_OUT_SEL_CFG_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10 - Select output-enable source."]
     #[inline(always)]
-    pub fn oen_sel(&mut self) -> OEN_SEL_W<'_, FUNC_OUT_SEL_CFG_SPEC> {
-        OEN_SEL_W::new(self, 10)
+    pub fn oen_sel(&mut self) -> crate::BitWriter<'_, FUNC_OUT_SEL_CFG_SPEC> {
+        <crate::BitWriter<'_, FUNC_OUT_SEL_CFG_SPEC>>::new(self, 10)
     }
     #[doc = "Bit 11 - Invert the output-enable signal."]
     #[inline(always)]
-    pub fn oen_inv_sel(&mut self) -> OEN_INV_SEL_W<'_, FUNC_OUT_SEL_CFG_SPEC> {
-        OEN_INV_SEL_W::new(self, 11)
+    pub fn oen_inv_sel(&mut self) -> crate::BitWriter<'_, FUNC_OUT_SEL_CFG_SPEC> {
+        <crate::BitWriter<'_, FUNC_OUT_SEL_CFG_SPEC>>::new(self, 11)
     }
 }
-#[doc = "GPIO output function configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`func_out_sel_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`func_out_sel_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`FUNC%s_OUT_SEL_CFG` register"]
 pub struct FUNC_OUT_SEL_CFG_SPEC;
-impl crate::RegisterSpec for FUNC_OUT_SEL_CFG_SPEC {
+unsafe impl crate::RegisterSpec for FUNC_OUT_SEL_CFG_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`func_out_sel_cfg::R`](R) reader structure"]
-impl crate::Readable for FUNC_OUT_SEL_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`func_out_sel_cfg::W`](W) writer structure"]
-impl crate::Writable for FUNC_OUT_SEL_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets FUNC%s_OUT_SEL_CFG to value 0x0100"]
-impl crate::Resettable for FUNC_OUT_SEL_CFG_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0100;
 }

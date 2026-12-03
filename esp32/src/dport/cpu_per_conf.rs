@@ -1,73 +1,63 @@
 #[doc = "Register `CPU_PER_CONF` reader"]
-pub type R = crate::R<CPU_PER_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CPU_PER_CONF` writer"]
-pub type W = crate::W<CPU_PER_CONF_SPEC>;
-#[doc = "Field `CPUPERIOD_SEL` reader - "]
-pub type CPUPERIOD_SEL_R = crate::FieldReader;
-#[doc = "Field `CPUPERIOD_SEL` writer - "]
-pub type CPUPERIOD_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `LOWSPEED_CLK_SEL` reader - "]
-pub type LOWSPEED_CLK_SEL_R = crate::BitReader;
-#[doc = "Field `LOWSPEED_CLK_SEL` writer - "]
-pub type LOWSPEED_CLK_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `FAST_CLK_RTC_SEL` reader - "]
-pub type FAST_CLK_RTC_SEL_R = crate::BitReader;
-#[doc = "Field `FAST_CLK_RTC_SEL` writer - "]
-pub type FAST_CLK_RTC_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn cpuperiod_sel(&self) -> CPUPERIOD_SEL_R {
-        CPUPERIOD_SEL_R::new((self.bits & 3) as u8)
+    pub fn cpuperiod_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn lowspeed_clk_sel(&self) -> LOWSPEED_CLK_SEL_R {
-        LOWSPEED_CLK_SEL_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn lowspeed_clk_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn fast_clk_rtc_sel(&self) -> FAST_CLK_RTC_SEL_R {
-        FAST_CLK_RTC_SEL_R::new(((self.bits >> 3) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CPU_PER_CONF")
-            .field("cpuperiod_sel", &self.cpuperiod_sel())
-            .field("lowspeed_clk_sel", &self.lowspeed_clk_sel())
-            .field("fast_clk_rtc_sel", &self.fast_clk_rtc_sel())
-            .finish()
+    pub fn fast_clk_rtc_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn cpuperiod_sel(&mut self) -> CPUPERIOD_SEL_W<'_, CPU_PER_CONF_SPEC> {
-        CPUPERIOD_SEL_W::new(self, 0)
+    pub fn cpuperiod_sel(&mut self) -> crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2>>::new(self, 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn lowspeed_clk_sel(&mut self) -> LOWSPEED_CLK_SEL_W<'_, CPU_PER_CONF_SPEC> {
-        LOWSPEED_CLK_SEL_W::new(self, 2)
+    pub fn lowspeed_clk_sel(&mut self) -> crate::BitWriter<'_, CPU_PER_CONF_SPEC> {
+        <crate::BitWriter<'_, CPU_PER_CONF_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn fast_clk_rtc_sel(&mut self) -> FAST_CLK_RTC_SEL_W<'_, CPU_PER_CONF_SPEC> {
-        FAST_CLK_RTC_SEL_W::new(self, 3)
+    pub fn fast_clk_rtc_sel(&mut self) -> crate::BitWriter<'_, CPU_PER_CONF_SPEC> {
+        <crate::BitWriter<'_, CPU_PER_CONF_SPEC>>::new(self, 3)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_per_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu_per_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CPU_PER_CONF` register"]
 pub struct CPU_PER_CONF_SPEC;
-impl crate::RegisterSpec for CPU_PER_CONF_SPEC {
+unsafe impl crate::RegisterSpec for CPU_PER_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cpu_per_conf::R`](R) reader structure"]
-impl crate::Readable for CPU_PER_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cpu_per_conf::W`](W) writer structure"]
-impl crate::Writable for CPU_PER_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CPU_PER_CONF to value 0"]
-impl crate::Resettable for CPU_PER_CONF_SPEC {}

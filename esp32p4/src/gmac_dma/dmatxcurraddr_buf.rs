@@ -1,17 +1,20 @@
 #[doc = "Register `DMATXCURRADDR_BUF` reader"]
-pub type R = crate::R<DMATXCURRADDR_BUF_SPEC>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(f, "{}", self.bits())
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
+impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
     }
 }
-#[doc = "The address of the current receive descriptor list. Cleared on Reset.Pointer updated by the DMA during operation.\n\nYou can [`read`](crate::Reg::read) this register and get [`dmatxcurraddr_buf::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DMATXCURRADDR_BUF` register"]
 pub struct DMATXCURRADDR_BUF_SPEC;
-impl crate::RegisterSpec for DMATXCURRADDR_BUF_SPEC {
+unsafe impl crate::RegisterSpec for DMATXCURRADDR_BUF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`dmatxcurraddr_buf::R`](R) reader structure"]
-impl crate::Readable for DMATXCURRADDR_BUF_SPEC {}
-#[doc = "`reset()` method sets DMATXCURRADDR_BUF to value 0"]
-impl crate::Resettable for DMATXCURRADDR_BUF_SPEC {}

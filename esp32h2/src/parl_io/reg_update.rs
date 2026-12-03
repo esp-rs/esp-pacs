@@ -1,28 +1,26 @@
 #[doc = "Register `REG_UPDATE` writer"]
-pub type W = crate::W<REG_UPDATE_SPEC>;
-#[doc = "Field `RX_REG_UPDATE` writer - Set this bit to update rx register configuration."]
-pub type RX_REG_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<REG_UPDATE_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 31 - Set this bit to update rx register configuration."]
     #[inline(always)]
-    pub fn rx_reg_update(&mut self) -> RX_REG_UPDATE_W<'_, REG_UPDATE_SPEC> {
-        RX_REG_UPDATE_W::new(self, 31)
+    pub fn rx_reg_update(&mut self) -> crate::BitWriter<'_, REG_UPDATE_SPEC> {
+        <crate::BitWriter<'_, REG_UPDATE_SPEC>>::new(self, 31)
     }
 }
-#[doc = "Parallel IO FIFO configuration register.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`reg_update::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`REG_UPDATE` register"]
 pub struct REG_UPDATE_SPEC;
-impl crate::RegisterSpec for REG_UPDATE_SPEC {
+unsafe impl crate::RegisterSpec for REG_UPDATE_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`reg_update::W`](W) writer structure"]
-impl crate::Writable for REG_UPDATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets REG_UPDATE to value 0"]
-impl crate::Resettable for REG_UPDATE_SPEC {}

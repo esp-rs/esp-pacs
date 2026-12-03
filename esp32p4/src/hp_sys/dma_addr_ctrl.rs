@@ -1,43 +1,43 @@
 #[doc = "Register `DMA_ADDR_CTRL` reader"]
-pub type R = crate::R<DMA_ADDR_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DMA_ADDR_CTRL` writer"]
-pub type W = crate::W<DMA_ADDR_CTRL_SPEC>;
-#[doc = "Field `REG_SYS_DMA_ADDR_SEL` reader - 0 means dma access extmem use 8xxx_xxxx else use 4xxx_xxxx"]
-pub type REG_SYS_DMA_ADDR_SEL_R = crate::BitReader;
-#[doc = "Field `REG_SYS_DMA_ADDR_SEL` writer - 0 means dma access extmem use 8xxx_xxxx else use 4xxx_xxxx"]
-pub type REG_SYS_DMA_ADDR_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - 0 means dma access extmem use 8xxx_xxxx else use 4xxx_xxxx"]
     #[inline(always)]
-    pub fn reg_sys_dma_addr_sel(&self) -> REG_SYS_DMA_ADDR_SEL_R {
-        REG_SYS_DMA_ADDR_SEL_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DMA_ADDR_CTRL")
-            .field("reg_sys_dma_addr_sel", &self.reg_sys_dma_addr_sel())
-            .finish()
+    pub fn reg_sys_dma_addr_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - 0 means dma access extmem use 8xxx_xxxx else use 4xxx_xxxx"]
     #[inline(always)]
-    pub fn reg_sys_dma_addr_sel(&mut self) -> REG_SYS_DMA_ADDR_SEL_W<'_, DMA_ADDR_CTRL_SPEC> {
-        REG_SYS_DMA_ADDR_SEL_W::new(self, 0)
+    pub fn reg_sys_dma_addr_sel(&mut self) -> crate::BitWriter<'_, DMA_ADDR_CTRL_SPEC> {
+        <crate::BitWriter<'_, DMA_ADDR_CTRL_SPEC>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`dma_addr_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dma_addr_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DMA_ADDR_CTRL` register"]
 pub struct DMA_ADDR_CTRL_SPEC;
-impl crate::RegisterSpec for DMA_ADDR_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for DMA_ADDR_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`dma_addr_ctrl::R`](R) reader structure"]
-impl crate::Readable for DMA_ADDR_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dma_addr_ctrl::W`](W) writer structure"]
-impl crate::Writable for DMA_ADDR_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DMA_ADDR_CTRL to value 0"]
-impl crate::Resettable for DMA_ADDR_CTRL_SPEC {}

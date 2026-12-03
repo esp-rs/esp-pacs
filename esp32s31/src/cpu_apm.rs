@@ -1,442 +1,268 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    region_filter_en: REGION_FILTER_EN,
-    region_addr_start: (),
-    _reserved2: [u8; 0x04],
-    region_addr_end: (),
-    _reserved3: [u8; 0x04],
-    region_attr: (),
-    _reserved4: [u8; 0xb8],
-    func_ctrl: FUNC_CTRL,
-    m0_status: M0_STATUS,
-    m0_status_clr: M0_STATUS_CLR,
-    m0_exception_info0: M0_EXCEPTION_INFO0,
-    m0_exception_info1: M0_EXCEPTION_INFO1,
-    m1_status: M1_STATUS,
-    m1_status_clr: M1_STATUS_CLR,
-    m1_exception_info0: M1_EXCEPTION_INFO0,
-    m1_exception_info1: M1_EXCEPTION_INFO1,
-    m2_status: M2_STATUS,
-    m2_status_clr: M2_STATUS_CLR,
-    m2_exception_info0: M2_EXCEPTION_INFO0,
-    m2_exception_info1: M2_EXCEPTION_INFO1,
-    m3_status: M3_STATUS,
-    m3_status_clr: M3_STATUS_CLR,
-    m3_exception_info0: M3_EXCEPTION_INFO0,
-    m3_exception_info1: M3_EXCEPTION_INFO1,
-    _reserved21: [u8; 0x10],
-    int_en: INT_EN,
-    bus_err_conf: BUS_ERR_CONF,
-    _reserved23: [u8; 0x02d8],
-    clock_gate: CLOCK_GATE,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Region filter enable register"]
     #[inline(always)]
-    pub const fn region_filter_en(&self) -> &REGION_FILTER_EN {
-        &self.region_filter_en
+    pub const fn region_filter_en(self) -> REGION_FILTER_EN {
+        unsafe { <REGION_FILTER_EN>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04..0x24 - Region address register"]
     #[inline(always)]
-    pub const fn region_addr_start(&self, n: usize) -> &REGION_ADDR_START {
+    pub const fn region_addr_start(self, n: usize) -> REGION_ADDR_START {
         #[allow(clippy::no_effect)]
         [(); 8][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4)
-                .add(12 * n)
-                .cast()
-        }
+        unsafe { <REGION_ADDR_START>::from_ptr(self.ptr.wrapping_add(4 + n * 12).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x04..0x24 - Region address register"]
     #[inline(always)]
-    pub fn region_addr_start_iter(&self) -> impl Iterator<Item = &REGION_ADDR_START> {
-        (0..8).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4)
-                .add(12 * n)
-                .cast()
-        })
-    }
-    #[doc = "0x04 - Region address register"]
-    #[inline(always)]
-    pub const fn region0_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(0)
-    }
-    #[doc = "0x10 - Region address register"]
-    #[inline(always)]
-    pub const fn region1_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(1)
-    }
-    #[doc = "0x1c - Region address register"]
-    #[inline(always)]
-    pub const fn region2_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(2)
-    }
-    #[doc = "0x28 - Region address register"]
-    #[inline(always)]
-    pub const fn region3_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(3)
-    }
-    #[doc = "0x34 - Region address register"]
-    #[inline(always)]
-    pub const fn region4_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(4)
-    }
-    #[doc = "0x40 - Region address register"]
-    #[inline(always)]
-    pub const fn region5_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(5)
-    }
-    #[doc = "0x4c - Region address register"]
-    #[inline(always)]
-    pub const fn region6_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(6)
-    }
-    #[doc = "0x58 - Region address register"]
-    #[inline(always)]
-    pub const fn region7_addr_start(&self) -> &REGION_ADDR_START {
-        self.region_addr_start(7)
+    pub fn region_addr_start_iter(self) -> crate::ArrayIter<REGION_ADDR_START> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4), 12, 8) }
     }
     #[doc = "0x08..0x28 - Region address register"]
     #[inline(always)]
-    pub const fn region_addr_end(&self, n: usize) -> &REGION_ADDR_END {
+    pub const fn region_addr_end(self, n: usize) -> REGION_ADDR_END {
         #[allow(clippy::no_effect)]
         [(); 8][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(8)
-                .add(12 * n)
-                .cast()
-        }
+        unsafe { <REGION_ADDR_END>::from_ptr(self.ptr.wrapping_add(8 + n * 12).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x08..0x28 - Region address register"]
     #[inline(always)]
-    pub fn region_addr_end_iter(&self) -> impl Iterator<Item = &REGION_ADDR_END> {
-        (0..8).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(8)
-                .add(12 * n)
-                .cast()
-        })
-    }
-    #[doc = "0x08 - Region address register"]
-    #[inline(always)]
-    pub const fn region0_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(0)
-    }
-    #[doc = "0x14 - Region address register"]
-    #[inline(always)]
-    pub const fn region1_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(1)
-    }
-    #[doc = "0x20 - Region address register"]
-    #[inline(always)]
-    pub const fn region2_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(2)
-    }
-    #[doc = "0x2c - Region address register"]
-    #[inline(always)]
-    pub const fn region3_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(3)
-    }
-    #[doc = "0x38 - Region address register"]
-    #[inline(always)]
-    pub const fn region4_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(4)
-    }
-    #[doc = "0x44 - Region address register"]
-    #[inline(always)]
-    pub const fn region5_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(5)
-    }
-    #[doc = "0x50 - Region address register"]
-    #[inline(always)]
-    pub const fn region6_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(6)
-    }
-    #[doc = "0x5c - Region address register"]
-    #[inline(always)]
-    pub const fn region7_addr_end(&self) -> &REGION_ADDR_END {
-        self.region_addr_end(7)
+    pub fn region_addr_end_iter(self) -> crate::ArrayIter<REGION_ADDR_END> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(8), 12, 8) }
     }
     #[doc = "0x0c..0x2c - Region access authority attribute register"]
     #[inline(always)]
-    pub const fn region_attr(&self, n: usize) -> &REGION_ATTR {
+    pub const fn region_attr(self, n: usize) -> REGION_ATTR {
         #[allow(clippy::no_effect)]
         [(); 8][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(12)
-                .add(12 * n)
-                .cast()
-        }
+        unsafe { <REGION_ATTR>::from_ptr(self.ptr.wrapping_add(12 + n * 12).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x0c..0x2c - Region access authority attribute register"]
     #[inline(always)]
-    pub fn region_attr_iter(&self) -> impl Iterator<Item = &REGION_ATTR> {
-        (0..8).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(12)
-                .add(12 * n)
-                .cast()
-        })
-    }
-    #[doc = "0x0c - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region0_attr(&self) -> &REGION_ATTR {
-        self.region_attr(0)
-    }
-    #[doc = "0x18 - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region1_attr(&self) -> &REGION_ATTR {
-        self.region_attr(1)
-    }
-    #[doc = "0x24 - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region2_attr(&self) -> &REGION_ATTR {
-        self.region_attr(2)
-    }
-    #[doc = "0x30 - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region3_attr(&self) -> &REGION_ATTR {
-        self.region_attr(3)
-    }
-    #[doc = "0x3c - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region4_attr(&self) -> &REGION_ATTR {
-        self.region_attr(4)
-    }
-    #[doc = "0x48 - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region5_attr(&self) -> &REGION_ATTR {
-        self.region_attr(5)
-    }
-    #[doc = "0x54 - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region6_attr(&self) -> &REGION_ATTR {
-        self.region_attr(6)
-    }
-    #[doc = "0x60 - Region access authority attribute register"]
-    #[inline(always)]
-    pub const fn region7_attr(&self) -> &REGION_ATTR {
-        self.region_attr(7)
+    pub fn region_attr_iter(self) -> crate::ArrayIter<REGION_ATTR> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(12), 12, 8) }
     }
     #[doc = "0xc4 - APM function control register"]
     #[inline(always)]
-    pub const fn func_ctrl(&self) -> &FUNC_CTRL {
-        &self.func_ctrl
+    pub const fn func_ctrl(self) -> FUNC_CTRL {
+        unsafe { <FUNC_CTRL>::from_ptr(self.ptr.wrapping_add(196).cast()) }
     }
     #[doc = "0xc8 - M0 status register"]
     #[inline(always)]
-    pub const fn m0_status(&self) -> &M0_STATUS {
-        &self.m0_status
+    pub const fn m0_status(self) -> M0_STATUS {
+        unsafe { <M0_STATUS>::from_ptr(self.ptr.wrapping_add(200).cast()) }
     }
     #[doc = "0xcc - M0 status clear register"]
     #[inline(always)]
-    pub const fn m0_status_clr(&self) -> &M0_STATUS_CLR {
-        &self.m0_status_clr
+    pub const fn m0_status_clr(self) -> M0_STATUS_CLR {
+        unsafe { <M0_STATUS_CLR>::from_ptr(self.ptr.wrapping_add(204).cast()) }
     }
     #[doc = "0xd0 - M0 exception_info0 register"]
     #[inline(always)]
-    pub const fn m0_exception_info0(&self) -> &M0_EXCEPTION_INFO0 {
-        &self.m0_exception_info0
+    pub const fn m0_exception_info0(self) -> M0_EXCEPTION_INFO0 {
+        unsafe { <M0_EXCEPTION_INFO0>::from_ptr(self.ptr.wrapping_add(208).cast()) }
     }
     #[doc = "0xd4 - M0 exception_info1 register"]
     #[inline(always)]
-    pub const fn m0_exception_info1(&self) -> &M0_EXCEPTION_INFO1 {
-        &self.m0_exception_info1
+    pub const fn m0_exception_info1(self) -> M0_EXCEPTION_INFO1 {
+        unsafe { <M0_EXCEPTION_INFO1>::from_ptr(self.ptr.wrapping_add(212).cast()) }
     }
     #[doc = "0xd8 - M1 status register"]
     #[inline(always)]
-    pub const fn m1_status(&self) -> &M1_STATUS {
-        &self.m1_status
+    pub const fn m1_status(self) -> M1_STATUS {
+        unsafe { <M1_STATUS>::from_ptr(self.ptr.wrapping_add(216).cast()) }
     }
     #[doc = "0xdc - M1 status clear register"]
     #[inline(always)]
-    pub const fn m1_status_clr(&self) -> &M1_STATUS_CLR {
-        &self.m1_status_clr
+    pub const fn m1_status_clr(self) -> M1_STATUS_CLR {
+        unsafe { <M1_STATUS_CLR>::from_ptr(self.ptr.wrapping_add(220).cast()) }
     }
     #[doc = "0xe0 - M1 exception_info0 register"]
     #[inline(always)]
-    pub const fn m1_exception_info0(&self) -> &M1_EXCEPTION_INFO0 {
-        &self.m1_exception_info0
+    pub const fn m1_exception_info0(self) -> M1_EXCEPTION_INFO0 {
+        unsafe { <M1_EXCEPTION_INFO0>::from_ptr(self.ptr.wrapping_add(224).cast()) }
     }
     #[doc = "0xe4 - M1 exception_info1 register"]
     #[inline(always)]
-    pub const fn m1_exception_info1(&self) -> &M1_EXCEPTION_INFO1 {
-        &self.m1_exception_info1
+    pub const fn m1_exception_info1(self) -> M1_EXCEPTION_INFO1 {
+        unsafe { <M1_EXCEPTION_INFO1>::from_ptr(self.ptr.wrapping_add(228).cast()) }
     }
     #[doc = "0xe8 - M2 status register"]
     #[inline(always)]
-    pub const fn m2_status(&self) -> &M2_STATUS {
-        &self.m2_status
+    pub const fn m2_status(self) -> M2_STATUS {
+        unsafe { <M2_STATUS>::from_ptr(self.ptr.wrapping_add(232).cast()) }
     }
     #[doc = "0xec - M2 status clear register"]
     #[inline(always)]
-    pub const fn m2_status_clr(&self) -> &M2_STATUS_CLR {
-        &self.m2_status_clr
+    pub const fn m2_status_clr(self) -> M2_STATUS_CLR {
+        unsafe { <M2_STATUS_CLR>::from_ptr(self.ptr.wrapping_add(236).cast()) }
     }
     #[doc = "0xf0 - M2 exception_info0 register"]
     #[inline(always)]
-    pub const fn m2_exception_info0(&self) -> &M2_EXCEPTION_INFO0 {
-        &self.m2_exception_info0
+    pub const fn m2_exception_info0(self) -> M2_EXCEPTION_INFO0 {
+        unsafe { <M2_EXCEPTION_INFO0>::from_ptr(self.ptr.wrapping_add(240).cast()) }
     }
     #[doc = "0xf4 - M2 exception_info1 register"]
     #[inline(always)]
-    pub const fn m2_exception_info1(&self) -> &M2_EXCEPTION_INFO1 {
-        &self.m2_exception_info1
+    pub const fn m2_exception_info1(self) -> M2_EXCEPTION_INFO1 {
+        unsafe { <M2_EXCEPTION_INFO1>::from_ptr(self.ptr.wrapping_add(244).cast()) }
     }
     #[doc = "0xf8 - M3 status register"]
     #[inline(always)]
-    pub const fn m3_status(&self) -> &M3_STATUS {
-        &self.m3_status
+    pub const fn m3_status(self) -> M3_STATUS {
+        unsafe { <M3_STATUS>::from_ptr(self.ptr.wrapping_add(248).cast()) }
     }
     #[doc = "0xfc - M3 status clear register"]
     #[inline(always)]
-    pub const fn m3_status_clr(&self) -> &M3_STATUS_CLR {
-        &self.m3_status_clr
+    pub const fn m3_status_clr(self) -> M3_STATUS_CLR {
+        unsafe { <M3_STATUS_CLR>::from_ptr(self.ptr.wrapping_add(252).cast()) }
     }
     #[doc = "0x100 - M3 exception_info0 register"]
     #[inline(always)]
-    pub const fn m3_exception_info0(&self) -> &M3_EXCEPTION_INFO0 {
-        &self.m3_exception_info0
+    pub const fn m3_exception_info0(self) -> M3_EXCEPTION_INFO0 {
+        unsafe { <M3_EXCEPTION_INFO0>::from_ptr(self.ptr.wrapping_add(256).cast()) }
     }
     #[doc = "0x104 - M3 exception_info1 register"]
     #[inline(always)]
-    pub const fn m3_exception_info1(&self) -> &M3_EXCEPTION_INFO1 {
-        &self.m3_exception_info1
+    pub const fn m3_exception_info1(self) -> M3_EXCEPTION_INFO1 {
+        unsafe { <M3_EXCEPTION_INFO1>::from_ptr(self.ptr.wrapping_add(260).cast()) }
     }
     #[doc = "0x118 - APM interrupt enable register"]
     #[inline(always)]
-    pub const fn int_en(&self) -> &INT_EN {
-        &self.int_en
+    pub const fn int_en(self) -> INT_EN {
+        unsafe { <INT_EN>::from_ptr(self.ptr.wrapping_add(280).cast()) }
     }
     #[doc = "0x11c - APM interrupt enable register"]
     #[inline(always)]
-    pub const fn bus_err_conf(&self) -> &BUS_ERR_CONF {
-        &self.bus_err_conf
+    pub const fn bus_err_conf(self) -> BUS_ERR_CONF {
+        unsafe { <BUS_ERR_CONF>::from_ptr(self.ptr.wrapping_add(284).cast()) }
     }
     #[doc = "0x3f8 - Clock gating register"]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(1016).cast()) }
     }
     #[doc = "0x3fc - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "REGION_FILTER_EN (rw) register accessor: Region filter enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`region_filter_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`region_filter_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@region_filter_en`] module"]
+#[doc = "Region filter enable register\n\nRead-write, reset value `0x01`. Fields: [`R`](region_filter_en::R), [`W`](region_filter_en::W)."]
 pub type REGION_FILTER_EN = crate::Reg<region_filter_en::REGION_FILTER_EN_SPEC>;
 #[doc = "Region filter enable register"]
 pub mod region_filter_en;
-#[doc = "REGION_ADDR_START (rw) register accessor: Region address register\n\nYou can [`read`](crate::Reg::read) this register and get [`region_addr_start::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`region_addr_start::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@region_addr_start`] module"]
+#[doc = "Region address register\n\nRead-write, reset value `0x4000_0000`. Fields: [`R`](region_addr_start::R), [`W`](region_addr_start::W)."]
 pub type REGION_ADDR_START = crate::Reg<region_addr_start::REGION_ADDR_START_SPEC>;
 #[doc = "Region address register"]
 pub mod region_addr_start;
-#[doc = "REGION_ADDR_END (rw) register accessor: Region address register\n\nYou can [`read`](crate::Reg::read) this register and get [`region_addr_end::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`region_addr_end::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@region_addr_end`] module"]
+#[doc = "Region address register\n\nRead-write, reset value `0x5fff_ffff`. Fields: [`R`](region_addr_end::R), [`W`](region_addr_end::W)."]
 pub type REGION_ADDR_END = crate::Reg<region_addr_end::REGION_ADDR_END_SPEC>;
 #[doc = "Region address register"]
 pub mod region_addr_end;
-#[doc = "REGION_ATTR (rw) register accessor: Region access authority attribute register\n\nYou can [`read`](crate::Reg::read) this register and get [`region_attr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`region_attr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@region_attr`] module"]
+#[doc = "Region access authority attribute register\n\nRead-write, reset value `0x7000`. Fields: [`R`](region_attr::R), [`W`](region_attr::W)."]
 pub type REGION_ATTR = crate::Reg<region_attr::REGION_ATTR_SPEC>;
 #[doc = "Region access authority attribute register"]
 pub mod region_attr;
-#[doc = "FUNC_CTRL (rw) register accessor: APM function control register\n\nYou can [`read`](crate::Reg::read) this register and get [`func_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`func_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@func_ctrl`] module"]
+#[doc = "APM function control register\n\nRead-write, reset value `0x0f`. Fields: [`R`](func_ctrl::R), [`W`](func_ctrl::W)."]
 pub type FUNC_CTRL = crate::Reg<func_ctrl::FUNC_CTRL_SPEC>;
 #[doc = "APM function control register"]
 pub mod func_ctrl;
-#[doc = "M0_STATUS (r) register accessor: M0 status register\n\nYou can [`read`](crate::Reg::read) this register and get [`m0_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m0_status`] module"]
+#[doc = "M0 status register\n\nRead-only, reset value `0`. Fields: [`R`](m0_status::R)."]
 pub type M0_STATUS = crate::Reg<m0_status::M0_STATUS_SPEC>;
 #[doc = "M0 status register"]
 pub mod m0_status;
-#[doc = "M0_STATUS_CLR (w) register accessor: M0 status clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m0_status_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m0_status_clr`] module"]
+#[doc = "M0 status clear register\n\nWrite-only, reset value `0`. Fields: [`W`](m0_status_clr::W)."]
 pub type M0_STATUS_CLR = crate::Reg<m0_status_clr::M0_STATUS_CLR_SPEC>;
 #[doc = "M0 status clear register"]
 pub mod m0_status_clr;
-#[doc = "M0_EXCEPTION_INFO0 (r) register accessor: M0 exception_info0 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m0_exception_info0::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m0_exception_info0`] module"]
+#[doc = "M0 exception_info0 register\n\nRead-only, reset value `0`. Fields: [`R`](m0_exception_info0::R)."]
 pub type M0_EXCEPTION_INFO0 = crate::Reg<m0_exception_info0::M0_EXCEPTION_INFO0_SPEC>;
 #[doc = "M0 exception_info0 register"]
 pub mod m0_exception_info0;
-#[doc = "M0_EXCEPTION_INFO1 (r) register accessor: M0 exception_info1 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m0_exception_info1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m0_exception_info1`] module"]
+#[doc = "M0 exception_info1 register\n\nRead-only, reset value `0`. Fields: [`R`](m0_exception_info1::R)."]
 pub type M0_EXCEPTION_INFO1 = crate::Reg<m0_exception_info1::M0_EXCEPTION_INFO1_SPEC>;
 #[doc = "M0 exception_info1 register"]
 pub mod m0_exception_info1;
-#[doc = "M1_STATUS (r) register accessor: M1 status register\n\nYou can [`read`](crate::Reg::read) this register and get [`m1_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m1_status`] module"]
+#[doc = "M1 status register\n\nRead-only, reset value `0`. Fields: [`R`](m1_status::R)."]
 pub type M1_STATUS = crate::Reg<m1_status::M1_STATUS_SPEC>;
 #[doc = "M1 status register"]
 pub mod m1_status;
-#[doc = "M1_STATUS_CLR (w) register accessor: M1 status clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m1_status_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m1_status_clr`] module"]
+#[doc = "M1 status clear register\n\nWrite-only, reset value `0`. Fields: [`W`](m1_status_clr::W)."]
 pub type M1_STATUS_CLR = crate::Reg<m1_status_clr::M1_STATUS_CLR_SPEC>;
 #[doc = "M1 status clear register"]
 pub mod m1_status_clr;
-#[doc = "M1_EXCEPTION_INFO0 (r) register accessor: M1 exception_info0 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m1_exception_info0::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m1_exception_info0`] module"]
+#[doc = "M1 exception_info0 register\n\nRead-only, reset value `0`. Fields: [`R`](m1_exception_info0::R)."]
 pub type M1_EXCEPTION_INFO0 = crate::Reg<m1_exception_info0::M1_EXCEPTION_INFO0_SPEC>;
 #[doc = "M1 exception_info0 register"]
 pub mod m1_exception_info0;
-#[doc = "M1_EXCEPTION_INFO1 (r) register accessor: M1 exception_info1 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m1_exception_info1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m1_exception_info1`] module"]
+#[doc = "M1 exception_info1 register\n\nRead-only, reset value `0`. Fields: [`R`](m1_exception_info1::R)."]
 pub type M1_EXCEPTION_INFO1 = crate::Reg<m1_exception_info1::M1_EXCEPTION_INFO1_SPEC>;
 #[doc = "M1 exception_info1 register"]
 pub mod m1_exception_info1;
-#[doc = "M2_STATUS (r) register accessor: M2 status register\n\nYou can [`read`](crate::Reg::read) this register and get [`m2_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m2_status`] module"]
+#[doc = "M2 status register\n\nRead-only, reset value `0`. Fields: [`R`](m2_status::R)."]
 pub type M2_STATUS = crate::Reg<m2_status::M2_STATUS_SPEC>;
 #[doc = "M2 status register"]
 pub mod m2_status;
-#[doc = "M2_STATUS_CLR (w) register accessor: M2 status clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m2_status_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m2_status_clr`] module"]
+#[doc = "M2 status clear register\n\nWrite-only, reset value `0`. Fields: [`W`](m2_status_clr::W)."]
 pub type M2_STATUS_CLR = crate::Reg<m2_status_clr::M2_STATUS_CLR_SPEC>;
 #[doc = "M2 status clear register"]
 pub mod m2_status_clr;
-#[doc = "M2_EXCEPTION_INFO0 (r) register accessor: M2 exception_info0 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m2_exception_info0::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m2_exception_info0`] module"]
+#[doc = "M2 exception_info0 register\n\nRead-only, reset value `0`. Fields: [`R`](m2_exception_info0::R)."]
 pub type M2_EXCEPTION_INFO0 = crate::Reg<m2_exception_info0::M2_EXCEPTION_INFO0_SPEC>;
 #[doc = "M2 exception_info0 register"]
 pub mod m2_exception_info0;
-#[doc = "M2_EXCEPTION_INFO1 (r) register accessor: M2 exception_info1 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m2_exception_info1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m2_exception_info1`] module"]
+#[doc = "M2 exception_info1 register\n\nRead-only, reset value `0`. Fields: [`R`](m2_exception_info1::R)."]
 pub type M2_EXCEPTION_INFO1 = crate::Reg<m2_exception_info1::M2_EXCEPTION_INFO1_SPEC>;
 #[doc = "M2 exception_info1 register"]
 pub mod m2_exception_info1;
-#[doc = "M3_STATUS (r) register accessor: M3 status register\n\nYou can [`read`](crate::Reg::read) this register and get [`m3_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m3_status`] module"]
+#[doc = "M3 status register\n\nRead-only, reset value `0`. Fields: [`R`](m3_status::R)."]
 pub type M3_STATUS = crate::Reg<m3_status::M3_STATUS_SPEC>;
 #[doc = "M3 status register"]
 pub mod m3_status;
-#[doc = "M3_STATUS_CLR (w) register accessor: M3 status clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m3_status_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m3_status_clr`] module"]
+#[doc = "M3 status clear register\n\nWrite-only, reset value `0`. Fields: [`W`](m3_status_clr::W)."]
 pub type M3_STATUS_CLR = crate::Reg<m3_status_clr::M3_STATUS_CLR_SPEC>;
 #[doc = "M3 status clear register"]
 pub mod m3_status_clr;
-#[doc = "M3_EXCEPTION_INFO0 (r) register accessor: M3 exception_info0 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m3_exception_info0::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m3_exception_info0`] module"]
+#[doc = "M3 exception_info0 register\n\nRead-only, reset value `0`. Fields: [`R`](m3_exception_info0::R)."]
 pub type M3_EXCEPTION_INFO0 = crate::Reg<m3_exception_info0::M3_EXCEPTION_INFO0_SPEC>;
 #[doc = "M3 exception_info0 register"]
 pub mod m3_exception_info0;
-#[doc = "M3_EXCEPTION_INFO1 (r) register accessor: M3 exception_info1 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m3_exception_info1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m3_exception_info1`] module"]
+#[doc = "M3 exception_info1 register\n\nRead-only, reset value `0`. Fields: [`R`](m3_exception_info1::R)."]
 pub type M3_EXCEPTION_INFO1 = crate::Reg<m3_exception_info1::M3_EXCEPTION_INFO1_SPEC>;
 #[doc = "M3 exception_info1 register"]
 pub mod m3_exception_info1;
-#[doc = "INT_EN (rw) register accessor: APM interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_en`] module"]
+#[doc = "APM interrupt enable register\n\nRead-write, reset value `0`. Fields: [`R`](int_en::R), [`W`](int_en::W)."]
 pub type INT_EN = crate::Reg<int_en::INT_EN_SPEC>;
 #[doc = "APM interrupt enable register"]
 pub mod int_en;
-#[doc = "BUS_ERR_CONF (rw) register accessor: APM interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`bus_err_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bus_err_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bus_err_conf`] module"]
+#[doc = "APM interrupt enable register\n\nRead-write, reset value `0`. Fields: [`R`](bus_err_conf::R), [`W`](bus_err_conf::W)."]
 pub type BUS_ERR_CONF = crate::Reg<bus_err_conf::BUS_ERR_CONF_SPEC>;
 #[doc = "APM interrupt enable register"]
 pub mod bus_err_conf;
-#[doc = "CLOCK_GATE (rw) register accessor: Clock gating register\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "Clock gating register\n\nRead-write, reset value `0x01`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "Clock gating register"]
 pub mod clock_gate;
-#[doc = "DATE (rw) register accessor: Version control register\n\nYou can [`read`](crate::Reg::read) this register and get [`date::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`date::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@date`] module"]
+#[doc = "Version control register\n\nRead-write, reset value `0x0250_6260`. Fields: [`R`](date::R), [`W`](date::W)."]
 pub type DATE = crate::Reg<date::DATE_SPEC>;
 #[doc = "Version control register"]
 pub mod date;

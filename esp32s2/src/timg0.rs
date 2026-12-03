@@ -1,193 +1,163 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    t: [T; 2],
-    wdtconfig0: WDTCONFIG0,
-    wdtconfig1: WDTCONFIG1,
-    wdtconfig: [WDTCONFIG; 4],
-    wdtfeed: WDTFEED,
-    wdtwprotect: WDTWPROTECT,
-    rtccalicfg: RTCCALICFG,
-    rtccalicfg1: RTCCALICFG1,
-    lactconfig: LACTCONFIG,
-    lactrtc: LACTRTC,
-    lactlo: LACTLO,
-    lacthi: LACTHI,
-    lactupdate: LACTUPDATE,
-    lactalarmlo: LACTALARMLO,
-    lactalarmhi: LACTALARMHI,
-    lactloadlo: LACTLOADLO,
-    lactloadhi: LACTLOADHI,
-    lactload: LACTLOAD,
-    int_ena: INT_ENA,
-    int_raw: INT_RAW,
-    int_st: INT_ST,
-    int_clr: INT_CLR,
-    rtccalicfg2: RTCCALICFG2,
-    _reserved23: [u8; 0x4c],
-    timers_date: TIMERS_DATE,
-    regclk: REGCLK,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x48 - Cluster T%s, containing T?CONFIG, T?LO, T?HI, T?UPDATE, T?ALARMLO, T?ALARMHI, T?LOADLO, T?LOADHI, T?LOAD"]
     #[inline(always)]
-    pub const fn t(&self, n: usize) -> &T {
-        &self.t[n]
+    pub const fn t(self, n: usize) -> T {
+        #[allow(clippy::no_effect)]
+        [(); 2][n];
+        unsafe { <T>::from_ptr(self.ptr.wrapping_add(0 + n * 36).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x48 - Cluster T%s, containing T?CONFIG, T?LO, T?HI, T?UPDATE, T?ALARMLO, T?ALARMHI, T?LOADLO, T?LOADHI, T?LOAD"]
     #[inline(always)]
-    pub fn t_iter(&self) -> impl Iterator<Item = &T> {
-        self.t.iter()
+    pub fn t_iter(self) -> crate::ArrayIter<T> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 36, 2) }
     }
     #[doc = "0x48 - Watchdog timer configuration register"]
     #[inline(always)]
-    pub const fn wdtconfig0(&self) -> &WDTCONFIG0 {
-        &self.wdtconfig0
+    pub const fn wdtconfig0(self) -> WDTCONFIG0 {
+        unsafe { <WDTCONFIG0>::from_ptr(self.ptr.wrapping_add(72).cast()) }
     }
     #[doc = "0x4c - Watchdog timer prescaler register"]
     #[inline(always)]
-    pub const fn wdtconfig1(&self) -> &WDTCONFIG1 {
-        &self.wdtconfig1
+    pub const fn wdtconfig1(self) -> WDTCONFIG1 {
+        unsafe { <WDTCONFIG1>::from_ptr(self.ptr.wrapping_add(76).cast()) }
     }
     #[doc = "0x50..0x60 - Watchdog timer stage timeout value"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is the index of register in the array. `n == 0` corresponds to `WDTCONFIG2` register.</div>"]
     #[inline(always)]
-    pub const fn wdtconfig(&self, n: usize) -> &WDTCONFIG {
-        &self.wdtconfig[n]
+    pub const fn wdtconfig(self, n: usize) -> WDTCONFIG {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <WDTCONFIG>::from_ptr(self.ptr.wrapping_add(80 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x50..0x60 - Watchdog timer stage timeout value"]
     #[inline(always)]
-    pub fn wdtconfig_iter(&self) -> impl Iterator<Item = &WDTCONFIG> {
-        self.wdtconfig.iter()
-    }
-    #[doc = "0x50 - Watchdog timer stage timeout value"]
-    #[inline(always)]
-    pub const fn wdtconfig2(&self) -> &WDTCONFIG {
-        self.wdtconfig(0)
-    }
-    #[doc = "0x54 - Watchdog timer stage timeout value"]
-    #[inline(always)]
-    pub const fn wdtconfig3(&self) -> &WDTCONFIG {
-        self.wdtconfig(1)
-    }
-    #[doc = "0x58 - Watchdog timer stage timeout value"]
-    #[inline(always)]
-    pub const fn wdtconfig4(&self) -> &WDTCONFIG {
-        self.wdtconfig(2)
-    }
-    #[doc = "0x5c - Watchdog timer stage timeout value"]
-    #[inline(always)]
-    pub const fn wdtconfig5(&self) -> &WDTCONFIG {
-        self.wdtconfig(3)
+    pub fn wdtconfig_iter(self) -> crate::ArrayIter<WDTCONFIG> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(80), 4, 4) }
     }
     #[doc = "0x60 - Write to feed the watchdog timer"]
     #[inline(always)]
-    pub const fn wdtfeed(&self) -> &WDTFEED {
-        &self.wdtfeed
+    pub const fn wdtfeed(self) -> WDTFEED {
+        unsafe { <WDTFEED>::from_ptr(self.ptr.wrapping_add(96).cast()) }
     }
     #[doc = "0x64 - Watchdog write protect register"]
     #[inline(always)]
-    pub const fn wdtwprotect(&self) -> &WDTWPROTECT {
-        &self.wdtwprotect
+    pub const fn wdtwprotect(self) -> WDTWPROTECT {
+        unsafe { <WDTWPROTECT>::from_ptr(self.ptr.wrapping_add(100).cast()) }
     }
     #[doc = "0x68 - RTC calibration configuration register"]
     #[inline(always)]
-    pub const fn rtccalicfg(&self) -> &RTCCALICFG {
-        &self.rtccalicfg
+    pub const fn rtccalicfg(self) -> RTCCALICFG {
+        unsafe { <RTCCALICFG>::from_ptr(self.ptr.wrapping_add(104).cast()) }
     }
     #[doc = "0x6c - RTC calibration configuration register 1"]
     #[inline(always)]
-    pub const fn rtccalicfg1(&self) -> &RTCCALICFG1 {
-        &self.rtccalicfg1
+    pub const fn rtccalicfg1(self) -> RTCCALICFG1 {
+        unsafe { <RTCCALICFG1>::from_ptr(self.ptr.wrapping_add(108).cast()) }
     }
     #[doc = "0x70 - LACT configuration register"]
     #[inline(always)]
-    pub const fn lactconfig(&self) -> &LACTCONFIG {
-        &self.lactconfig
+    pub const fn lactconfig(self) -> LACTCONFIG {
+        unsafe { <LACTCONFIG>::from_ptr(self.ptr.wrapping_add(112).cast()) }
     }
     #[doc = "0x74 - LACT RTC register"]
     #[inline(always)]
-    pub const fn lactrtc(&self) -> &LACTRTC {
-        &self.lactrtc
+    pub const fn lactrtc(self) -> LACTRTC {
+        unsafe { <LACTRTC>::from_ptr(self.ptr.wrapping_add(116).cast()) }
     }
     #[doc = "0x78 - LACT low register"]
     #[inline(always)]
-    pub const fn lactlo(&self) -> &LACTLO {
-        &self.lactlo
+    pub const fn lactlo(self) -> LACTLO {
+        unsafe { <LACTLO>::from_ptr(self.ptr.wrapping_add(120).cast()) }
     }
     #[doc = "0x7c - LACT high register"]
     #[inline(always)]
-    pub const fn lacthi(&self) -> &LACTHI {
-        &self.lacthi
+    pub const fn lacthi(self) -> LACTHI {
+        unsafe { <LACTHI>::from_ptr(self.ptr.wrapping_add(124).cast()) }
     }
     #[doc = "0x80 - LACT update register"]
     #[inline(always)]
-    pub const fn lactupdate(&self) -> &LACTUPDATE {
-        &self.lactupdate
+    pub const fn lactupdate(self) -> LACTUPDATE {
+        unsafe { <LACTUPDATE>::from_ptr(self.ptr.wrapping_add(128).cast()) }
     }
     #[doc = "0x84 - LACT alarm low register"]
     #[inline(always)]
-    pub const fn lactalarmlo(&self) -> &LACTALARMLO {
-        &self.lactalarmlo
+    pub const fn lactalarmlo(self) -> LACTALARMLO {
+        unsafe { <LACTALARMLO>::from_ptr(self.ptr.wrapping_add(132).cast()) }
     }
     #[doc = "0x88 - LACT alarm high register"]
     #[inline(always)]
-    pub const fn lactalarmhi(&self) -> &LACTALARMHI {
-        &self.lactalarmhi
+    pub const fn lactalarmhi(self) -> LACTALARMHI {
+        unsafe { <LACTALARMHI>::from_ptr(self.ptr.wrapping_add(136).cast()) }
     }
     #[doc = "0x8c - LACT load low register"]
     #[inline(always)]
-    pub const fn lactloadlo(&self) -> &LACTLOADLO {
-        &self.lactloadlo
+    pub const fn lactloadlo(self) -> LACTLOADLO {
+        unsafe { <LACTLOADLO>::from_ptr(self.ptr.wrapping_add(140).cast()) }
     }
     #[doc = "0x90 - Timer LACT load high register"]
     #[inline(always)]
-    pub const fn lactloadhi(&self) -> &LACTLOADHI {
-        &self.lactloadhi
+    pub const fn lactloadhi(self) -> LACTLOADHI {
+        unsafe { <LACTLOADHI>::from_ptr(self.ptr.wrapping_add(144).cast()) }
     }
     #[doc = "0x94 - Timer LACT load register"]
     #[inline(always)]
-    pub const fn lactload(&self) -> &LACTLOAD {
-        &self.lactload
+    pub const fn lactload(self) -> LACTLOAD {
+        unsafe { <LACTLOAD>::from_ptr(self.ptr.wrapping_add(148).cast()) }
     }
     #[doc = "0x98 - Interrupt enable bits"]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(152).cast()) }
     }
     #[doc = "0x9c - Raw interrupt status"]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(156).cast()) }
     }
     #[doc = "0xa0 - Masked interrupt status"]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(160).cast()) }
     }
     #[doc = "0xa4 - Interrupt clear bits"]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(164).cast()) }
     }
     #[doc = "0xa8 - Timer group calibration register"]
     #[inline(always)]
-    pub const fn rtccalicfg2(&self) -> &RTCCALICFG2 {
-        &self.rtccalicfg2
+    pub const fn rtccalicfg2(self) -> RTCCALICFG2 {
+        unsafe { <RTCCALICFG2>::from_ptr(self.ptr.wrapping_add(168).cast()) }
     }
     #[doc = "0xf8 - Version control register"]
     #[inline(always)]
-    pub const fn timers_date(&self) -> &TIMERS_DATE {
-        &self.timers_date
+    pub const fn timers_date(self) -> TIMERS_DATE {
+        unsafe { <TIMERS_DATE>::from_ptr(self.ptr.wrapping_add(248).cast()) }
     }
     #[doc = "0xfc - Timer group clock gate register"]
     #[inline(always)]
-    pub const fn regclk(&self) -> &REGCLK {
-        &self.regclk
+    pub const fn regclk(self) -> REGCLK {
+        unsafe { <REGCLK>::from_ptr(self.ptr.wrapping_add(252).cast()) }
     }
 }
 #[doc = "Cluster T%s, containing T?CONFIG, T?LO, T?HI, T?UPDATE, T?ALARMLO, T?ALARMHI, T?LOADLO, T?LOADHI, T?LOAD"]
@@ -195,96 +165,96 @@ pub use self::t::T;
 #[doc = r"Cluster"]
 #[doc = "Cluster T%s, containing T?CONFIG, T?LO, T?HI, T?UPDATE, T?ALARMLO, T?ALARMHI, T?LOADLO, T?LOADHI, T?LOAD"]
 pub mod t;
-#[doc = "WDTCONFIG0 (rw) register accessor: Watchdog timer configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`wdtconfig0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtconfig0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtconfig0`] module"]
+#[doc = "Watchdog timer configuration register\n\nRead-write, reset value `0x0004_c000`. Fields: [`R`](wdtconfig0::R), [`W`](wdtconfig0::W)."]
 pub type WDTCONFIG0 = crate::Reg<wdtconfig0::WDTCONFIG0_SPEC>;
 #[doc = "Watchdog timer configuration register"]
 pub mod wdtconfig0;
-#[doc = "WDTCONFIG1 (rw) register accessor: Watchdog timer prescaler register\n\nYou can [`read`](crate::Reg::read) this register and get [`wdtconfig1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtconfig1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtconfig1`] module"]
+#[doc = "Watchdog timer prescaler register\n\nRead-write, reset value `0x0001_0000`. Fields: [`R`](wdtconfig1::R), [`W`](wdtconfig1::W)."]
 pub type WDTCONFIG1 = crate::Reg<wdtconfig1::WDTCONFIG1_SPEC>;
 #[doc = "Watchdog timer prescaler register"]
 pub mod wdtconfig1;
-#[doc = "WDTCONFIG (rw) register accessor: Watchdog timer stage timeout value\n\nYou can [`read`](crate::Reg::read) this register and get [`wdtconfig::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtconfig::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtconfig`] module"]
+#[doc = "Watchdog timer stage timeout value\n\nRead-write, reset value `0x018c_ba80`. Fields: [`R`](wdtconfig::R), [`W`](wdtconfig::W)."]
 pub type WDTCONFIG = crate::Reg<wdtconfig::WDTCONFIG_SPEC>;
 #[doc = "Watchdog timer stage timeout value"]
 pub mod wdtconfig;
-#[doc = "WDTFEED (w) register accessor: Write to feed the watchdog timer\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtfeed::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtfeed`] module"]
+#[doc = "Write to feed the watchdog timer\n\nWrite-only, reset value `0`. Fields: [`W`](wdtfeed::W)."]
 pub type WDTFEED = crate::Reg<wdtfeed::WDTFEED_SPEC>;
 #[doc = "Write to feed the watchdog timer"]
 pub mod wdtfeed;
-#[doc = "WDTWPROTECT (rw) register accessor: Watchdog write protect register\n\nYou can [`read`](crate::Reg::read) this register and get [`wdtwprotect::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtwprotect::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtwprotect`] module"]
+#[doc = "Watchdog write protect register\n\nRead-write, reset value `0x50d8_3aa1`. Fields: [`R`](wdtwprotect::R), [`W`](wdtwprotect::W)."]
 pub type WDTWPROTECT = crate::Reg<wdtwprotect::WDTWPROTECT_SPEC>;
 #[doc = "Watchdog write protect register"]
 pub mod wdtwprotect;
-#[doc = "RTCCALICFG (rw) register accessor: RTC calibration configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`rtccalicfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rtccalicfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rtccalicfg`] module"]
+#[doc = "RTC calibration configuration register\n\nRead-write, reset value `0x0001_3000`. Fields: [`R`](rtccalicfg::R), [`W`](rtccalicfg::W)."]
 pub type RTCCALICFG = crate::Reg<rtccalicfg::RTCCALICFG_SPEC>;
 #[doc = "RTC calibration configuration register"]
 pub mod rtccalicfg;
-#[doc = "RTCCALICFG1 (r) register accessor: RTC calibration configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`rtccalicfg1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rtccalicfg1`] module"]
+#[doc = "RTC calibration configuration register 1\n\nRead-only, reset value `0`. Fields: [`R`](rtccalicfg1::R)."]
 pub type RTCCALICFG1 = crate::Reg<rtccalicfg1::RTCCALICFG1_SPEC>;
 #[doc = "RTC calibration configuration register 1"]
 pub mod rtccalicfg1;
-#[doc = "LACTCONFIG (rw) register accessor: LACT configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`lactconfig::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactconfig::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactconfig`] module"]
+#[doc = "LACT configuration register\n\nRead-write, reset value `0x6000_2300`. Fields: [`R`](lactconfig::R), [`W`](lactconfig::W)."]
 pub type LACTCONFIG = crate::Reg<lactconfig::LACTCONFIG_SPEC>;
 #[doc = "LACT configuration register"]
 pub mod lactconfig;
-#[doc = "LACTRTC (rw) register accessor: LACT RTC register\n\nYou can [`read`](crate::Reg::read) this register and get [`lactrtc::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactrtc::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactrtc`] module"]
+#[doc = "LACT RTC register\n\nRead-write, reset value `0`. Fields: [`R`](lactrtc::R), [`W`](lactrtc::W)."]
 pub type LACTRTC = crate::Reg<lactrtc::LACTRTC_SPEC>;
 #[doc = "LACT RTC register"]
 pub mod lactrtc;
-#[doc = "LACTLO (r) register accessor: LACT low register\n\nYou can [`read`](crate::Reg::read) this register and get [`lactlo::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactlo`] module"]
+#[doc = "LACT low register\n\nRead-only, reset value `0`. Fields: [`R`](lactlo::R)."]
 pub type LACTLO = crate::Reg<lactlo::LACTLO_SPEC>;
 #[doc = "LACT low register"]
 pub mod lactlo;
-#[doc = "LACTHI (r) register accessor: LACT high register\n\nYou can [`read`](crate::Reg::read) this register and get [`lacthi::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lacthi`] module"]
+#[doc = "LACT high register\n\nRead-only, reset value `0`. Fields: [`R`](lacthi::R)."]
 pub type LACTHI = crate::Reg<lacthi::LACTHI_SPEC>;
 #[doc = "LACT high register"]
 pub mod lacthi;
-#[doc = "LACTUPDATE (w) register accessor: LACT update register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactupdate::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactupdate`] module"]
+#[doc = "LACT update register\n\nWrite-only, reset value `0`. Fields: [`W`](lactupdate::W)."]
 pub type LACTUPDATE = crate::Reg<lactupdate::LACTUPDATE_SPEC>;
 #[doc = "LACT update register"]
 pub mod lactupdate;
-#[doc = "LACTALARMLO (rw) register accessor: LACT alarm low register\n\nYou can [`read`](crate::Reg::read) this register and get [`lactalarmlo::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactalarmlo::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactalarmlo`] module"]
+#[doc = "LACT alarm low register\n\nRead-write, reset value `0`. Fields: [`R`](lactalarmlo::R), [`W`](lactalarmlo::W)."]
 pub type LACTALARMLO = crate::Reg<lactalarmlo::LACTALARMLO_SPEC>;
 #[doc = "LACT alarm low register"]
 pub mod lactalarmlo;
-#[doc = "LACTALARMHI (rw) register accessor: LACT alarm high register\n\nYou can [`read`](crate::Reg::read) this register and get [`lactalarmhi::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactalarmhi::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactalarmhi`] module"]
+#[doc = "LACT alarm high register\n\nRead-write, reset value `0`. Fields: [`R`](lactalarmhi::R), [`W`](lactalarmhi::W)."]
 pub type LACTALARMHI = crate::Reg<lactalarmhi::LACTALARMHI_SPEC>;
 #[doc = "LACT alarm high register"]
 pub mod lactalarmhi;
-#[doc = "LACTLOADLO (rw) register accessor: LACT load low register\n\nYou can [`read`](crate::Reg::read) this register and get [`lactloadlo::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactloadlo::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactloadlo`] module"]
+#[doc = "LACT load low register\n\nRead-write, reset value `0`. Fields: [`R`](lactloadlo::R), [`W`](lactloadlo::W)."]
 pub type LACTLOADLO = crate::Reg<lactloadlo::LACTLOADLO_SPEC>;
 #[doc = "LACT load low register"]
 pub mod lactloadlo;
-#[doc = "LACTLOADHI (rw) register accessor: Timer LACT load high register\n\nYou can [`read`](crate::Reg::read) this register and get [`lactloadhi::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactloadhi::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactloadhi`] module"]
+#[doc = "Timer LACT load high register\n\nRead-write, reset value `0`. Fields: [`R`](lactloadhi::R), [`W`](lactloadhi::W)."]
 pub type LACTLOADHI = crate::Reg<lactloadhi::LACTLOADHI_SPEC>;
 #[doc = "Timer LACT load high register"]
 pub mod lactloadhi;
-#[doc = "LACTLOAD (w) register accessor: Timer LACT load register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactload::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lactload`] module"]
+#[doc = "Timer LACT load register\n\nWrite-only, reset value `0`. Fields: [`W`](lactload::W)."]
 pub type LACTLOAD = crate::Reg<lactload::LACTLOAD_SPEC>;
 #[doc = "Timer LACT load register"]
 pub mod lactload;
-#[doc = "INT_ENA (rw) register accessor: Interrupt enable bits\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "Interrupt enable bits\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "Interrupt enable bits"]
 pub mod int_ena;
-#[doc = "INT_RAW (r) register accessor: Raw interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "Raw interrupt status\n\nRead-only, reset value `0`. Fields: [`R`](int_raw::R)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "Raw interrupt status"]
 pub mod int_raw;
-#[doc = "INT_ST (r) register accessor: Masked interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "Masked interrupt status\n\nRead-only, reset value `0`. Fields: [`R`](int_st::R)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = "Masked interrupt status"]
 pub mod int_st;
-#[doc = "INT_CLR (w) register accessor: Interrupt clear bits\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "Interrupt clear bits\n\nWrite-only, reset value `0`. Fields: [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "Interrupt clear bits"]
 pub mod int_clr;
-#[doc = "RTCCALICFG2 (rw) register accessor: Timer group calibration register\n\nYou can [`read`](crate::Reg::read) this register and get [`rtccalicfg2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rtccalicfg2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rtccalicfg2`] module"]
+#[doc = "Timer group calibration register\n\nRead-write, reset value `0xffff_ff98`. Fields: [`R`](rtccalicfg2::R), [`W`](rtccalicfg2::W)."]
 pub type RTCCALICFG2 = crate::Reg<rtccalicfg2::RTCCALICFG2_SPEC>;
 #[doc = "Timer group calibration register"]
 pub mod rtccalicfg2;
 pub use crate::aes::{date as timers_date, DATE as TIMERS_DATE};
-#[doc = "REGCLK (rw) register accessor: Timer group clock gate register\n\nYou can [`read`](crate::Reg::read) this register and get [`regclk::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`regclk::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@regclk`] module"]
+#[doc = "Timer group clock gate register\n\nRead-write, reset value `0`. Fields: [`R`](regclk::R), [`W`](regclk::W)."]
 pub type REGCLK = crate::Reg<regclk::REGCLK_SPEC>;
 #[doc = "Timer group clock gate register"]
 pub mod regclk;

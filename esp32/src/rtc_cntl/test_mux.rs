@@ -1,58 +1,53 @@
 #[doc = "Register `TEST_MUX` reader"]
-pub type R = crate::R<TEST_MUX_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TEST_MUX` writer"]
-pub type W = crate::W<TEST_MUX_SPEC>;
-#[doc = "Field `ENT_RTC` reader - ENT_RTC"]
-pub type ENT_RTC_R = crate::BitReader;
-#[doc = "Field `ENT_RTC` writer - ENT_RTC"]
-pub type ENT_RTC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DTEST_RTC` reader - DTEST_RTC"]
-pub type DTEST_RTC_R = crate::FieldReader;
-#[doc = "Field `DTEST_RTC` writer - DTEST_RTC"]
-pub type DTEST_RTC_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 29 - ENT_RTC"]
     #[inline(always)]
-    pub fn ent_rtc(&self) -> ENT_RTC_R {
-        ENT_RTC_R::new(((self.bits >> 29) & 1) != 0)
+    pub fn ent_rtc(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bits 30:31 - DTEST_RTC"]
     #[inline(always)]
-    pub fn dtest_rtc(&self) -> DTEST_RTC_R {
-        DTEST_RTC_R::new(((self.bits >> 30) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TEST_MUX")
-            .field("ent_rtc", &self.ent_rtc())
-            .field("dtest_rtc", &self.dtest_rtc())
-            .finish()
+    pub fn dtest_rtc(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 30) & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 29 - ENT_RTC"]
     #[inline(always)]
-    pub fn ent_rtc(&mut self) -> ENT_RTC_W<'_, TEST_MUX_SPEC> {
-        ENT_RTC_W::new(self, 29)
+    pub fn ent_rtc(&mut self) -> crate::BitWriter<'_, TEST_MUX_SPEC> {
+        <crate::BitWriter<'_, TEST_MUX_SPEC>>::new(self, 29)
     }
     #[doc = "Bits 30:31 - DTEST_RTC"]
     #[inline(always)]
-    pub fn dtest_rtc(&mut self) -> DTEST_RTC_W<'_, TEST_MUX_SPEC> {
-        DTEST_RTC_W::new(self, 30)
+    pub fn dtest_rtc(&mut self) -> crate::FieldWriter<'_, TEST_MUX_SPEC, 2> {
+        <crate::FieldWriter<'_, TEST_MUX_SPEC, 2>>::new(self, 30)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`test_mux::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`test_mux::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TEST_MUX` register"]
 pub struct TEST_MUX_SPEC;
-impl crate::RegisterSpec for TEST_MUX_SPEC {
+unsafe impl crate::RegisterSpec for TEST_MUX_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`test_mux::R`](R) reader structure"]
-impl crate::Readable for TEST_MUX_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`test_mux::W`](W) writer structure"]
-impl crate::Writable for TEST_MUX_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TEST_MUX to value 0"]
-impl crate::Resettable for TEST_MUX_SPEC {}

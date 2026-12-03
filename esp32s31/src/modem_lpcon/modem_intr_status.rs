@@ -1,43 +1,43 @@
 #[doc = "Register `MODEM_INTR_STATUS` reader"]
-pub type R = crate::R<MODEM_INTR_STATUS_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MODEM_INTR_STATUS` writer"]
-pub type W = crate::W<MODEM_INTR_STATUS_SPEC>;
-#[doc = "Field `MODEM_INTR_VECTOR` reader - "]
-pub type MODEM_INTR_VECTOR_R = crate::FieldReader<u16>;
-#[doc = "Field `MODEM_INTR_VECTOR` writer - "]
-pub type MODEM_INTR_VECTOR_W<'a, REG> = crate::FieldWriter<'a, REG, 14, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:13"]
     #[inline(always)]
-    pub fn modem_intr_vector(&self) -> MODEM_INTR_VECTOR_R {
-        MODEM_INTR_VECTOR_R::new((self.bits & 0x3fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MODEM_INTR_STATUS")
-            .field("modem_intr_vector", &self.modem_intr_vector())
-            .finish()
+    pub fn modem_intr_vector(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x3fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:13"]
     #[inline(always)]
-    pub fn modem_intr_vector(&mut self) -> MODEM_INTR_VECTOR_W<'_, MODEM_INTR_STATUS_SPEC> {
-        MODEM_INTR_VECTOR_W::new(self, 0)
+    pub fn modem_intr_vector(&mut self) -> crate::FieldWriter<'_, MODEM_INTR_STATUS_SPEC, 14, u16> {
+        <crate::FieldWriter<'_, MODEM_INTR_STATUS_SPEC, 14, u16>>::new(self, 0)
     }
 }
-#[doc = "MODEM_INTR_STATUS\n\nYou can [`read`](crate::Reg::read) this register and get [`modem_intr_status::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`modem_intr_status::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MODEM_INTR_STATUS` register"]
 pub struct MODEM_INTR_STATUS_SPEC;
-impl crate::RegisterSpec for MODEM_INTR_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for MODEM_INTR_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`modem_intr_status::R`](R) reader structure"]
-impl crate::Readable for MODEM_INTR_STATUS_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`modem_intr_status::W`](W) writer structure"]
-impl crate::Writable for MODEM_INTR_STATUS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MODEM_INTR_STATUS to value 0"]
-impl crate::Resettable for MODEM_INTR_STATUS_SPEC {}

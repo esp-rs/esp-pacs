@@ -1,38 +1,31 @@
 #[doc = "Register `STATE` reader"]
-pub type R = crate::R<STATE_SPEC>;
-#[doc = "Field `IN_STATE` reader - This register stores the current control module state machine state."]
-pub type IN_STATE_R = crate::FieldReader;
-#[doc = "Field `IN_RESET_AVAIL` reader - This register indicate that if the channel reset is safety."]
-pub type IN_RESET_AVAIL_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:2 - This register stores the current control module state machine state."]
     #[inline(always)]
-    pub fn in_state(&self) -> IN_STATE_R {
-        IN_STATE_R::new((self.bits & 7) as u8)
+    pub fn in_state(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 7) as u8)
     }
     #[doc = "Bit 3 - This register indicate that if the channel reset is safety."]
     #[inline(always)]
-    pub fn in_reset_avail(&self) -> IN_RESET_AVAIL_R {
-        IN_RESET_AVAIL_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn in_reset_avail(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("STATE")
-            .field("in_state", &self.in_state())
-            .field("in_reset_avail", &self.in_reset_avail())
-            .finish()
-    }
-}
-#[doc = "RX CH5 state register\n\nYou can [`read`](crate::Reg::read) this register and get [`state::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`STATE` register"]
 pub struct STATE_SPEC;
-impl crate::RegisterSpec for STATE_SPEC {
+unsafe impl crate::RegisterSpec for STATE_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`state::R`](R) reader structure"]
-impl crate::Readable for STATE_SPEC {}
-#[doc = "`reset()` method sets STATE to value 0x08"]
-impl crate::Resettable for STATE_SPEC {
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
     const RESET_VALUE: u32 = 0x08;
 }

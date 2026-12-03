@@ -1,36 +1,30 @@
 #[doc = "Register `L1_DCACHE_ACS_FAIL_ID_ATTR` reader"]
-pub type R = crate::R<L1_DCACHE_ACS_FAIL_ID_ATTR_SPEC>;
-#[doc = "Field `L1_DCACHE_FAIL_ID` reader - The register records the ID of fail-access when cache accesses L1-DCache."]
-pub type L1_DCACHE_FAIL_ID_R = crate::FieldReader<u16>;
-#[doc = "Field `L1_DCACHE_FAIL_ATTR` reader - The register records the attribution of fail-access when cache accesses L1-DCache."]
-pub type L1_DCACHE_FAIL_ATTR_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - The register records the ID of fail-access when cache accesses L1-DCache."]
     #[inline(always)]
-    pub fn l1_dcache_fail_id(&self) -> L1_DCACHE_FAIL_ID_R {
-        L1_DCACHE_FAIL_ID_R::new((self.bits & 0xffff) as u16)
+    pub fn l1_dcache_fail_id(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bits 16:31 - The register records the attribution of fail-access when cache accesses L1-DCache."]
     #[inline(always)]
-    pub fn l1_dcache_fail_attr(&self) -> L1_DCACHE_FAIL_ATTR_R {
-        L1_DCACHE_FAIL_ATTR_R::new(((self.bits >> 16) & 0xffff) as u16)
+    pub fn l1_dcache_fail_attr(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0xffff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L1_DCACHE_ACS_FAIL_ID_ATTR")
-            .field("l1_dcache_fail_id", &self.l1_dcache_fail_id())
-            .field("l1_dcache_fail_attr", &self.l1_dcache_fail_attr())
-            .finish()
-    }
-}
-#[doc = "L1-DCache Access Fail ID/attribution information register\n\nYou can [`read`](crate::Reg::read) this register and get [`l1_dcache_acs_fail_id_attr::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L1_DCACHE_ACS_FAIL_ID_ATTR` register"]
 pub struct L1_DCACHE_ACS_FAIL_ID_ATTR_SPEC;
-impl crate::RegisterSpec for L1_DCACHE_ACS_FAIL_ID_ATTR_SPEC {
+unsafe impl crate::RegisterSpec for L1_DCACHE_ACS_FAIL_ID_ATTR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`l1_dcache_acs_fail_id_attr::R`](R) reader structure"]
-impl crate::Readable for L1_DCACHE_ACS_FAIL_ID_ATTR_SPEC {}
-#[doc = "`reset()` method sets L1_DCACHE_ACS_FAIL_ID_ATTR to value 0"]
-impl crate::Resettable for L1_DCACHE_ACS_FAIL_ID_ATTR_SPEC {}

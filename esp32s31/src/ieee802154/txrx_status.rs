@@ -1,163 +1,123 @@
 #[doc = "Register `TXRX_STATUS` reader"]
-pub type R = crate::R<TXRX_STATUS_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TXRX_STATUS` writer"]
-pub type W = crate::W<TXRX_STATUS_SPEC>;
-#[doc = "Field `TXRX_STATE` reader - "]
-pub type TXRX_STATE_R = crate::FieldReader;
-#[doc = "Field `TXRX_STATE` writer - "]
-pub type TXRX_STATE_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `TX_PROC` reader - "]
-pub type TX_PROC_R = crate::BitReader;
-#[doc = "Field `TX_PROC` writer - "]
-pub type TX_PROC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RX_PROC` reader - "]
-pub type RX_PROC_R = crate::BitReader;
-#[doc = "Field `RX_PROC` writer - "]
-pub type RX_PROC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ED_PROC` reader - "]
-pub type ED_PROC_R = crate::BitReader;
-#[doc = "Field `ED_PROC` writer - "]
-pub type ED_PROC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ED_TRIGGER_TX_PROC` reader - "]
-pub type ED_TRIGGER_TX_PROC_R = crate::BitReader;
-#[doc = "Field `ED_TRIGGER_TX_PROC` writer - "]
-pub type ED_TRIGGER_TX_PROC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RX_TIMEOUT` reader - "]
-pub type RX_TIMEOUT_R = crate::BitReader;
-#[doc = "Field `RX_TIMEOUT` writer - "]
-pub type RX_TIMEOUT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RF_CTRL_STATE` reader - "]
-pub type RF_CTRL_STATE_R = crate::FieldReader;
-#[doc = "Field `RF_CTRL_STATE` writer - "]
-pub type RF_CTRL_STATE_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `LAST_TX_ANT` reader - "]
-pub type LAST_TX_ANT_R = crate::BitReader;
-#[doc = "Field `LAST_TX_ANT` writer - "]
-pub type LAST_TX_ANT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LAST_RX_ANT` reader - "]
-pub type LAST_RX_ANT_R = crate::BitReader;
-#[doc = "Field `LAST_RX_ANT` writer - "]
-pub type LAST_RX_ANT_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn txrx_state(&self) -> TXRX_STATE_R {
-        TXRX_STATE_R::new((self.bits & 0x0f) as u8)
+    pub fn txrx_state(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn tx_proc(&self) -> TX_PROC_R {
-        TX_PROC_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn tx_proc(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn rx_proc(&self) -> RX_PROC_R {
-        RX_PROC_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn rx_proc(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10"]
     #[inline(always)]
-    pub fn ed_proc(&self) -> ED_PROC_R {
-        ED_PROC_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn ed_proc(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn ed_trigger_tx_proc(&self) -> ED_TRIGGER_TX_PROC_R {
-        ED_TRIGGER_TX_PROC_R::new(((self.bits >> 11) & 1) != 0)
+    pub fn ed_trigger_tx_proc(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn rx_timeout(&self) -> RX_TIMEOUT_R {
-        RX_TIMEOUT_R::new(((self.bits >> 12) & 1) != 0)
+    pub fn rx_timeout(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
     #[doc = "Bits 16:19"]
     #[inline(always)]
-    pub fn rf_ctrl_state(&self) -> RF_CTRL_STATE_R {
-        RF_CTRL_STATE_R::new(((self.bits >> 16) & 0x0f) as u8)
+    pub fn rf_ctrl_state(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 0x0f) as u8)
     }
     #[doc = "Bit 20"]
     #[inline(always)]
-    pub fn last_tx_ant(&self) -> LAST_TX_ANT_R {
-        LAST_TX_ANT_R::new(((self.bits >> 20) & 1) != 0)
+    pub fn last_tx_ant(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 21"]
     #[inline(always)]
-    pub fn last_rx_ant(&self) -> LAST_RX_ANT_R {
-        LAST_RX_ANT_R::new(((self.bits >> 21) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TXRX_STATUS")
-            .field("txrx_state", &self.txrx_state())
-            .field("tx_proc", &self.tx_proc())
-            .field("rx_proc", &self.rx_proc())
-            .field("ed_proc", &self.ed_proc())
-            .field("ed_trigger_tx_proc", &self.ed_trigger_tx_proc())
-            .field("rx_timeout", &self.rx_timeout())
-            .field("rf_ctrl_state", &self.rf_ctrl_state())
-            .field("last_tx_ant", &self.last_tx_ant())
-            .field("last_rx_ant", &self.last_rx_ant())
-            .finish()
+    pub fn last_rx_ant(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 21) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn txrx_state(&mut self) -> TXRX_STATE_W<'_, TXRX_STATUS_SPEC> {
-        TXRX_STATE_W::new(self, 0)
+    pub fn txrx_state(&mut self) -> crate::FieldWriter<'_, TXRX_STATUS_SPEC, 4> {
+        <crate::FieldWriter<'_, TXRX_STATUS_SPEC, 4>>::new(self, 0)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn tx_proc(&mut self) -> TX_PROC_W<'_, TXRX_STATUS_SPEC> {
-        TX_PROC_W::new(self, 8)
+    pub fn tx_proc(&mut self) -> crate::BitWriter<'_, TXRX_STATUS_SPEC> {
+        <crate::BitWriter<'_, TXRX_STATUS_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn rx_proc(&mut self) -> RX_PROC_W<'_, TXRX_STATUS_SPEC> {
-        RX_PROC_W::new(self, 9)
+    pub fn rx_proc(&mut self) -> crate::BitWriter<'_, TXRX_STATUS_SPEC> {
+        <crate::BitWriter<'_, TXRX_STATUS_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10"]
     #[inline(always)]
-    pub fn ed_proc(&mut self) -> ED_PROC_W<'_, TXRX_STATUS_SPEC> {
-        ED_PROC_W::new(self, 10)
+    pub fn ed_proc(&mut self) -> crate::BitWriter<'_, TXRX_STATUS_SPEC> {
+        <crate::BitWriter<'_, TXRX_STATUS_SPEC>>::new(self, 10)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn ed_trigger_tx_proc(&mut self) -> ED_TRIGGER_TX_PROC_W<'_, TXRX_STATUS_SPEC> {
-        ED_TRIGGER_TX_PROC_W::new(self, 11)
+    pub fn ed_trigger_tx_proc(&mut self) -> crate::BitWriter<'_, TXRX_STATUS_SPEC> {
+        <crate::BitWriter<'_, TXRX_STATUS_SPEC>>::new(self, 11)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn rx_timeout(&mut self) -> RX_TIMEOUT_W<'_, TXRX_STATUS_SPEC> {
-        RX_TIMEOUT_W::new(self, 12)
+    pub fn rx_timeout(&mut self) -> crate::BitWriter<'_, TXRX_STATUS_SPEC> {
+        <crate::BitWriter<'_, TXRX_STATUS_SPEC>>::new(self, 12)
     }
     #[doc = "Bits 16:19"]
     #[inline(always)]
-    pub fn rf_ctrl_state(&mut self) -> RF_CTRL_STATE_W<'_, TXRX_STATUS_SPEC> {
-        RF_CTRL_STATE_W::new(self, 16)
+    pub fn rf_ctrl_state(&mut self) -> crate::FieldWriter<'_, TXRX_STATUS_SPEC, 4> {
+        <crate::FieldWriter<'_, TXRX_STATUS_SPEC, 4>>::new(self, 16)
     }
     #[doc = "Bit 20"]
     #[inline(always)]
-    pub fn last_tx_ant(&mut self) -> LAST_TX_ANT_W<'_, TXRX_STATUS_SPEC> {
-        LAST_TX_ANT_W::new(self, 20)
+    pub fn last_tx_ant(&mut self) -> crate::BitWriter<'_, TXRX_STATUS_SPEC> {
+        <crate::BitWriter<'_, TXRX_STATUS_SPEC>>::new(self, 20)
     }
     #[doc = "Bit 21"]
     #[inline(always)]
-    pub fn last_rx_ant(&mut self) -> LAST_RX_ANT_W<'_, TXRX_STATUS_SPEC> {
-        LAST_RX_ANT_W::new(self, 21)
+    pub fn last_rx_ant(&mut self) -> crate::BitWriter<'_, TXRX_STATUS_SPEC> {
+        <crate::BitWriter<'_, TXRX_STATUS_SPEC>>::new(self, 21)
     }
 }
-#[doc = "TXRX_STATUS\n\nYou can [`read`](crate::Reg::read) this register and get [`txrx_status::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`txrx_status::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TXRX_STATUS` register"]
 pub struct TXRX_STATUS_SPEC;
-impl crate::RegisterSpec for TXRX_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for TXRX_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`txrx_status::R`](R) reader structure"]
-impl crate::Readable for TXRX_STATUS_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`txrx_status::W`](W) writer structure"]
-impl crate::Writable for TXRX_STATUS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TXRX_STATUS to value 0"]
-impl crate::Resettable for TXRX_STATUS_SPEC {}

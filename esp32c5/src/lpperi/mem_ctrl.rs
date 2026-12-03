@@ -1,97 +1,79 @@
 #[doc = "Register `MEM_CTRL` reader"]
-pub type R = crate::R<MEM_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MEM_CTRL` writer"]
-pub type W = crate::W<MEM_CTRL_SPEC>;
-#[doc = "Field `UART_WAKEUP_FLAG_CLR` writer - clear uart wakeup latch 1: clear 0: no operation"]
-pub type UART_WAKEUP_FLAG_CLR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `UART_WAKEUP_FLAG` reader - latch uart wakeup event"]
-pub type UART_WAKEUP_FLAG_R = crate::BitReader;
-#[doc = "Field `UART_WAKEUP_FLAG` writer - latch uart wakeup event"]
-pub type UART_WAKEUP_FLAG_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `UART_WAKEUP_EN` reader - enable uart wakeup not not"]
-pub type UART_WAKEUP_EN_R = crate::BitReader;
-#[doc = "Field `UART_WAKEUP_EN` writer - enable uart wakeup not not"]
-pub type UART_WAKEUP_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `UART_MEM_FORCE_PD` reader - force off uart memory"]
-pub type UART_MEM_FORCE_PD_R = crate::BitReader;
-#[doc = "Field `UART_MEM_FORCE_PD` writer - force off uart memory"]
-pub type UART_MEM_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `UART_MEM_FORCE_PU` reader - force on uart memory"]
-pub type UART_MEM_FORCE_PU_R = crate::BitReader;
-#[doc = "Field `UART_MEM_FORCE_PU` writer - force on uart memory"]
-pub type UART_MEM_FORCE_PU_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 1 - latch uart wakeup event"]
     #[inline(always)]
-    pub fn uart_wakeup_flag(&self) -> UART_WAKEUP_FLAG_R {
-        UART_WAKEUP_FLAG_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn uart_wakeup_flag(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 29 - enable uart wakeup not not"]
     #[inline(always)]
-    pub fn uart_wakeup_en(&self) -> UART_WAKEUP_EN_R {
-        UART_WAKEUP_EN_R::new(((self.bits >> 29) & 1) != 0)
+    pub fn uart_wakeup_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - force off uart memory"]
     #[inline(always)]
-    pub fn uart_mem_force_pd(&self) -> UART_MEM_FORCE_PD_R {
-        UART_MEM_FORCE_PD_R::new(((self.bits >> 30) & 1) != 0)
+    pub fn uart_mem_force_pd(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - force on uart memory"]
     #[inline(always)]
-    pub fn uart_mem_force_pu(&self) -> UART_MEM_FORCE_PU_R {
-        UART_MEM_FORCE_PU_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MEM_CTRL")
-            .field("uart_wakeup_flag", &self.uart_wakeup_flag())
-            .field("uart_wakeup_en", &self.uart_wakeup_en())
-            .field("uart_mem_force_pd", &self.uart_mem_force_pd())
-            .field("uart_mem_force_pu", &self.uart_mem_force_pu())
-            .finish()
+    pub fn uart_mem_force_pu(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - clear uart wakeup latch 1: clear 0: no operation"]
     #[inline(always)]
-    pub fn uart_wakeup_flag_clr(&mut self) -> UART_WAKEUP_FLAG_CLR_W<'_, MEM_CTRL_SPEC> {
-        UART_WAKEUP_FLAG_CLR_W::new(self, 0)
+    pub fn uart_wakeup_flag_clr(&mut self) -> crate::BitWriter<'_, MEM_CTRL_SPEC> {
+        <crate::BitWriter<'_, MEM_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - latch uart wakeup event"]
     #[inline(always)]
-    pub fn uart_wakeup_flag(&mut self) -> UART_WAKEUP_FLAG_W<'_, MEM_CTRL_SPEC> {
-        UART_WAKEUP_FLAG_W::new(self, 1)
+    pub fn uart_wakeup_flag(&mut self) -> crate::BitWriter<'_, MEM_CTRL_SPEC> {
+        <crate::BitWriter<'_, MEM_CTRL_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 29 - enable uart wakeup not not"]
     #[inline(always)]
-    pub fn uart_wakeup_en(&mut self) -> UART_WAKEUP_EN_W<'_, MEM_CTRL_SPEC> {
-        UART_WAKEUP_EN_W::new(self, 29)
+    pub fn uart_wakeup_en(&mut self) -> crate::BitWriter<'_, MEM_CTRL_SPEC> {
+        <crate::BitWriter<'_, MEM_CTRL_SPEC>>::new(self, 29)
     }
     #[doc = "Bit 30 - force off uart memory"]
     #[inline(always)]
-    pub fn uart_mem_force_pd(&mut self) -> UART_MEM_FORCE_PD_W<'_, MEM_CTRL_SPEC> {
-        UART_MEM_FORCE_PD_W::new(self, 30)
+    pub fn uart_mem_force_pd(&mut self) -> crate::BitWriter<'_, MEM_CTRL_SPEC> {
+        <crate::BitWriter<'_, MEM_CTRL_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - force on uart memory"]
     #[inline(always)]
-    pub fn uart_mem_force_pu(&mut self) -> UART_MEM_FORCE_PU_W<'_, MEM_CTRL_SPEC> {
-        UART_MEM_FORCE_PU_W::new(self, 31)
+    pub fn uart_mem_force_pu(&mut self) -> crate::BitWriter<'_, MEM_CTRL_SPEC> {
+        <crate::BitWriter<'_, MEM_CTRL_SPEC>>::new(self, 31)
     }
 }
-#[doc = "configure uart memory power mode\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MEM_CTRL` register"]
 pub struct MEM_CTRL_SPEC;
-impl crate::RegisterSpec for MEM_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for MEM_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`mem_ctrl::R`](R) reader structure"]
-impl crate::Readable for MEM_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`mem_ctrl::W`](W) writer structure"]
-impl crate::Writable for MEM_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MEM_CTRL to value 0x8000_0000"]
-impl crate::Resettable for MEM_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x8000_0000;
 }

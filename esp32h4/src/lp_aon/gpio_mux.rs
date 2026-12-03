@@ -1,43 +1,43 @@
 #[doc = "Register `GPIO_MUX` reader"]
-pub type R = crate::R<GPIO_MUX_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `GPIO_MUX` writer"]
-pub type W = crate::W<GPIO_MUX_SPEC>;
-#[doc = "Field `SEL` reader - select the lp io 0~5 controlled by hp iomux or lp iomux 1: controlled by lp iomux 0: controlled by hp iomux"]
-pub type SEL_R = crate::FieldReader;
-#[doc = "Field `SEL` writer - select the lp io 0~5 controlled by hp iomux or lp iomux 1: controlled by lp iomux 0: controlled by hp iomux"]
-pub type SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:5 - select the lp io 0~5 controlled by hp iomux or lp iomux 1: controlled by lp iomux 0: controlled by hp iomux"]
     #[inline(always)]
-    pub fn sel(&self) -> SEL_R {
-        SEL_R::new((self.bits & 0x3f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPIO_MUX")
-            .field("sel", &self.sel())
-            .finish()
+    pub fn sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x3f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:5 - select the lp io 0~5 controlled by hp iomux or lp iomux 1: controlled by lp iomux 0: controlled by hp iomux"]
     #[inline(always)]
-    pub fn sel(&mut self) -> SEL_W<'_, GPIO_MUX_SPEC> {
-        SEL_W::new(self, 0)
+    pub fn sel(&mut self) -> crate::FieldWriter<'_, GPIO_MUX_SPEC, 6> {
+        <crate::FieldWriter<'_, GPIO_MUX_SPEC, 6>>::new(self, 0)
     }
 }
-#[doc = "select the lp io controlled by hp iomux or lp iomux\n\nYou can [`read`](crate::Reg::read) this register and get [`gpio_mux::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gpio_mux::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`GPIO_MUX` register"]
 pub struct GPIO_MUX_SPEC;
-impl crate::RegisterSpec for GPIO_MUX_SPEC {
+unsafe impl crate::RegisterSpec for GPIO_MUX_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`gpio_mux::R`](R) reader structure"]
-impl crate::Readable for GPIO_MUX_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`gpio_mux::W`](W) writer structure"]
-impl crate::Writable for GPIO_MUX_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets GPIO_MUX to value 0"]
-impl crate::Resettable for GPIO_MUX_SPEC {}

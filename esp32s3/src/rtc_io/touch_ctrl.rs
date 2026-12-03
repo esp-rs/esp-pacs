@@ -1,58 +1,53 @@
 #[doc = "Register `TOUCH_CTRL` reader"]
-pub type R = crate::R<TOUCH_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TOUCH_CTRL` writer"]
-pub type W = crate::W<TOUCH_CTRL_SPEC>;
-#[doc = "Field `IO_TOUCH_BUFSEL` reader - BUF_SEL when touch work without fsm"]
-pub type IO_TOUCH_BUFSEL_R = crate::FieldReader;
-#[doc = "Field `IO_TOUCH_BUFSEL` writer - BUF_SEL when touch work without fsm"]
-pub type IO_TOUCH_BUFSEL_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `IO_TOUCH_BUFMODE` reader - BUF_MODE when touch work without fsm"]
-pub type IO_TOUCH_BUFMODE_R = crate::BitReader;
-#[doc = "Field `IO_TOUCH_BUFMODE` writer - BUF_MODE when touch work without fsm"]
-pub type IO_TOUCH_BUFMODE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - BUF_SEL when touch work without fsm"]
     #[inline(always)]
-    pub fn io_touch_bufsel(&self) -> IO_TOUCH_BUFSEL_R {
-        IO_TOUCH_BUFSEL_R::new((self.bits & 0x0f) as u8)
+    pub fn io_touch_bufsel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
     #[doc = "Bit 4 - BUF_MODE when touch work without fsm"]
     #[inline(always)]
-    pub fn io_touch_bufmode(&self) -> IO_TOUCH_BUFMODE_R {
-        IO_TOUCH_BUFMODE_R::new(((self.bits >> 4) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TOUCH_CTRL")
-            .field("io_touch_bufsel", &self.io_touch_bufsel())
-            .field("io_touch_bufmode", &self.io_touch_bufmode())
-            .finish()
+    pub fn io_touch_bufmode(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - BUF_SEL when touch work without fsm"]
     #[inline(always)]
-    pub fn io_touch_bufsel(&mut self) -> IO_TOUCH_BUFSEL_W<'_, TOUCH_CTRL_SPEC> {
-        IO_TOUCH_BUFSEL_W::new(self, 0)
+    pub fn io_touch_bufsel(&mut self) -> crate::FieldWriter<'_, TOUCH_CTRL_SPEC, 4> {
+        <crate::FieldWriter<'_, TOUCH_CTRL_SPEC, 4>>::new(self, 0)
     }
     #[doc = "Bit 4 - BUF_MODE when touch work without fsm"]
     #[inline(always)]
-    pub fn io_touch_bufmode(&mut self) -> IO_TOUCH_BUFMODE_W<'_, TOUCH_CTRL_SPEC> {
-        IO_TOUCH_BUFMODE_W::new(self, 4)
+    pub fn io_touch_bufmode(&mut self) -> crate::BitWriter<'_, TOUCH_CTRL_SPEC> {
+        <crate::BitWriter<'_, TOUCH_CTRL_SPEC>>::new(self, 4)
     }
 }
-#[doc = "configure touch pad bufmode\n\nYou can [`read`](crate::Reg::read) this register and get [`touch_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`touch_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TOUCH_CTRL` register"]
 pub struct TOUCH_CTRL_SPEC;
-impl crate::RegisterSpec for TOUCH_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for TOUCH_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`touch_ctrl::R`](R) reader structure"]
-impl crate::Readable for TOUCH_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`touch_ctrl::W`](W) writer structure"]
-impl crate::Writable for TOUCH_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TOUCH_CTRL to value 0"]
-impl crate::Resettable for TOUCH_CTRL_SPEC {}

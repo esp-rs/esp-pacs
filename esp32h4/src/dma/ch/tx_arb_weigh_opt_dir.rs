@@ -1,45 +1,43 @@
 #[doc = "Register `TX_ARB_WEIGH_OPT_DIR` reader"]
-pub type R = crate::R<TX_ARB_WEIGH_OPT_DIR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TX_ARB_WEIGH_OPT_DIR` writer"]
-pub type W = crate::W<TX_ARB_WEIGH_OPT_DIR_SPEC>;
-#[doc = "Field `TX_ARB_WEIGH_OPT_DIR` reader - reserved"]
-pub type TX_ARB_WEIGH_OPT_DIR_R = crate::BitReader;
-#[doc = "Field `TX_ARB_WEIGH_OPT_DIR` writer - reserved"]
-pub type TX_ARB_WEIGH_OPT_DIR_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - reserved"]
     #[inline(always)]
-    pub fn tx_arb_weigh_opt_dir(&self) -> TX_ARB_WEIGH_OPT_DIR_R {
-        TX_ARB_WEIGH_OPT_DIR_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TX_ARB_WEIGH_OPT_DIR")
-            .field("tx_arb_weigh_opt_dir", &self.tx_arb_weigh_opt_dir())
-            .finish()
+    pub fn tx_arb_weigh_opt_dir(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - reserved"]
     #[inline(always)]
-    pub fn tx_arb_weigh_opt_dir(
-        &mut self,
-    ) -> TX_ARB_WEIGH_OPT_DIR_W<'_, TX_ARB_WEIGH_OPT_DIR_SPEC> {
-        TX_ARB_WEIGH_OPT_DIR_W::new(self, 0)
+    pub fn tx_arb_weigh_opt_dir(&mut self) -> crate::BitWriter<'_, TX_ARB_WEIGH_OPT_DIR_SPEC> {
+        <crate::BitWriter<'_, TX_ARB_WEIGH_OPT_DIR_SPEC>>::new(self, 0)
     }
 }
-#[doc = "TX channel 0 weight arbitration optimization enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_arb_weigh_opt_dir::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_arb_weigh_opt_dir::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TX_ARB_WEIGH_OPT_DIR` register"]
 pub struct TX_ARB_WEIGH_OPT_DIR_SPEC;
-impl crate::RegisterSpec for TX_ARB_WEIGH_OPT_DIR_SPEC {
+unsafe impl crate::RegisterSpec for TX_ARB_WEIGH_OPT_DIR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tx_arb_weigh_opt_dir::R`](R) reader structure"]
-impl crate::Readable for TX_ARB_WEIGH_OPT_DIR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tx_arb_weigh_opt_dir::W`](W) writer structure"]
-impl crate::Writable for TX_ARB_WEIGH_OPT_DIR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TX_ARB_WEIGH_OPT_DIR to value 0"]
-impl crate::Resettable for TX_ARB_WEIGH_OPT_DIR_SPEC {}

@@ -1,28 +1,25 @@
 #[doc = "Register `ARB_LOST_CAP` reader"]
-pub type R = crate::R<ARB_LOST_CAP_SPEC>;
-#[doc = "Field `ARBITRATION_LOST_CAPTURE` reader - This register contains information about the bit position of losing arbitration."]
-pub type ARBITRATION_LOST_CAPTURE_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:4 - This register contains information about the bit position of losing arbitration."]
     #[inline(always)]
-    pub fn arbitration_lost_capture(&self) -> ARBITRATION_LOST_CAPTURE_R {
-        ARBITRATION_LOST_CAPTURE_R::new((self.bits & 0x1f) as u8)
+    pub fn arbitration_lost_capture(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x1f) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ARB_LOST_CAP")
-            .field("arbitration_lost_capture", &self.arbitration_lost_capture())
-            .finish()
-    }
-}
-#[doc = "TWAI arbiter lost capture register.\n\nYou can [`read`](crate::Reg::read) this register and get [`arb_lost_cap::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ARB_LOST_CAP` register"]
 pub struct ARB_LOST_CAP_SPEC;
-impl crate::RegisterSpec for ARB_LOST_CAP_SPEC {
+unsafe impl crate::RegisterSpec for ARB_LOST_CAP_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`arb_lost_cap::R`](R) reader structure"]
-impl crate::Readable for ARB_LOST_CAP_SPEC {}
-#[doc = "`reset()` method sets ARB_LOST_CAP to value 0"]
-impl crate::Resettable for ARB_LOST_CAP_SPEC {}

@@ -1,28 +1,26 @@
 #[doc = "Register `STATUS_W1TC` writer"]
-pub type W = crate::W<STATUS_W1TC_SPEC>;
-#[doc = "Field `STATUS_W1TC` writer - Configures whether or not to clear the interrupt status register LP_GPIO_STATUS_INTERRUPT of LP_GPIO0 ~ LP_GPIO5. - Bit0 ~ bit5 are corresponding to LP_GPIO0 ~ LP_GPIO5. Bitxx ~ bitxx is invalid. - If the value 1 is written to a bit here, the corresponding bit in LP_GPIO_STATUS_INTERRUPT will be cleared. \\item Recommended operation: use this register to clear LP_GPIO_STATUS_INTERRUPT."]
-pub type STATUS_W1TC_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<STATUS_W1TC_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:5 - Configures whether or not to clear the interrupt status register LP_GPIO_STATUS_INTERRUPT of LP_GPIO0 ~ LP_GPIO5. - Bit0 ~ bit5 are corresponding to LP_GPIO0 ~ LP_GPIO5. Bitxx ~ bitxx is invalid. - If the value 1 is written to a bit here, the corresponding bit in LP_GPIO_STATUS_INTERRUPT will be cleared. \\item Recommended operation: use this register to clear LP_GPIO_STATUS_INTERRUPT."]
     #[inline(always)]
-    pub fn status_w1tc(&mut self) -> STATUS_W1TC_W<'_, STATUS_W1TC_SPEC> {
-        STATUS_W1TC_W::new(self, 0)
+    pub fn status_w1tc(&mut self) -> crate::FieldWriter<'_, STATUS_W1TC_SPEC, 6> {
+        <crate::FieldWriter<'_, STATUS_W1TC_SPEC, 6>>::new(self, 0)
     }
 }
-#[doc = "LP_GPIO interrupt status clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status_w1tc::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`STATUS_W1TC` register"]
 pub struct STATUS_W1TC_SPEC;
-impl crate::RegisterSpec for STATUS_W1TC_SPEC {
+unsafe impl crate::RegisterSpec for STATUS_W1TC_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`status_w1tc::W`](W) writer structure"]
-impl crate::Writable for STATUS_W1TC_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets STATUS_W1TC to value 0"]
-impl crate::Resettable for STATUS_W1TC_SPEC {}

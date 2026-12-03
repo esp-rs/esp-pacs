@@ -1,35 +1,45 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x04],
-    gpio: [GPIO; 55],
-    _reserved1: [u8; 0x24],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x04..0xe0 - IO_MUX Control Register"]
     #[inline(always)]
-    pub const fn gpio(&self, n: usize) -> &GPIO {
-        &self.gpio[n]
+    pub const fn gpio(self, n: usize) -> GPIO {
+        #[allow(clippy::no_effect)]
+        [(); 55][n];
+        unsafe { <GPIO>::from_ptr(self.ptr.wrapping_add(4 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x04..0xe0 - IO_MUX Control Register"]
     #[inline(always)]
-    pub fn gpio_iter(&self) -> impl Iterator<Item = &GPIO> {
-        self.gpio.iter()
+    pub fn gpio_iter(self) -> crate::ArrayIter<GPIO> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4), 4, 55) }
     }
     #[doc = "0x104 - iomux version"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(260).cast()) }
     }
 }
-#[doc = "GPIO (rw) register accessor: IO_MUX Control Register\n\nYou can [`read`](crate::Reg::read) this register and get [`gpio::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gpio::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gpio`] module"]
+#[doc = "IO_MUX Control Register\n\nRead-write, reset value `0`. Fields: [`R`](gpio::R), [`W`](gpio::W)."]
 pub type GPIO = crate::Reg<gpio::GPIO_SPEC>;
 #[doc = "IO_MUX Control Register"]
 pub mod gpio;
-#[doc = "DATE (rw) register accessor: iomux version\n\nYou can [`read`](crate::Reg::read) this register and get [`date::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`date::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@date`] module"]
+#[doc = "iomux version\n\nRead-write, reset value `0x0020_1222`. Fields: [`R`](date::R), [`W`](date::W)."]
 pub type DATE = crate::Reg<date::DATE_SPEC>;
 #[doc = "iomux version"]
 pub mod date;

@@ -1,43 +1,45 @@
 #[doc = "Register `SLICE_HEADER_BYTE_LENGTH` reader"]
-pub type R = crate::R<SLICE_HEADER_BYTE_LENGTH_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SLICE_HEADER_BYTE_LENGTH` writer"]
-pub type W = crate::W<SLICE_HEADER_BYTE_LENGTH_SPEC>;
-#[doc = "Field `SLICE_BYTE_LENGTH` reader - Configures Slice Header byte number"]
-pub type SLICE_BYTE_LENGTH_R = crate::FieldReader;
-#[doc = "Field `SLICE_BYTE_LENGTH` writer - Configures Slice Header byte number"]
-pub type SLICE_BYTE_LENGTH_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - Configures Slice Header byte number"]
     #[inline(always)]
-    pub fn slice_byte_length(&self) -> SLICE_BYTE_LENGTH_R {
-        SLICE_BYTE_LENGTH_R::new((self.bits & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SLICE_HEADER_BYTE_LENGTH")
-            .field("slice_byte_length", &self.slice_byte_length())
-            .finish()
+    pub fn slice_byte_length(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - Configures Slice Header byte number"]
     #[inline(always)]
-    pub fn slice_byte_length(&mut self) -> SLICE_BYTE_LENGTH_W<'_, SLICE_HEADER_BYTE_LENGTH_SPEC> {
-        SLICE_BYTE_LENGTH_W::new(self, 0)
+    pub fn slice_byte_length(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SLICE_HEADER_BYTE_LENGTH_SPEC, 4> {
+        <crate::FieldWriter<'_, SLICE_HEADER_BYTE_LENGTH_SPEC, 4>>::new(self, 0)
     }
 }
-#[doc = "Frame Slice Header byte length register.\n\nYou can [`read`](crate::Reg::read) this register and get [`slice_header_byte_length::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`slice_header_byte_length::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SLICE_HEADER_BYTE_LENGTH` register"]
 pub struct SLICE_HEADER_BYTE_LENGTH_SPEC;
-impl crate::RegisterSpec for SLICE_HEADER_BYTE_LENGTH_SPEC {
+unsafe impl crate::RegisterSpec for SLICE_HEADER_BYTE_LENGTH_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`slice_header_byte_length::R`](R) reader structure"]
-impl crate::Readable for SLICE_HEADER_BYTE_LENGTH_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`slice_header_byte_length::W`](W) writer structure"]
-impl crate::Writable for SLICE_HEADER_BYTE_LENGTH_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SLICE_HEADER_BYTE_LENGTH to value 0"]
-impl crate::Resettable for SLICE_HEADER_BYTE_LENGTH_SPEC {}

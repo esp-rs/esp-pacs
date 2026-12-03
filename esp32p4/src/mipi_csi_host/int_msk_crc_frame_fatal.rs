@@ -1,300 +1,225 @@
 #[doc = "Register `INT_MSK_CRC_FRAME_FATAL` reader"]
-pub type R = crate::R<INT_MSK_CRC_FRAME_FATAL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `INT_MSK_CRC_FRAME_FATAL` writer"]
-pub type W = crate::W<INT_MSK_CRC_FRAME_FATAL_SPEC>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC0` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC0_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC0` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC0_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC1` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC1_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC1` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC1_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC2` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC2_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC2` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC2_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC3` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC3_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC3` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC3_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC4` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC4_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC4` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC4_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC5` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC5_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC5` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC5_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC6` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC6_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC6` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC6_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC7` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC7_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC7` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC7_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC8` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC8_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC8` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC8_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC9` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC9_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC9` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC9_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC10` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC10_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC10` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC10_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC11` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC11_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC11` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC11_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC12` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC12_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC12` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC12_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC13` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC13_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC13` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC13_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC14` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC14_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC14` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC14_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC15` reader - NA"]
-pub type MASK_ERR_FRAME_DATA_VC15_R = crate::BitReader;
-#[doc = "Field `MASK_ERR_FRAME_DATA_VC15` writer - NA"]
-pub type MASK_ERR_FRAME_DATA_VC15_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc0(&self) -> MASK_ERR_FRAME_DATA_VC0_R {
-        MASK_ERR_FRAME_DATA_VC0_R::new((self.bits & 1) != 0)
+    pub fn mask_err_frame_data_vc0(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc1(&self) -> MASK_ERR_FRAME_DATA_VC1_R {
-        MASK_ERR_FRAME_DATA_VC1_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn mask_err_frame_data_vc1(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc2(&self) -> MASK_ERR_FRAME_DATA_VC2_R {
-        MASK_ERR_FRAME_DATA_VC2_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn mask_err_frame_data_vc2(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc3(&self) -> MASK_ERR_FRAME_DATA_VC3_R {
-        MASK_ERR_FRAME_DATA_VC3_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn mask_err_frame_data_vc3(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc4(&self) -> MASK_ERR_FRAME_DATA_VC4_R {
-        MASK_ERR_FRAME_DATA_VC4_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn mask_err_frame_data_vc4(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc5(&self) -> MASK_ERR_FRAME_DATA_VC5_R {
-        MASK_ERR_FRAME_DATA_VC5_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn mask_err_frame_data_vc5(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc6(&self) -> MASK_ERR_FRAME_DATA_VC6_R {
-        MASK_ERR_FRAME_DATA_VC6_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn mask_err_frame_data_vc6(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc7(&self) -> MASK_ERR_FRAME_DATA_VC7_R {
-        MASK_ERR_FRAME_DATA_VC7_R::new(((self.bits >> 7) & 1) != 0)
+    pub fn mask_err_frame_data_vc7(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc8(&self) -> MASK_ERR_FRAME_DATA_VC8_R {
-        MASK_ERR_FRAME_DATA_VC8_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn mask_err_frame_data_vc8(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc9(&self) -> MASK_ERR_FRAME_DATA_VC9_R {
-        MASK_ERR_FRAME_DATA_VC9_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn mask_err_frame_data_vc9(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc10(&self) -> MASK_ERR_FRAME_DATA_VC10_R {
-        MASK_ERR_FRAME_DATA_VC10_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn mask_err_frame_data_vc10(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc11(&self) -> MASK_ERR_FRAME_DATA_VC11_R {
-        MASK_ERR_FRAME_DATA_VC11_R::new(((self.bits >> 11) & 1) != 0)
+    pub fn mask_err_frame_data_vc11(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc12(&self) -> MASK_ERR_FRAME_DATA_VC12_R {
-        MASK_ERR_FRAME_DATA_VC12_R::new(((self.bits >> 12) & 1) != 0)
+    pub fn mask_err_frame_data_vc12(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
     #[doc = "Bit 13 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc13(&self) -> MASK_ERR_FRAME_DATA_VC13_R {
-        MASK_ERR_FRAME_DATA_VC13_R::new(((self.bits >> 13) & 1) != 0)
+    pub fn mask_err_frame_data_vc13(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 13) & 1) != 0)
     }
     #[doc = "Bit 14 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc14(&self) -> MASK_ERR_FRAME_DATA_VC14_R {
-        MASK_ERR_FRAME_DATA_VC14_R::new(((self.bits >> 14) & 1) != 0)
+    pub fn mask_err_frame_data_vc14(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 14) & 1) != 0)
     }
     #[doc = "Bit 15 - NA"]
     #[inline(always)]
-    pub fn mask_err_frame_data_vc15(&self) -> MASK_ERR_FRAME_DATA_VC15_R {
-        MASK_ERR_FRAME_DATA_VC15_R::new(((self.bits >> 15) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INT_MSK_CRC_FRAME_FATAL")
-            .field("mask_err_frame_data_vc0", &self.mask_err_frame_data_vc0())
-            .field("mask_err_frame_data_vc1", &self.mask_err_frame_data_vc1())
-            .field("mask_err_frame_data_vc2", &self.mask_err_frame_data_vc2())
-            .field("mask_err_frame_data_vc3", &self.mask_err_frame_data_vc3())
-            .field("mask_err_frame_data_vc4", &self.mask_err_frame_data_vc4())
-            .field("mask_err_frame_data_vc5", &self.mask_err_frame_data_vc5())
-            .field("mask_err_frame_data_vc6", &self.mask_err_frame_data_vc6())
-            .field("mask_err_frame_data_vc7", &self.mask_err_frame_data_vc7())
-            .field("mask_err_frame_data_vc8", &self.mask_err_frame_data_vc8())
-            .field("mask_err_frame_data_vc9", &self.mask_err_frame_data_vc9())
-            .field("mask_err_frame_data_vc10", &self.mask_err_frame_data_vc10())
-            .field("mask_err_frame_data_vc11", &self.mask_err_frame_data_vc11())
-            .field("mask_err_frame_data_vc12", &self.mask_err_frame_data_vc12())
-            .field("mask_err_frame_data_vc13", &self.mask_err_frame_data_vc13())
-            .field("mask_err_frame_data_vc14", &self.mask_err_frame_data_vc14())
-            .field("mask_err_frame_data_vc15", &self.mask_err_frame_data_vc15())
-            .finish()
+    pub fn mask_err_frame_data_vc15(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 15) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc0(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC0_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC0_W::new(self, 0)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc1(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC1_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC1_W::new(self, 1)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc2(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC2_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC2_W::new(self, 2)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc3(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC3_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC3_W::new(self, 3)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc4(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC4_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC4_W::new(self, 4)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc5(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC5_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC5_W::new(self, 5)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc6(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC6_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC6_W::new(self, 6)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc7(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC7_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC7_W::new(self, 7)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 7)
     }
     #[doc = "Bit 8 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc8(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC8_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC8_W::new(self, 8)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc9(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC9_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC9_W::new(self, 9)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc10(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC10_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC10_W::new(self, 10)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 10)
     }
     #[doc = "Bit 11 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc11(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC11_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC11_W::new(self, 11)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 11)
     }
     #[doc = "Bit 12 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc12(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC12_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC12_W::new(self, 12)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 12)
     }
     #[doc = "Bit 13 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc13(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC13_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC13_W::new(self, 13)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 13)
     }
     #[doc = "Bit 14 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc14(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC14_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC14_W::new(self, 14)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 14)
     }
     #[doc = "Bit 15 - NA"]
     #[inline(always)]
     pub fn mask_err_frame_data_vc15(
         &mut self,
-    ) -> MASK_ERR_FRAME_DATA_VC15_W<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
-        MASK_ERR_FRAME_DATA_VC15_W::new(self, 15)
+    ) -> crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC> {
+        <crate::BitWriter<'_, INT_MSK_CRC_FRAME_FATAL_SPEC>>::new(self, 15)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`int_msk_crc_frame_fatal::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_msk_crc_frame_fatal::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_MSK_CRC_FRAME_FATAL` register"]
 pub struct INT_MSK_CRC_FRAME_FATAL_SPEC;
-impl crate::RegisterSpec for INT_MSK_CRC_FRAME_FATAL_SPEC {
+unsafe impl crate::RegisterSpec for INT_MSK_CRC_FRAME_FATAL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`int_msk_crc_frame_fatal::R`](R) reader structure"]
-impl crate::Readable for INT_MSK_CRC_FRAME_FATAL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`int_msk_crc_frame_fatal::W`](W) writer structure"]
-impl crate::Writable for INT_MSK_CRC_FRAME_FATAL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_MSK_CRC_FRAME_FATAL to value 0"]
-impl crate::Resettable for INT_MSK_CRC_FRAME_FATAL_SPEC {}

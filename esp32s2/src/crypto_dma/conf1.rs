@@ -1,15 +1,13 @@
 #[doc = "Register `CONF1` reader"]
-pub type R = crate::R<CONF1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CONF1` writer"]
-pub type W = crate::W<CONF1_SPEC>;
-#[doc = "Field `INFIFO_FULL_THRS` reader - This register is used to generate the CRYPTO_DMA_INFIFO_FULL_WM_INT interrupt when the byte number is up to the value of the register."]
-pub type INFIFO_FULL_THRS_R = crate::FieldReader<u16>;
-#[doc = "Field `INFIFO_FULL_THRS` writer - This register is used to generate the CRYPTO_DMA_INFIFO_FULL_WM_INT interrupt when the byte number is up to the value of the register."]
-pub type INFIFO_FULL_THRS_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `CHECK_OWNER` reader - Set this bit to enable checking the owner attribute of the link descriptor."]
-pub type CHECK_OWNER_R = crate::BitReader;
-#[doc = "Field `CHECK_OWNER` writer - Set this bit to enable checking the owner attribute of the link descriptor."]
-pub type CHECK_OWNER_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 #[doc = "DMA access external memory block size. 0: 16 bytes; 1: 32 bytes; 2: 64 bytes; 3:Reserved.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -32,9 +30,7 @@ impl crate::FieldSpec for EXT_MEM_BK_SIZE {
     type Ux = u8;
 }
 impl crate::IsEnum for EXT_MEM_BK_SIZE {}
-#[doc = "Field `EXT_MEM_BK_SIZE` reader - DMA access external memory block size. 0: 16 bytes; 1: 32 bytes; 2: 64 bytes; 3:Reserved."]
-pub type EXT_MEM_BK_SIZE_R = crate::FieldReader<EXT_MEM_BK_SIZE>;
-impl EXT_MEM_BK_SIZE_R {
+impl crate::FieldReader<EXT_MEM_BK_SIZE> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> Option<EXT_MEM_BK_SIZE> {
@@ -61,83 +57,77 @@ impl EXT_MEM_BK_SIZE_R {
         *self == EXT_MEM_BK_SIZE::Size64
     }
 }
-#[doc = "Field `EXT_MEM_BK_SIZE` writer - DMA access external memory block size. 0: 16 bytes; 1: 32 bytes; 2: 64 bytes; 3:Reserved."]
-pub type EXT_MEM_BK_SIZE_W<'a, REG> = crate::FieldWriter<'a, REG, 2, EXT_MEM_BK_SIZE>;
-impl<'a, REG> EXT_MEM_BK_SIZE_W<'a, REG>
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, EXT_MEM_BK_SIZE>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
     REG::Ux: From<u8>,
 {
     #[doc = "DMA access external memory block size is 16 bytes"]
     #[inline(always)]
-    pub fn size_16(self) -> &'a mut crate::W<REG> {
+    pub fn size_16(self) -> &'a mut REG::W {
         self.variant(EXT_MEM_BK_SIZE::Size16)
     }
     #[doc = "DMA access external memory block size is 32 bytes"]
     #[inline(always)]
-    pub fn size_32(self) -> &'a mut crate::W<REG> {
+    pub fn size_32(self) -> &'a mut REG::W {
         self.variant(EXT_MEM_BK_SIZE::Size32)
     }
     #[doc = "DMA access external memory block size is 64 bytes"]
     #[inline(always)]
-    pub fn size_64(self) -> &'a mut crate::W<REG> {
+    pub fn size_64(self) -> &'a mut REG::W {
         self.variant(EXT_MEM_BK_SIZE::Size64)
     }
 }
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:11 - This register is used to generate the CRYPTO_DMA_INFIFO_FULL_WM_INT interrupt when the byte number is up to the value of the register."]
     #[inline(always)]
-    pub fn infifo_full_thrs(&self) -> INFIFO_FULL_THRS_R {
-        INFIFO_FULL_THRS_R::new((self.bits & 0x0fff) as u16)
+    pub fn infifo_full_thrs(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
     #[doc = "Bit 12 - Set this bit to enable checking the owner attribute of the link descriptor."]
     #[inline(always)]
-    pub fn check_owner(&self) -> CHECK_OWNER_R {
-        CHECK_OWNER_R::new(((self.bits >> 12) & 1) != 0)
+    pub fn check_owner(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
     #[doc = "Bits 13:14 - DMA access external memory block size. 0: 16 bytes; 1: 32 bytes; 2: 64 bytes; 3:Reserved."]
     #[inline(always)]
-    pub fn ext_mem_bk_size(&self) -> EXT_MEM_BK_SIZE_R {
-        EXT_MEM_BK_SIZE_R::new(((self.bits >> 13) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CONF1")
-            .field("infifo_full_thrs", &self.infifo_full_thrs())
-            .field("check_owner", &self.check_owner())
-            .field("ext_mem_bk_size", &self.ext_mem_bk_size())
-            .finish()
+    pub fn ext_mem_bk_size(&self) -> crate::FieldReader<EXT_MEM_BK_SIZE> {
+        <crate::FieldReader<EXT_MEM_BK_SIZE>>::new(((self.bits >> 13) & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:11 - This register is used to generate the CRYPTO_DMA_INFIFO_FULL_WM_INT interrupt when the byte number is up to the value of the register."]
     #[inline(always)]
-    pub fn infifo_full_thrs(&mut self) -> INFIFO_FULL_THRS_W<'_, CONF1_SPEC> {
-        INFIFO_FULL_THRS_W::new(self, 0)
+    pub fn infifo_full_thrs(&mut self) -> crate::FieldWriter<'_, CONF1_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, CONF1_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bit 12 - Set this bit to enable checking the owner attribute of the link descriptor."]
     #[inline(always)]
-    pub fn check_owner(&mut self) -> CHECK_OWNER_W<'_, CONF1_SPEC> {
-        CHECK_OWNER_W::new(self, 12)
+    pub fn check_owner(&mut self) -> crate::BitWriter<'_, CONF1_SPEC> {
+        <crate::BitWriter<'_, CONF1_SPEC>>::new(self, 12)
     }
     #[doc = "Bits 13:14 - DMA access external memory block size. 0: 16 bytes; 1: 32 bytes; 2: 64 bytes; 3:Reserved."]
     #[inline(always)]
-    pub fn ext_mem_bk_size(&mut self) -> EXT_MEM_BK_SIZE_W<'_, CONF1_SPEC> {
-        EXT_MEM_BK_SIZE_W::new(self, 13)
+    pub fn ext_mem_bk_size(&mut self) -> crate::FieldWriter<'_, CONF1_SPEC, 2, EXT_MEM_BK_SIZE> {
+        <crate::FieldWriter<'_, CONF1_SPEC, 2, EXT_MEM_BK_SIZE>>::new(self, 13)
     }
 }
-#[doc = "DMA configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`conf1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CONF1` register"]
 pub struct CONF1_SPEC;
-impl crate::RegisterSpec for CONF1_SPEC {
+unsafe impl crate::RegisterSpec for CONF1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`conf1::R`](R) reader structure"]
-impl crate::Readable for CONF1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`conf1::W`](W) writer structure"]
-impl crate::Writable for CONF1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CONF1 to value 0"]
-impl crate::Resettable for CONF1_SPEC {}

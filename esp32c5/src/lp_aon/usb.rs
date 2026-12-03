@@ -1,43 +1,43 @@
 #[doc = "Register `USB` reader"]
-pub type R = crate::R<USB_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `USB` writer"]
-pub type W = crate::W<USB_SPEC>;
-#[doc = "Field `RESET_DISABLE` reader - bypass usb reset from hp system reset event 1: bypass 0: no operation"]
-pub type RESET_DISABLE_R = crate::BitReader;
-#[doc = "Field `RESET_DISABLE` writer - bypass usb reset from hp system reset event 1: bypass 0: no operation"]
-pub type RESET_DISABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 31 - bypass usb reset from hp system reset event 1: bypass 0: no operation"]
     #[inline(always)]
-    pub fn reset_disable(&self) -> RESET_DISABLE_R {
-        RESET_DISABLE_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USB")
-            .field("reset_disable", &self.reset_disable())
-            .finish()
+    pub fn reset_disable(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 31 - bypass usb reset from hp system reset event 1: bypass 0: no operation"]
     #[inline(always)]
-    pub fn reset_disable(&mut self) -> RESET_DISABLE_W<'_, USB_SPEC> {
-        RESET_DISABLE_W::new(self, 31)
+    pub fn reset_disable(&mut self) -> crate::BitWriter<'_, USB_SPEC> {
+        <crate::BitWriter<'_, USB_SPEC>>::new(self, 31)
     }
 }
-#[doc = "configure usb reset bypass\n\nYou can [`read`](crate::Reg::read) this register and get [`usb::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`usb::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`USB` register"]
 pub struct USB_SPEC;
-impl crate::RegisterSpec for USB_SPEC {
+unsafe impl crate::RegisterSpec for USB_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`usb::R`](R) reader structure"]
-impl crate::Readable for USB_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`usb::W`](W) writer structure"]
-impl crate::Writable for USB_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets USB to value 0"]
-impl crate::Resettable for USB_SPEC {}

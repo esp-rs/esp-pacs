@@ -1,45 +1,45 @@
 #[doc = "Register `DBUS_TO_FLASH_END_VADDR` reader"]
-pub type R = crate::R<DBUS_TO_FLASH_END_VADDR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DBUS_TO_FLASH_END_VADDR` writer"]
-pub type W = crate::W<DBUS_TO_FLASH_END_VADDR_SPEC>;
-#[doc = "Field `DBUS_TO_FLASH_END_VADDR` reader - The bits are used to configure the end virtual address of dbus to access flash. The register is used to give constraints to dbus access counter."]
-pub type DBUS_TO_FLASH_END_VADDR_R = crate::FieldReader<u32>;
-#[doc = "Field `DBUS_TO_FLASH_END_VADDR` writer - The bits are used to configure the end virtual address of dbus to access flash. The register is used to give constraints to dbus access counter."]
-pub type DBUS_TO_FLASH_END_VADDR_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The bits are used to configure the end virtual address of dbus to access flash. The register is used to give constraints to dbus access counter."]
     #[inline(always)]
-    pub fn dbus_to_flash_end_vaddr(&self) -> DBUS_TO_FLASH_END_VADDR_R {
-        DBUS_TO_FLASH_END_VADDR_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DBUS_TO_FLASH_END_VADDR")
-            .field("dbus_to_flash_end_vaddr", &self.dbus_to_flash_end_vaddr())
-            .finish()
+    pub fn dbus_to_flash_end_vaddr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - The bits are used to configure the end virtual address of dbus to access flash. The register is used to give constraints to dbus access counter."]
     #[inline(always)]
     pub fn dbus_to_flash_end_vaddr(
         &mut self,
-    ) -> DBUS_TO_FLASH_END_VADDR_W<'_, DBUS_TO_FLASH_END_VADDR_SPEC> {
-        DBUS_TO_FLASH_END_VADDR_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, DBUS_TO_FLASH_END_VADDR_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, DBUS_TO_FLASH_END_VADDR_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "******* Description ***********\n\nYou can [`read`](crate::Reg::read) this register and get [`dbus_to_flash_end_vaddr::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dbus_to_flash_end_vaddr::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DBUS_TO_FLASH_END_VADDR` register"]
 pub struct DBUS_TO_FLASH_END_VADDR_SPEC;
-impl crate::RegisterSpec for DBUS_TO_FLASH_END_VADDR_SPEC {
+unsafe impl crate::RegisterSpec for DBUS_TO_FLASH_END_VADDR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`dbus_to_flash_end_vaddr::R`](R) reader structure"]
-impl crate::Readable for DBUS_TO_FLASH_END_VADDR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dbus_to_flash_end_vaddr::W`](W) writer structure"]
-impl crate::Writable for DBUS_TO_FLASH_END_VADDR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DBUS_TO_FLASH_END_VADDR to value 0"]
-impl crate::Resettable for DBUS_TO_FLASH_END_VADDR_SPEC {}

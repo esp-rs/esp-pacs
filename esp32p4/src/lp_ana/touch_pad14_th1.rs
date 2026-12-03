@@ -1,43 +1,43 @@
 #[doc = "Register `TOUCH_PAD14_TH1` reader"]
-pub type R = crate::R<TOUCH_PAD14_TH1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TOUCH_PAD14_TH1` writer"]
-pub type W = crate::W<TOUCH_PAD14_TH1_SPEC>;
-#[doc = "Field `TOUCH_PAD14_TH1` reader - Reserved"]
-pub type TOUCH_PAD14_TH1_R = crate::FieldReader<u16>;
-#[doc = "Field `TOUCH_PAD14_TH1` writer - Reserved"]
-pub type TOUCH_PAD14_TH1_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 16:31 - Reserved"]
     #[inline(always)]
-    pub fn touch_pad14_th1(&self) -> TOUCH_PAD14_TH1_R {
-        TOUCH_PAD14_TH1_R::new(((self.bits >> 16) & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TOUCH_PAD14_TH1")
-            .field("touch_pad14_th1", &self.touch_pad14_th1())
-            .finish()
+    pub fn touch_pad14_th1(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 16:31 - Reserved"]
     #[inline(always)]
-    pub fn touch_pad14_th1(&mut self) -> TOUCH_PAD14_TH1_W<'_, TOUCH_PAD14_TH1_SPEC> {
-        TOUCH_PAD14_TH1_W::new(self, 16)
+    pub fn touch_pad14_th1(&mut self) -> crate::FieldWriter<'_, TOUCH_PAD14_TH1_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, TOUCH_PAD14_TH1_SPEC, 16, u16>>::new(self, 16)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`touch_pad14_th1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`touch_pad14_th1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TOUCH_PAD14_TH1` register"]
 pub struct TOUCH_PAD14_TH1_SPEC;
-impl crate::RegisterSpec for TOUCH_PAD14_TH1_SPEC {
+unsafe impl crate::RegisterSpec for TOUCH_PAD14_TH1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`touch_pad14_th1::R`](R) reader structure"]
-impl crate::Readable for TOUCH_PAD14_TH1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`touch_pad14_th1::W`](W) writer structure"]
-impl crate::Writable for TOUCH_PAD14_TH1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TOUCH_PAD14_TH1 to value 0"]
-impl crate::Resettable for TOUCH_PAD14_TH1_SPEC {}

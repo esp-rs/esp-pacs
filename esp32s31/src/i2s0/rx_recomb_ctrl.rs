@@ -1,65 +1,58 @@
 #[doc = "Register `RX_RECOMB_CTRL` reader"]
-pub type R = crate::R<RX_RECOMB_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RX_RECOMB_CTRL` writer"]
-pub type W = crate::W<RX_RECOMB_CTRL_SPEC>;
-#[doc = "Field `RX_RECOMB_EN` reader - Set this bit to enable i2s rx data recombination."]
-pub type RX_RECOMB_EN_R = crate::BitReader;
-#[doc = "Field `RX_RECOMB_EN` writer - Set this bit to enable i2s rx data recombination."]
-pub type RX_RECOMB_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RX_RECOMB_EXT_CH_NUM` reader - The channel number that i2s will extract the data into."]
-pub type RX_RECOMB_EXT_CH_NUM_R = crate::FieldReader;
-#[doc = "Field `RX_RECOMB_EXT_CH_NUM` writer - The channel number that i2s will extract the data into."]
-pub type RX_RECOMB_EXT_CH_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `RX_RECOMB_UPDATE` writer - Set this bit to update i2s data recombination configuration, must be performed after changing the config of any recombined-dma-channel."]
-pub type RX_RECOMB_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set this bit to enable i2s rx data recombination."]
     #[inline(always)]
-    pub fn rx_recomb_en(&self) -> RX_RECOMB_EN_R {
-        RX_RECOMB_EN_R::new((self.bits & 1) != 0)
+    pub fn rx_recomb_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:2 - The channel number that i2s will extract the data into."]
     #[inline(always)]
-    pub fn rx_recomb_ext_ch_num(&self) -> RX_RECOMB_EXT_CH_NUM_R {
-        RX_RECOMB_EXT_CH_NUM_R::new(((self.bits >> 1) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RX_RECOMB_CTRL")
-            .field("rx_recomb_en", &self.rx_recomb_en())
-            .field("rx_recomb_ext_ch_num", &self.rx_recomb_ext_ch_num())
-            .finish()
+    pub fn rx_recomb_ext_ch_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 1) & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set this bit to enable i2s rx data recombination."]
     #[inline(always)]
-    pub fn rx_recomb_en(&mut self) -> RX_RECOMB_EN_W<'_, RX_RECOMB_CTRL_SPEC> {
-        RX_RECOMB_EN_W::new(self, 0)
+    pub fn rx_recomb_en(&mut self) -> crate::BitWriter<'_, RX_RECOMB_CTRL_SPEC> {
+        <crate::BitWriter<'_, RX_RECOMB_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:2 - The channel number that i2s will extract the data into."]
     #[inline(always)]
-    pub fn rx_recomb_ext_ch_num(&mut self) -> RX_RECOMB_EXT_CH_NUM_W<'_, RX_RECOMB_CTRL_SPEC> {
-        RX_RECOMB_EXT_CH_NUM_W::new(self, 1)
+    pub fn rx_recomb_ext_ch_num(&mut self) -> crate::FieldWriter<'_, RX_RECOMB_CTRL_SPEC, 2> {
+        <crate::FieldWriter<'_, RX_RECOMB_CTRL_SPEC, 2>>::new(self, 1)
     }
     #[doc = "Bit 31 - Set this bit to update i2s data recombination configuration, must be performed after changing the config of any recombined-dma-channel."]
     #[inline(always)]
-    pub fn rx_recomb_update(&mut self) -> RX_RECOMB_UPDATE_W<'_, RX_RECOMB_CTRL_SPEC> {
-        RX_RECOMB_UPDATE_W::new(self, 31)
+    pub fn rx_recomb_update(&mut self) -> crate::BitWriter<'_, RX_RECOMB_CTRL_SPEC> {
+        <crate::BitWriter<'_, RX_RECOMB_CTRL_SPEC>>::new(self, 31)
     }
 }
-#[doc = "I2S RX configure register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_recomb_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_recomb_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RX_RECOMB_CTRL` register"]
 pub struct RX_RECOMB_CTRL_SPEC;
-impl crate::RegisterSpec for RX_RECOMB_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for RX_RECOMB_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`rx_recomb_ctrl::R`](R) reader structure"]
-impl crate::Readable for RX_RECOMB_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`rx_recomb_ctrl::W`](W) writer structure"]
-impl crate::Writable for RX_RECOMB_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RX_RECOMB_CTRL to value 0"]
-impl crate::Resettable for RX_RECOMB_CTRL_SPEC {}

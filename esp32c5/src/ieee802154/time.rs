@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster TIME%s, containing TIME?_THRESHOLD, TIME?_VALUE"]
 pub struct TIME {
-    threshold: THRESHOLD,
-    value: VALUE,
+    ptr: *mut u8,
+}
+unsafe impl Send for TIME {}
+unsafe impl crate::FromPtr for TIME {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl TIME {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn threshold(&self) -> &THRESHOLD {
-        &self.threshold
+    pub const fn threshold(self) -> THRESHOLD {
+        unsafe { <THRESHOLD>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn value(&self) -> &VALUE {
-        &self.value
+    pub const fn value(self) -> VALUE {
+        unsafe { <VALUE>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "THRESHOLD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`threshold::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`threshold::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@threshold`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](threshold::R), [`W`](threshold::W)."]
 pub type THRESHOLD = crate::Reg<threshold::THRESHOLD_SPEC>;
 #[doc = ""]
 pub mod threshold;
-#[doc = "VALUE (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`value::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`value::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@value`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](value::R), [`W`](value::W)."]
 pub type VALUE = crate::Reg<value::VALUE_SPEC>;
 #[doc = ""]
 pub mod value;

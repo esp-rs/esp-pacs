@@ -1,75 +1,64 @@
 #[doc = "Register `RO_PD_CONF` reader"]
-pub type R = crate::R<RO_PD_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RO_PD_CONF` writer"]
-pub type W = crate::W<RO_PD_CONF_SPEC>;
-#[doc = "Field `OUT_RO_RAM_FORCE_PD` reader - dma reorder ram power down"]
-pub type OUT_RO_RAM_FORCE_PD_R = crate::BitReader;
-#[doc = "Field `OUT_RO_RAM_FORCE_PD` writer - dma reorder ram power down"]
-pub type OUT_RO_RAM_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUT_RO_RAM_FORCE_PU` reader - dma reorder ram power up"]
-pub type OUT_RO_RAM_FORCE_PU_R = crate::BitReader;
-#[doc = "Field `OUT_RO_RAM_FORCE_PU` writer - dma reorder ram power up"]
-pub type OUT_RO_RAM_FORCE_PU_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUT_RO_RAM_CLK_FO` reader - 1: Force to open the clock and bypass the gate-clock when accessing the RAM in DMA. 0: A gate-clock will be used when accessing the RAM in DMA."]
-pub type OUT_RO_RAM_CLK_FO_R = crate::BitReader;
-#[doc = "Field `OUT_RO_RAM_CLK_FO` writer - 1: Force to open the clock and bypass the gate-clock when accessing the RAM in DMA. 0: A gate-clock will be used when accessing the RAM in DMA."]
-pub type OUT_RO_RAM_CLK_FO_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 4 - dma reorder ram power down"]
     #[inline(always)]
-    pub fn out_ro_ram_force_pd(&self) -> OUT_RO_RAM_FORCE_PD_R {
-        OUT_RO_RAM_FORCE_PD_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn out_ro_ram_force_pd(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - dma reorder ram power up"]
     #[inline(always)]
-    pub fn out_ro_ram_force_pu(&self) -> OUT_RO_RAM_FORCE_PU_R {
-        OUT_RO_RAM_FORCE_PU_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn out_ro_ram_force_pu(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - 1: Force to open the clock and bypass the gate-clock when accessing the RAM in DMA. 0: A gate-clock will be used when accessing the RAM in DMA."]
     #[inline(always)]
-    pub fn out_ro_ram_clk_fo(&self) -> OUT_RO_RAM_CLK_FO_R {
-        OUT_RO_RAM_CLK_FO_R::new(((self.bits >> 6) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RO_PD_CONF")
-            .field("out_ro_ram_force_pd", &self.out_ro_ram_force_pd())
-            .field("out_ro_ram_force_pu", &self.out_ro_ram_force_pu())
-            .field("out_ro_ram_clk_fo", &self.out_ro_ram_clk_fo())
-            .finish()
+    pub fn out_ro_ram_clk_fo(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 4 - dma reorder ram power down"]
     #[inline(always)]
-    pub fn out_ro_ram_force_pd(&mut self) -> OUT_RO_RAM_FORCE_PD_W<'_, RO_PD_CONF_SPEC> {
-        OUT_RO_RAM_FORCE_PD_W::new(self, 4)
+    pub fn out_ro_ram_force_pd(&mut self) -> crate::BitWriter<'_, RO_PD_CONF_SPEC> {
+        <crate::BitWriter<'_, RO_PD_CONF_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - dma reorder ram power up"]
     #[inline(always)]
-    pub fn out_ro_ram_force_pu(&mut self) -> OUT_RO_RAM_FORCE_PU_W<'_, RO_PD_CONF_SPEC> {
-        OUT_RO_RAM_FORCE_PU_W::new(self, 5)
+    pub fn out_ro_ram_force_pu(&mut self) -> crate::BitWriter<'_, RO_PD_CONF_SPEC> {
+        <crate::BitWriter<'_, RO_PD_CONF_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - 1: Force to open the clock and bypass the gate-clock when accessing the RAM in DMA. 0: A gate-clock will be used when accessing the RAM in DMA."]
     #[inline(always)]
-    pub fn out_ro_ram_clk_fo(&mut self) -> OUT_RO_RAM_CLK_FO_W<'_, RO_PD_CONF_SPEC> {
-        OUT_RO_RAM_CLK_FO_W::new(self, 6)
+    pub fn out_ro_ram_clk_fo(&mut self) -> crate::BitWriter<'_, RO_PD_CONF_SPEC> {
+        <crate::BitWriter<'_, RO_PD_CONF_SPEC>>::new(self, 6)
     }
 }
-#[doc = "TX CHx reorder power config register. Available on CH0\n\nYou can [`read`](crate::Reg::read) this register and get [`ro_pd_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ro_pd_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RO_PD_CONF` register"]
 pub struct RO_PD_CONF_SPEC;
-impl crate::RegisterSpec for RO_PD_CONF_SPEC {
+unsafe impl crate::RegisterSpec for RO_PD_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`ro_pd_conf::R`](R) reader structure"]
-impl crate::Readable for RO_PD_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ro_pd_conf::W`](W) writer structure"]
-impl crate::Writable for RO_PD_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RO_PD_CONF to value 0x20"]
-impl crate::Resettable for RO_PD_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x20;
 }

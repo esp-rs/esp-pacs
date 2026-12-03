@@ -1,24 +1,33 @@
 #[doc = "Register `BLEDIAGSTAT` reader"]
-pub type R = crate::R<BLEDIAGSTAT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BLEDIAGSTAT` writer"]
-pub type W = crate::W<BLEDIAGSTAT_SPEC>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(f, "{}", self.bits())
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
+impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
     }
 }
-impl W {}
-#[doc = "Diagnostics status register\n\nYou can [`read`](crate::Reg::read) this register and get [`blediagstat::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`blediagstat::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
+}
+#[doc = "`BLEDIAGSTAT` register"]
 pub struct BLEDIAGSTAT_SPEC;
-impl crate::RegisterSpec for BLEDIAGSTAT_SPEC {
+unsafe impl crate::RegisterSpec for BLEDIAGSTAT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`blediagstat::R`](R) reader structure"]
-impl crate::Readable for BLEDIAGSTAT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`blediagstat::W`](W) writer structure"]
-impl crate::Writable for BLEDIAGSTAT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BLEDIAGSTAT to value 0"]
-impl crate::Resettable for BLEDIAGSTAT_SPEC {}

@@ -1,58 +1,53 @@
 #[doc = "Register `CORE_0_INTR_MAP%s` reader"]
-pub type R = crate::R<CORE_0_INTR_MAP_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE_0_INTR_MAP%s` writer"]
-pub type W = crate::W<CORE_0_INTR_MAP_SPEC>;
-#[doc = "Field `MAP` reader - "]
-pub type MAP_R = crate::FieldReader;
-#[doc = "Field `MAP` writer - "]
-pub type MAP_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
-#[doc = "Field `PASS_IN_SEC` reader - "]
-pub type PASS_IN_SEC_R = crate::BitReader;
-#[doc = "Field `PASS_IN_SEC` writer - "]
-pub type PASS_IN_SEC_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:5"]
     #[inline(always)]
-    pub fn map(&self) -> MAP_R {
-        MAP_R::new((self.bits & 0x3f) as u8)
+    pub fn map(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x3f) as u8)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn pass_in_sec(&self) -> PASS_IN_SEC_R {
-        PASS_IN_SEC_R::new(((self.bits >> 8) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_0_INTR_MAP")
-            .field("map", &self.map())
-            .field("pass_in_sec", &self.pass_in_sec())
-            .finish()
+    pub fn pass_in_sec(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:5"]
     #[inline(always)]
-    pub fn map(&mut self) -> MAP_W<'_, CORE_0_INTR_MAP_SPEC> {
-        MAP_W::new(self, 0)
+    pub fn map(&mut self) -> crate::FieldWriter<'_, CORE_0_INTR_MAP_SPEC, 6> {
+        <crate::FieldWriter<'_, CORE_0_INTR_MAP_SPEC, 6>>::new(self, 0)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn pass_in_sec(&mut self) -> PASS_IN_SEC_W<'_, CORE_0_INTR_MAP_SPEC> {
-        PASS_IN_SEC_W::new(self, 8)
+    pub fn pass_in_sec(&mut self) -> crate::BitWriter<'_, CORE_0_INTR_MAP_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_MAP_SPEC>>::new(self, 8)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_intr_map::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_intr_map::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_0_INTR_MAP%s` register"]
 pub struct CORE_0_INTR_MAP_SPEC;
-impl crate::RegisterSpec for CORE_0_INTR_MAP_SPEC {
+unsafe impl crate::RegisterSpec for CORE_0_INTR_MAP_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`core_0_intr_map::R`](R) reader structure"]
-impl crate::Readable for CORE_0_INTR_MAP_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core_0_intr_map::W`](W) writer structure"]
-impl crate::Writable for CORE_0_INTR_MAP_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE_0_INTR_MAP%s to value 0"]
-impl crate::Resettable for CORE_0_INTR_MAP_SPEC {}
