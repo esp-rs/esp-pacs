@@ -1,0 +1,18 @@
+FIB_ENABLE:
+  _delete: ANA_FIB_ENA
+  _add:
+    GLITCH_RST:
+      description: "Clear this bit to control the clock glitch reset with its software enable. While it is set, the reset keeps its analog default."
+      bitOffset: 0
+      bitWidth: 1
+      access: read-write
+    BOD_RST:
+      description: "Clear this bit to control the brownout mode1 reset with BOD_MODE1_CNTL. While it is set, the reset keeps its analog default."
+      bitOffset: 1
+      bitWidth: 1
+      access: read-write
+    SUPER_WDT_RST:
+      description: "Clear this bit to control the super watchdog reset with its software enable. While it is set, the reset keeps its analog default."
+      bitOffset: 2
+      bitWidth: 1
+      access: read-write

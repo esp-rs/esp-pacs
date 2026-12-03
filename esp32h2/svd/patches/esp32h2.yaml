@@ -800,7 +800,9 @@ ECC:
   _include: ../../../common_patches/ecc_int_strip.yaml
 
 LP_ANA:
-  _include: ../../../common_patches/lpana_int_strip.yaml
+  _include:
+    - ../../../common_patches/lpana_int_strip.yaml
+    - ../../../common_patches/lp_ana_fib.yaml
 
 LP_TIMER:
   INT_RAW:
