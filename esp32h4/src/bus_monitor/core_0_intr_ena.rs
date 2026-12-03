@@ -1,272 +1,165 @@
 #[doc = "Register `CORE_0_INTR_ENA` reader"]
-pub type R = crate::R<CORE_0_INTR_ENA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE_0_INTR_ENA` writer"]
-pub type W = crate::W<CORE_0_INTR_ENA_SPEC>;
-#[doc = "Field `CORE_0_AREA_DRAM0_0_RD_INTR_ENA` reader - Core0 dram0 area0 read monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_0_RD_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_DRAM0_0_RD_INTR_ENA` writer - Core0 dram0 area0 read monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_0_RD_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_AREA_DRAM0_0_WR_INTR_ENA` reader - Core0 dram0 area0 write monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_0_WR_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_DRAM0_0_WR_INTR_ENA` writer - Core0 dram0 area0 write monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_0_WR_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_AREA_DRAM0_1_RD_INTR_ENA` reader - Core0 dram0 area1 read monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_1_RD_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_DRAM0_1_RD_INTR_ENA` writer - Core0 dram0 area1 read monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_1_RD_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_AREA_DRAM0_1_WR_INTR_ENA` reader - Core0 dram0 area1 write monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_1_WR_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_DRAM0_1_WR_INTR_ENA` writer - Core0 dram0 area1 write monitor interrupt enable"]
-pub type CORE_0_AREA_DRAM0_1_WR_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_AREA_PIF_0_RD_INTR_ENA` reader - Core0 PIF area0 read monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_0_RD_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_PIF_0_RD_INTR_ENA` writer - Core0 PIF area0 read monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_0_RD_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_AREA_PIF_0_WR_INTR_ENA` reader - Core0 PIF area0 write monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_0_WR_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_PIF_0_WR_INTR_ENA` writer - Core0 PIF area0 write monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_0_WR_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_AREA_PIF_1_RD_INTR_ENA` reader - Core0 PIF area1 read monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_1_RD_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_PIF_1_RD_INTR_ENA` writer - Core0 PIF area1 read monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_1_RD_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_AREA_PIF_1_WR_INTR_ENA` reader - Core0 PIF area1 write monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_1_WR_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_AREA_PIF_1_WR_INTR_ENA` writer - Core0 PIF area1 write monitor interrupt enable"]
-pub type CORE_0_AREA_PIF_1_WR_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_SP_SPILL_MIN_INTR_ENA` reader - Core0 stackpoint underflow monitor interrupt enable"]
-pub type CORE_0_SP_SPILL_MIN_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_SP_SPILL_MIN_INTR_ENA` writer - Core0 stackpoint underflow monitor interrupt enable"]
-pub type CORE_0_SP_SPILL_MIN_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_SP_SPILL_MAX_INTR_ENA` reader - Core0 stackpoint overflow monitor interrupt enable"]
-pub type CORE_0_SP_SPILL_MAX_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_SP_SPILL_MAX_INTR_ENA` writer - Core0 stackpoint overflow monitor interrupt enable"]
-pub type CORE_0_SP_SPILL_MAX_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA` reader - IBUS busy monitor interrupt enable"]
-pub type CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA` writer - IBUS busy monitor interrupt enable"]
-pub type CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA` reader - DBUS busy monitor interrupt enbale"]
-pub type CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA` writer - DBUS busy monitor interrupt enbale"]
-pub type CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Core0 dram0 area0 read monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_dram0_0_rd_intr_ena(&self) -> CORE_0_AREA_DRAM0_0_RD_INTR_ENA_R {
-        CORE_0_AREA_DRAM0_0_RD_INTR_ENA_R::new((self.bits & 1) != 0)
+    pub fn core_0_area_dram0_0_rd_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Core0 dram0 area0 write monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_dram0_0_wr_intr_ena(&self) -> CORE_0_AREA_DRAM0_0_WR_INTR_ENA_R {
-        CORE_0_AREA_DRAM0_0_WR_INTR_ENA_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn core_0_area_dram0_0_wr_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - Core0 dram0 area1 read monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_dram0_1_rd_intr_ena(&self) -> CORE_0_AREA_DRAM0_1_RD_INTR_ENA_R {
-        CORE_0_AREA_DRAM0_1_RD_INTR_ENA_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn core_0_area_dram0_1_rd_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - Core0 dram0 area1 write monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_dram0_1_wr_intr_ena(&self) -> CORE_0_AREA_DRAM0_1_WR_INTR_ENA_R {
-        CORE_0_AREA_DRAM0_1_WR_INTR_ENA_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn core_0_area_dram0_1_wr_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - Core0 PIF area0 read monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_0_rd_intr_ena(&self) -> CORE_0_AREA_PIF_0_RD_INTR_ENA_R {
-        CORE_0_AREA_PIF_0_RD_INTR_ENA_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn core_0_area_pif_0_rd_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - Core0 PIF area0 write monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_0_wr_intr_ena(&self) -> CORE_0_AREA_PIF_0_WR_INTR_ENA_R {
-        CORE_0_AREA_PIF_0_WR_INTR_ENA_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn core_0_area_pif_0_wr_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - Core0 PIF area1 read monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_1_rd_intr_ena(&self) -> CORE_0_AREA_PIF_1_RD_INTR_ENA_R {
-        CORE_0_AREA_PIF_1_RD_INTR_ENA_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn core_0_area_pif_1_rd_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - Core0 PIF area1 write monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_1_wr_intr_ena(&self) -> CORE_0_AREA_PIF_1_WR_INTR_ENA_R {
-        CORE_0_AREA_PIF_1_WR_INTR_ENA_R::new(((self.bits >> 7) & 1) != 0)
+    pub fn core_0_area_pif_1_wr_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - Core0 stackpoint underflow monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_sp_spill_min_intr_ena(&self) -> CORE_0_SP_SPILL_MIN_INTR_ENA_R {
-        CORE_0_SP_SPILL_MIN_INTR_ENA_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn core_0_sp_spill_min_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - Core0 stackpoint overflow monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_sp_spill_max_intr_ena(&self) -> CORE_0_SP_SPILL_MAX_INTR_ENA_R {
-        CORE_0_SP_SPILL_MAX_INTR_ENA_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn core_0_sp_spill_max_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - IBUS busy monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_iram0_exception_monitor_intr_ena(
-        &self,
-    ) -> CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA_R {
-        CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn core_0_iram0_exception_monitor_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11 - DBUS busy monitor interrupt enbale"]
     #[inline(always)]
-    pub fn core_0_dram0_exception_monitor_intr_ena(
-        &self,
-    ) -> CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA_R {
-        CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA_R::new(((self.bits >> 11) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_0_INTR_ENA")
-            .field(
-                "core_0_area_dram0_0_rd_intr_ena",
-                &self.core_0_area_dram0_0_rd_intr_ena(),
-            )
-            .field(
-                "core_0_area_dram0_0_wr_intr_ena",
-                &self.core_0_area_dram0_0_wr_intr_ena(),
-            )
-            .field(
-                "core_0_area_dram0_1_rd_intr_ena",
-                &self.core_0_area_dram0_1_rd_intr_ena(),
-            )
-            .field(
-                "core_0_area_dram0_1_wr_intr_ena",
-                &self.core_0_area_dram0_1_wr_intr_ena(),
-            )
-            .field(
-                "core_0_area_pif_0_rd_intr_ena",
-                &self.core_0_area_pif_0_rd_intr_ena(),
-            )
-            .field(
-                "core_0_area_pif_0_wr_intr_ena",
-                &self.core_0_area_pif_0_wr_intr_ena(),
-            )
-            .field(
-                "core_0_area_pif_1_rd_intr_ena",
-                &self.core_0_area_pif_1_rd_intr_ena(),
-            )
-            .field(
-                "core_0_area_pif_1_wr_intr_ena",
-                &self.core_0_area_pif_1_wr_intr_ena(),
-            )
-            .field(
-                "core_0_sp_spill_min_intr_ena",
-                &self.core_0_sp_spill_min_intr_ena(),
-            )
-            .field(
-                "core_0_sp_spill_max_intr_ena",
-                &self.core_0_sp_spill_max_intr_ena(),
-            )
-            .field(
-                "core_0_iram0_exception_monitor_intr_ena",
-                &self.core_0_iram0_exception_monitor_intr_ena(),
-            )
-            .field(
-                "core_0_dram0_exception_monitor_intr_ena",
-                &self.core_0_dram0_exception_monitor_intr_ena(),
-            )
-            .finish()
+    pub fn core_0_dram0_exception_monitor_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Core0 dram0 area0 read monitor interrupt enable"]
     #[inline(always)]
     pub fn core_0_area_dram0_0_rd_intr_ena(
         &mut self,
-    ) -> CORE_0_AREA_DRAM0_0_RD_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_DRAM0_0_RD_INTR_ENA_W::new(self, 0)
+    ) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Core0 dram0 area0 write monitor interrupt enable"]
     #[inline(always)]
     pub fn core_0_area_dram0_0_wr_intr_ena(
         &mut self,
-    ) -> CORE_0_AREA_DRAM0_0_WR_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_DRAM0_0_WR_INTR_ENA_W::new(self, 1)
+    ) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - Core0 dram0 area1 read monitor interrupt enable"]
     #[inline(always)]
     pub fn core_0_area_dram0_1_rd_intr_ena(
         &mut self,
-    ) -> CORE_0_AREA_DRAM0_1_RD_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_DRAM0_1_RD_INTR_ENA_W::new(self, 2)
+    ) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - Core0 dram0 area1 write monitor interrupt enable"]
     #[inline(always)]
     pub fn core_0_area_dram0_1_wr_intr_ena(
         &mut self,
-    ) -> CORE_0_AREA_DRAM0_1_WR_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_DRAM0_1_WR_INTR_ENA_W::new(self, 3)
+    ) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - Core0 PIF area0 read monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_0_rd_intr_ena(
-        &mut self,
-    ) -> CORE_0_AREA_PIF_0_RD_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_PIF_0_RD_INTR_ENA_W::new(self, 4)
+    pub fn core_0_area_pif_0_rd_intr_ena(&mut self) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - Core0 PIF area0 write monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_0_wr_intr_ena(
-        &mut self,
-    ) -> CORE_0_AREA_PIF_0_WR_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_PIF_0_WR_INTR_ENA_W::new(self, 5)
+    pub fn core_0_area_pif_0_wr_intr_ena(&mut self) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - Core0 PIF area1 read monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_1_rd_intr_ena(
-        &mut self,
-    ) -> CORE_0_AREA_PIF_1_RD_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_PIF_1_RD_INTR_ENA_W::new(self, 6)
+    pub fn core_0_area_pif_1_rd_intr_ena(&mut self) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7 - Core0 PIF area1 write monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_area_pif_1_wr_intr_ena(
-        &mut self,
-    ) -> CORE_0_AREA_PIF_1_WR_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_AREA_PIF_1_WR_INTR_ENA_W::new(self, 7)
+    pub fn core_0_area_pif_1_wr_intr_ena(&mut self) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 7)
     }
     #[doc = "Bit 8 - Core0 stackpoint underflow monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_sp_spill_min_intr_ena(
-        &mut self,
-    ) -> CORE_0_SP_SPILL_MIN_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_SP_SPILL_MIN_INTR_ENA_W::new(self, 8)
+    pub fn core_0_sp_spill_min_intr_ena(&mut self) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9 - Core0 stackpoint overflow monitor interrupt enable"]
     #[inline(always)]
-    pub fn core_0_sp_spill_max_intr_ena(
-        &mut self,
-    ) -> CORE_0_SP_SPILL_MAX_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_SP_SPILL_MAX_INTR_ENA_W::new(self, 9)
+    pub fn core_0_sp_spill_max_intr_ena(&mut self) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10 - IBUS busy monitor interrupt enable"]
     #[inline(always)]
     pub fn core_0_iram0_exception_monitor_intr_ena(
         &mut self,
-    ) -> CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_IRAM0_EXCEPTION_MONITOR_INTR_ENA_W::new(self, 10)
+    ) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 10)
     }
     #[doc = "Bit 11 - DBUS busy monitor interrupt enbale"]
     #[inline(always)]
     pub fn core_0_dram0_exception_monitor_intr_ena(
         &mut self,
-    ) -> CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA_W<'_, CORE_0_INTR_ENA_SPEC> {
-        CORE_0_DRAM0_EXCEPTION_MONITOR_INTR_ENA_W::new(self, 11)
+    ) -> crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, CORE_0_INTR_ENA_SPEC>>::new(self, 11)
     }
 }
-#[doc = "core0 monitor interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_intr_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_intr_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_0_INTR_ENA` register"]
 pub struct CORE_0_INTR_ENA_SPEC;
-impl crate::RegisterSpec for CORE_0_INTR_ENA_SPEC {
+unsafe impl crate::RegisterSpec for CORE_0_INTR_ENA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`core_0_intr_ena::R`](R) reader structure"]
-impl crate::Readable for CORE_0_INTR_ENA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core_0_intr_ena::W`](W) writer structure"]
-impl crate::Writable for CORE_0_INTR_ENA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE_0_INTR_ENA to value 0"]
-impl crate::Resettable for CORE_0_INTR_ENA_SPEC {}

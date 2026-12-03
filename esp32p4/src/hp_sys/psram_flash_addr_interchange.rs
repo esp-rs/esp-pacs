@@ -1,58 +1,53 @@
 #[doc = "Register `PSRAM_FLASH_ADDR_INTERCHANGE` reader"]
-pub type R = crate::R<PSRAM_FLASH_ADDR_INTERCHANGE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PSRAM_FLASH_ADDR_INTERCHANGE` writer"]
-pub type W = crate::W<PSRAM_FLASH_ADDR_INTERCHANGE_SPEC>;
-#[doc = "Field `CPU` reader - Set 1 to enable addr interchange between psram and flash in axi matrix when hp cpu access through cache"]
-pub type CPU_R = crate::BitReader;
-#[doc = "Field `CPU` writer - Set 1 to enable addr interchange between psram and flash in axi matrix when hp cpu access through cache"]
-pub type CPU_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DMA` reader - Set 1 to enable addr interchange between psram and flash in axi matrix when dma device access, lp core access and hp core access through ahb"]
-pub type DMA_R = crate::BitReader;
-#[doc = "Field `DMA` writer - Set 1 to enable addr interchange between psram and flash in axi matrix when dma device access, lp core access and hp core access through ahb"]
-pub type DMA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set 1 to enable addr interchange between psram and flash in axi matrix when hp cpu access through cache"]
     #[inline(always)]
-    pub fn cpu(&self) -> CPU_R {
-        CPU_R::new((self.bits & 1) != 0)
+    pub fn cpu(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Set 1 to enable addr interchange between psram and flash in axi matrix when dma device access, lp core access and hp core access through ahb"]
     #[inline(always)]
-    pub fn dma(&self) -> DMA_R {
-        DMA_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PSRAM_FLASH_ADDR_INTERCHANGE")
-            .field("cpu", &self.cpu())
-            .field("dma", &self.dma())
-            .finish()
+    pub fn dma(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set 1 to enable addr interchange between psram and flash in axi matrix when hp cpu access through cache"]
     #[inline(always)]
-    pub fn cpu(&mut self) -> CPU_W<'_, PSRAM_FLASH_ADDR_INTERCHANGE_SPEC> {
-        CPU_W::new(self, 0)
+    pub fn cpu(&mut self) -> crate::BitWriter<'_, PSRAM_FLASH_ADDR_INTERCHANGE_SPEC> {
+        <crate::BitWriter<'_, PSRAM_FLASH_ADDR_INTERCHANGE_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Set 1 to enable addr interchange between psram and flash in axi matrix when dma device access, lp core access and hp core access through ahb"]
     #[inline(always)]
-    pub fn dma(&mut self) -> DMA_W<'_, PSRAM_FLASH_ADDR_INTERCHANGE_SPEC> {
-        DMA_W::new(self, 1)
+    pub fn dma(&mut self) -> crate::BitWriter<'_, PSRAM_FLASH_ADDR_INTERCHANGE_SPEC> {
+        <crate::BitWriter<'_, PSRAM_FLASH_ADDR_INTERCHANGE_SPEC>>::new(self, 1)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`psram_flash_addr_interchange::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`psram_flash_addr_interchange::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PSRAM_FLASH_ADDR_INTERCHANGE` register"]
 pub struct PSRAM_FLASH_ADDR_INTERCHANGE_SPEC;
-impl crate::RegisterSpec for PSRAM_FLASH_ADDR_INTERCHANGE_SPEC {
+unsafe impl crate::RegisterSpec for PSRAM_FLASH_ADDR_INTERCHANGE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`psram_flash_addr_interchange::R`](R) reader structure"]
-impl crate::Readable for PSRAM_FLASH_ADDR_INTERCHANGE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`psram_flash_addr_interchange::W`](W) writer structure"]
-impl crate::Writable for PSRAM_FLASH_ADDR_INTERCHANGE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PSRAM_FLASH_ADDR_INTERCHANGE to value 0"]
-impl crate::Resettable for PSRAM_FLASH_ADDR_INTERCHANGE_SPEC {}

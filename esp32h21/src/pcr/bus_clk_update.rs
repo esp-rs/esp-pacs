@@ -1,43 +1,43 @@
 #[doc = "Register `BUS_CLK_UPDATE` reader"]
-pub type R = crate::R<BUS_CLK_UPDATE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BUS_CLK_UPDATE` writer"]
-pub type W = crate::W<BUS_CLK_UPDATE_SPEC>;
-#[doc = "Field `BUS_CLOCK_UPDATE` reader - xxxx"]
-pub type BUS_CLOCK_UPDATE_R = crate::BitReader;
-#[doc = "Field `BUS_CLOCK_UPDATE` writer - xxxx"]
-pub type BUS_CLOCK_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - xxxx"]
     #[inline(always)]
-    pub fn bus_clock_update(&self) -> BUS_CLOCK_UPDATE_R {
-        BUS_CLOCK_UPDATE_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BUS_CLK_UPDATE")
-            .field("bus_clock_update", &self.bus_clock_update())
-            .finish()
+    pub fn bus_clock_update(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - xxxx"]
     #[inline(always)]
-    pub fn bus_clock_update(&mut self) -> BUS_CLOCK_UPDATE_W<'_, BUS_CLK_UPDATE_SPEC> {
-        BUS_CLOCK_UPDATE_W::new(self, 0)
+    pub fn bus_clock_update(&mut self) -> crate::BitWriter<'_, BUS_CLK_UPDATE_SPEC> {
+        <crate::BitWriter<'_, BUS_CLK_UPDATE_SPEC>>::new(self, 0)
     }
 }
-#[doc = "xxxx\n\nYou can [`read`](crate::Reg::read) this register and get [`bus_clk_update::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bus_clk_update::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BUS_CLK_UPDATE` register"]
 pub struct BUS_CLK_UPDATE_SPEC;
-impl crate::RegisterSpec for BUS_CLK_UPDATE_SPEC {
+unsafe impl crate::RegisterSpec for BUS_CLK_UPDATE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`bus_clk_update::R`](R) reader structure"]
-impl crate::Readable for BUS_CLK_UPDATE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`bus_clk_update::W`](W) writer structure"]
-impl crate::Writable for BUS_CLK_UPDATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BUS_CLK_UPDATE to value 0"]
-impl crate::Resettable for BUS_CLK_UPDATE_SPEC {}

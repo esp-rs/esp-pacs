@@ -1,68 +1,73 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    sw_int_raw: SW_INT_RAW,
-    sw_int_st: SW_INT_ST,
-    sw_int_ena: SW_INT_ENA,
-    sw_int_clr: SW_INT_CLR,
-    status: STATUS,
-    _reserved5: [u8; 0x03e8],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - need_des"]
     #[inline(always)]
-    pub const fn sw_int_raw(&self) -> &SW_INT_RAW {
-        &self.sw_int_raw
+    pub const fn sw_int_raw(self) -> SW_INT_RAW {
+        unsafe { <SW_INT_RAW>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - need_des"]
     #[inline(always)]
-    pub const fn sw_int_st(&self) -> &SW_INT_ST {
-        &self.sw_int_st
+    pub const fn sw_int_st(self) -> SW_INT_ST {
+        unsafe { <SW_INT_ST>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - need_des"]
     #[inline(always)]
-    pub const fn sw_int_ena(&self) -> &SW_INT_ENA {
-        &self.sw_int_ena
+    pub const fn sw_int_ena(self) -> SW_INT_ENA {
+        unsafe { <SW_INT_ENA>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - need_des"]
     #[inline(always)]
-    pub const fn sw_int_clr(&self) -> &SW_INT_CLR {
-        &self.sw_int_clr
+    pub const fn sw_int_clr(self) -> SW_INT_CLR {
+        unsafe { <SW_INT_CLR>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - need_des"]
     #[inline(always)]
-    pub const fn status(&self) -> &STATUS {
-        &self.status
+    pub const fn status(self) -> STATUS {
+        unsafe { <STATUS>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x3fc - need_des"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "SW_INT_RAW (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`sw_int_raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sw_int_raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sw_int_raw`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](sw_int_raw::R), [`W`](sw_int_raw::W)."]
 pub type SW_INT_RAW = crate::Reg<sw_int_raw::SW_INT_RAW_SPEC>;
 #[doc = "need_des"]
 pub mod sw_int_raw;
-#[doc = "SW_INT_ST (r) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`sw_int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sw_int_st`] module"]
+#[doc = "need_des\n\nRead-only, reset value `0`. Fields: [`R`](sw_int_st::R)."]
 pub type SW_INT_ST = crate::Reg<sw_int_st::SW_INT_ST_SPEC>;
 #[doc = "need_des"]
 pub mod sw_int_st;
-#[doc = "SW_INT_ENA (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`sw_int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sw_int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sw_int_ena`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](sw_int_ena::R), [`W`](sw_int_ena::W)."]
 pub type SW_INT_ENA = crate::Reg<sw_int_ena::SW_INT_ENA_SPEC>;
 #[doc = "need_des"]
 pub mod sw_int_ena;
-#[doc = "SW_INT_CLR (w) register accessor: need_des\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sw_int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sw_int_clr`] module"]
+#[doc = "need_des\n\nWrite-only, reset value `0`. Fields: [`W`](sw_int_clr::W)."]
 pub type SW_INT_CLR = crate::Reg<sw_int_clr::SW_INT_CLR_SPEC>;
 #[doc = "need_des"]
 pub mod sw_int_clr;
-#[doc = "STATUS (r) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status`] module"]
+#[doc = "need_des\n\nRead-only, reset value `0`. Fields: [`R`](status::R)."]
 pub type STATUS = crate::Reg<status::STATUS_SPEC>;
 #[doc = "need_des"]
 pub mod status;
-#[doc = "DATE (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`date::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`date::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@date`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](date::R), [`W`](date::W)."]
 pub type DATE = crate::Reg<date::DATE_SPEC>;
 #[doc = "need_des"]
 pub mod date;

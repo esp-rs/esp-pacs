@@ -1,175 +1,123 @@
 #[doc = "Register `SAR_COCPU_INT_ENA` reader"]
-pub type R = crate::R<SAR_COCPU_INT_ENA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SAR_COCPU_INT_ENA` writer"]
-pub type W = crate::W<SAR_COCPU_INT_ENA_SPEC>;
-#[doc = "Field `COCPU_TOUCH_DONE_INT_ENA` reader - TOUCH_DONE_INT interrupt enable bit"]
-pub type COCPU_TOUCH_DONE_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_TOUCH_DONE_INT_ENA` writer - TOUCH_DONE_INT interrupt enable bit"]
-pub type COCPU_TOUCH_DONE_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_TOUCH_INACTIVE_INT_ENA` reader - TOUCH_INACTIVE_INT interrupt enable bit"]
-pub type COCPU_TOUCH_INACTIVE_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_TOUCH_INACTIVE_INT_ENA` writer - TOUCH_INACTIVE_INT interrupt enable bit"]
-pub type COCPU_TOUCH_INACTIVE_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_TOUCH_ACTIVE_INT_ENA` reader - TOUCH_ACTIVE_INT interrupt enable bit"]
-pub type COCPU_TOUCH_ACTIVE_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_TOUCH_ACTIVE_INT_ENA` writer - TOUCH_ACTIVE_INT interrupt enable bit"]
-pub type COCPU_TOUCH_ACTIVE_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_SARADC1_INT_ENA` reader - SARADC1_DONE_INT interrupt enable bit"]
-pub type COCPU_SARADC1_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_SARADC1_INT_ENA` writer - SARADC1_DONE_INT interrupt enable bit"]
-pub type COCPU_SARADC1_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_SARADC2_INT_ENA` reader - SARADC2_DONE_INT interrupt enable bit"]
-pub type COCPU_SARADC2_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_SARADC2_INT_ENA` writer - SARADC2_DONE_INT interrupt enable bit"]
-pub type COCPU_SARADC2_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_TSENS_INT_ENA` reader - TSENS_DONE_INT interrupt enable bit"]
-pub type COCPU_TSENS_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_TSENS_INT_ENA` writer - TSENS_DONE_INT interrupt enable bit"]
-pub type COCPU_TSENS_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_START_INT_ENA` reader - RISCV_START_INT interrupt enable bit"]
-pub type COCPU_START_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_START_INT_ENA` writer - RISCV_START_INT interrupt enable bit"]
-pub type COCPU_START_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_SW_INT_ENA` reader - SW_INT interrupt enable bit"]
-pub type COCPU_SW_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_SW_INT_ENA` writer - SW_INT interrupt enable bit"]
-pub type COCPU_SW_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `COCPU_SWD_INT_ENA` reader - SWD_INT interrupt enable bit"]
-pub type COCPU_SWD_INT_ENA_R = crate::BitReader;
-#[doc = "Field `COCPU_SWD_INT_ENA` writer - SWD_INT interrupt enable bit"]
-pub type COCPU_SWD_INT_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - TOUCH_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_touch_done_int_ena(&self) -> COCPU_TOUCH_DONE_INT_ENA_R {
-        COCPU_TOUCH_DONE_INT_ENA_R::new((self.bits & 1) != 0)
+    pub fn cocpu_touch_done_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - TOUCH_INACTIVE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_touch_inactive_int_ena(&self) -> COCPU_TOUCH_INACTIVE_INT_ENA_R {
-        COCPU_TOUCH_INACTIVE_INT_ENA_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn cocpu_touch_inactive_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - TOUCH_ACTIVE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_touch_active_int_ena(&self) -> COCPU_TOUCH_ACTIVE_INT_ENA_R {
-        COCPU_TOUCH_ACTIVE_INT_ENA_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn cocpu_touch_active_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - SARADC1_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_saradc1_int_ena(&self) -> COCPU_SARADC1_INT_ENA_R {
-        COCPU_SARADC1_INT_ENA_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn cocpu_saradc1_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - SARADC2_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_saradc2_int_ena(&self) -> COCPU_SARADC2_INT_ENA_R {
-        COCPU_SARADC2_INT_ENA_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn cocpu_saradc2_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - TSENS_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_tsens_int_ena(&self) -> COCPU_TSENS_INT_ENA_R {
-        COCPU_TSENS_INT_ENA_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn cocpu_tsens_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - RISCV_START_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_start_int_ena(&self) -> COCPU_START_INT_ENA_R {
-        COCPU_START_INT_ENA_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn cocpu_start_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - SW_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_sw_int_ena(&self) -> COCPU_SW_INT_ENA_R {
-        COCPU_SW_INT_ENA_R::new(((self.bits >> 7) & 1) != 0)
+    pub fn cocpu_sw_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - SWD_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_swd_int_ena(&self) -> COCPU_SWD_INT_ENA_R {
-        COCPU_SWD_INT_ENA_R::new(((self.bits >> 8) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SAR_COCPU_INT_ENA")
-            .field("cocpu_touch_done_int_ena", &self.cocpu_touch_done_int_ena())
-            .field(
-                "cocpu_touch_inactive_int_ena",
-                &self.cocpu_touch_inactive_int_ena(),
-            )
-            .field(
-                "cocpu_touch_active_int_ena",
-                &self.cocpu_touch_active_int_ena(),
-            )
-            .field("cocpu_saradc1_int_ena", &self.cocpu_saradc1_int_ena())
-            .field("cocpu_saradc2_int_ena", &self.cocpu_saradc2_int_ena())
-            .field("cocpu_tsens_int_ena", &self.cocpu_tsens_int_ena())
-            .field("cocpu_start_int_ena", &self.cocpu_start_int_ena())
-            .field("cocpu_sw_int_ena", &self.cocpu_sw_int_ena())
-            .field("cocpu_swd_int_ena", &self.cocpu_swd_int_ena())
-            .finish()
+    pub fn cocpu_swd_int_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - TOUCH_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_touch_done_int_ena(
-        &mut self,
-    ) -> COCPU_TOUCH_DONE_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_TOUCH_DONE_INT_ENA_W::new(self, 0)
+    pub fn cocpu_touch_done_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - TOUCH_INACTIVE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_touch_inactive_int_ena(
-        &mut self,
-    ) -> COCPU_TOUCH_INACTIVE_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_TOUCH_INACTIVE_INT_ENA_W::new(self, 1)
+    pub fn cocpu_touch_inactive_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - TOUCH_ACTIVE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_touch_active_int_ena(
-        &mut self,
-    ) -> COCPU_TOUCH_ACTIVE_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_TOUCH_ACTIVE_INT_ENA_W::new(self, 2)
+    pub fn cocpu_touch_active_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - SARADC1_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_saradc1_int_ena(&mut self) -> COCPU_SARADC1_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_SARADC1_INT_ENA_W::new(self, 3)
+    pub fn cocpu_saradc1_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - SARADC2_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_saradc2_int_ena(&mut self) -> COCPU_SARADC2_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_SARADC2_INT_ENA_W::new(self, 4)
+    pub fn cocpu_saradc2_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - TSENS_DONE_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_tsens_int_ena(&mut self) -> COCPU_TSENS_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_TSENS_INT_ENA_W::new(self, 5)
+    pub fn cocpu_tsens_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - RISCV_START_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_start_int_ena(&mut self) -> COCPU_START_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_START_INT_ENA_W::new(self, 6)
+    pub fn cocpu_start_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7 - SW_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_sw_int_ena(&mut self) -> COCPU_SW_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_SW_INT_ENA_W::new(self, 7)
+    pub fn cocpu_sw_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 7)
     }
     #[doc = "Bit 8 - SWD_INT interrupt enable bit"]
     #[inline(always)]
-    pub fn cocpu_swd_int_ena(&mut self) -> COCPU_SWD_INT_ENA_W<'_, SAR_COCPU_INT_ENA_SPEC> {
-        COCPU_SWD_INT_ENA_W::new(self, 8)
+    pub fn cocpu_swd_int_ena(&mut self) -> crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC> {
+        <crate::BitWriter<'_, SAR_COCPU_INT_ENA_SPEC>>::new(self, 8)
     }
 }
-#[doc = "Interrupt enable bit of ULP-RISCV\n\nYou can [`read`](crate::Reg::read) this register and get [`sar_cocpu_int_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sar_cocpu_int_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SAR_COCPU_INT_ENA` register"]
 pub struct SAR_COCPU_INT_ENA_SPEC;
-impl crate::RegisterSpec for SAR_COCPU_INT_ENA_SPEC {
+unsafe impl crate::RegisterSpec for SAR_COCPU_INT_ENA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sar_cocpu_int_ena::R`](R) reader structure"]
-impl crate::Readable for SAR_COCPU_INT_ENA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sar_cocpu_int_ena::W`](W) writer structure"]
-impl crate::Writable for SAR_COCPU_INT_ENA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SAR_COCPU_INT_ENA to value 0"]
-impl crate::Resettable for SAR_COCPU_INT_ENA_SPEC {}

@@ -1,58 +1,53 @@
 #[doc = "Register `RNG_CFG` reader"]
-pub type R = crate::R<RNG_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RNG_CFG` writer"]
-pub type W = crate::W<RNG_CFG_SPEC>;
-#[doc = "Field `RNG_SAMPLE_ENABLE` reader - reserved"]
-pub type RNG_SAMPLE_ENABLE_R = crate::BitReader;
-#[doc = "Field `RNG_SAMPLE_ENABLE` writer - reserved"]
-pub type RNG_SAMPLE_ENABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RNG_CHAIN_CLK_DIV_NUM` reader - chain clk div num to pad for debug"]
-pub type RNG_CHAIN_CLK_DIV_NUM_R = crate::FieldReader;
-#[doc = "Field `RNG_CHAIN_CLK_DIV_NUM` writer - chain clk div num to pad for debug"]
-pub type RNG_CHAIN_CLK_DIV_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - reserved"]
     #[inline(always)]
-    pub fn rng_sample_enable(&self) -> RNG_SAMPLE_ENABLE_R {
-        RNG_SAMPLE_ENABLE_R::new((self.bits & 1) != 0)
+    pub fn rng_sample_enable(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 16:23 - chain clk div num to pad for debug"]
     #[inline(always)]
-    pub fn rng_chain_clk_div_num(&self) -> RNG_CHAIN_CLK_DIV_NUM_R {
-        RNG_CHAIN_CLK_DIV_NUM_R::new(((self.bits >> 16) & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RNG_CFG")
-            .field("rng_sample_enable", &self.rng_sample_enable())
-            .field("rng_chain_clk_div_num", &self.rng_chain_clk_div_num())
-            .finish()
+    pub fn rng_chain_clk_div_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - reserved"]
     #[inline(always)]
-    pub fn rng_sample_enable(&mut self) -> RNG_SAMPLE_ENABLE_W<'_, RNG_CFG_SPEC> {
-        RNG_SAMPLE_ENABLE_W::new(self, 0)
+    pub fn rng_sample_enable(&mut self) -> crate::BitWriter<'_, RNG_CFG_SPEC> {
+        <crate::BitWriter<'_, RNG_CFG_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 16:23 - chain clk div num to pad for debug"]
     #[inline(always)]
-    pub fn rng_chain_clk_div_num(&mut self) -> RNG_CHAIN_CLK_DIV_NUM_W<'_, RNG_CFG_SPEC> {
-        RNG_CHAIN_CLK_DIV_NUM_W::new(self, 16)
+    pub fn rng_chain_clk_div_num(&mut self) -> crate::FieldWriter<'_, RNG_CFG_SPEC, 8> {
+        <crate::FieldWriter<'_, RNG_CFG_SPEC, 8>>::new(self, 16)
     }
 }
-#[doc = "rng cfg register\n\nYou can [`read`](crate::Reg::read) this register and get [`rng_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rng_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RNG_CFG` register"]
 pub struct RNG_CFG_SPEC;
-impl crate::RegisterSpec for RNG_CFG_SPEC {
+unsafe impl crate::RegisterSpec for RNG_CFG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`rng_cfg::R`](R) reader structure"]
-impl crate::Readable for RNG_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`rng_cfg::W`](W) writer structure"]
-impl crate::Writable for RNG_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RNG_CFG to value 0"]
-impl crate::Resettable for RNG_CFG_SPEC {}

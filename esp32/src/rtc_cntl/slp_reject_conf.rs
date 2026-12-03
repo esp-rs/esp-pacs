@@ -1,96 +1,78 @@
 #[doc = "Register `SLP_REJECT_CONF` reader"]
-pub type R = crate::R<SLP_REJECT_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SLP_REJECT_CONF` writer"]
-pub type W = crate::W<SLP_REJECT_CONF_SPEC>;
-#[doc = "Field `GPIO_REJECT_EN` reader - enable GPIO reject"]
-pub type GPIO_REJECT_EN_R = crate::BitReader;
-#[doc = "Field `GPIO_REJECT_EN` writer - enable GPIO reject"]
-pub type GPIO_REJECT_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SDIO_REJECT_EN` reader - enable SDIO reject"]
-pub type SDIO_REJECT_EN_R = crate::BitReader;
-#[doc = "Field `SDIO_REJECT_EN` writer - enable SDIO reject"]
-pub type SDIO_REJECT_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LIGHT_SLP_REJECT_EN` reader - enable reject for light sleep"]
-pub type LIGHT_SLP_REJECT_EN_R = crate::BitReader;
-#[doc = "Field `LIGHT_SLP_REJECT_EN` writer - enable reject for light sleep"]
-pub type LIGHT_SLP_REJECT_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DEEP_SLP_REJECT_EN` reader - enable reject for deep sleep"]
-pub type DEEP_SLP_REJECT_EN_R = crate::BitReader;
-#[doc = "Field `DEEP_SLP_REJECT_EN` writer - enable reject for deep sleep"]
-pub type DEEP_SLP_REJECT_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `REJECT_CAUSE` reader - sleep reject cause"]
-pub type REJECT_CAUSE_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 24 - enable GPIO reject"]
     #[inline(always)]
-    pub fn gpio_reject_en(&self) -> GPIO_REJECT_EN_R {
-        GPIO_REJECT_EN_R::new(((self.bits >> 24) & 1) != 0)
+    pub fn gpio_reject_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 24) & 1) != 0)
     }
     #[doc = "Bit 25 - enable SDIO reject"]
     #[inline(always)]
-    pub fn sdio_reject_en(&self) -> SDIO_REJECT_EN_R {
-        SDIO_REJECT_EN_R::new(((self.bits >> 25) & 1) != 0)
+    pub fn sdio_reject_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 25) & 1) != 0)
     }
     #[doc = "Bit 26 - enable reject for light sleep"]
     #[inline(always)]
-    pub fn light_slp_reject_en(&self) -> LIGHT_SLP_REJECT_EN_R {
-        LIGHT_SLP_REJECT_EN_R::new(((self.bits >> 26) & 1) != 0)
+    pub fn light_slp_reject_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - enable reject for deep sleep"]
     #[inline(always)]
-    pub fn deep_slp_reject_en(&self) -> DEEP_SLP_REJECT_EN_R {
-        DEEP_SLP_REJECT_EN_R::new(((self.bits >> 27) & 1) != 0)
+    pub fn deep_slp_reject_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bits 28:31 - sleep reject cause"]
     #[inline(always)]
-    pub fn reject_cause(&self) -> REJECT_CAUSE_R {
-        REJECT_CAUSE_R::new(((self.bits >> 28) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SLP_REJECT_CONF")
-            .field("gpio_reject_en", &self.gpio_reject_en())
-            .field("sdio_reject_en", &self.sdio_reject_en())
-            .field("light_slp_reject_en", &self.light_slp_reject_en())
-            .field("deep_slp_reject_en", &self.deep_slp_reject_en())
-            .field("reject_cause", &self.reject_cause())
-            .finish()
+    pub fn reject_cause(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 28) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 24 - enable GPIO reject"]
     #[inline(always)]
-    pub fn gpio_reject_en(&mut self) -> GPIO_REJECT_EN_W<'_, SLP_REJECT_CONF_SPEC> {
-        GPIO_REJECT_EN_W::new(self, 24)
+    pub fn gpio_reject_en(&mut self) -> crate::BitWriter<'_, SLP_REJECT_CONF_SPEC> {
+        <crate::BitWriter<'_, SLP_REJECT_CONF_SPEC>>::new(self, 24)
     }
     #[doc = "Bit 25 - enable SDIO reject"]
     #[inline(always)]
-    pub fn sdio_reject_en(&mut self) -> SDIO_REJECT_EN_W<'_, SLP_REJECT_CONF_SPEC> {
-        SDIO_REJECT_EN_W::new(self, 25)
+    pub fn sdio_reject_en(&mut self) -> crate::BitWriter<'_, SLP_REJECT_CONF_SPEC> {
+        <crate::BitWriter<'_, SLP_REJECT_CONF_SPEC>>::new(self, 25)
     }
     #[doc = "Bit 26 - enable reject for light sleep"]
     #[inline(always)]
-    pub fn light_slp_reject_en(&mut self) -> LIGHT_SLP_REJECT_EN_W<'_, SLP_REJECT_CONF_SPEC> {
-        LIGHT_SLP_REJECT_EN_W::new(self, 26)
+    pub fn light_slp_reject_en(&mut self) -> crate::BitWriter<'_, SLP_REJECT_CONF_SPEC> {
+        <crate::BitWriter<'_, SLP_REJECT_CONF_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - enable reject for deep sleep"]
     #[inline(always)]
-    pub fn deep_slp_reject_en(&mut self) -> DEEP_SLP_REJECT_EN_W<'_, SLP_REJECT_CONF_SPEC> {
-        DEEP_SLP_REJECT_EN_W::new(self, 27)
+    pub fn deep_slp_reject_en(&mut self) -> crate::BitWriter<'_, SLP_REJECT_CONF_SPEC> {
+        <crate::BitWriter<'_, SLP_REJECT_CONF_SPEC>>::new(self, 27)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`slp_reject_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`slp_reject_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SLP_REJECT_CONF` register"]
 pub struct SLP_REJECT_CONF_SPEC;
-impl crate::RegisterSpec for SLP_REJECT_CONF_SPEC {
+unsafe impl crate::RegisterSpec for SLP_REJECT_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`slp_reject_conf::R`](R) reader structure"]
-impl crate::Readable for SLP_REJECT_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`slp_reject_conf::W`](W) writer structure"]
-impl crate::Writable for SLP_REJECT_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SLP_REJECT_CONF to value 0"]
-impl crate::Resettable for SLP_REJECT_CONF_SPEC {}

@@ -1,103 +1,83 @@
 #[doc = "Register `HCSPLT9` reader"]
-pub type R = crate::R<HCSPLT9_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `HCSPLT9` writer"]
-pub type W = crate::W<HCSPLT9_SPEC>;
-#[doc = "Field `PRTADDR` reader - Port Address (PrtAddr) This field is the port number of the recipient transaction translator."]
-pub type PRTADDR_R = crate::FieldReader;
-#[doc = "Field `PRTADDR` writer - Port Address (PrtAddr) This field is the port number of the recipient transaction translator."]
-pub type PRTADDR_W<'a, REG> = crate::FieldWriter<'a, REG, 7>;
-#[doc = "Field `HUBADDR` reader - Hub Address (HubAddr) This field holds the device address of the transaction translator's hub."]
-pub type HUBADDR_R = crate::FieldReader;
-#[doc = "Field `HUBADDR` writer - Hub Address (HubAddr) This field holds the device address of the transaction translator's hub."]
-pub type HUBADDR_W<'a, REG> = crate::FieldWriter<'a, REG, 7>;
-#[doc = "Field `XACTPOS` reader - Transaction Position (XactPos) This field is used to determine whether to send all, first, middle, or last payloads with each OUT transaction. - 2'b11: All. This is the entire data payload is of this transaction (which is less than or equal to 188 bytes). - 2'b10: Begin. This is the first data payload of this transaction (which is larger than 188 bytes). - 2'b00: Mid. This is the middle payload of this transaction (which is larger than 188 bytes). - 2'b01: End. This is the last payload of this transaction (which is larger than 188 bytes)."]
-pub type XACTPOS_R = crate::FieldReader;
-#[doc = "Field `XACTPOS` writer - Transaction Position (XactPos) This field is used to determine whether to send all, first, middle, or last payloads with each OUT transaction. - 2'b11: All. This is the entire data payload is of this transaction (which is less than or equal to 188 bytes). - 2'b10: Begin. This is the first data payload of this transaction (which is larger than 188 bytes). - 2'b00: Mid. This is the middle payload of this transaction (which is larger than 188 bytes). - 2'b01: End. This is the last payload of this transaction (which is larger than 188 bytes)."]
-pub type XACTPOS_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `COMPSPLT` reader - Do Complete Split (CompSplt) The application sets this field to request the OTG host to perform a complete split transaction."]
-pub type COMPSPLT_R = crate::BitReader;
-#[doc = "Field `COMPSPLT` writer - Do Complete Split (CompSplt) The application sets this field to request the OTG host to perform a complete split transaction."]
-pub type COMPSPLT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SPLTENA` reader - Split Enable (SpltEna) The application sets this field to indicate that this channel is enabled to perform split transactions."]
-pub type SPLTENA_R = crate::BitReader;
-#[doc = "Field `SPLTENA` writer - Split Enable (SpltEna) The application sets this field to indicate that this channel is enabled to perform split transactions."]
-pub type SPLTENA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:6 - Port Address (PrtAddr) This field is the port number of the recipient transaction translator."]
     #[inline(always)]
-    pub fn prtaddr(&self) -> PRTADDR_R {
-        PRTADDR_R::new((self.bits & 0x7f) as u8)
+    pub fn prtaddr(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x7f) as u8)
     }
     #[doc = "Bits 7:13 - Hub Address (HubAddr) This field holds the device address of the transaction translator's hub."]
     #[inline(always)]
-    pub fn hubaddr(&self) -> HUBADDR_R {
-        HUBADDR_R::new(((self.bits >> 7) & 0x7f) as u8)
+    pub fn hubaddr(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 7) & 0x7f) as u8)
     }
     #[doc = "Bits 14:15 - Transaction Position (XactPos) This field is used to determine whether to send all, first, middle, or last payloads with each OUT transaction. - 2'b11: All. This is the entire data payload is of this transaction (which is less than or equal to 188 bytes). - 2'b10: Begin. This is the first data payload of this transaction (which is larger than 188 bytes). - 2'b00: Mid. This is the middle payload of this transaction (which is larger than 188 bytes). - 2'b01: End. This is the last payload of this transaction (which is larger than 188 bytes)."]
     #[inline(always)]
-    pub fn xactpos(&self) -> XACTPOS_R {
-        XACTPOS_R::new(((self.bits >> 14) & 3) as u8)
+    pub fn xactpos(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 14) & 3) as u8)
     }
     #[doc = "Bit 16 - Do Complete Split (CompSplt) The application sets this field to request the OTG host to perform a complete split transaction."]
     #[inline(always)]
-    pub fn compsplt(&self) -> COMPSPLT_R {
-        COMPSPLT_R::new(((self.bits >> 16) & 1) != 0)
+    pub fn compsplt(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
     #[doc = "Bit 31 - Split Enable (SpltEna) The application sets this field to indicate that this channel is enabled to perform split transactions."]
     #[inline(always)]
-    pub fn spltena(&self) -> SPLTENA_R {
-        SPLTENA_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HCSPLT9")
-            .field("prtaddr", &self.prtaddr())
-            .field("hubaddr", &self.hubaddr())
-            .field("xactpos", &self.xactpos())
-            .field("compsplt", &self.compsplt())
-            .field("spltena", &self.spltena())
-            .finish()
+    pub fn spltena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:6 - Port Address (PrtAddr) This field is the port number of the recipient transaction translator."]
     #[inline(always)]
-    pub fn prtaddr(&mut self) -> PRTADDR_W<'_, HCSPLT9_SPEC> {
-        PRTADDR_W::new(self, 0)
+    pub fn prtaddr(&mut self) -> crate::FieldWriter<'_, HCSPLT9_SPEC, 7> {
+        <crate::FieldWriter<'_, HCSPLT9_SPEC, 7>>::new(self, 0)
     }
     #[doc = "Bits 7:13 - Hub Address (HubAddr) This field holds the device address of the transaction translator's hub."]
     #[inline(always)]
-    pub fn hubaddr(&mut self) -> HUBADDR_W<'_, HCSPLT9_SPEC> {
-        HUBADDR_W::new(self, 7)
+    pub fn hubaddr(&mut self) -> crate::FieldWriter<'_, HCSPLT9_SPEC, 7> {
+        <crate::FieldWriter<'_, HCSPLT9_SPEC, 7>>::new(self, 7)
     }
     #[doc = "Bits 14:15 - Transaction Position (XactPos) This field is used to determine whether to send all, first, middle, or last payloads with each OUT transaction. - 2'b11: All. This is the entire data payload is of this transaction (which is less than or equal to 188 bytes). - 2'b10: Begin. This is the first data payload of this transaction (which is larger than 188 bytes). - 2'b00: Mid. This is the middle payload of this transaction (which is larger than 188 bytes). - 2'b01: End. This is the last payload of this transaction (which is larger than 188 bytes)."]
     #[inline(always)]
-    pub fn xactpos(&mut self) -> XACTPOS_W<'_, HCSPLT9_SPEC> {
-        XACTPOS_W::new(self, 14)
+    pub fn xactpos(&mut self) -> crate::FieldWriter<'_, HCSPLT9_SPEC, 2> {
+        <crate::FieldWriter<'_, HCSPLT9_SPEC, 2>>::new(self, 14)
     }
     #[doc = "Bit 16 - Do Complete Split (CompSplt) The application sets this field to request the OTG host to perform a complete split transaction."]
     #[inline(always)]
-    pub fn compsplt(&mut self) -> COMPSPLT_W<'_, HCSPLT9_SPEC> {
-        COMPSPLT_W::new(self, 16)
+    pub fn compsplt(&mut self) -> crate::BitWriter<'_, HCSPLT9_SPEC> {
+        <crate::BitWriter<'_, HCSPLT9_SPEC>>::new(self, 16)
     }
     #[doc = "Bit 31 - Split Enable (SpltEna) The application sets this field to indicate that this channel is enabled to perform split transactions."]
     #[inline(always)]
-    pub fn spltena(&mut self) -> SPLTENA_W<'_, HCSPLT9_SPEC> {
-        SPLTENA_W::new(self, 31)
+    pub fn spltena(&mut self) -> crate::BitWriter<'_, HCSPLT9_SPEC> {
+        <crate::BitWriter<'_, HCSPLT9_SPEC>>::new(self, 31)
     }
 }
-#[doc = "This register contains the Split characteristics of the Host Channel.\n\nYou can [`read`](crate::Reg::read) this register and get [`hcsplt9::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hcsplt9::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HCSPLT9` register"]
 pub struct HCSPLT9_SPEC;
-impl crate::RegisterSpec for HCSPLT9_SPEC {
+unsafe impl crate::RegisterSpec for HCSPLT9_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`hcsplt9::R`](R) reader structure"]
-impl crate::Readable for HCSPLT9_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`hcsplt9::W`](W) writer structure"]
-impl crate::Writable for HCSPLT9_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HCSPLT9 to value 0"]
-impl crate::Resettable for HCSPLT9_SPEC {}

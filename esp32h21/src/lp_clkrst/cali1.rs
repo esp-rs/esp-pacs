@@ -1,36 +1,30 @@
 #[doc = "Register `CALI1` reader"]
-pub type R = crate::R<CALI1_SPEC>;
-#[doc = "Field `LP_CALI_DIV_NUMERATOR` reader - "]
-pub type LP_CALI_DIV_NUMERATOR_R = crate::FieldReader<u16>;
-#[doc = "Field `LP_CALI_DIV_DENOMINATOR` reader - "]
-pub type LP_CALI_DIV_DENOMINATOR_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15"]
     #[inline(always)]
-    pub fn lp_cali_div_numerator(&self) -> LP_CALI_DIV_NUMERATOR_R {
-        LP_CALI_DIV_NUMERATOR_R::new((self.bits & 0xffff) as u16)
+    pub fn lp_cali_div_numerator(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bits 16:31"]
     #[inline(always)]
-    pub fn lp_cali_div_denominator(&self) -> LP_CALI_DIV_DENOMINATOR_R {
-        LP_CALI_DIV_DENOMINATOR_R::new(((self.bits >> 16) & 0xffff) as u16)
+    pub fn lp_cali_div_denominator(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0xffff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CALI1")
-            .field("lp_cali_div_numerator", &self.lp_cali_div_numerator())
-            .field("lp_cali_div_denominator", &self.lp_cali_div_denominator())
-            .finish()
-    }
-}
-#[doc = "LP clock calibration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`cali1::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CALI1` register"]
 pub struct CALI1_SPEC;
-impl crate::RegisterSpec for CALI1_SPEC {
+unsafe impl crate::RegisterSpec for CALI1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`cali1::R`](R) reader structure"]
-impl crate::Readable for CALI1_SPEC {}
-#[doc = "`reset()` method sets CALI1 to value 0"]
-impl crate::Resettable for CALI1_SPEC {}

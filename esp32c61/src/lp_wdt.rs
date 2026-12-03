@@ -1,142 +1,124 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    wdtconfig0: WDTCONFIG0,
-    wdtconfig: [WDTCONFIG; 4],
-    wdtfeed: WDTFEED,
-    wdtwprotect: WDTWPROTECT,
-    swd_conf: SWD_CONF,
-    swd_wprotect: SWD_WPROTECT,
-    int_raw: INT_RAW,
-    int_st: INT_ST,
-    int_ena: INT_ENA,
-    int_clr: INT_CLR,
-    _reserved10: [u8; 0x03c8],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Configure the RWDT operation."]
     #[inline(always)]
-    pub const fn wdtconfig0(&self) -> &WDTCONFIG0 {
-        &self.wdtconfig0
+    pub const fn wdtconfig0(self) -> WDTCONFIG0 {
+        unsafe { <WDTCONFIG0>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04..0x14 - WDT configuration register"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is the index of register in the array. `n == 0` corresponds to `WDTCONFIG1` register.</div>"]
     #[inline(always)]
-    pub const fn wdtconfig(&self, n: usize) -> &WDTCONFIG {
-        &self.wdtconfig[n]
+    pub const fn wdtconfig(self, n: usize) -> WDTCONFIG {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <WDTCONFIG>::from_ptr(self.ptr.wrapping_add(4 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x04..0x14 - WDT configuration register"]
     #[inline(always)]
-    pub fn wdtconfig_iter(&self) -> impl Iterator<Item = &WDTCONFIG> {
-        self.wdtconfig.iter()
-    }
-    #[doc = "0x04 - WDT configuration register"]
-    #[inline(always)]
-    pub const fn wdtconfig1(&self) -> &WDTCONFIG {
-        self.wdtconfig(0)
-    }
-    #[doc = "0x08 - WDT configuration register"]
-    #[inline(always)]
-    pub const fn wdtconfig2(&self) -> &WDTCONFIG {
-        self.wdtconfig(1)
-    }
-    #[doc = "0x0c - WDT configuration register"]
-    #[inline(always)]
-    pub const fn wdtconfig3(&self) -> &WDTCONFIG {
-        self.wdtconfig(2)
-    }
-    #[doc = "0x10 - WDT configuration register"]
-    #[inline(always)]
-    pub const fn wdtconfig4(&self) -> &WDTCONFIG {
-        self.wdtconfig(3)
+    pub fn wdtconfig_iter(self) -> crate::ArrayIter<WDTCONFIG> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4), 4, 4) }
     }
     #[doc = "0x14 - Configure the feed function of RWDT"]
     #[inline(always)]
-    pub const fn wdtfeed(&self) -> &WDTFEED {
-        &self.wdtfeed
+    pub const fn wdtfeed(self) -> WDTFEED {
+        unsafe { <WDTFEED>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - Configure the lock function of SWD"]
     #[inline(always)]
-    pub const fn wdtwprotect(&self) -> &WDTWPROTECT {
-        &self.wdtwprotect
+    pub const fn wdtwprotect(self) -> WDTWPROTECT {
+        unsafe { <WDTWPROTECT>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Configure the SWD operation"]
     #[inline(always)]
-    pub const fn swd_conf(&self) -> &SWD_CONF {
-        &self.swd_conf
+    pub const fn swd_conf(self) -> SWD_CONF {
+        unsafe { <SWD_CONF>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - Configure the lock function of SWD"]
     #[inline(always)]
-    pub const fn swd_wprotect(&self) -> &SWD_WPROTECT {
-        &self.swd_wprotect
+    pub const fn swd_wprotect(self) -> SWD_WPROTECT {
+        unsafe { <SWD_WPROTECT>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - Configure whether to generate timeout interrupt"]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - The interrupt status register of WDT"]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - The interrupt enable register of WDT"]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - The interrupt clear register of WDT"]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x3fc - need_des"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "WDTCONFIG0 (rw) register accessor: Configure the RWDT operation.\n\nYou can [`read`](crate::Reg::read) this register and get [`wdtconfig0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtconfig0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtconfig0`] module"]
+#[doc = "Configure the RWDT operation.\n\nRead-write, reset value `0x0001_3214`. Fields: [`R`](wdtconfig0::R), [`W`](wdtconfig0::W)."]
 pub type WDTCONFIG0 = crate::Reg<wdtconfig0::WDTCONFIG0_SPEC>;
 #[doc = "Configure the RWDT operation."]
 pub mod wdtconfig0;
-#[doc = "WDTCONFIG (rw) register accessor: WDT configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`wdtconfig::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtconfig::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtconfig`] module"]
+#[doc = "WDT configuration register\n\nRead-write, reset value `0x0003_0d40`. Fields: [`R`](wdtconfig::R), [`W`](wdtconfig::W)."]
 pub type WDTCONFIG = crate::Reg<wdtconfig::WDTCONFIG_SPEC>;
 #[doc = "WDT configuration register"]
 pub mod wdtconfig;
-#[doc = "WDTFEED (w) register accessor: Configure the feed function of RWDT\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtfeed::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtfeed`] module"]
+#[doc = "Configure the feed function of RWDT\n\nWrite-only, reset value `0`. Fields: [`W`](wdtfeed::W)."]
 pub type WDTFEED = crate::Reg<wdtfeed::WDTFEED_SPEC>;
 #[doc = "Configure the feed function of RWDT"]
 pub mod wdtfeed;
-#[doc = "WDTWPROTECT (rw) register accessor: Configure the lock function of SWD\n\nYou can [`read`](crate::Reg::read) this register and get [`wdtwprotect::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdtwprotect::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdtwprotect`] module"]
+#[doc = "Configure the lock function of SWD\n\nRead-write, reset value `0`. Fields: [`R`](wdtwprotect::R), [`W`](wdtwprotect::W)."]
 pub type WDTWPROTECT = crate::Reg<wdtwprotect::WDTWPROTECT_SPEC>;
 #[doc = "Configure the lock function of SWD"]
 pub mod wdtwprotect;
-#[doc = "SWD_CONF (rw) register accessor: Configure the SWD operation\n\nYou can [`read`](crate::Reg::read) this register and get [`swd_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`swd_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@swd_conf`] module"]
+#[doc = "Configure the SWD operation\n\nRead-write, reset value `0x12c0_0000`. Fields: [`R`](swd_conf::R), [`W`](swd_conf::W)."]
 pub type SWD_CONF = crate::Reg<swd_conf::SWD_CONF_SPEC>;
 #[doc = "Configure the SWD operation"]
 pub mod swd_conf;
-#[doc = "SWD_WPROTECT (rw) register accessor: Configure the lock function of SWD\n\nYou can [`read`](crate::Reg::read) this register and get [`swd_wprotect::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`swd_wprotect::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@swd_wprotect`] module"]
+#[doc = "Configure the lock function of SWD\n\nRead-write, reset value `0`. Fields: [`R`](swd_wprotect::R), [`W`](swd_wprotect::W)."]
 pub type SWD_WPROTECT = crate::Reg<swd_wprotect::SWD_WPROTECT_SPEC>;
 #[doc = "Configure the lock function of SWD"]
 pub mod swd_wprotect;
-#[doc = "INT_RAW (rw) register accessor: Configure whether to generate timeout interrupt\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "Configure whether to generate timeout interrupt\n\nRead-write, reset value `0`. Fields: [`R`](int_raw::R), [`W`](int_raw::W)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "Configure whether to generate timeout interrupt"]
 pub mod int_raw;
-#[doc = "INT_ST (r) register accessor: The interrupt status register of WDT\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "The interrupt status register of WDT\n\nRead-only, reset value `0`. Fields: [`R`](int_st::R)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = "The interrupt status register of WDT"]
 pub mod int_st;
-#[doc = "INT_ENA (rw) register accessor: The interrupt enable register of WDT\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "The interrupt enable register of WDT\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "The interrupt enable register of WDT"]
 pub mod int_ena;
-#[doc = "INT_CLR (w) register accessor: The interrupt clear register of WDT\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "The interrupt clear register of WDT\n\nWrite-only, reset value `0`. Fields: [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "The interrupt clear register of WDT"]
 pub mod int_clr;

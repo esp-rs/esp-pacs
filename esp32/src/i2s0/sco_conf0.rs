@@ -1,88 +1,73 @@
 #[doc = "Register `SCO_CONF0` reader"]
-pub type R = crate::R<SCO_CONF0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SCO_CONF0` writer"]
-pub type W = crate::W<SCO_CONF0_SPEC>;
-#[doc = "Field `SCO_WITH_I2S_EN` reader - "]
-pub type SCO_WITH_I2S_EN_R = crate::BitReader;
-#[doc = "Field `SCO_WITH_I2S_EN` writer - "]
-pub type SCO_WITH_I2S_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SCO_NO_I2S_EN` reader - "]
-pub type SCO_NO_I2S_EN_R = crate::BitReader;
-#[doc = "Field `SCO_NO_I2S_EN` writer - "]
-pub type SCO_NO_I2S_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CVSD_ENC_START` reader - "]
-pub type CVSD_ENC_START_R = crate::BitReader;
-#[doc = "Field `CVSD_ENC_START` writer - "]
-pub type CVSD_ENC_START_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CVSD_ENC_RESET` reader - "]
-pub type CVSD_ENC_RESET_R = crate::BitReader;
-#[doc = "Field `CVSD_ENC_RESET` writer - "]
-pub type CVSD_ENC_RESET_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn sco_with_i2s_en(&self) -> SCO_WITH_I2S_EN_R {
-        SCO_WITH_I2S_EN_R::new((self.bits & 1) != 0)
+    pub fn sco_with_i2s_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn sco_no_i2s_en(&self) -> SCO_NO_I2S_EN_R {
-        SCO_NO_I2S_EN_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn sco_no_i2s_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn cvsd_enc_start(&self) -> CVSD_ENC_START_R {
-        CVSD_ENC_START_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn cvsd_enc_start(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn cvsd_enc_reset(&self) -> CVSD_ENC_RESET_R {
-        CVSD_ENC_RESET_R::new(((self.bits >> 3) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SCO_CONF0")
-            .field("sco_with_i2s_en", &self.sco_with_i2s_en())
-            .field("sco_no_i2s_en", &self.sco_no_i2s_en())
-            .field("cvsd_enc_start", &self.cvsd_enc_start())
-            .field("cvsd_enc_reset", &self.cvsd_enc_reset())
-            .finish()
+    pub fn cvsd_enc_reset(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn sco_with_i2s_en(&mut self) -> SCO_WITH_I2S_EN_W<'_, SCO_CONF0_SPEC> {
-        SCO_WITH_I2S_EN_W::new(self, 0)
+    pub fn sco_with_i2s_en(&mut self) -> crate::BitWriter<'_, SCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, SCO_CONF0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn sco_no_i2s_en(&mut self) -> SCO_NO_I2S_EN_W<'_, SCO_CONF0_SPEC> {
-        SCO_NO_I2S_EN_W::new(self, 1)
+    pub fn sco_no_i2s_en(&mut self) -> crate::BitWriter<'_, SCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, SCO_CONF0_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn cvsd_enc_start(&mut self) -> CVSD_ENC_START_W<'_, SCO_CONF0_SPEC> {
-        CVSD_ENC_START_W::new(self, 2)
+    pub fn cvsd_enc_start(&mut self) -> crate::BitWriter<'_, SCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, SCO_CONF0_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn cvsd_enc_reset(&mut self) -> CVSD_ENC_RESET_W<'_, SCO_CONF0_SPEC> {
-        CVSD_ENC_RESET_W::new(self, 3)
+    pub fn cvsd_enc_reset(&mut self) -> crate::BitWriter<'_, SCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, SCO_CONF0_SPEC>>::new(self, 3)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`sco_conf0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sco_conf0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SCO_CONF0` register"]
 pub struct SCO_CONF0_SPEC;
-impl crate::RegisterSpec for SCO_CONF0_SPEC {
+unsafe impl crate::RegisterSpec for SCO_CONF0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sco_conf0::R`](R) reader structure"]
-impl crate::Readable for SCO_CONF0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sco_conf0::W`](W) writer structure"]
-impl crate::Writable for SCO_CONF0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SCO_CONF0 to value 0"]
-impl crate::Resettable for SCO_CONF0_SPEC {}

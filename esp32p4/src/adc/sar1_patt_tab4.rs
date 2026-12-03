@@ -1,7 +1,13 @@
 #[doc = "Register `SAR1_PATT_TAB4` reader"]
-pub type R = crate::R<SAR1_PATT_TAB4_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SAR1_PATT_TAB4` writer"]
-pub type W = crate::W<SAR1_PATT_TAB4_SPEC>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 #[doc = "\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -26,9 +32,7 @@ impl crate::FieldSpec for ITEM15_ATTEN {
     type Ux = u8;
 }
 impl crate::IsEnum for ITEM15_ATTEN {}
-#[doc = "Field `ITEM15_ATTEN` reader - "]
-pub type ITEM15_ATTEN_R = crate::FieldReader<ITEM15_ATTEN>;
-impl ITEM15_ATTEN_R {
+impl crate::FieldReader<ITEM15_ATTEN> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> ITEM15_ATTEN {
@@ -61,171 +65,140 @@ impl ITEM15_ATTEN_R {
         *self == ITEM15_ATTEN::Db12
     }
 }
-#[doc = "Field `ITEM15_ATTEN` writer - "]
-pub type ITEM15_ATTEN_W<'a, REG> = crate::FieldWriter<'a, REG, 2, ITEM15_ATTEN, crate::Safe>;
-impl<'a, REG> ITEM15_ATTEN_W<'a, REG>
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, ITEM15_ATTEN, crate::Safe>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
     REG::Ux: From<u8>,
 {
     #[doc = "No input attenuation, ADC can measure up to approx."]
     #[inline(always)]
-    pub fn db0(self) -> &'a mut crate::W<REG> {
+    pub fn db0(self) -> &'a mut REG::W {
         self.variant(ITEM15_ATTEN::Db0)
     }
     #[doc = "The input voltage of ADC will be attenuated extending the range of measurement by about 2.5 dB"]
     #[inline(always)]
-    pub fn db2_5(self) -> &'a mut crate::W<REG> {
+    pub fn db2_5(self) -> &'a mut REG::W {
         self.variant(ITEM15_ATTEN::Db2_5)
     }
     #[doc = "The input voltage of ADC will be attenuated extending the range of measurement by about 6 dB"]
     #[inline(always)]
-    pub fn db6(self) -> &'a mut crate::W<REG> {
+    pub fn db6(self) -> &'a mut REG::W {
         self.variant(ITEM15_ATTEN::Db6)
     }
     #[doc = "The input voltage of ADC will be attenuated extending the range of measurement by about 12 dB"]
     #[inline(always)]
-    pub fn db12(self) -> &'a mut crate::W<REG> {
+    pub fn db12(self) -> &'a mut REG::W {
         self.variant(ITEM15_ATTEN::Db12)
     }
 }
-#[doc = "Field `ITEM15_CHANNEL` reader - "]
-pub type ITEM15_CHANNEL_R = crate::FieldReader;
-#[doc = "Field `ITEM15_CHANNEL` writer - "]
-pub type ITEM15_CHANNEL_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `ITEM14_ATTEN` reader - "]
-pub use ITEM15_ATTEN_R as ITEM14_ATTEN_R;
-#[doc = "Field `ITEM14_ATTEN` writer - "]
-pub use ITEM15_ATTEN_W as ITEM14_ATTEN_W;
-#[doc = "Field `ITEM14_CHANNEL` reader - "]
-pub type ITEM14_CHANNEL_R = crate::FieldReader;
-#[doc = "Field `ITEM14_CHANNEL` writer - "]
-pub type ITEM14_CHANNEL_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `ITEM13_ATTEN` reader - "]
-pub use ITEM15_ATTEN_R as ITEM13_ATTEN_R;
-#[doc = "Field `ITEM13_ATTEN` writer - "]
-pub use ITEM15_ATTEN_W as ITEM13_ATTEN_W;
-#[doc = "Field `ITEM13_CHANNEL` reader - "]
-pub type ITEM13_CHANNEL_R = crate::FieldReader;
-#[doc = "Field `ITEM13_CHANNEL` writer - "]
-pub type ITEM13_CHANNEL_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `ITEM12_ATTEN` reader - "]
-pub use ITEM15_ATTEN_R as ITEM12_ATTEN_R;
-#[doc = "Field `ITEM12_ATTEN` writer - "]
-pub use ITEM15_ATTEN_W as ITEM12_ATTEN_W;
-#[doc = "Field `ITEM12_CHANNEL` reader - "]
-pub type ITEM12_CHANNEL_R = crate::FieldReader;
-#[doc = "Field `ITEM12_CHANNEL` writer - "]
-pub type ITEM12_CHANNEL_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn item15_atten(&self) -> ITEM15_ATTEN_R {
-        ITEM15_ATTEN_R::new((self.bits & 3) as u8)
+    pub fn item15_atten(&self) -> crate::FieldReader<ITEM15_ATTEN> {
+        <crate::FieldReader<ITEM15_ATTEN>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bits 2:5"]
     #[inline(always)]
-    pub fn item15_channel(&self) -> ITEM15_CHANNEL_R {
-        ITEM15_CHANNEL_R::new(((self.bits >> 2) & 0x0f) as u8)
+    pub fn item15_channel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 2) & 0x0f) as u8)
     }
     #[doc = "Bits 6:7"]
     #[inline(always)]
-    pub fn item14_atten(&self) -> ITEM14_ATTEN_R {
-        ITEM14_ATTEN_R::new(((self.bits >> 6) & 3) as u8)
+    pub fn item14_atten(&self) -> crate::FieldReader<ITEM15_ATTEN> {
+        <crate::FieldReader<ITEM15_ATTEN>>::new(((self.bits >> 6) & 3) as u8)
     }
     #[doc = "Bits 8:11"]
     #[inline(always)]
-    pub fn item14_channel(&self) -> ITEM14_CHANNEL_R {
-        ITEM14_CHANNEL_R::new(((self.bits >> 8) & 0x0f) as u8)
+    pub fn item14_channel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 8) & 0x0f) as u8)
     }
     #[doc = "Bits 12:13"]
     #[inline(always)]
-    pub fn item13_atten(&self) -> ITEM13_ATTEN_R {
-        ITEM13_ATTEN_R::new(((self.bits >> 12) & 3) as u8)
+    pub fn item13_atten(&self) -> crate::FieldReader<ITEM15_ATTEN> {
+        <crate::FieldReader<ITEM15_ATTEN>>::new(((self.bits >> 12) & 3) as u8)
     }
     #[doc = "Bits 14:17"]
     #[inline(always)]
-    pub fn item13_channel(&self) -> ITEM13_CHANNEL_R {
-        ITEM13_CHANNEL_R::new(((self.bits >> 14) & 0x0f) as u8)
+    pub fn item13_channel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 14) & 0x0f) as u8)
     }
     #[doc = "Bits 18:19"]
     #[inline(always)]
-    pub fn item12_atten(&self) -> ITEM12_ATTEN_R {
-        ITEM12_ATTEN_R::new(((self.bits >> 18) & 3) as u8)
+    pub fn item12_atten(&self) -> crate::FieldReader<ITEM15_ATTEN> {
+        <crate::FieldReader<ITEM15_ATTEN>>::new(((self.bits >> 18) & 3) as u8)
     }
     #[doc = "Bits 20:23"]
     #[inline(always)]
-    pub fn item12_channel(&self) -> ITEM12_CHANNEL_R {
-        ITEM12_CHANNEL_R::new(((self.bits >> 20) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SAR1_PATT_TAB4")
-            .field("item15_atten", &self.item15_atten())
-            .field("item12_atten", &self.item12_atten())
-            .field("item12_channel", &self.item12_channel())
-            .field("item13_atten", &self.item13_atten())
-            .field("item13_channel", &self.item13_channel())
-            .field("item14_atten", &self.item14_atten())
-            .field("item14_channel", &self.item14_channel())
-            .field("item15_channel", &self.item15_channel())
-            .finish()
+    pub fn item12_channel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 20) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn item15_atten(&mut self) -> ITEM15_ATTEN_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM15_ATTEN_W::new(self, 0)
+    pub fn item15_atten(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe>>::new(self, 0)
     }
     #[doc = "Bits 2:5"]
     #[inline(always)]
-    pub fn item15_channel(&mut self) -> ITEM15_CHANNEL_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM15_CHANNEL_W::new(self, 2)
+    pub fn item15_channel(&mut self) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4>>::new(self, 2)
     }
     #[doc = "Bits 6:7"]
     #[inline(always)]
-    pub fn item14_atten(&mut self) -> ITEM14_ATTEN_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM14_ATTEN_W::new(self, 6)
+    pub fn item14_atten(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe>>::new(self, 6)
     }
     #[doc = "Bits 8:11"]
     #[inline(always)]
-    pub fn item14_channel(&mut self) -> ITEM14_CHANNEL_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM14_CHANNEL_W::new(self, 8)
+    pub fn item14_channel(&mut self) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4>>::new(self, 8)
     }
     #[doc = "Bits 12:13"]
     #[inline(always)]
-    pub fn item13_atten(&mut self) -> ITEM13_ATTEN_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM13_ATTEN_W::new(self, 12)
+    pub fn item13_atten(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe>>::new(self, 12)
     }
     #[doc = "Bits 14:17"]
     #[inline(always)]
-    pub fn item13_channel(&mut self) -> ITEM13_CHANNEL_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM13_CHANNEL_W::new(self, 14)
+    pub fn item13_channel(&mut self) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4>>::new(self, 14)
     }
     #[doc = "Bits 18:19"]
     #[inline(always)]
-    pub fn item12_atten(&mut self) -> ITEM12_ATTEN_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM12_ATTEN_W::new(self, 18)
+    pub fn item12_atten(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 2, ITEM15_ATTEN, crate::Safe>>::new(self, 18)
     }
     #[doc = "Bits 20:23"]
     #[inline(always)]
-    pub fn item12_channel(&mut self) -> ITEM12_CHANNEL_W<'_, SAR1_PATT_TAB4_SPEC> {
-        ITEM12_CHANNEL_W::new(self, 20)
+    pub fn item12_channel(&mut self) -> crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4> {
+        <crate::FieldWriter<'_, SAR1_PATT_TAB4_SPEC, 4>>::new(self, 20)
     }
 }
-#[doc = "Register\n\nYou can [`read`](crate::Reg::read) this register and get [`sar1_patt_tab4::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sar1_patt_tab4::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SAR1_PATT_TAB4` register"]
 pub struct SAR1_PATT_TAB4_SPEC;
-impl crate::RegisterSpec for SAR1_PATT_TAB4_SPEC {
+unsafe impl crate::RegisterSpec for SAR1_PATT_TAB4_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sar1_patt_tab4::R`](R) reader structure"]
-impl crate::Readable for SAR1_PATT_TAB4_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sar1_patt_tab4::W`](W) writer structure"]
-impl crate::Writable for SAR1_PATT_TAB4_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SAR1_PATT_TAB4 to value 0"]
-impl crate::Resettable for SAR1_PATT_TAB4_SPEC {}

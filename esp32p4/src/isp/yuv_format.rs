@@ -1,58 +1,53 @@
 #[doc = "Register `YUV_FORMAT` reader"]
-pub type R = crate::R<YUV_FORMAT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `YUV_FORMAT` writer"]
-pub type W = crate::W<YUV_FORMAT_SPEC>;
-#[doc = "Field `YUV_MODE` reader - this bit configures the yuv mode. 0: ITU-R BT.601, 1: ITU-R BT.709"]
-pub type YUV_MODE_R = crate::BitReader;
-#[doc = "Field `YUV_MODE` writer - this bit configures the yuv mode. 0: ITU-R BT.601, 1: ITU-R BT.709"]
-pub type YUV_MODE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `YUV_RANGE` reader - this bit configures the yuv range. 0: full range, 1: limit range"]
-pub type YUV_RANGE_R = crate::BitReader;
-#[doc = "Field `YUV_RANGE` writer - this bit configures the yuv range. 0: full range, 1: limit range"]
-pub type YUV_RANGE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - this bit configures the yuv mode. 0: ITU-R BT.601, 1: ITU-R BT.709"]
     #[inline(always)]
-    pub fn yuv_mode(&self) -> YUV_MODE_R {
-        YUV_MODE_R::new((self.bits & 1) != 0)
+    pub fn yuv_mode(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - this bit configures the yuv range. 0: full range, 1: limit range"]
     #[inline(always)]
-    pub fn yuv_range(&self) -> YUV_RANGE_R {
-        YUV_RANGE_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("YUV_FORMAT")
-            .field("yuv_mode", &self.yuv_mode())
-            .field("yuv_range", &self.yuv_range())
-            .finish()
+    pub fn yuv_range(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - this bit configures the yuv mode. 0: ITU-R BT.601, 1: ITU-R BT.709"]
     #[inline(always)]
-    pub fn yuv_mode(&mut self) -> YUV_MODE_W<'_, YUV_FORMAT_SPEC> {
-        YUV_MODE_W::new(self, 0)
+    pub fn yuv_mode(&mut self) -> crate::BitWriter<'_, YUV_FORMAT_SPEC> {
+        <crate::BitWriter<'_, YUV_FORMAT_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - this bit configures the yuv range. 0: full range, 1: limit range"]
     #[inline(always)]
-    pub fn yuv_range(&mut self) -> YUV_RANGE_W<'_, YUV_FORMAT_SPEC> {
-        YUV_RANGE_W::new(self, 1)
+    pub fn yuv_range(&mut self) -> crate::BitWriter<'_, YUV_FORMAT_SPEC> {
+        <crate::BitWriter<'_, YUV_FORMAT_SPEC>>::new(self, 1)
     }
 }
-#[doc = "yuv format control register\n\nYou can [`read`](crate::Reg::read) this register and get [`yuv_format::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`yuv_format::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`YUV_FORMAT` register"]
 pub struct YUV_FORMAT_SPEC;
-impl crate::RegisterSpec for YUV_FORMAT_SPEC {
+unsafe impl crate::RegisterSpec for YUV_FORMAT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`yuv_format::R`](R) reader structure"]
-impl crate::Readable for YUV_FORMAT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`yuv_format::W`](W) writer structure"]
-impl crate::Writable for YUV_FORMAT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets YUV_FORMAT to value 0"]
-impl crate::Resettable for YUV_FORMAT_SPEC {}

@@ -1,88 +1,73 @@
 #[doc = "Register `QUICK_SENT` reader"]
-pub type R = crate::R<QUICK_SENT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `QUICK_SENT` writer"]
-pub type W = crate::W<QUICK_SENT_SPEC>;
-#[doc = "Field `SINGLE_SEND_NUM` reader - The bits are used to choose which short packet"]
-pub type SINGLE_SEND_NUM_R = crate::FieldReader;
-#[doc = "Field `SINGLE_SEND_NUM` writer - The bits are used to choose which short packet"]
-pub type SINGLE_SEND_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `SINGLE_SEND_EN` reader - Set this bit to enable send a short packet"]
-pub type SINGLE_SEND_EN_R = crate::BitReader;
-#[doc = "Field `SINGLE_SEND_EN` writer - Set this bit to enable send a short packet"]
-pub type SINGLE_SEND_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ALWAYS_SEND_NUM` reader - The bits are used to choose which short packet"]
-pub type ALWAYS_SEND_NUM_R = crate::FieldReader;
-#[doc = "Field `ALWAYS_SEND_NUM` writer - The bits are used to choose which short packet"]
-pub type ALWAYS_SEND_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `ALWAYS_SEND_EN` reader - Set this bit to enable continuously send the same short packet"]
-pub type ALWAYS_SEND_EN_R = crate::BitReader;
-#[doc = "Field `ALWAYS_SEND_EN` writer - Set this bit to enable continuously send the same short packet"]
-pub type ALWAYS_SEND_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:2 - The bits are used to choose which short packet"]
     #[inline(always)]
-    pub fn single_send_num(&self) -> SINGLE_SEND_NUM_R {
-        SINGLE_SEND_NUM_R::new((self.bits & 7) as u8)
+    pub fn single_send_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 7) as u8)
     }
     #[doc = "Bit 3 - Set this bit to enable send a short packet"]
     #[inline(always)]
-    pub fn single_send_en(&self) -> SINGLE_SEND_EN_R {
-        SINGLE_SEND_EN_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn single_send_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bits 4:6 - The bits are used to choose which short packet"]
     #[inline(always)]
-    pub fn always_send_num(&self) -> ALWAYS_SEND_NUM_R {
-        ALWAYS_SEND_NUM_R::new(((self.bits >> 4) & 7) as u8)
+    pub fn always_send_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 7) as u8)
     }
     #[doc = "Bit 7 - Set this bit to enable continuously send the same short packet"]
     #[inline(always)]
-    pub fn always_send_en(&self) -> ALWAYS_SEND_EN_R {
-        ALWAYS_SEND_EN_R::new(((self.bits >> 7) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("QUICK_SENT")
-            .field("single_send_num", &self.single_send_num())
-            .field("single_send_en", &self.single_send_en())
-            .field("always_send_num", &self.always_send_num())
-            .field("always_send_en", &self.always_send_en())
-            .finish()
+    pub fn always_send_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:2 - The bits are used to choose which short packet"]
     #[inline(always)]
-    pub fn single_send_num(&mut self) -> SINGLE_SEND_NUM_W<'_, QUICK_SENT_SPEC> {
-        SINGLE_SEND_NUM_W::new(self, 0)
+    pub fn single_send_num(&mut self) -> crate::FieldWriter<'_, QUICK_SENT_SPEC, 3> {
+        <crate::FieldWriter<'_, QUICK_SENT_SPEC, 3>>::new(self, 0)
     }
     #[doc = "Bit 3 - Set this bit to enable send a short packet"]
     #[inline(always)]
-    pub fn single_send_en(&mut self) -> SINGLE_SEND_EN_W<'_, QUICK_SENT_SPEC> {
-        SINGLE_SEND_EN_W::new(self, 3)
+    pub fn single_send_en(&mut self) -> crate::BitWriter<'_, QUICK_SENT_SPEC> {
+        <crate::BitWriter<'_, QUICK_SENT_SPEC>>::new(self, 3)
     }
     #[doc = "Bits 4:6 - The bits are used to choose which short packet"]
     #[inline(always)]
-    pub fn always_send_num(&mut self) -> ALWAYS_SEND_NUM_W<'_, QUICK_SENT_SPEC> {
-        ALWAYS_SEND_NUM_W::new(self, 4)
+    pub fn always_send_num(&mut self) -> crate::FieldWriter<'_, QUICK_SENT_SPEC, 3> {
+        <crate::FieldWriter<'_, QUICK_SENT_SPEC, 3>>::new(self, 4)
     }
     #[doc = "Bit 7 - Set this bit to enable continuously send the same short packet"]
     #[inline(always)]
-    pub fn always_send_en(&mut self) -> ALWAYS_SEND_EN_W<'_, QUICK_SENT_SPEC> {
-        ALWAYS_SEND_EN_W::new(self, 7)
+    pub fn always_send_en(&mut self) -> crate::BitWriter<'_, QUICK_SENT_SPEC> {
+        <crate::BitWriter<'_, QUICK_SENT_SPEC>>::new(self, 7)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`quick_sent::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`quick_sent::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`QUICK_SENT` register"]
 pub struct QUICK_SENT_SPEC;
-impl crate::RegisterSpec for QUICK_SENT_SPEC {
+unsafe impl crate::RegisterSpec for QUICK_SENT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`quick_sent::R`](R) reader structure"]
-impl crate::Readable for QUICK_SENT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`quick_sent::W`](W) writer structure"]
-impl crate::Writable for QUICK_SENT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets QUICK_SENT to value 0"]
-impl crate::Resettable for QUICK_SENT_SPEC {}

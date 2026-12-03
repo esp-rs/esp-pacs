@@ -1,24 +1,33 @@
 #[doc = "Register `ADDR_LOW%s` reader"]
-pub type R = crate::R<ADDR_LOW_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ADDR_LOW%s` writer"]
-pub type W = crate::W<ADDR_LOW_SPEC>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(f, "{}", self.bits())
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
+impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
     }
 }
-impl W {}
-#[doc = "First 4 bytes of BSSID MAC address filter\n\nYou can [`read`](crate::Reg::read) this register and get [`addr_low::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`addr_low::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
+}
+#[doc = "`ADDR_LOW%s` register"]
 pub struct ADDR_LOW_SPEC;
-impl crate::RegisterSpec for ADDR_LOW_SPEC {
+unsafe impl crate::RegisterSpec for ADDR_LOW_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`addr_low::R`](R) reader structure"]
-impl crate::Readable for ADDR_LOW_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`addr_low::W`](W) writer structure"]
-impl crate::Writable for ADDR_LOW_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ADDR_LOW%s to value 0"]
-impl crate::Resettable for ADDR_LOW_SPEC {}

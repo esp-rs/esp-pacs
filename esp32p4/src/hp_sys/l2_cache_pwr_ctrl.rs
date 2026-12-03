@@ -1,43 +1,43 @@
 #[doc = "Register `L2_CACHE_PWR_CTRL` reader"]
-pub type R = crate::R<L2_CACHE_PWR_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `L2_CACHE_PWR_CTRL` writer"]
-pub type W = crate::W<L2_CACHE_PWR_CTRL_SPEC>;
-#[doc = "Field `REG_L2_CACHE_MEM_FO` reader - need_des"]
-pub type REG_L2_CACHE_MEM_FO_R = crate::FieldReader;
-#[doc = "Field `REG_L2_CACHE_MEM_FO` writer - need_des"]
-pub type REG_L2_CACHE_MEM_FO_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - need_des"]
     #[inline(always)]
-    pub fn reg_l2_cache_mem_fo(&self) -> REG_L2_CACHE_MEM_FO_R {
-        REG_L2_CACHE_MEM_FO_R::new((self.bits & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L2_CACHE_PWR_CTRL")
-            .field("reg_l2_cache_mem_fo", &self.reg_l2_cache_mem_fo())
-            .finish()
+    pub fn reg_l2_cache_mem_fo(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1 - need_des"]
     #[inline(always)]
-    pub fn reg_l2_cache_mem_fo(&mut self) -> REG_L2_CACHE_MEM_FO_W<'_, L2_CACHE_PWR_CTRL_SPEC> {
-        REG_L2_CACHE_MEM_FO_W::new(self, 0)
+    pub fn reg_l2_cache_mem_fo(&mut self) -> crate::FieldWriter<'_, L2_CACHE_PWR_CTRL_SPEC, 2> {
+        <crate::FieldWriter<'_, L2_CACHE_PWR_CTRL_SPEC, 2>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`l2_cache_pwr_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`l2_cache_pwr_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L2_CACHE_PWR_CTRL` register"]
 pub struct L2_CACHE_PWR_CTRL_SPEC;
-impl crate::RegisterSpec for L2_CACHE_PWR_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for L2_CACHE_PWR_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`l2_cache_pwr_ctrl::R`](R) reader structure"]
-impl crate::Readable for L2_CACHE_PWR_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`l2_cache_pwr_ctrl::W`](W) writer structure"]
-impl crate::Writable for L2_CACHE_PWR_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets L2_CACHE_PWR_CTRL to value 0"]
-impl crate::Resettable for L2_CACHE_PWR_CTRL_SPEC {}

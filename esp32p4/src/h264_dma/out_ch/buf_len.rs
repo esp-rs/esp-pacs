@@ -1,28 +1,25 @@
 #[doc = "Register `BUF_LEN` reader"]
-pub type R = crate::R<BUF_LEN_SPEC>;
-#[doc = "Field `OUT_CMDFIFO_BUF_LEN_HB` reader - only for debug"]
-pub type OUT_CMDFIFO_BUF_LEN_HB_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:27 - only for debug"]
     #[inline(always)]
-    pub fn out_cmdfifo_buf_len_hb(&self) -> OUT_CMDFIFO_BUF_LEN_HB_R {
-        OUT_CMDFIFO_BUF_LEN_HB_R::new(self.bits & 0x0fff_ffff)
+    pub fn out_cmdfifo_buf_len_hb(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x0fff_ffff)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BUF_LEN")
-            .field("out_cmdfifo_buf_len_hb", &self.out_cmdfifo_buf_len_hb())
-            .finish()
-    }
-}
-#[doc = "TX CHx buf len register\n\nYou can [`read`](crate::Reg::read) this register and get [`buf_len::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BUF_LEN` register"]
 pub struct BUF_LEN_SPEC;
-impl crate::RegisterSpec for BUF_LEN_SPEC {
+unsafe impl crate::RegisterSpec for BUF_LEN_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`buf_len::R`](R) reader structure"]
-impl crate::Readable for BUF_LEN_SPEC {}
-#[doc = "`reset()` method sets BUF_LEN to value 0"]
-impl crate::Resettable for BUF_LEN_SPEC {}

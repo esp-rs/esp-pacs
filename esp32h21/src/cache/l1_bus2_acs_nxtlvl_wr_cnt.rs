@@ -1,28 +1,25 @@
 #[doc = "Register `L1_BUS2_ACS_NXTLVL_WR_CNT` reader"]
-pub type R = crate::R<L1_BUS2_ACS_NXTLVL_WR_CNT_SPEC>;
-#[doc = "Field `L1_BUS2_NXTLVL_WR_CNT` reader - The register records the number of write back when bus2 accesses L1-Cache."]
-pub type L1_BUS2_NXTLVL_WR_CNT_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The register records the number of write back when bus2 accesses L1-Cache."]
     #[inline(always)]
-    pub fn l1_bus2_nxtlvl_wr_cnt(&self) -> L1_BUS2_NXTLVL_WR_CNT_R {
-        L1_BUS2_NXTLVL_WR_CNT_R::new(self.bits)
+    pub fn l1_bus2_nxtlvl_wr_cnt(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L1_BUS2_ACS_NXTLVL_WR_CNT")
-            .field("l1_bus2_nxtlvl_wr_cnt", &self.l1_bus2_nxtlvl_wr_cnt())
-            .finish()
-    }
-}
-#[doc = "L1-Cache bus2 WB-Access Counter register\n\nYou can [`read`](crate::Reg::read) this register and get [`l1_bus2_acs_nxtlvl_wr_cnt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L1_BUS2_ACS_NXTLVL_WR_CNT` register"]
 pub struct L1_BUS2_ACS_NXTLVL_WR_CNT_SPEC;
-impl crate::RegisterSpec for L1_BUS2_ACS_NXTLVL_WR_CNT_SPEC {
+unsafe impl crate::RegisterSpec for L1_BUS2_ACS_NXTLVL_WR_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`l1_bus2_acs_nxtlvl_wr_cnt::R`](R) reader structure"]
-impl crate::Readable for L1_BUS2_ACS_NXTLVL_WR_CNT_SPEC {}
-#[doc = "`reset()` method sets L1_BUS2_ACS_NXTLVL_WR_CNT to value 0"]
-impl crate::Resettable for L1_BUS2_ACS_NXTLVL_WR_CNT_SPEC {}

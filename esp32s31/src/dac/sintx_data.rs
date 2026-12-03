@@ -1,58 +1,53 @@
 #[doc = "Register `SINTX_DATA` reader"]
-pub type R = crate::R<SINTX_DATA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SINTX_DATA` writer"]
-pub type W = crate::W<SINTX_DATA_SPEC>;
-#[doc = "Field `DC_1` reader - the data output for DAC PAD0 for sintx path"]
-pub type DC_1_R = crate::FieldReader<u16>;
-#[doc = "Field `DC_1` writer - the data output for DAC PAD0 for sintx path"]
-pub type DC_1_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `DC_2` reader - the data output for DAC PAD1 for sintx path"]
-pub type DC_2_R = crate::FieldReader<u16>;
-#[doc = "Field `DC_2` writer - the data output for DAC PAD1 for sintx path"]
-pub type DC_2_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:11 - the data output for DAC PAD0 for sintx path"]
     #[inline(always)]
-    pub fn dc_1(&self) -> DC_1_R {
-        DC_1_R::new((self.bits & 0x0fff) as u16)
+    pub fn dc_1(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
     #[doc = "Bits 12:23 - the data output for DAC PAD1 for sintx path"]
     #[inline(always)]
-    pub fn dc_2(&self) -> DC_2_R {
-        DC_2_R::new(((self.bits >> 12) & 0x0fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SINTX_DATA")
-            .field("dc_1", &self.dc_1())
-            .field("dc_2", &self.dc_2())
-            .finish()
+    pub fn dc_2(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 12) & 0x0fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:11 - the data output for DAC PAD0 for sintx path"]
     #[inline(always)]
-    pub fn dc_1(&mut self) -> DC_1_W<'_, SINTX_DATA_SPEC> {
-        DC_1_W::new(self, 0)
+    pub fn dc_1(&mut self) -> crate::FieldWriter<'_, SINTX_DATA_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, SINTX_DATA_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bits 12:23 - the data output for DAC PAD1 for sintx path"]
     #[inline(always)]
-    pub fn dc_2(&mut self) -> DC_2_W<'_, SINTX_DATA_SPEC> {
-        DC_2_W::new(self, 12)
+    pub fn dc_2(&mut self) -> crate::FieldWriter<'_, SINTX_DATA_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, SINTX_DATA_SPEC, 12, u16>>::new(self, 12)
     }
 }
-#[doc = "dac output register for sintx path\n\nYou can [`read`](crate::Reg::read) this register and get [`sintx_data::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sintx_data::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SINTX_DATA` register"]
 pub struct SINTX_DATA_SPEC;
-impl crate::RegisterSpec for SINTX_DATA_SPEC {
+unsafe impl crate::RegisterSpec for SINTX_DATA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sintx_data::R`](R) reader structure"]
-impl crate::Readable for SINTX_DATA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sintx_data::W`](W) writer structure"]
-impl crate::Writable for SINTX_DATA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SINTX_DATA to value 0"]
-impl crate::Resettable for SINTX_DATA_SPEC {}

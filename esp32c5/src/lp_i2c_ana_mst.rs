@@ -1,74 +1,78 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    i2c0_ctrl: I2C0_CTRL,
-    i2c0_conf: I2C0_CONF,
-    i2c0_data: I2C0_DATA,
-    ana_conf1: ANA_CONF1,
-    nouse: NOUSE,
-    device_en: DEVICE_EN,
-    _reserved6: [u8; 0x03e4],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - need_des"]
     #[inline(always)]
-    pub const fn i2c0_ctrl(&self) -> &I2C0_CTRL {
-        &self.i2c0_ctrl
+    pub const fn i2c0_ctrl(self) -> I2C0_CTRL {
+        unsafe { <I2C0_CTRL>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - need_des"]
     #[inline(always)]
-    pub const fn i2c0_conf(&self) -> &I2C0_CONF {
-        &self.i2c0_conf
+    pub const fn i2c0_conf(self) -> I2C0_CONF {
+        unsafe { <I2C0_CONF>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - need_des"]
     #[inline(always)]
-    pub const fn i2c0_data(&self) -> &I2C0_DATA {
-        &self.i2c0_data
+    pub const fn i2c0_data(self) -> I2C0_DATA {
+        unsafe { <I2C0_DATA>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - need_des"]
     #[inline(always)]
-    pub const fn ana_conf1(&self) -> &ANA_CONF1 {
-        &self.ana_conf1
+    pub const fn ana_conf1(self) -> ANA_CONF1 {
+        unsafe { <ANA_CONF1>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - need_des"]
     #[inline(always)]
-    pub const fn nouse(&self) -> &NOUSE {
-        &self.nouse
+    pub const fn nouse(self) -> NOUSE {
+        unsafe { <NOUSE>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - need_des"]
     #[inline(always)]
-    pub const fn device_en(&self) -> &DEVICE_EN {
-        &self.device_en
+    pub const fn device_en(self) -> DEVICE_EN {
+        unsafe { <DEVICE_EN>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x3fc - need_des"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "I2C0_CTRL (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`i2c0_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`i2c0_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@i2c0_ctrl`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](i2c0_ctrl::R), [`W`](i2c0_ctrl::W)."]
 pub type I2C0_CTRL = crate::Reg<i2c0_ctrl::I2C0_CTRL_SPEC>;
 #[doc = "need_des"]
 pub mod i2c0_ctrl;
-#[doc = "I2C0_CONF (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`i2c0_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`i2c0_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@i2c0_conf`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x0700_0000`. Fields: [`R`](i2c0_conf::R), [`W`](i2c0_conf::W)."]
 pub type I2C0_CONF = crate::Reg<i2c0_conf::I2C0_CONF_SPEC>;
 #[doc = "need_des"]
 pub mod i2c0_conf;
-#[doc = "I2C0_DATA (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`i2c0_data::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`i2c0_data::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@i2c0_data`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x0900`. Fields: [`R`](i2c0_data::R), [`W`](i2c0_data::W)."]
 pub type I2C0_DATA = crate::Reg<i2c0_data::I2C0_DATA_SPEC>;
 #[doc = "need_des"]
 pub mod i2c0_data;
-#[doc = "ANA_CONF1 (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`ana_conf1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ana_conf1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ana_conf1`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](ana_conf1::R), [`W`](ana_conf1::W)."]
 pub type ANA_CONF1 = crate::Reg<ana_conf1::ANA_CONF1_SPEC>;
 #[doc = "need_des"]
 pub mod ana_conf1;
-#[doc = "NOUSE (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`nouse::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`nouse::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@nouse`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](nouse::R), [`W`](nouse::W)."]
 pub type NOUSE = crate::Reg<nouse::NOUSE_SPEC>;
 #[doc = "need_des"]
 pub mod nouse;
-#[doc = "DEVICE_EN (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`device_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`device_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@device_en`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](device_en::R), [`W`](device_en::W)."]
 pub type DEVICE_EN = crate::Reg<device_en::DEVICE_EN_SPEC>;
 #[doc = "need_des"]
 pub mod device_en;

@@ -27,12 +27,10 @@ bench = false
 test = false
 
 [dependencies]
-vcell = "0.1.3"
 defmt = { version = "1.0.1", optional = true }
 
 [features]
 default = []
 rt = []
 critical-section = []
-impl-register-debug = []
 defmt = ["dep:defmt"]

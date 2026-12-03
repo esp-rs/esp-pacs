@@ -1,118 +1,93 @@
 #[doc = "Register `EX_CLK_CTRL` reader"]
-pub type R = crate::R<EX_CLK_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `EX_CLK_CTRL` writer"]
-pub type W = crate::W<EX_CLK_CTRL_SPEC>;
-#[doc = "Field `EXT_EN` reader - "]
-pub type EXT_EN_R = crate::BitReader;
-#[doc = "Field `EXT_EN` writer - "]
-pub type EXT_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `INT_EN` reader - "]
-pub type INT_EN_R = crate::BitReader;
-#[doc = "Field `INT_EN` writer - "]
-pub type INT_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RX_125_CLK_EN` reader - "]
-pub type RX_125_CLK_EN_R = crate::BitReader;
-#[doc = "Field `RX_125_CLK_EN` writer - "]
-pub type RX_125_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MII_CLK_TX_EN` reader - "]
-pub type MII_CLK_TX_EN_R = crate::BitReader;
-#[doc = "Field `MII_CLK_TX_EN` writer - "]
-pub type MII_CLK_TX_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MII_CLK_RX_EN` reader - "]
-pub type MII_CLK_RX_EN_R = crate::BitReader;
-#[doc = "Field `MII_CLK_RX_EN` writer - "]
-pub type MII_CLK_RX_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CLK_EN` reader - "]
-pub type CLK_EN_R = crate::BitReader;
-#[doc = "Field `CLK_EN` writer - "]
-pub type CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn ext_en(&self) -> EXT_EN_R {
-        EXT_EN_R::new((self.bits & 1) != 0)
+    pub fn ext_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn int_en(&self) -> INT_EN_R {
-        INT_EN_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn int_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn rx_125_clk_en(&self) -> RX_125_CLK_EN_R {
-        RX_125_CLK_EN_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn rx_125_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn mii_clk_tx_en(&self) -> MII_CLK_TX_EN_R {
-        MII_CLK_TX_EN_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn mii_clk_tx_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn mii_clk_rx_en(&self) -> MII_CLK_RX_EN_R {
-        MII_CLK_RX_EN_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn mii_clk_rx_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn clk_en(&self) -> CLK_EN_R {
-        CLK_EN_R::new(((self.bits >> 5) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("EX_CLK_CTRL")
-            .field("ext_en", &self.ext_en())
-            .field("int_en", &self.int_en())
-            .field("rx_125_clk_en", &self.rx_125_clk_en())
-            .field("mii_clk_tx_en", &self.mii_clk_tx_en())
-            .field("mii_clk_rx_en", &self.mii_clk_rx_en())
-            .field("clk_en", &self.clk_en())
-            .finish()
+    pub fn clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn ext_en(&mut self) -> EXT_EN_W<'_, EX_CLK_CTRL_SPEC> {
-        EXT_EN_W::new(self, 0)
+    pub fn ext_en(&mut self) -> crate::BitWriter<'_, EX_CLK_CTRL_SPEC> {
+        <crate::BitWriter<'_, EX_CLK_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn int_en(&mut self) -> INT_EN_W<'_, EX_CLK_CTRL_SPEC> {
-        INT_EN_W::new(self, 1)
+    pub fn int_en(&mut self) -> crate::BitWriter<'_, EX_CLK_CTRL_SPEC> {
+        <crate::BitWriter<'_, EX_CLK_CTRL_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn rx_125_clk_en(&mut self) -> RX_125_CLK_EN_W<'_, EX_CLK_CTRL_SPEC> {
-        RX_125_CLK_EN_W::new(self, 2)
+    pub fn rx_125_clk_en(&mut self) -> crate::BitWriter<'_, EX_CLK_CTRL_SPEC> {
+        <crate::BitWriter<'_, EX_CLK_CTRL_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn mii_clk_tx_en(&mut self) -> MII_CLK_TX_EN_W<'_, EX_CLK_CTRL_SPEC> {
-        MII_CLK_TX_EN_W::new(self, 3)
+    pub fn mii_clk_tx_en(&mut self) -> crate::BitWriter<'_, EX_CLK_CTRL_SPEC> {
+        <crate::BitWriter<'_, EX_CLK_CTRL_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn mii_clk_rx_en(&mut self) -> MII_CLK_RX_EN_W<'_, EX_CLK_CTRL_SPEC> {
-        MII_CLK_RX_EN_W::new(self, 4)
+    pub fn mii_clk_rx_en(&mut self) -> crate::BitWriter<'_, EX_CLK_CTRL_SPEC> {
+        <crate::BitWriter<'_, EX_CLK_CTRL_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn clk_en(&mut self) -> CLK_EN_W<'_, EX_CLK_CTRL_SPEC> {
-        CLK_EN_W::new(self, 5)
+    pub fn clk_en(&mut self) -> crate::BitWriter<'_, EX_CLK_CTRL_SPEC> {
+        <crate::BitWriter<'_, EX_CLK_CTRL_SPEC>>::new(self, 5)
     }
 }
-#[doc = "Clock enable and external/internal clock selection\n\nYou can [`read`](crate::Reg::read) this register and get [`ex_clk_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ex_clk_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`EX_CLK_CTRL` register"]
 pub struct EX_CLK_CTRL_SPEC;
-impl crate::RegisterSpec for EX_CLK_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for EX_CLK_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`ex_clk_ctrl::R`](R) reader structure"]
-impl crate::Readable for EX_CLK_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ex_clk_ctrl::W`](W) writer structure"]
-impl crate::Writable for EX_CLK_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets EX_CLK_CTRL to value 0"]
-impl crate::Resettable for EX_CLK_CTRL_SPEC {}

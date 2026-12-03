@@ -1,28 +1,26 @@
 #[doc = "Register `SOFT_JTAG_CTRL` writer"]
-pub type W = crate::W<SOFT_JTAG_CTRL_SPEC>;
-#[doc = "Field `SOFT_JTAG_CTRL` writer - Configures whether or not to enable JTAG authentication mode. \\\\0: Disable \\\\1: Enable \\\\"]
-pub type SOFT_JTAG_CTRL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<SOFT_JTAG_CTRL_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configures whether or not to enable JTAG authentication mode. \\\\0: Disable \\\\1: Enable \\\\"]
     #[inline(always)]
-    pub fn soft_jtag_ctrl(&mut self) -> SOFT_JTAG_CTRL_W<'_, SOFT_JTAG_CTRL_SPEC> {
-        SOFT_JTAG_CTRL_W::new(self, 0)
+    pub fn soft_jtag_ctrl(&mut self) -> crate::BitWriter<'_, SOFT_JTAG_CTRL_SPEC> {
+        <crate::BitWriter<'_, SOFT_JTAG_CTRL_SPEC>>::new(self, 0)
     }
 }
-#[doc = "Jtag register 0.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`soft_jtag_ctrl::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SOFT_JTAG_CTRL` register"]
 pub struct SOFT_JTAG_CTRL_SPEC;
-impl crate::RegisterSpec for SOFT_JTAG_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for SOFT_JTAG_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`soft_jtag_ctrl::W`](W) writer structure"]
-impl crate::Writable for SOFT_JTAG_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SOFT_JTAG_CTRL to value 0"]
-impl crate::Resettable for SOFT_JTAG_CTRL_SPEC {}

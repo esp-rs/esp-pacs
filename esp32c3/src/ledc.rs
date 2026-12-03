@@ -1,70 +1,76 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    ch: [CH; 6],
-    _reserved1: [u8; 0x28],
-    timer: [TIMER; 4],
-    int_raw: INT_RAW,
-    int_st: INT_ST,
-    int_ena: INT_ENA,
-    int_clr: INT_CLR,
-    conf: CONF,
-    _reserved7: [u8; 0x28],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x78 - Cluster CH%s, containing CH?_CONF0, CH?_HPOINT, CH?_DUTY, CH?_CONF1, CH?_DUTY_R"]
     #[inline(always)]
-    pub const fn ch(&self, n: usize) -> &CH {
-        &self.ch[n]
+    pub const fn ch(self, n: usize) -> CH {
+        #[allow(clippy::no_effect)]
+        [(); 6][n];
+        unsafe { <CH>::from_ptr(self.ptr.wrapping_add(0 + n * 20).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x78 - Cluster CH%s, containing CH?_CONF0, CH?_HPOINT, CH?_DUTY, CH?_CONF1, CH?_DUTY_R"]
     #[inline(always)]
-    pub fn ch_iter(&self) -> impl Iterator<Item = &CH> {
-        self.ch.iter()
+    pub fn ch_iter(self) -> crate::ArrayIter<CH> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 20, 6) }
     }
     #[doc = "0xa0..0xc0 - Cluster TIMER%s, containing TIMER?_CONF, TIMER?_VALUE"]
     #[inline(always)]
-    pub const fn timer(&self, n: usize) -> &TIMER {
-        &self.timer[n]
+    pub const fn timer(self, n: usize) -> TIMER {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <TIMER>::from_ptr(self.ptr.wrapping_add(160 + n * 8).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0xa0..0xc0 - Cluster TIMER%s, containing TIMER?_CONF, TIMER?_VALUE"]
     #[inline(always)]
-    pub fn timer_iter(&self) -> impl Iterator<Item = &TIMER> {
-        self.timer.iter()
+    pub fn timer_iter(self) -> crate::ArrayIter<TIMER> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(160), 8, 4) }
     }
     #[doc = "0xc0 - LEDC_INT_RAW."]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(192).cast()) }
     }
     #[doc = "0xc4 - LEDC_INT_ST."]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(196).cast()) }
     }
     #[doc = "0xc8 - LEDC_INT_ENA."]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(200).cast()) }
     }
     #[doc = "0xcc - LEDC_INT_CLR."]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(204).cast()) }
     }
     #[doc = "0xd0 - LEDC_CONF."]
     #[inline(always)]
-    pub const fn conf(&self) -> &CONF {
-        &self.conf
+    pub const fn conf(self) -> CONF {
+        unsafe { <CONF>::from_ptr(self.ptr.wrapping_add(208).cast()) }
     }
     #[doc = "0xfc - LEDC_DATE."]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(252).cast()) }
     }
 }
 #[doc = "Cluster CH%s, containing CH?_CONF0, CH?_HPOINT, CH?_DUTY, CH?_CONF1, CH?_DUTY_R"]
@@ -77,23 +83,23 @@ pub use self::timer::TIMER;
 #[doc = r"Cluster"]
 #[doc = "Cluster TIMER%s, containing TIMER?_CONF, TIMER?_VALUE"]
 pub mod timer;
-#[doc = "INT_RAW (rw) register accessor: LEDC_INT_RAW.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "LEDC_INT_RAW.\n\nRead-write, reset value `0`. Fields: [`R`](int_raw::R), [`W`](int_raw::W)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "LEDC_INT_RAW."]
 pub mod int_raw;
-#[doc = "INT_ST (r) register accessor: LEDC_INT_ST.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "LEDC_INT_ST.\n\nRead-only, reset value `0`. Fields: [`R`](int_st::R)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = "LEDC_INT_ST."]
 pub mod int_st;
-#[doc = "INT_ENA (rw) register accessor: LEDC_INT_ENA.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "LEDC_INT_ENA.\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "LEDC_INT_ENA."]
 pub mod int_ena;
-#[doc = "INT_CLR (w) register accessor: LEDC_INT_CLR.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "LEDC_INT_CLR.\n\nWrite-only, reset value `0`. Fields: [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "LEDC_INT_CLR."]
 pub mod int_clr;
-#[doc = "CONF (rw) register accessor: LEDC_CONF.\n\nYou can [`read`](crate::Reg::read) this register and get [`conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf`] module"]
+#[doc = "LEDC_CONF.\n\nRead-write, reset value `0`. Fields: [`R`](conf::R), [`W`](conf::W)."]
 pub type CONF = crate::Reg<conf::CONF_SPEC>;
 #[doc = "LEDC_CONF."]
 pub mod conf;

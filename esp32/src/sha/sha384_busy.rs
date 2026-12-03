@@ -1,28 +1,25 @@
 #[doc = "Register `SHA384_BUSY` reader"]
-pub type R = crate::R<SHA384_BUSY_SPEC>;
-#[doc = "Field `SHA384_BUSY` reader - SHA-384 operation status: 1 if the SHA accelerator is processing data, 0 if it is idle."]
-pub type SHA384_BUSY_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - SHA-384 operation status: 1 if the SHA accelerator is processing data, 0 if it is idle."]
     #[inline(always)]
-    pub fn sha384_busy(&self) -> SHA384_BUSY_R {
-        SHA384_BUSY_R::new((self.bits & 1) != 0)
+    pub fn sha384_busy(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SHA384_BUSY")
-            .field("sha384_busy", &self.sha384_busy())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`sha384_busy::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SHA384_BUSY` register"]
 pub struct SHA384_BUSY_SPEC;
-impl crate::RegisterSpec for SHA384_BUSY_SPEC {
+unsafe impl crate::RegisterSpec for SHA384_BUSY_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`sha384_busy::R`](R) reader structure"]
-impl crate::Readable for SHA384_BUSY_SPEC {}
-#[doc = "`reset()` method sets SHA384_BUSY to value 0"]
-impl crate::Resettable for SHA384_BUSY_SPEC {}

@@ -1,28 +1,25 @@
 #[doc = "Register `HCDMAB0` reader"]
-pub type R = crate::R<HCDMAB0_SPEC>;
-#[doc = "Field `HCDMAB` reader - Holds the current buffer address. This register is updated as and when the data transfer for the corresponding end point is in progress. This register is present only in Scatter/Gather DMA mode. Otherwise this field is reserved."]
-pub type HCDMAB_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Holds the current buffer address. This register is updated as and when the data transfer for the corresponding end point is in progress. This register is present only in Scatter/Gather DMA mode. Otherwise this field is reserved."]
     #[inline(always)]
-    pub fn hcdmab(&self) -> HCDMAB_R {
-        HCDMAB_R::new(self.bits)
+    pub fn hcdmab(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HCDMAB0")
-            .field("hcdmab", &self.hcdmab())
-            .finish()
-    }
-}
-#[doc = "Host Channel $i DMA Buffer Address Register This register is present only in case of Scatter/Gather DMA. It is implemented in RAM instead of flop-based implementation. This register holds the current buffer address.\n\nYou can [`read`](crate::Reg::read) this register and get [`hcdmab0::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HCDMAB0` register"]
 pub struct HCDMAB0_SPEC;
-impl crate::RegisterSpec for HCDMAB0_SPEC {
+unsafe impl crate::RegisterSpec for HCDMAB0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`hcdmab0::R`](R) reader structure"]
-impl crate::Readable for HCDMAB0_SPEC {}
-#[doc = "`reset()` method sets HCDMAB0 to value 0"]
-impl crate::Resettable for HCDMAB0_SPEC {}

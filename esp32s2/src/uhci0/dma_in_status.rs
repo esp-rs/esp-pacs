@@ -1,46 +1,36 @@
 #[doc = "Register `DMA_IN_STATUS` reader"]
-pub type R = crate::R<DMA_IN_STATUS_SPEC>;
-#[doc = "Field `IN_FULL` reader - Data-input FIFO full signal."]
-pub type IN_FULL_R = crate::BitReader;
-#[doc = "Field `IN_EMPTY` reader - Data-input FIFO empty signal."]
-pub type IN_EMPTY_R = crate::BitReader;
-#[doc = "Field `RX_ERR_CAUSE` reader - This register indicates the error type when DMA has received a packet with error. 3'b001: Checksum error in the HCI packet; 3'b010: Sequence number error in the HCI packet; 3'b011: CRC bit error in the HCI packet; 3'b100: 0xC0 is found but the received HCI packet is not end; 3'b101: 0xC0 is not found when the HCI packet has been received; 3'b110: CRC check error."]
-pub type RX_ERR_CAUSE_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Data-input FIFO full signal."]
     #[inline(always)]
-    pub fn in_full(&self) -> IN_FULL_R {
-        IN_FULL_R::new((self.bits & 1) != 0)
+    pub fn in_full(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Data-input FIFO empty signal."]
     #[inline(always)]
-    pub fn in_empty(&self) -> IN_EMPTY_R {
-        IN_EMPTY_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn in_empty(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bits 4:6 - This register indicates the error type when DMA has received a packet with error. 3'b001: Checksum error in the HCI packet; 3'b010: Sequence number error in the HCI packet; 3'b011: CRC bit error in the HCI packet; 3'b100: 0xC0 is found but the received HCI packet is not end; 3'b101: 0xC0 is not found when the HCI packet has been received; 3'b110: CRC check error."]
     #[inline(always)]
-    pub fn rx_err_cause(&self) -> RX_ERR_CAUSE_R {
-        RX_ERR_CAUSE_R::new(((self.bits >> 4) & 7) as u8)
+    pub fn rx_err_cause(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 7) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DMA_IN_STATUS")
-            .field("in_full", &self.in_full())
-            .field("in_empty", &self.in_empty())
-            .field("rx_err_cause", &self.rx_err_cause())
-            .finish()
-    }
-}
-#[doc = "UHCI data-input status register\n\nYou can [`read`](crate::Reg::read) this register and get [`dma_in_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DMA_IN_STATUS` register"]
 pub struct DMA_IN_STATUS_SPEC;
-impl crate::RegisterSpec for DMA_IN_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for DMA_IN_STATUS_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`dma_in_status::R`](R) reader structure"]
-impl crate::Readable for DMA_IN_STATUS_SPEC {}
-#[doc = "`reset()` method sets DMA_IN_STATUS to value 0x02"]
-impl crate::Resettable for DMA_IN_STATUS_SPEC {
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
     const RESET_VALUE: u32 = 0x02;
 }

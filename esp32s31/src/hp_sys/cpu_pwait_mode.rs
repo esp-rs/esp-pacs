@@ -1,28 +1,25 @@
 #[doc = "Register `CPU_PWAIT_MODE` reader"]
-pub type R = crate::R<CPU_PWAIT_MODE_SPEC>;
-#[doc = "Field `CPU_PWAIT_MODE` reader - Indicate status of core0 and core1 pwait"]
-pub type CPU_PWAIT_MODE_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - Indicate status of core0 and core1 pwait"]
     #[inline(always)]
-    pub fn cpu_pwait_mode(&self) -> CPU_PWAIT_MODE_R {
-        CPU_PWAIT_MODE_R::new((self.bits & 3) as u8)
+    pub fn cpu_pwait_mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CPU_PWAIT_MODE")
-            .field("cpu_pwait_mode", &self.cpu_pwait_mode())
-            .finish()
-    }
-}
-#[doc = "Indicate status of core0 and core1 pwait\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_pwait_mode::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CPU_PWAIT_MODE` register"]
 pub struct CPU_PWAIT_MODE_SPEC;
-impl crate::RegisterSpec for CPU_PWAIT_MODE_SPEC {
+unsafe impl crate::RegisterSpec for CPU_PWAIT_MODE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`cpu_pwait_mode::R`](R) reader structure"]
-impl crate::Readable for CPU_PWAIT_MODE_SPEC {}
-#[doc = "`reset()` method sets CPU_PWAIT_MODE to value 0"]
-impl crate::Resettable for CPU_PWAIT_MODE_SPEC {}

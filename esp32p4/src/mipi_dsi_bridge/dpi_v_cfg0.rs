@@ -1,60 +1,54 @@
 #[doc = "Register `DPI_V_CFG0` reader"]
-pub type R = crate::R<DPI_V_CFG0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DPI_V_CFG0` writer"]
-pub type W = crate::W<DPI_V_CFG0_SPEC>;
-#[doc = "Field `VTOTAL` reader - this field configures the total length of one frame (by line) for dpi output, must meet: reg_vtotal > reg_vdisp+reg_vsync+reg_vbank"]
-pub type VTOTAL_R = crate::FieldReader<u16>;
-#[doc = "Field `VTOTAL` writer - this field configures the total length of one frame (by line) for dpi output, must meet: reg_vtotal > reg_vdisp+reg_vsync+reg_vbank"]
-pub type VTOTAL_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `VDISP` reader - this field configures the length of valid line (by line) for dpi output"]
-pub type VDISP_R = crate::FieldReader<u16>;
-#[doc = "Field `VDISP` writer - this field configures the length of valid line (by line) for dpi output"]
-pub type VDISP_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:11 - this field configures the total length of one frame (by line) for dpi output, must meet: reg_vtotal > reg_vdisp+reg_vsync+reg_vbank"]
     #[inline(always)]
-    pub fn vtotal(&self) -> VTOTAL_R {
-        VTOTAL_R::new((self.bits & 0x0fff) as u16)
+    pub fn vtotal(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
     #[doc = "Bits 16:27 - this field configures the length of valid line (by line) for dpi output"]
     #[inline(always)]
-    pub fn vdisp(&self) -> VDISP_R {
-        VDISP_R::new(((self.bits >> 16) & 0x0fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DPI_V_CFG0")
-            .field("vtotal", &self.vtotal())
-            .field("vdisp", &self.vdisp())
-            .finish()
+    pub fn vdisp(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0x0fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:11 - this field configures the total length of one frame (by line) for dpi output, must meet: reg_vtotal > reg_vdisp+reg_vsync+reg_vbank"]
     #[inline(always)]
-    pub fn vtotal(&mut self) -> VTOTAL_W<'_, DPI_V_CFG0_SPEC> {
-        VTOTAL_W::new(self, 0)
+    pub fn vtotal(&mut self) -> crate::FieldWriter<'_, DPI_V_CFG0_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, DPI_V_CFG0_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bits 16:27 - this field configures the length of valid line (by line) for dpi output"]
     #[inline(always)]
-    pub fn vdisp(&mut self) -> VDISP_W<'_, DPI_V_CFG0_SPEC> {
-        VDISP_W::new(self, 16)
+    pub fn vdisp(&mut self) -> crate::FieldWriter<'_, DPI_V_CFG0_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, DPI_V_CFG0_SPEC, 12, u16>>::new(self, 16)
     }
 }
-#[doc = "dsi bridge dpi v config register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`dpi_v_cfg0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dpi_v_cfg0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DPI_V_CFG0` register"]
 pub struct DPI_V_CFG0_SPEC;
-impl crate::RegisterSpec for DPI_V_CFG0_SPEC {
+unsafe impl crate::RegisterSpec for DPI_V_CFG0_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`dpi_v_cfg0::R`](R) reader structure"]
-impl crate::Readable for DPI_V_CFG0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dpi_v_cfg0::W`](W) writer structure"]
-impl crate::Writable for DPI_V_CFG0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DPI_V_CFG0 to value 0x01e0_020d"]
-impl crate::Resettable for DPI_V_CFG0_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x01e0_020d;
 }

@@ -1,64 +1,46 @@
 #[doc = "Register `HP_MODEM_SYSCLK` writer"]
-pub type W = crate::W<HP_MODEM_SYSCLK_SPEC>;
-#[doc = "Field `HP_MODEM_DIG_SYS_CLK_NO_DIV` writer - need_des"]
-pub type HP_MODEM_DIG_SYS_CLK_NO_DIV_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HP_MODEM_ICG_SYS_CLOCK_EN` writer - need_des"]
-pub type HP_MODEM_ICG_SYS_CLOCK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HP_MODEM_SYS_CLK_SLP_SEL` writer - need_des"]
-pub type HP_MODEM_SYS_CLK_SLP_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HP_MODEM_ICG_SLP_SEL` writer - need_des"]
-pub type HP_MODEM_ICG_SLP_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HP_MODEM_DIG_SYS_CLK_SEL` writer - need_des"]
-pub type HP_MODEM_DIG_SYS_CLK_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<HP_MODEM_SYSCLK_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 26 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_dig_sys_clk_no_div(
-        &mut self,
-    ) -> HP_MODEM_DIG_SYS_CLK_NO_DIV_W<'_, HP_MODEM_SYSCLK_SPEC> {
-        HP_MODEM_DIG_SYS_CLK_NO_DIV_W::new(self, 26)
+    pub fn hp_modem_dig_sys_clk_no_div(&mut self) -> crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC> {
+        <crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_icg_sys_clock_en(
-        &mut self,
-    ) -> HP_MODEM_ICG_SYS_CLOCK_EN_W<'_, HP_MODEM_SYSCLK_SPEC> {
-        HP_MODEM_ICG_SYS_CLOCK_EN_W::new(self, 27)
+    pub fn hp_modem_icg_sys_clock_en(&mut self) -> crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC> {
+        <crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC>>::new(self, 27)
     }
     #[doc = "Bit 28 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_sys_clk_slp_sel(
-        &mut self,
-    ) -> HP_MODEM_SYS_CLK_SLP_SEL_W<'_, HP_MODEM_SYSCLK_SPEC> {
-        HP_MODEM_SYS_CLK_SLP_SEL_W::new(self, 28)
+    pub fn hp_modem_sys_clk_slp_sel(&mut self) -> crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC> {
+        <crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC>>::new(self, 28)
     }
     #[doc = "Bit 29 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_icg_slp_sel(&mut self) -> HP_MODEM_ICG_SLP_SEL_W<'_, HP_MODEM_SYSCLK_SPEC> {
-        HP_MODEM_ICG_SLP_SEL_W::new(self, 29)
+    pub fn hp_modem_icg_slp_sel(&mut self) -> crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC> {
+        <crate::BitWriter<'_, HP_MODEM_SYSCLK_SPEC>>::new(self, 29)
     }
     #[doc = "Bits 30:31 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_dig_sys_clk_sel(
-        &mut self,
-    ) -> HP_MODEM_DIG_SYS_CLK_SEL_W<'_, HP_MODEM_SYSCLK_SPEC> {
-        HP_MODEM_DIG_SYS_CLK_SEL_W::new(self, 30)
+    pub fn hp_modem_dig_sys_clk_sel(&mut self) -> crate::FieldWriter<'_, HP_MODEM_SYSCLK_SPEC, 2> {
+        <crate::FieldWriter<'_, HP_MODEM_SYSCLK_SPEC, 2>>::new(self, 30)
     }
 }
-#[doc = "need_des\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hp_modem_sysclk::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HP_MODEM_SYSCLK` register"]
 pub struct HP_MODEM_SYSCLK_SPEC;
-impl crate::RegisterSpec for HP_MODEM_SYSCLK_SPEC {
+unsafe impl crate::RegisterSpec for HP_MODEM_SYSCLK_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`hp_modem_sysclk::W`](W) writer structure"]
-impl crate::Writable for HP_MODEM_SYSCLK_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HP_MODEM_SYSCLK to value 0"]
-impl crate::Resettable for HP_MODEM_SYSCLK_SPEC {}

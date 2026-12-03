@@ -1,60 +1,54 @@
 #[doc = "Register `PLC_CONF2` reader"]
-pub type R = crate::R<PLC_CONF2_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PLC_CONF2` writer"]
-pub type W = crate::W<PLC_CONF2_SPEC>;
-#[doc = "Field `CVSD_SEG_MOD` reader - "]
-pub type CVSD_SEG_MOD_R = crate::FieldReader;
-#[doc = "Field `CVSD_SEG_MOD` writer - "]
-pub type CVSD_SEG_MOD_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `MIN_PERIOD` reader - "]
-pub type MIN_PERIOD_R = crate::FieldReader;
-#[doc = "Field `MIN_PERIOD` writer - "]
-pub type MIN_PERIOD_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn cvsd_seg_mod(&self) -> CVSD_SEG_MOD_R {
-        CVSD_SEG_MOD_R::new((self.bits & 3) as u8)
+    pub fn cvsd_seg_mod(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
     #[doc = "Bits 2:6"]
     #[inline(always)]
-    pub fn min_period(&self) -> MIN_PERIOD_R {
-        MIN_PERIOD_R::new(((self.bits >> 2) & 0x1f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PLC_CONF2")
-            .field("cvsd_seg_mod", &self.cvsd_seg_mod())
-            .field("min_period", &self.min_period())
-            .finish()
+    pub fn min_period(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 2) & 0x1f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn cvsd_seg_mod(&mut self) -> CVSD_SEG_MOD_W<'_, PLC_CONF2_SPEC> {
-        CVSD_SEG_MOD_W::new(self, 0)
+    pub fn cvsd_seg_mod(&mut self) -> crate::FieldWriter<'_, PLC_CONF2_SPEC, 2> {
+        <crate::FieldWriter<'_, PLC_CONF2_SPEC, 2>>::new(self, 0)
     }
     #[doc = "Bits 2:6"]
     #[inline(always)]
-    pub fn min_period(&mut self) -> MIN_PERIOD_W<'_, PLC_CONF2_SPEC> {
-        MIN_PERIOD_W::new(self, 2)
+    pub fn min_period(&mut self) -> crate::FieldWriter<'_, PLC_CONF2_SPEC, 5> {
+        <crate::FieldWriter<'_, PLC_CONF2_SPEC, 5>>::new(self, 2)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`plc_conf2::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`plc_conf2::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PLC_CONF2` register"]
 pub struct PLC_CONF2_SPEC;
-impl crate::RegisterSpec for PLC_CONF2_SPEC {
+unsafe impl crate::RegisterSpec for PLC_CONF2_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`plc_conf2::R`](R) reader structure"]
-impl crate::Readable for PLC_CONF2_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`plc_conf2::W`](W) writer structure"]
-impl crate::Writable for PLC_CONF2_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PLC_CONF2 to value 0x28"]
-impl crate::Resettable for PLC_CONF2_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x28;
 }

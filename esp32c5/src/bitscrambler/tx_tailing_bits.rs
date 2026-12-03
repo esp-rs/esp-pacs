@@ -1,43 +1,43 @@
 #[doc = "Register `TX_TAILING_BITS` reader"]
-pub type R = crate::R<TX_TAILING_BITS_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TX_TAILING_BITS` writer"]
-pub type W = crate::W<TX_TAILING_BITS_SPEC>;
-#[doc = "Field `TX_TAILING_BITS` reader - write this bits to specify the extra data bit length after getting EOF"]
-pub type TX_TAILING_BITS_R = crate::FieldReader<u16>;
-#[doc = "Field `TX_TAILING_BITS` writer - write this bits to specify the extra data bit length after getting EOF"]
-pub type TX_TAILING_BITS_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - write this bits to specify the extra data bit length after getting EOF"]
     #[inline(always)]
-    pub fn tx_tailing_bits(&self) -> TX_TAILING_BITS_R {
-        TX_TAILING_BITS_R::new((self.bits & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TX_TAILING_BITS")
-            .field("tx_tailing_bits", &self.tx_tailing_bits())
-            .finish()
+    pub fn tx_tailing_bits(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - write this bits to specify the extra data bit length after getting EOF"]
     #[inline(always)]
-    pub fn tx_tailing_bits(&mut self) -> TX_TAILING_BITS_W<'_, TX_TAILING_BITS_SPEC> {
-        TX_TAILING_BITS_W::new(self, 0)
+    pub fn tx_tailing_bits(&mut self) -> crate::FieldWriter<'_, TX_TAILING_BITS_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, TX_TAILING_BITS_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "Control and configuration registers\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_tailing_bits::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_tailing_bits::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TX_TAILING_BITS` register"]
 pub struct TX_TAILING_BITS_SPEC;
-impl crate::RegisterSpec for TX_TAILING_BITS_SPEC {
+unsafe impl crate::RegisterSpec for TX_TAILING_BITS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tx_tailing_bits::R`](R) reader structure"]
-impl crate::Readable for TX_TAILING_BITS_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tx_tailing_bits::W`](W) writer structure"]
-impl crate::Writable for TX_TAILING_BITS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TX_TAILING_BITS to value 0"]
-impl crate::Resettable for TX_TAILING_BITS_SPEC {}

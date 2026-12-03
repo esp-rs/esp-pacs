@@ -1,73 +1,63 @@
 #[doc = "Register `OPERATOR_TIMERSEL` reader"]
-pub type R = crate::R<OPERATOR_TIMERSEL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `OPERATOR_TIMERSEL` writer"]
-pub type W = crate::W<OPERATOR_TIMERSEL_SPEC>;
-#[doc = "Field `OPERATOR0_TIMERSEL` reader - Configures which PWM timer will be the timing reference for PWM operator0.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
-pub type OPERATOR0_TIMERSEL_R = crate::FieldReader;
-#[doc = "Field `OPERATOR0_TIMERSEL` writer - Configures which PWM timer will be the timing reference for PWM operator0.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
-pub type OPERATOR0_TIMERSEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `OPERATOR1_TIMERSEL` reader - Configures which PWM timer will be the timing reference for PWM operator1.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
-pub type OPERATOR1_TIMERSEL_R = crate::FieldReader;
-#[doc = "Field `OPERATOR1_TIMERSEL` writer - Configures which PWM timer will be the timing reference for PWM operator1.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
-pub type OPERATOR1_TIMERSEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `OPERATOR2_TIMERSEL` reader - Configures which PWM timer will be the timing reference for PWM operator2.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
-pub type OPERATOR2_TIMERSEL_R = crate::FieldReader;
-#[doc = "Field `OPERATOR2_TIMERSEL` writer - Configures which PWM timer will be the timing reference for PWM operator2.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
-pub type OPERATOR2_TIMERSEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - Configures which PWM timer will be the timing reference for PWM operator0.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
     #[inline(always)]
-    pub fn operator0_timersel(&self) -> OPERATOR0_TIMERSEL_R {
-        OPERATOR0_TIMERSEL_R::new((self.bits & 3) as u8)
+    pub fn operator0_timersel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
     #[doc = "Bits 2:3 - Configures which PWM timer will be the timing reference for PWM operator1.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
     #[inline(always)]
-    pub fn operator1_timersel(&self) -> OPERATOR1_TIMERSEL_R {
-        OPERATOR1_TIMERSEL_R::new(((self.bits >> 2) & 3) as u8)
+    pub fn operator1_timersel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 2) & 3) as u8)
     }
     #[doc = "Bits 4:5 - Configures which PWM timer will be the timing reference for PWM operator2.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
     #[inline(always)]
-    pub fn operator2_timersel(&self) -> OPERATOR2_TIMERSEL_R {
-        OPERATOR2_TIMERSEL_R::new(((self.bits >> 4) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("OPERATOR_TIMERSEL")
-            .field("operator0_timersel", &self.operator0_timersel())
-            .field("operator1_timersel", &self.operator1_timersel())
-            .field("operator2_timersel", &self.operator2_timersel())
-            .finish()
+    pub fn operator2_timersel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1 - Configures which PWM timer will be the timing reference for PWM operator0.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
     #[inline(always)]
-    pub fn operator0_timersel(&mut self) -> OPERATOR0_TIMERSEL_W<'_, OPERATOR_TIMERSEL_SPEC> {
-        OPERATOR0_TIMERSEL_W::new(self, 0)
+    pub fn operator0_timersel(&mut self) -> crate::FieldWriter<'_, OPERATOR_TIMERSEL_SPEC, 2> {
+        <crate::FieldWriter<'_, OPERATOR_TIMERSEL_SPEC, 2>>::new(self, 0)
     }
     #[doc = "Bits 2:3 - Configures which PWM timer will be the timing reference for PWM operator1.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
     #[inline(always)]
-    pub fn operator1_timersel(&mut self) -> OPERATOR1_TIMERSEL_W<'_, OPERATOR_TIMERSEL_SPEC> {
-        OPERATOR1_TIMERSEL_W::new(self, 2)
+    pub fn operator1_timersel(&mut self) -> crate::FieldWriter<'_, OPERATOR_TIMERSEL_SPEC, 2> {
+        <crate::FieldWriter<'_, OPERATOR_TIMERSEL_SPEC, 2>>::new(self, 2)
     }
     #[doc = "Bits 4:5 - Configures which PWM timer will be the timing reference for PWM operator2.\\\\0: Timer0\\\\1: Timer1\\\\2: Timer2\\\\3: Invalid, will select timer2"]
     #[inline(always)]
-    pub fn operator2_timersel(&mut self) -> OPERATOR2_TIMERSEL_W<'_, OPERATOR_TIMERSEL_SPEC> {
-        OPERATOR2_TIMERSEL_W::new(self, 4)
+    pub fn operator2_timersel(&mut self) -> crate::FieldWriter<'_, OPERATOR_TIMERSEL_SPEC, 2> {
+        <crate::FieldWriter<'_, OPERATOR_TIMERSEL_SPEC, 2>>::new(self, 4)
     }
 }
-#[doc = "PWM operator's timer select register\n\nYou can [`read`](crate::Reg::read) this register and get [`operator_timersel::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`operator_timersel::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`OPERATOR_TIMERSEL` register"]
 pub struct OPERATOR_TIMERSEL_SPEC;
-impl crate::RegisterSpec for OPERATOR_TIMERSEL_SPEC {
+unsafe impl crate::RegisterSpec for OPERATOR_TIMERSEL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`operator_timersel::R`](R) reader structure"]
-impl crate::Readable for OPERATOR_TIMERSEL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`operator_timersel::W`](W) writer structure"]
-impl crate::Writable for OPERATOR_TIMERSEL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets OPERATOR_TIMERSEL to value 0"]
-impl crate::Resettable for OPERATOR_TIMERSEL_SPEC {}

@@ -1,43 +1,60 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cryptographic keys for MPDU encapsulation and decapsulation"]
 pub struct CRYPTO_KEY_SLOT {
-    addr_low: ADDR_LOW,
-    addr_high: ADDR_HIGH,
-    key_value: [KEY_VALUE; 8],
+    ptr: *mut u8,
+}
+unsafe impl Send for CRYPTO_KEY_SLOT {}
+unsafe impl crate::FromPtr for CRYPTO_KEY_SLOT {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl CRYPTO_KEY_SLOT {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Lower four octets of the MAC address"]
     #[inline(always)]
-    pub const fn addr_low(&self) -> &ADDR_LOW {
-        &self.addr_low
+    pub const fn addr_low(self) -> ADDR_LOW {
+        unsafe { <ADDR_LOW>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Higher two octets of the MAC address and config bits"]
     #[inline(always)]
-    pub const fn addr_high(&self) -> &ADDR_HIGH {
-        &self.addr_high
+    pub const fn addr_high(self) -> ADDR_HIGH {
+        unsafe { <ADDR_HIGH>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08..0x28 - Actual key data"]
     #[inline(always)]
-    pub const fn key_value(&self, n: usize) -> &KEY_VALUE {
-        &self.key_value[n]
+    pub const fn key_value(self, n: usize) -> KEY_VALUE {
+        #[allow(clippy::no_effect)]
+        [(); 8][n];
+        unsafe { <KEY_VALUE>::from_ptr(self.ptr.wrapping_add(8 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x08..0x28 - Actual key data"]
     #[inline(always)]
-    pub fn key_value_iter(&self) -> impl Iterator<Item = &KEY_VALUE> {
-        self.key_value.iter()
+    pub fn key_value_iter(self) -> crate::ArrayIter<KEY_VALUE> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(8), 4, 8) }
     }
 }
-#[doc = "ADDR_LOW (rw) register accessor: Lower four octets of the MAC address\n\nYou can [`read`](crate::Reg::read) this register and get [`addr_low::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`addr_low::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@addr_low`] module"]
+#[doc = "Lower four octets of the MAC address\n\nRead-write, reset value `0`. Fields: [`R`](addr_low::R), [`W`](addr_low::W)."]
 pub type ADDR_LOW = crate::Reg<addr_low::ADDR_LOW_SPEC>;
 #[doc = "Lower four octets of the MAC address"]
 pub mod addr_low;
-#[doc = "ADDR_HIGH (rw) register accessor: Higher two octets of the MAC address and config bits\n\nYou can [`read`](crate::Reg::read) this register and get [`addr_high::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`addr_high::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@addr_high`] module"]
+#[doc = "Higher two octets of the MAC address and config bits\n\nRead-write, reset value `0`. Fields: [`R`](addr_high::R), [`W`](addr_high::W)."]
 pub type ADDR_HIGH = crate::Reg<addr_high::ADDR_HIGH_SPEC>;
 #[doc = "Higher two octets of the MAC address and config bits"]
 pub mod addr_high;
-#[doc = "KEY_VALUE (rw) register accessor: Actual key data\n\nYou can [`read`](crate::Reg::read) this register and get [`key_value::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`key_value::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@key_value`] module"]
+#[doc = "Actual key data\n\nRead-write, reset value `0`. Fields: [`R`](key_value::R), [`W`](key_value::W)."]
 pub type KEY_VALUE = crate::Reg<key_value::KEY_VALUE_SPEC>;
 #[doc = "Actual key data"]
 pub mod key_value;

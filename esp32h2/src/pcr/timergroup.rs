@@ -1,37 +1,52 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster TIMERGROUP%s, containing TIMERGROUP?_CONF, TIMERGROUP?_TIMER_CLK_CONF, TIMERGROUP?_WDT_CLK_CONF"]
 pub struct TIMERGROUP {
-    conf: CONF,
-    timer_clk_conf: TIMER_CLK_CONF,
-    wdt_clk_conf: WDT_CLK_CONF,
+    ptr: *mut u8,
+}
+unsafe impl Send for TIMERGROUP {}
+unsafe impl crate::FromPtr for TIMERGROUP {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl TIMERGROUP {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - TIMERGROUP0 configuration register"]
     #[inline(always)]
-    pub const fn conf(&self) -> &CONF {
-        &self.conf
+    pub const fn conf(self) -> CONF {
+        unsafe { <CONF>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - TIMERGROUP0_TIMER_CLK configuration register"]
     #[inline(always)]
-    pub const fn timer_clk_conf(&self) -> &TIMER_CLK_CONF {
-        &self.timer_clk_conf
+    pub const fn timer_clk_conf(self) -> TIMER_CLK_CONF {
+        unsafe { <TIMER_CLK_CONF>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - TIMERGROUP0_WDT_CLK configuration register"]
     #[inline(always)]
-    pub const fn wdt_clk_conf(&self) -> &WDT_CLK_CONF {
-        &self.wdt_clk_conf
+    pub const fn wdt_clk_conf(self) -> WDT_CLK_CONF {
+        unsafe { <WDT_CLK_CONF>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
 }
-#[doc = "CONF (rw) register accessor: TIMERGROUP0 configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf`] module"]
+#[doc = "TIMERGROUP0 configuration register\n\nRead-write, reset value `0x1d`. Fields: [`R`](conf::R), [`W`](conf::W)."]
 pub type CONF = crate::Reg<conf::CONF_SPEC>;
 #[doc = "TIMERGROUP0 configuration register"]
 pub mod conf;
-#[doc = "TIMER_CLK_CONF (rw) register accessor: TIMERGROUP0_TIMER_CLK configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`timer_clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_clk_conf`] module"]
+#[doc = "TIMERGROUP0_TIMER_CLK configuration register\n\nRead-write, reset value `0x0040_0000`. Fields: [`R`](timer_clk_conf::R), [`W`](timer_clk_conf::W)."]
 pub type TIMER_CLK_CONF = crate::Reg<timer_clk_conf::TIMER_CLK_CONF_SPEC>;
 #[doc = "TIMERGROUP0_TIMER_CLK configuration register"]
 pub mod timer_clk_conf;
-#[doc = "WDT_CLK_CONF (rw) register accessor: TIMERGROUP0_WDT_CLK configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`wdt_clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wdt_clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wdt_clk_conf`] module"]
+#[doc = "TIMERGROUP0_WDT_CLK configuration register\n\nRead-write, reset value `0x0040_0000`. Fields: [`R`](wdt_clk_conf::R), [`W`](wdt_clk_conf::W)."]
 pub type WDT_CLK_CONF = crate::Reg<wdt_clk_conf::WDT_CLK_CONF_SPEC>;
 #[doc = "TIMERGROUP0_WDT_CLK configuration register"]
 pub mod wdt_clk_conf;

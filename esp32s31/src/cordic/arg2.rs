@@ -1,41 +1,43 @@
 #[doc = "Register `ARG2` reader"]
-pub type R = crate::R<ARG2_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ARG2` writer"]
-pub type W = crate::W<ARG2_SPEC>;
-#[doc = "Field `DATA` reader - Second argument data for calculate"]
-pub type DATA_R = crate::FieldReader<u32>;
-#[doc = "Field `DATA` writer - Second argument data for calculate"]
-pub type DATA_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Second argument data for calculate"]
     #[inline(always)]
-    pub fn data(&self) -> DATA_R {
-        DATA_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ARG2").field("data", &self.data()).finish()
+    pub fn data(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Second argument data for calculate"]
     #[inline(always)]
-    pub fn data(&mut self) -> DATA_W<'_, ARG2_SPEC> {
-        DATA_W::new(self, 0)
+    pub fn data(&mut self) -> crate::FieldWriter<'_, ARG2_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, ARG2_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "Cordic argument 2 config register\n\nYou can [`read`](crate::Reg::read) this register and get [`arg2::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`arg2::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ARG2` register"]
 pub struct ARG2_SPEC;
-impl crate::RegisterSpec for ARG2_SPEC {
+unsafe impl crate::RegisterSpec for ARG2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`arg2::R`](R) reader structure"]
-impl crate::Readable for ARG2_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`arg2::W`](W) writer structure"]
-impl crate::Writable for ARG2_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ARG2 to value 0"]
-impl crate::Resettable for ARG2_SPEC {}

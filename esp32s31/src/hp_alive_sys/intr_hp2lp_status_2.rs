@@ -1,28 +1,25 @@
 #[doc = "Register `INTR_HP2LP_STATUS_2` reader"]
-pub type R = crate::R<INTR_HP2LP_STATUS_2_SPEC>;
-#[doc = "Field `INTR_HP2LP_STATUS_2` reader - reserved"]
-pub type INTR_HP2LP_STATUS_2_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - reserved"]
     #[inline(always)]
-    pub fn intr_hp2lp_status_2(&self) -> INTR_HP2LP_STATUS_2_R {
-        INTR_HP2LP_STATUS_2_R::new(self.bits)
+    pub fn intr_hp2lp_status_2(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INTR_HP2LP_STATUS_2")
-            .field("intr_hp2lp_status_2", &self.intr_hp2lp_status_2())
-            .finish()
-    }
-}
-#[doc = "intr hp2lp status register 2\n\nYou can [`read`](crate::Reg::read) this register and get [`intr_hp2lp_status_2::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INTR_HP2LP_STATUS_2` register"]
 pub struct INTR_HP2LP_STATUS_2_SPEC;
-impl crate::RegisterSpec for INTR_HP2LP_STATUS_2_SPEC {
+unsafe impl crate::RegisterSpec for INTR_HP2LP_STATUS_2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`intr_hp2lp_status_2::R`](R) reader structure"]
-impl crate::Readable for INTR_HP2LP_STATUS_2_SPEC {}
-#[doc = "`reset()` method sets INTR_HP2LP_STATUS_2 to value 0"]
-impl crate::Resettable for INTR_HP2LP_STATUS_2_SPEC {}

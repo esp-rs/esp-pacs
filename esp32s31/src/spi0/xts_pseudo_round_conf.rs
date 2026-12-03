@@ -1,90 +1,74 @@
 #[doc = "Register `XTS_PSEUDO_ROUND_CONF` reader"]
-pub type R = crate::R<XTS_PSEUDO_ROUND_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `XTS_PSEUDO_ROUND_CONF` writer"]
-pub type W = crate::W<XTS_PSEUDO_ROUND_CONF_SPEC>;
-#[doc = "Field `MODE_PSEUDO` reader - Set the mode of pseudo. 2'b00: crypto without pseudo. 2'b01: state T with pseudo and state D without pseudo. 2'b10: state T with pseudo and state D with few pseudo. 2'b11: crypto with pseudo."]
-pub type MODE_PSEUDO_R = crate::FieldReader;
-#[doc = "Field `MODE_PSEUDO` writer - Set the mode of pseudo. 2'b00: crypto without pseudo. 2'b01: state T with pseudo and state D without pseudo. 2'b10: state T with pseudo and state D with few pseudo. 2'b11: crypto with pseudo."]
-pub type MODE_PSEUDO_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `PSEUDO_RNG_CNT` reader - xts aes peseudo function base round that must be peformed."]
-pub type PSEUDO_RNG_CNT_R = crate::FieldReader;
-#[doc = "Field `PSEUDO_RNG_CNT` writer - xts aes peseudo function base round that must be peformed."]
-pub type PSEUDO_RNG_CNT_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `PSEUDO_BASE` reader - xts aes peseudo function base round that must be peformed."]
-pub type PSEUDO_BASE_R = crate::FieldReader;
-#[doc = "Field `PSEUDO_BASE` writer - xts aes peseudo function base round that must be peformed."]
-pub type PSEUDO_BASE_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `PSEUDO_INC` reader - xts aes peseudo function increment round that will be peformed randomly between 0 & 2**(inc+1)."]
-pub type PSEUDO_INC_R = crate::FieldReader;
-#[doc = "Field `PSEUDO_INC` writer - xts aes peseudo function increment round that will be peformed randomly between 0 & 2**(inc+1)."]
-pub type PSEUDO_INC_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1 - Set the mode of pseudo. 2'b00: crypto without pseudo. 2'b01: state T with pseudo and state D without pseudo. 2'b10: state T with pseudo and state D with few pseudo. 2'b11: crypto with pseudo."]
     #[inline(always)]
-    pub fn mode_pseudo(&self) -> MODE_PSEUDO_R {
-        MODE_PSEUDO_R::new((self.bits & 3) as u8)
+    pub fn mode_pseudo(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
     #[doc = "Bits 2:4 - xts aes peseudo function base round that must be peformed."]
     #[inline(always)]
-    pub fn pseudo_rng_cnt(&self) -> PSEUDO_RNG_CNT_R {
-        PSEUDO_RNG_CNT_R::new(((self.bits >> 2) & 7) as u8)
+    pub fn pseudo_rng_cnt(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 2) & 7) as u8)
     }
     #[doc = "Bits 5:8 - xts aes peseudo function base round that must be peformed."]
     #[inline(always)]
-    pub fn pseudo_base(&self) -> PSEUDO_BASE_R {
-        PSEUDO_BASE_R::new(((self.bits >> 5) & 0x0f) as u8)
+    pub fn pseudo_base(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 5) & 0x0f) as u8)
     }
     #[doc = "Bits 9:10 - xts aes peseudo function increment round that will be peformed randomly between 0 & 2**(inc+1)."]
     #[inline(always)]
-    pub fn pseudo_inc(&self) -> PSEUDO_INC_R {
-        PSEUDO_INC_R::new(((self.bits >> 9) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("XTS_PSEUDO_ROUND_CONF")
-            .field("mode_pseudo", &self.mode_pseudo())
-            .field("pseudo_rng_cnt", &self.pseudo_rng_cnt())
-            .field("pseudo_base", &self.pseudo_base())
-            .field("pseudo_inc", &self.pseudo_inc())
-            .finish()
+    pub fn pseudo_inc(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 9) & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1 - Set the mode of pseudo. 2'b00: crypto without pseudo. 2'b01: state T with pseudo and state D without pseudo. 2'b10: state T with pseudo and state D with few pseudo. 2'b11: crypto with pseudo."]
     #[inline(always)]
-    pub fn mode_pseudo(&mut self) -> MODE_PSEUDO_W<'_, XTS_PSEUDO_ROUND_CONF_SPEC> {
-        MODE_PSEUDO_W::new(self, 0)
+    pub fn mode_pseudo(&mut self) -> crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 2>>::new(self, 0)
     }
     #[doc = "Bits 2:4 - xts aes peseudo function base round that must be peformed."]
     #[inline(always)]
-    pub fn pseudo_rng_cnt(&mut self) -> PSEUDO_RNG_CNT_W<'_, XTS_PSEUDO_ROUND_CONF_SPEC> {
-        PSEUDO_RNG_CNT_W::new(self, 2)
+    pub fn pseudo_rng_cnt(&mut self) -> crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 3> {
+        <crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 3>>::new(self, 2)
     }
     #[doc = "Bits 5:8 - xts aes peseudo function base round that must be peformed."]
     #[inline(always)]
-    pub fn pseudo_base(&mut self) -> PSEUDO_BASE_W<'_, XTS_PSEUDO_ROUND_CONF_SPEC> {
-        PSEUDO_BASE_W::new(self, 5)
+    pub fn pseudo_base(&mut self) -> crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 4> {
+        <crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 4>>::new(self, 5)
     }
     #[doc = "Bits 9:10 - xts aes peseudo function increment round that will be peformed randomly between 0 & 2**(inc+1)."]
     #[inline(always)]
-    pub fn pseudo_inc(&mut self) -> PSEUDO_INC_W<'_, XTS_PSEUDO_ROUND_CONF_SPEC> {
-        PSEUDO_INC_W::new(self, 9)
+    pub fn pseudo_inc(&mut self) -> crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, XTS_PSEUDO_ROUND_CONF_SPEC, 2>>::new(self, 9)
     }
 }
-#[doc = "SPI memory cryption PSEUDO register\n\nYou can [`read`](crate::Reg::read) this register and get [`xts_pseudo_round_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`xts_pseudo_round_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`XTS_PSEUDO_ROUND_CONF` register"]
 pub struct XTS_PSEUDO_ROUND_CONF_SPEC;
-impl crate::RegisterSpec for XTS_PSEUDO_ROUND_CONF_SPEC {
+unsafe impl crate::RegisterSpec for XTS_PSEUDO_ROUND_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`xts_pseudo_round_conf::R`](R) reader structure"]
-impl crate::Readable for XTS_PSEUDO_ROUND_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`xts_pseudo_round_conf::W`](W) writer structure"]
-impl crate::Writable for XTS_PSEUDO_ROUND_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets XTS_PSEUDO_ROUND_CONF to value 0x045c"]
-impl crate::Resettable for XTS_PSEUDO_ROUND_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x045c;
 }

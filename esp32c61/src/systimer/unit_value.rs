@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster UNIT%s_VALUE, containing UNIT?_VALUE_HI, UNIT?_VALUE_LO"]
 pub struct UNIT_VALUE {
-    hi: HI,
-    lo: LO,
+    ptr: *mut u8,
+}
+unsafe impl Send for UNIT_VALUE {}
+unsafe impl crate::FromPtr for UNIT_VALUE {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl UNIT_VALUE {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - UNIT0 value, high 20 bits"]
     #[inline(always)]
-    pub const fn hi(&self) -> &HI {
-        &self.hi
+    pub const fn hi(self) -> HI {
+        unsafe { <HI>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - UNIT0 value, low 32 bits"]
     #[inline(always)]
-    pub const fn lo(&self) -> &LO {
-        &self.lo
+    pub const fn lo(self) -> LO {
+        unsafe { <LO>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "HI (r) register accessor: UNIT0 value, high 20 bits\n\nYou can [`read`](crate::Reg::read) this register and get [`hi::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hi`] module"]
+#[doc = "UNIT0 value, high 20 bits\n\nRead-only, reset value `0`. Fields: [`R`](hi::R)."]
 pub type HI = crate::Reg<hi::HI_SPEC>;
 #[doc = "UNIT0 value, high 20 bits"]
 pub mod hi;
-#[doc = "LO (r) register accessor: UNIT0 value, low 32 bits\n\nYou can [`read`](crate::Reg::read) this register and get [`lo::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lo`] module"]
+#[doc = "UNIT0 value, low 32 bits\n\nRead-only, reset value `0`. Fields: [`R`](lo::R)."]
 pub type LO = crate::Reg<lo::LO_SPEC>;
 #[doc = "UNIT0 value, low 32 bits"]
 pub mod lo;

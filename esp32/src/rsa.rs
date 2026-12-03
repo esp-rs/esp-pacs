@@ -1,141 +1,150 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    m_mem: [M_MEM; 128],
-    z_mem: [Z_MEM; 128],
-    y_mem: [Y_MEM; 128],
-    x_mem: [X_MEM; 128],
-    m_prime: M_PRIME,
-    modexp_mode: MODEXP_MODE,
-    modexp_start: MODEXP_START,
-    mult_mode: MULT_MODE,
-    mult_start: MULT_START,
-    interrupt: INTERRUPT,
-    clean: CLEAN,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x200 - Represents M"]
     #[inline(always)]
-    pub const fn m_mem(&self, n: usize) -> &M_MEM {
-        &self.m_mem[n]
+    pub const fn m_mem(self, n: usize) -> M_MEM {
+        #[allow(clippy::no_effect)]
+        [(); 128][n];
+        unsafe { <M_MEM>::from_ptr(self.ptr.wrapping_add(0 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x200 - Represents M"]
     #[inline(always)]
-    pub fn m_mem_iter(&self) -> impl Iterator<Item = &M_MEM> {
-        self.m_mem.iter()
+    pub fn m_mem_iter(self) -> crate::ArrayIter<M_MEM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 4, 128) }
     }
     #[doc = "0x200..0x400 - Represents Z"]
     #[inline(always)]
-    pub const fn z_mem(&self, n: usize) -> &Z_MEM {
-        &self.z_mem[n]
+    pub const fn z_mem(self, n: usize) -> Z_MEM {
+        #[allow(clippy::no_effect)]
+        [(); 128][n];
+        unsafe { <Z_MEM>::from_ptr(self.ptr.wrapping_add(512 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x200..0x400 - Represents Z"]
     #[inline(always)]
-    pub fn z_mem_iter(&self) -> impl Iterator<Item = &Z_MEM> {
-        self.z_mem.iter()
+    pub fn z_mem_iter(self) -> crate::ArrayIter<Z_MEM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(512), 4, 128) }
     }
     #[doc = "0x400..0x600 - Represents Y"]
     #[inline(always)]
-    pub const fn y_mem(&self, n: usize) -> &Y_MEM {
-        &self.y_mem[n]
+    pub const fn y_mem(self, n: usize) -> Y_MEM {
+        #[allow(clippy::no_effect)]
+        [(); 128][n];
+        unsafe { <Y_MEM>::from_ptr(self.ptr.wrapping_add(1024 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x400..0x600 - Represents Y"]
     #[inline(always)]
-    pub fn y_mem_iter(&self) -> impl Iterator<Item = &Y_MEM> {
-        self.y_mem.iter()
+    pub fn y_mem_iter(self) -> crate::ArrayIter<Y_MEM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(1024), 4, 128) }
     }
     #[doc = "0x600..0x800 - Represents X"]
     #[inline(always)]
-    pub const fn x_mem(&self, n: usize) -> &X_MEM {
-        &self.x_mem[n]
+    pub const fn x_mem(self, n: usize) -> X_MEM {
+        #[allow(clippy::no_effect)]
+        [(); 128][n];
+        unsafe { <X_MEM>::from_ptr(self.ptr.wrapping_add(1536 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x600..0x800 - Represents X"]
     #[inline(always)]
-    pub fn x_mem_iter(&self) -> impl Iterator<Item = &X_MEM> {
-        self.x_mem.iter()
+    pub fn x_mem_iter(self) -> crate::ArrayIter<X_MEM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(1536), 4, 128) }
     }
     #[doc = "0x800 - "]
     #[inline(always)]
-    pub const fn m_prime(&self) -> &M_PRIME {
-        &self.m_prime
+    pub const fn m_prime(self) -> M_PRIME {
+        unsafe { <M_PRIME>::from_ptr(self.ptr.wrapping_add(2048).cast()) }
     }
     #[doc = "0x804 - "]
     #[inline(always)]
-    pub const fn modexp_mode(&self) -> &MODEXP_MODE {
-        &self.modexp_mode
+    pub const fn modexp_mode(self) -> MODEXP_MODE {
+        unsafe { <MODEXP_MODE>::from_ptr(self.ptr.wrapping_add(2052).cast()) }
     }
     #[doc = "0x808 - "]
     #[inline(always)]
-    pub const fn modexp_start(&self) -> &MODEXP_START {
-        &self.modexp_start
+    pub const fn modexp_start(self) -> MODEXP_START {
+        unsafe { <MODEXP_START>::from_ptr(self.ptr.wrapping_add(2056).cast()) }
     }
     #[doc = "0x80c - "]
     #[inline(always)]
-    pub const fn mult_mode(&self) -> &MULT_MODE {
-        &self.mult_mode
+    pub const fn mult_mode(self) -> MULT_MODE {
+        unsafe { <MULT_MODE>::from_ptr(self.ptr.wrapping_add(2060).cast()) }
     }
     #[doc = "0x810 - "]
     #[inline(always)]
-    pub const fn mult_start(&self) -> &MULT_START {
-        &self.mult_start
+    pub const fn mult_start(self) -> MULT_START {
+        unsafe { <MULT_START>::from_ptr(self.ptr.wrapping_add(2064).cast()) }
     }
     #[doc = "0x814 - "]
     #[inline(always)]
-    pub const fn interrupt(&self) -> &INTERRUPT {
-        &self.interrupt
+    pub const fn interrupt(self) -> INTERRUPT {
+        unsafe { <INTERRUPT>::from_ptr(self.ptr.wrapping_add(2068).cast()) }
     }
     #[doc = "0x818 - "]
     #[inline(always)]
-    pub const fn clean(&self) -> &CLEAN {
-        &self.clean
+    pub const fn clean(self) -> CLEAN {
+        unsafe { <CLEAN>::from_ptr(self.ptr.wrapping_add(2072).cast()) }
     }
 }
-#[doc = "M_MEM (rw) register accessor: Represents M\n\nYou can [`read`](crate::Reg::read) this register and get [`m_mem::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m_mem::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m_mem`] module"]
+#[doc = "Represents M\n\nRead-write, reset value `0`. Fields: [`R`](m_mem::R), [`W`](m_mem::W)."]
 pub type M_MEM = crate::Reg<m_mem::M_MEM_SPEC>;
 #[doc = "Represents M"]
 pub mod m_mem;
-#[doc = "Z_MEM (rw) register accessor: Represents Z\n\nYou can [`read`](crate::Reg::read) this register and get [`z_mem::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`z_mem::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@z_mem`] module"]
+#[doc = "Represents Z\n\nRead-write, reset value `0`. Fields: [`R`](z_mem::R), [`W`](z_mem::W)."]
 pub type Z_MEM = crate::Reg<z_mem::Z_MEM_SPEC>;
 #[doc = "Represents Z"]
 pub mod z_mem;
-#[doc = "Y_MEM (rw) register accessor: Represents Y\n\nYou can [`read`](crate::Reg::read) this register and get [`y_mem::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`y_mem::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@y_mem`] module"]
+#[doc = "Represents Y\n\nRead-write, reset value `0`. Fields: [`R`](y_mem::R), [`W`](y_mem::W)."]
 pub type Y_MEM = crate::Reg<y_mem::Y_MEM_SPEC>;
 #[doc = "Represents Y"]
 pub mod y_mem;
-#[doc = "X_MEM (rw) register accessor: Represents X\n\nYou can [`read`](crate::Reg::read) this register and get [`x_mem::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`x_mem::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@x_mem`] module"]
+#[doc = "Represents X\n\nRead-write, reset value `0`. Fields: [`R`](x_mem::R), [`W`](x_mem::W)."]
 pub type X_MEM = crate::Reg<x_mem::X_MEM_SPEC>;
 #[doc = "Represents X"]
 pub mod x_mem;
-#[doc = "M_PRIME (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`m_prime::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m_prime::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m_prime`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](m_prime::R), [`W`](m_prime::W)."]
 pub type M_PRIME = crate::Reg<m_prime::M_PRIME_SPEC>;
 #[doc = ""]
 pub mod m_prime;
-#[doc = "MODEXP_MODE (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`modexp_mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`modexp_mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@modexp_mode`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](modexp_mode::R), [`W`](modexp_mode::W)."]
 pub type MODEXP_MODE = crate::Reg<modexp_mode::MODEXP_MODE_SPEC>;
 #[doc = ""]
 pub mod modexp_mode;
-#[doc = "MODEXP_START (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`modexp_start::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@modexp_start`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](modexp_start::W)."]
 pub type MODEXP_START = crate::Reg<modexp_start::MODEXP_START_SPEC>;
 #[doc = ""]
 pub mod modexp_start;
-#[doc = "MULT_MODE (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`mult_mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mult_mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mult_mode`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](mult_mode::R), [`W`](mult_mode::W)."]
 pub type MULT_MODE = crate::Reg<mult_mode::MULT_MODE_SPEC>;
 #[doc = ""]
 pub mod mult_mode;
-#[doc = "MULT_START (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mult_start::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mult_start`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](mult_start::W)."]
 pub type MULT_START = crate::Reg<mult_start::MULT_START_SPEC>;
 #[doc = ""]
 pub mod mult_start;
-#[doc = "INTERRUPT (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`interrupt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`interrupt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@interrupt`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](interrupt::R), [`W`](interrupt::W)."]
 pub type INTERRUPT = crate::Reg<interrupt::INTERRUPT_SPEC>;
 #[doc = ""]
 pub mod interrupt;
-#[doc = "CLEAN (r) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`clean::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clean`] module"]
+#[doc = "Read-only, reset value `0`. Fields: [`R`](clean::R)."]
 pub type CLEAN = crate::Reg<clean::CLEAN_SPEC>;
 #[doc = ""]
 pub mod clean;

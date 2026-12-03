@@ -1,60 +1,45 @@
 #[doc = "Register `SAR_COCPU_DEBUG` reader"]
-pub type R = crate::R<SAR_COCPU_DEBUG_SPEC>;
-#[doc = "Field `SAR_COCPU_PC` reader - cocpu Program counter"]
-pub type SAR_COCPU_PC_R = crate::FieldReader<u16>;
-#[doc = "Field `SAR_COCPU_MEM_VLD` reader - cocpu mem valid output"]
-pub type SAR_COCPU_MEM_VLD_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_MEM_RDY` reader - cocpu mem ready input"]
-pub type SAR_COCPU_MEM_RDY_R = crate::BitReader;
-#[doc = "Field `SAR_COCPU_MEM_WEN` reader - cocpu mem write enable output"]
-pub type SAR_COCPU_MEM_WEN_R = crate::FieldReader;
-#[doc = "Field `SAR_COCPU_MEM_ADDR` reader - cocpu mem address output"]
-pub type SAR_COCPU_MEM_ADDR_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:12 - cocpu Program counter"]
     #[inline(always)]
-    pub fn sar_cocpu_pc(&self) -> SAR_COCPU_PC_R {
-        SAR_COCPU_PC_R::new((self.bits & 0x1fff) as u16)
+    pub fn sar_cocpu_pc(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x1fff) as u16)
     }
     #[doc = "Bit 13 - cocpu mem valid output"]
     #[inline(always)]
-    pub fn sar_cocpu_mem_vld(&self) -> SAR_COCPU_MEM_VLD_R {
-        SAR_COCPU_MEM_VLD_R::new(((self.bits >> 13) & 1) != 0)
+    pub fn sar_cocpu_mem_vld(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 13) & 1) != 0)
     }
     #[doc = "Bit 14 - cocpu mem ready input"]
     #[inline(always)]
-    pub fn sar_cocpu_mem_rdy(&self) -> SAR_COCPU_MEM_RDY_R {
-        SAR_COCPU_MEM_RDY_R::new(((self.bits >> 14) & 1) != 0)
+    pub fn sar_cocpu_mem_rdy(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 14) & 1) != 0)
     }
     #[doc = "Bits 15:18 - cocpu mem write enable output"]
     #[inline(always)]
-    pub fn sar_cocpu_mem_wen(&self) -> SAR_COCPU_MEM_WEN_R {
-        SAR_COCPU_MEM_WEN_R::new(((self.bits >> 15) & 0x0f) as u8)
+    pub fn sar_cocpu_mem_wen(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 15) & 0x0f) as u8)
     }
     #[doc = "Bits 19:31 - cocpu mem address output"]
     #[inline(always)]
-    pub fn sar_cocpu_mem_addr(&self) -> SAR_COCPU_MEM_ADDR_R {
-        SAR_COCPU_MEM_ADDR_R::new(((self.bits >> 19) & 0x1fff) as u16)
+    pub fn sar_cocpu_mem_addr(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 19) & 0x1fff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SAR_COCPU_DEBUG")
-            .field("sar_cocpu_pc", &self.sar_cocpu_pc())
-            .field("sar_cocpu_mem_vld", &self.sar_cocpu_mem_vld())
-            .field("sar_cocpu_mem_rdy", &self.sar_cocpu_mem_rdy())
-            .field("sar_cocpu_mem_wen", &self.sar_cocpu_mem_wen())
-            .field("sar_cocpu_mem_addr", &self.sar_cocpu_mem_addr())
-            .finish()
-    }
-}
-#[doc = "Ulp-riscv debug signal\n\nYou can [`read`](crate::Reg::read) this register and get [`sar_cocpu_debug::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SAR_COCPU_DEBUG` register"]
 pub struct SAR_COCPU_DEBUG_SPEC;
-impl crate::RegisterSpec for SAR_COCPU_DEBUG_SPEC {
+unsafe impl crate::RegisterSpec for SAR_COCPU_DEBUG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`sar_cocpu_debug::R`](R) reader structure"]
-impl crate::Readable for SAR_COCPU_DEBUG_SPEC {}
-#[doc = "`reset()` method sets SAR_COCPU_DEBUG to value 0"]
-impl crate::Resettable for SAR_COCPU_DEBUG_SPEC {}

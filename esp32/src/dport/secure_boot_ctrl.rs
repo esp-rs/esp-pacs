@@ -1,43 +1,43 @@
 #[doc = "Register `SECURE_BOOT_CTRL` reader"]
-pub type R = crate::R<SECURE_BOOT_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SECURE_BOOT_CTRL` writer"]
-pub type W = crate::W<SECURE_BOOT_CTRL_SPEC>;
-#[doc = "Field `SW_BOOTLOADER_SEL` reader - "]
-pub type SW_BOOTLOADER_SEL_R = crate::BitReader;
-#[doc = "Field `SW_BOOTLOADER_SEL` writer - "]
-pub type SW_BOOTLOADER_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn sw_bootloader_sel(&self) -> SW_BOOTLOADER_SEL_R {
-        SW_BOOTLOADER_SEL_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SECURE_BOOT_CTRL")
-            .field("sw_bootloader_sel", &self.sw_bootloader_sel())
-            .finish()
+    pub fn sw_bootloader_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn sw_bootloader_sel(&mut self) -> SW_BOOTLOADER_SEL_W<'_, SECURE_BOOT_CTRL_SPEC> {
-        SW_BOOTLOADER_SEL_W::new(self, 0)
+    pub fn sw_bootloader_sel(&mut self) -> crate::BitWriter<'_, SECURE_BOOT_CTRL_SPEC> {
+        <crate::BitWriter<'_, SECURE_BOOT_CTRL_SPEC>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`secure_boot_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`secure_boot_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SECURE_BOOT_CTRL` register"]
 pub struct SECURE_BOOT_CTRL_SPEC;
-impl crate::RegisterSpec for SECURE_BOOT_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for SECURE_BOOT_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`secure_boot_ctrl::R`](R) reader structure"]
-impl crate::Readable for SECURE_BOOT_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`secure_boot_ctrl::W`](W) writer structure"]
-impl crate::Writable for SECURE_BOOT_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SECURE_BOOT_CTRL to value 0"]
-impl crate::Resettable for SECURE_BOOT_CTRL_SPEC {}

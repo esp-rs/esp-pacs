@@ -1,170 +1,117 @@
 #[doc = "Register `AHB_DMA_OUT_INT_RAW_CH%s` reader"]
-pub type R = crate::R<AHB_DMA_OUT_INT_RAW_CH_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `AHB_DMA_OUT_INT_RAW_CH%s` writer"]
-pub type W = crate::W<AHB_DMA_OUT_INT_RAW_CH_SPEC>;
-#[doc = "Field `AHB_DMA_OUT_DONE_CH_INT_RAW` reader - The raw interrupt status of AHB_DMA_OUT_DONE_CH%s_INT."]
-pub type AHB_DMA_OUT_DONE_CH_INT_RAW_R = crate::BitReader;
-#[doc = "Field `AHB_DMA_OUT_DONE_CH_INT_RAW` writer - The raw interrupt status of AHB_DMA_OUT_DONE_CH%s_INT."]
-pub type AHB_DMA_OUT_DONE_CH_INT_RAW_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHB_DMA_OUT_EOF_CH_INT_RAW` reader - The raw interrupt status of AHB_DMA_OUT_EOF_CH%s_INT."]
-pub type AHB_DMA_OUT_EOF_CH_INT_RAW_R = crate::BitReader;
-#[doc = "Field `AHB_DMA_OUT_EOF_CH_INT_RAW` writer - The raw interrupt status of AHB_DMA_OUT_EOF_CH%s_INT."]
-pub type AHB_DMA_OUT_EOF_CH_INT_RAW_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW` reader - The raw interrupt status of AHB_DMA_OUT_DSCR_ERR_CH%s_INT."]
-pub type AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW_R = crate::BitReader;
-#[doc = "Field `AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW` writer - The raw interrupt status of AHB_DMA_OUT_DSCR_ERR_CH%s_INT."]
-pub type AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW` reader - The raw interrupt status of AHB_DMA_OUT_TOTAL_EOF_CH%s_INT."]
-pub type AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW_R = crate::BitReader;
-#[doc = "Field `AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW` writer - The raw interrupt status of AHB_DMA_OUT_TOTAL_EOF_CH%s_INT."]
-pub type AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHB_DMA_OUTFIFO_OVF_CH_INT_RAW` reader - The raw interrupt status of AHB_DMA_OUTFIFO_OVF_CH%s_INT."]
-pub type AHB_DMA_OUTFIFO_OVF_CH_INT_RAW_R = crate::BitReader;
-#[doc = "Field `AHB_DMA_OUTFIFO_OVF_CH_INT_RAW` writer - The raw interrupt status of AHB_DMA_OUTFIFO_OVF_CH%s_INT."]
-pub type AHB_DMA_OUTFIFO_OVF_CH_INT_RAW_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHB_DMA_OUTFIFO_UDF_CH_INT_RAW` reader - The raw interrupt status of AHB_DMA_OUTFIFO_UDF_CH%s_INT."]
-pub type AHB_DMA_OUTFIFO_UDF_CH_INT_RAW_R = crate::BitReader;
-#[doc = "Field `AHB_DMA_OUTFIFO_UDF_CH_INT_RAW` writer - The raw interrupt status of AHB_DMA_OUTFIFO_UDF_CH%s_INT."]
-pub type AHB_DMA_OUTFIFO_UDF_CH_INT_RAW_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW` reader - The raw interrupt status of AHB_DMA_OUT_RESP_ERR_CH%s_INT."]
-pub type AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW_R = crate::BitReader;
-#[doc = "Field `AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW` writer - The raw interrupt status of AHB_DMA_OUT_RESP_ERR_CH%s_INT."]
-pub type AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - The raw interrupt status of AHB_DMA_OUT_DONE_CH%s_INT."]
     #[inline(always)]
-    pub fn ahb_dma_out_done_ch_int_raw(&self) -> AHB_DMA_OUT_DONE_CH_INT_RAW_R {
-        AHB_DMA_OUT_DONE_CH_INT_RAW_R::new((self.bits & 1) != 0)
+    pub fn ahb_dma_out_done_ch_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - The raw interrupt status of AHB_DMA_OUT_EOF_CH%s_INT."]
     #[inline(always)]
-    pub fn ahb_dma_out_eof_ch_int_raw(&self) -> AHB_DMA_OUT_EOF_CH_INT_RAW_R {
-        AHB_DMA_OUT_EOF_CH_INT_RAW_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn ahb_dma_out_eof_ch_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - The raw interrupt status of AHB_DMA_OUT_DSCR_ERR_CH%s_INT."]
     #[inline(always)]
-    pub fn ahb_dma_out_dscr_err_ch_int_raw(&self) -> AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW_R {
-        AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn ahb_dma_out_dscr_err_ch_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - The raw interrupt status of AHB_DMA_OUT_TOTAL_EOF_CH%s_INT."]
     #[inline(always)]
-    pub fn ahb_dma_out_total_eof_ch_int_raw(&self) -> AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW_R {
-        AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn ahb_dma_out_total_eof_ch_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - The raw interrupt status of AHB_DMA_OUTFIFO_OVF_CH%s_INT."]
     #[inline(always)]
-    pub fn ahb_dma_outfifo_ovf_ch_int_raw(&self) -> AHB_DMA_OUTFIFO_OVF_CH_INT_RAW_R {
-        AHB_DMA_OUTFIFO_OVF_CH_INT_RAW_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn ahb_dma_outfifo_ovf_ch_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - The raw interrupt status of AHB_DMA_OUTFIFO_UDF_CH%s_INT."]
     #[inline(always)]
-    pub fn ahb_dma_outfifo_udf_ch_int_raw(&self) -> AHB_DMA_OUTFIFO_UDF_CH_INT_RAW_R {
-        AHB_DMA_OUTFIFO_UDF_CH_INT_RAW_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn ahb_dma_outfifo_udf_ch_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - The raw interrupt status of AHB_DMA_OUT_RESP_ERR_CH%s_INT."]
     #[inline(always)]
-    pub fn ahb_dma_out_ahbinf_resp_err_ch_int_raw(
-        &self,
-    ) -> AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW_R {
-        AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW_R::new(((self.bits >> 6) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("AHB_DMA_OUT_INT_RAW_CH")
-            .field(
-                "ahb_dma_out_done_ch_int_raw",
-                &self.ahb_dma_out_done_ch_int_raw(),
-            )
-            .field(
-                "ahb_dma_out_eof_ch_int_raw",
-                &self.ahb_dma_out_eof_ch_int_raw(),
-            )
-            .field(
-                "ahb_dma_out_dscr_err_ch_int_raw",
-                &self.ahb_dma_out_dscr_err_ch_int_raw(),
-            )
-            .field(
-                "ahb_dma_out_total_eof_ch_int_raw",
-                &self.ahb_dma_out_total_eof_ch_int_raw(),
-            )
-            .field(
-                "ahb_dma_outfifo_ovf_ch_int_raw",
-                &self.ahb_dma_outfifo_ovf_ch_int_raw(),
-            )
-            .field(
-                "ahb_dma_outfifo_udf_ch_int_raw",
-                &self.ahb_dma_outfifo_udf_ch_int_raw(),
-            )
-            .field(
-                "ahb_dma_out_ahbinf_resp_err_ch_int_raw",
-                &self.ahb_dma_out_ahbinf_resp_err_ch_int_raw(),
-            )
-            .finish()
+    pub fn ahb_dma_out_ahbinf_resp_err_ch_int_raw(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - The raw interrupt status of AHB_DMA_OUT_DONE_CH%s_INT."]
     #[inline(always)]
     pub fn ahb_dma_out_done_ch_int_raw(
         &mut self,
-    ) -> AHB_DMA_OUT_DONE_CH_INT_RAW_W<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
-        AHB_DMA_OUT_DONE_CH_INT_RAW_W::new(self, 0)
+    ) -> crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
+        <crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - The raw interrupt status of AHB_DMA_OUT_EOF_CH%s_INT."]
     #[inline(always)]
     pub fn ahb_dma_out_eof_ch_int_raw(
         &mut self,
-    ) -> AHB_DMA_OUT_EOF_CH_INT_RAW_W<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
-        AHB_DMA_OUT_EOF_CH_INT_RAW_W::new(self, 1)
+    ) -> crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
+        <crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - The raw interrupt status of AHB_DMA_OUT_DSCR_ERR_CH%s_INT."]
     #[inline(always)]
     pub fn ahb_dma_out_dscr_err_ch_int_raw(
         &mut self,
-    ) -> AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW_W<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
-        AHB_DMA_OUT_DSCR_ERR_CH_INT_RAW_W::new(self, 2)
+    ) -> crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
+        <crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - The raw interrupt status of AHB_DMA_OUT_TOTAL_EOF_CH%s_INT."]
     #[inline(always)]
     pub fn ahb_dma_out_total_eof_ch_int_raw(
         &mut self,
-    ) -> AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW_W<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
-        AHB_DMA_OUT_TOTAL_EOF_CH_INT_RAW_W::new(self, 3)
+    ) -> crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
+        <crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - The raw interrupt status of AHB_DMA_OUTFIFO_OVF_CH%s_INT."]
     #[inline(always)]
     pub fn ahb_dma_outfifo_ovf_ch_int_raw(
         &mut self,
-    ) -> AHB_DMA_OUTFIFO_OVF_CH_INT_RAW_W<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
-        AHB_DMA_OUTFIFO_OVF_CH_INT_RAW_W::new(self, 4)
+    ) -> crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
+        <crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - The raw interrupt status of AHB_DMA_OUTFIFO_UDF_CH%s_INT."]
     #[inline(always)]
     pub fn ahb_dma_outfifo_udf_ch_int_raw(
         &mut self,
-    ) -> AHB_DMA_OUTFIFO_UDF_CH_INT_RAW_W<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
-        AHB_DMA_OUTFIFO_UDF_CH_INT_RAW_W::new(self, 5)
+    ) -> crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
+        <crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - The raw interrupt status of AHB_DMA_OUT_RESP_ERR_CH%s_INT."]
     #[inline(always)]
     pub fn ahb_dma_out_ahbinf_resp_err_ch_int_raw(
         &mut self,
-    ) -> AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW_W<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
-        AHB_DMA_OUT_AHBINF_RESP_ERR_CH_INT_RAW_W::new(self, 6)
+    ) -> crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC> {
+        <crate::BitWriter<'_, AHB_DMA_OUT_INT_RAW_CH_SPEC>>::new(self, 6)
     }
 }
-#[doc = "Raw interrupt status of TX channel %s\n\nYou can [`read`](crate::Reg::read) this register and get [`ahb_dma_out_int_raw_ch::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ahb_dma_out_int_raw_ch::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`AHB_DMA_OUT_INT_RAW_CH%s` register"]
 pub struct AHB_DMA_OUT_INT_RAW_CH_SPEC;
-impl crate::RegisterSpec for AHB_DMA_OUT_INT_RAW_CH_SPEC {
+unsafe impl crate::RegisterSpec for AHB_DMA_OUT_INT_RAW_CH_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`ahb_dma_out_int_raw_ch::R`](R) reader structure"]
-impl crate::Readable for AHB_DMA_OUT_INT_RAW_CH_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ahb_dma_out_int_raw_ch::W`](W) writer structure"]
-impl crate::Writable for AHB_DMA_OUT_INT_RAW_CH_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets AHB_DMA_OUT_INT_RAW_CH%s to value 0"]
-impl crate::Resettable for AHB_DMA_OUT_INT_RAW_CH_SPEC {}

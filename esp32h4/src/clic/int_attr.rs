@@ -1,7 +1,13 @@
 #[doc = "Register `INT_ATTR%s` reader"]
-pub type R = crate::R<INT_ATTR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u8,
+}
 #[doc = "Register `INT_ATTR%s` writer"]
-pub type W = crate::W<INT_ATTR_SPEC>;
+#[repr(transparent)]
+pub struct W {
+    bits: u8,
+}
 #[doc = "Represents whether the interrupt is a hardware vector interrupt.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -17,9 +23,7 @@ impl From<SHV> for bool {
         variant as u8 != 0
     }
 }
-#[doc = "Field `SHV` reader - Represents whether the interrupt is a hardware vector interrupt."]
-pub type SHV_R = crate::BitReader<SHV>;
-impl SHV_R {
+impl crate::BitReader<SHV> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> SHV {
@@ -39,20 +43,18 @@ impl SHV_R {
         *self == SHV::Hardware
     }
 }
-#[doc = "Field `SHV` writer - Represents whether the interrupt is a hardware vector interrupt."]
-pub type SHV_W<'a, REG> = crate::BitWriter<'a, REG, SHV>;
-impl<'a, REG> SHV_W<'a, REG>
+impl<'a, REG> crate::BitWriter<'a, REG, SHV>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
 {
     #[doc = "Not hardware vectored. Upon taking this interrupt, the CPU will jump to the address configured in mtvec."]
     #[inline(always)]
-    pub fn software(self) -> &'a mut crate::W<REG> {
+    pub fn software(self) -> &'a mut REG::W {
         self.variant(SHV::Software)
     }
     #[doc = "Hardware vectored. Upon taking this interrupt, the CPU will jump to the word address stored at (mtvt + 4*i) relative to the base address configured in mtvt."]
     #[inline(always)]
-    pub fn hardware(self) -> &'a mut crate::W<REG> {
+    pub fn hardware(self) -> &'a mut REG::W {
         self.variant(SHV::Hardware)
     }
 }
@@ -80,9 +82,7 @@ impl crate::FieldSpec for TRIG {
     type Ux = u8;
 }
 impl crate::IsEnum for TRIG {}
-#[doc = "Field `TRIG` reader - Configures the trigger type and polarity of the interrupt."]
-pub type TRIG_R = crate::FieldReader<TRIG>;
-impl TRIG_R {
+impl crate::FieldReader<TRIG> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> TRIG {
@@ -115,85 +115,77 @@ impl TRIG_R {
         *self == TRIG::NegativeEdge
     }
 }
-#[doc = "Field `TRIG` writer - Configures the trigger type and polarity of the interrupt."]
-pub type TRIG_W<'a, REG> = crate::FieldWriter<'a, REG, 2, TRIG, crate::Safe>;
-impl<'a, REG> TRIG_W<'a, REG>
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, TRIG, crate::Safe>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
     REG::Ux: From<u8>,
 {
     #[doc = "interrupt is positive level-triggered"]
     #[inline(always)]
-    pub fn positive_level(self) -> &'a mut crate::W<REG> {
+    pub fn positive_level(self) -> &'a mut REG::W {
         self.variant(TRIG::PositiveLevel)
     }
     #[doc = "interrupt is positive edge-triggered"]
     #[inline(always)]
-    pub fn positive_edge(self) -> &'a mut crate::W<REG> {
+    pub fn positive_edge(self) -> &'a mut REG::W {
         self.variant(TRIG::PositiveEdge)
     }
     #[doc = "interrupt is negative level-triggered"]
     #[inline(always)]
-    pub fn negative_level(self) -> &'a mut crate::W<REG> {
+    pub fn negative_level(self) -> &'a mut REG::W {
         self.variant(TRIG::NegativeLevel)
     }
     #[doc = "interrupt is negative edge-triggered"]
     #[inline(always)]
-    pub fn negative_edge(self) -> &'a mut crate::W<REG> {
+    pub fn negative_edge(self) -> &'a mut REG::W {
         self.variant(TRIG::NegativeEdge)
     }
 }
-#[doc = "Field `MODE` reader - Privilege mode of the interrupt, hardwired to 0x3 (machine mode)."]
-pub type MODE_R = crate::FieldReader;
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u8 {
+        self.bits
+    }
     #[doc = "Bit 0 - Represents whether the interrupt is a hardware vector interrupt."]
     #[inline(always)]
-    pub fn shv(&self) -> SHV_R {
-        SHV_R::new((self.bits & 1) != 0)
+    pub fn shv(&self) -> crate::BitReader<SHV> {
+        <crate::BitReader<SHV>>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:2 - Configures the trigger type and polarity of the interrupt."]
     #[inline(always)]
-    pub fn trig(&self) -> TRIG_R {
-        TRIG_R::new((self.bits >> 1) & 3)
+    pub fn trig(&self) -> crate::FieldReader<TRIG> {
+        <crate::FieldReader<TRIG>>::new((self.bits >> 1) & 3)
     }
     #[doc = "Bits 6:7 - Privilege mode of the interrupt, hardwired to 0x3 (machine mode)."]
     #[inline(always)]
-    pub fn mode(&self) -> MODE_R {
-        MODE_R::new((self.bits >> 6) & 3)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INT_ATTR")
-            .field("shv", &self.shv())
-            .field("trig", &self.trig())
-            .field("mode", &self.mode())
-            .finish()
+    pub fn mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits >> 6) & 3)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u8) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Represents whether the interrupt is a hardware vector interrupt."]
     #[inline(always)]
-    pub fn shv(&mut self) -> SHV_W<'_, INT_ATTR_SPEC> {
-        SHV_W::new(self, 0)
+    pub fn shv(&mut self) -> crate::BitWriter<'_, INT_ATTR_SPEC, SHV> {
+        <crate::BitWriter<'_, INT_ATTR_SPEC, SHV>>::new(self, 0)
     }
     #[doc = "Bits 1:2 - Configures the trigger type and polarity of the interrupt."]
     #[inline(always)]
-    pub fn trig(&mut self) -> TRIG_W<'_, INT_ATTR_SPEC> {
-        TRIG_W::new(self, 1)
+    pub fn trig(&mut self) -> crate::FieldWriter<'_, INT_ATTR_SPEC, 2, TRIG, crate::Safe> {
+        <crate::FieldWriter<'_, INT_ATTR_SPEC, 2, TRIG, crate::Safe>>::new(self, 1)
     }
 }
-#[doc = "Interrupt attribute register.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_attr::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_attr::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_ATTR%s` register"]
 pub struct INT_ATTR_SPEC;
-impl crate::RegisterSpec for INT_ATTR_SPEC {
+unsafe impl crate::RegisterSpec for INT_ATTR_SPEC {
     type Ux = u8;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`int_attr::R`](R) reader structure"]
-impl crate::Readable for INT_ATTR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`int_attr::W`](W) writer structure"]
-impl crate::Writable for INT_ATTR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_ATTR%s to value 0"]
-impl crate::Resettable for INT_ATTR_SPEC {}

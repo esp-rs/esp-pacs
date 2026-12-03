@@ -1,88 +1,73 @@
 #[doc = "Register `TZ_CFG1` reader"]
-pub type R = crate::R<TZ_CFG1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TZ_CFG1` writer"]
-pub type W = crate::W<TZ_CFG1_SPEC>;
-#[doc = "Field `CLR_OST` reader - a rising edge will clear on going one-shot mode action"]
-pub type CLR_OST_R = crate::BitReader;
-#[doc = "Field `CLR_OST` writer - a rising edge will clear on going one-shot mode action"]
-pub type CLR_OST_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CBCPULSE` reader - cycle-by-cycle mode action refresh moment selection. Bit0: TEZ, bit1:TEP"]
-pub type CBCPULSE_R = crate::FieldReader;
-#[doc = "Field `CBCPULSE` writer - cycle-by-cycle mode action refresh moment selection. Bit0: TEZ, bit1:TEP"]
-pub type CBCPULSE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `FORCE_CBC` reader - a toggle trigger a cycle-by-cycle mode action"]
-pub type FORCE_CBC_R = crate::BitReader;
-#[doc = "Field `FORCE_CBC` writer - a toggle trigger a cycle-by-cycle mode action"]
-pub type FORCE_CBC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `FORCE_OST` reader - a toggle (software negate its value) triggers a one-shot mode action"]
-pub type FORCE_OST_R = crate::BitReader;
-#[doc = "Field `FORCE_OST` writer - a toggle (software negate its value) triggers a one-shot mode action"]
-pub type FORCE_OST_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - a rising edge will clear on going one-shot mode action"]
     #[inline(always)]
-    pub fn clr_ost(&self) -> CLR_OST_R {
-        CLR_OST_R::new((self.bits & 1) != 0)
+    pub fn clr_ost(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:2 - cycle-by-cycle mode action refresh moment selection. Bit0: TEZ, bit1:TEP"]
     #[inline(always)]
-    pub fn cbcpulse(&self) -> CBCPULSE_R {
-        CBCPULSE_R::new(((self.bits >> 1) & 3) as u8)
+    pub fn cbcpulse(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 1) & 3) as u8)
     }
     #[doc = "Bit 3 - a toggle trigger a cycle-by-cycle mode action"]
     #[inline(always)]
-    pub fn force_cbc(&self) -> FORCE_CBC_R {
-        FORCE_CBC_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn force_cbc(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - a toggle (software negate its value) triggers a one-shot mode action"]
     #[inline(always)]
-    pub fn force_ost(&self) -> FORCE_OST_R {
-        FORCE_OST_R::new(((self.bits >> 4) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TZ_CFG1")
-            .field("clr_ost", &self.clr_ost())
-            .field("cbcpulse", &self.cbcpulse())
-            .field("force_cbc", &self.force_cbc())
-            .field("force_ost", &self.force_ost())
-            .finish()
+    pub fn force_ost(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - a rising edge will clear on going one-shot mode action"]
     #[inline(always)]
-    pub fn clr_ost(&mut self) -> CLR_OST_W<'_, TZ_CFG1_SPEC> {
-        CLR_OST_W::new(self, 0)
+    pub fn clr_ost(&mut self) -> crate::BitWriter<'_, TZ_CFG1_SPEC> {
+        <crate::BitWriter<'_, TZ_CFG1_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:2 - cycle-by-cycle mode action refresh moment selection. Bit0: TEZ, bit1:TEP"]
     #[inline(always)]
-    pub fn cbcpulse(&mut self) -> CBCPULSE_W<'_, TZ_CFG1_SPEC> {
-        CBCPULSE_W::new(self, 1)
+    pub fn cbcpulse(&mut self) -> crate::FieldWriter<'_, TZ_CFG1_SPEC, 2> {
+        <crate::FieldWriter<'_, TZ_CFG1_SPEC, 2>>::new(self, 1)
     }
     #[doc = "Bit 3 - a toggle trigger a cycle-by-cycle mode action"]
     #[inline(always)]
-    pub fn force_cbc(&mut self) -> FORCE_CBC_W<'_, TZ_CFG1_SPEC> {
-        FORCE_CBC_W::new(self, 3)
+    pub fn force_cbc(&mut self) -> crate::BitWriter<'_, TZ_CFG1_SPEC> {
+        <crate::BitWriter<'_, TZ_CFG1_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - a toggle (software negate its value) triggers a one-shot mode action"]
     #[inline(always)]
-    pub fn force_ost(&mut self) -> FORCE_OST_W<'_, TZ_CFG1_SPEC> {
-        FORCE_OST_W::new(self, 4)
+    pub fn force_ost(&mut self) -> crate::BitWriter<'_, TZ_CFG1_SPEC> {
+        <crate::BitWriter<'_, TZ_CFG1_SPEC>>::new(self, 4)
     }
 }
-#[doc = "Software triggers for fault handler actions\n\nYou can [`read`](crate::Reg::read) this register and get [`tz_cfg1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tz_cfg1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TZ_CFG1` register"]
 pub struct TZ_CFG1_SPEC;
-impl crate::RegisterSpec for TZ_CFG1_SPEC {
+unsafe impl crate::RegisterSpec for TZ_CFG1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tz_cfg1::R`](R) reader structure"]
-impl crate::Readable for TZ_CFG1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tz_cfg1::W`](W) writer structure"]
-impl crate::Writable for TZ_CFG1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TZ_CFG1 to value 0"]
-impl crate::Resettable for TZ_CFG1_SPEC {}

@@ -1,187 +1,139 @@
 #[doc = "Register `LCD_MISC` reader"]
-pub type R = crate::R<LCD_MISC_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LCD_MISC` writer"]
-pub type W = crate::W<LCD_MISC_SPEC>;
-#[doc = "Field `LCD_RGB_MODE_EN` reader - 1: Enable LCD RGB mode. 0: Disable LCD RGB mode."]
-pub type LCD_RGB_MODE_EN_R = crate::BitReader;
-#[doc = "Field `LCD_RGB_MODE_EN` writer - 1: Enable LCD RGB mode. 0: Disable LCD RGB mode."]
-pub type LCD_RGB_MODE_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LCD_WIRE_MODE` reader - The wire width of LCD output. 0: 8bit. 1: 16bit 2: 24bit"]
-pub type LCD_WIRE_MODE_R = crate::FieldReader;
-#[doc = "Field `LCD_WIRE_MODE` writer - The wire width of LCD output. 0: 8bit. 1: 16bit 2: 24bit"]
-pub type LCD_WIRE_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `LCD_VFK_CYCLELEN` reader - The setup cycle length minus 1 in LCD non-RGB mode."]
-pub type LCD_VFK_CYCLELEN_R = crate::FieldReader;
-#[doc = "Field `LCD_VFK_CYCLELEN` writer - The setup cycle length minus 1 in LCD non-RGB mode."]
-pub type LCD_VFK_CYCLELEN_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
-#[doc = "Field `LCD_VBK_CYCLELEN` reader - The vertical back blank region cycle length minus 1 in LCD RGB mode, or the hold time cycle length in LCD non-RGB mode."]
-pub type LCD_VBK_CYCLELEN_R = crate::FieldReader<u16>;
-#[doc = "Field `LCD_VBK_CYCLELEN` writer - The vertical back blank region cycle length minus 1 in LCD RGB mode, or the hold time cycle length in LCD non-RGB mode."]
-pub type LCD_VBK_CYCLELEN_W<'a, REG> = crate::FieldWriter<'a, REG, 13, u16>;
-#[doc = "Field `LCD_NEXT_FRAME_EN` reader - 1: Send the next frame data when the current frame is sent out. 0: LCD stops when the current frame is sent out."]
-pub type LCD_NEXT_FRAME_EN_R = crate::BitReader;
-#[doc = "Field `LCD_NEXT_FRAME_EN` writer - 1: Send the next frame data when the current frame is sent out. 0: LCD stops when the current frame is sent out."]
-pub type LCD_NEXT_FRAME_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LCD_BK_EN` reader - 1: Enable blank region when LCD sends data out. 0: No blank region."]
-pub type LCD_BK_EN_R = crate::BitReader;
-#[doc = "Field `LCD_BK_EN` writer - 1: Enable blank region when LCD sends data out. 0: No blank region."]
-pub type LCD_BK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LCD_AFIFO_RESET` writer - LCD AFIFO reset signal."]
-pub type LCD_AFIFO_RESET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LCD_CD_DATA_SET` reader - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DOUT state. 0: LCD_CD = reg_cd_idle_edge."]
-pub type LCD_CD_DATA_SET_R = crate::BitReader;
-#[doc = "Field `LCD_CD_DATA_SET` writer - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DOUT state. 0: LCD_CD = reg_cd_idle_edge."]
-pub type LCD_CD_DATA_SET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LCD_CD_DUMMY_SET` reader - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DUMMY state. 0: LCD_CD = reg_cd_idle_edge."]
-pub type LCD_CD_DUMMY_SET_R = crate::BitReader;
-#[doc = "Field `LCD_CD_DUMMY_SET` writer - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DUMMY state. 0: LCD_CD = reg_cd_idle_edge."]
-pub type LCD_CD_DUMMY_SET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LCD_CD_CMD_SET` reader - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_CMD state. 0: LCD_CD = reg_cd_idle_edge."]
-pub type LCD_CD_CMD_SET_R = crate::BitReader;
-#[doc = "Field `LCD_CD_CMD_SET` writer - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_CMD state. 0: LCD_CD = reg_cd_idle_edge."]
-pub type LCD_CD_CMD_SET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `LCD_CD_IDLE_EDGE` reader - The default value of LCD_CD."]
-pub type LCD_CD_IDLE_EDGE_R = crate::BitReader;
-#[doc = "Field `LCD_CD_IDLE_EDGE` writer - The default value of LCD_CD."]
-pub type LCD_CD_IDLE_EDGE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 3 - 1: Enable LCD RGB mode. 0: Disable LCD RGB mode."]
     #[inline(always)]
-    pub fn lcd_rgb_mode_en(&self) -> LCD_RGB_MODE_EN_R {
-        LCD_RGB_MODE_EN_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn lcd_rgb_mode_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bits 4:5 - The wire width of LCD output. 0: 8bit. 1: 16bit 2: 24bit"]
     #[inline(always)]
-    pub fn lcd_wire_mode(&self) -> LCD_WIRE_MODE_R {
-        LCD_WIRE_MODE_R::new(((self.bits >> 4) & 3) as u8)
+    pub fn lcd_wire_mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
     }
     #[doc = "Bits 6:11 - The setup cycle length minus 1 in LCD non-RGB mode."]
     #[inline(always)]
-    pub fn lcd_vfk_cyclelen(&self) -> LCD_VFK_CYCLELEN_R {
-        LCD_VFK_CYCLELEN_R::new(((self.bits >> 6) & 0x3f) as u8)
+    pub fn lcd_vfk_cyclelen(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 6) & 0x3f) as u8)
     }
     #[doc = "Bits 12:24 - The vertical back blank region cycle length minus 1 in LCD RGB mode, or the hold time cycle length in LCD non-RGB mode."]
     #[inline(always)]
-    pub fn lcd_vbk_cyclelen(&self) -> LCD_VBK_CYCLELEN_R {
-        LCD_VBK_CYCLELEN_R::new(((self.bits >> 12) & 0x1fff) as u16)
+    pub fn lcd_vbk_cyclelen(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 12) & 0x1fff) as u16)
     }
     #[doc = "Bit 25 - 1: Send the next frame data when the current frame is sent out. 0: LCD stops when the current frame is sent out."]
     #[inline(always)]
-    pub fn lcd_next_frame_en(&self) -> LCD_NEXT_FRAME_EN_R {
-        LCD_NEXT_FRAME_EN_R::new(((self.bits >> 25) & 1) != 0)
+    pub fn lcd_next_frame_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 25) & 1) != 0)
     }
     #[doc = "Bit 26 - 1: Enable blank region when LCD sends data out. 0: No blank region."]
     #[inline(always)]
-    pub fn lcd_bk_en(&self) -> LCD_BK_EN_R {
-        LCD_BK_EN_R::new(((self.bits >> 26) & 1) != 0)
+    pub fn lcd_bk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 28 - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DOUT state. 0: LCD_CD = reg_cd_idle_edge."]
     #[inline(always)]
-    pub fn lcd_cd_data_set(&self) -> LCD_CD_DATA_SET_R {
-        LCD_CD_DATA_SET_R::new(((self.bits >> 28) & 1) != 0)
+    pub fn lcd_cd_data_set(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bit 29 - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DUMMY state. 0: LCD_CD = reg_cd_idle_edge."]
     #[inline(always)]
-    pub fn lcd_cd_dummy_set(&self) -> LCD_CD_DUMMY_SET_R {
-        LCD_CD_DUMMY_SET_R::new(((self.bits >> 29) & 1) != 0)
+    pub fn lcd_cd_dummy_set(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_CMD state. 0: LCD_CD = reg_cd_idle_edge."]
     #[inline(always)]
-    pub fn lcd_cd_cmd_set(&self) -> LCD_CD_CMD_SET_R {
-        LCD_CD_CMD_SET_R::new(((self.bits >> 30) & 1) != 0)
+    pub fn lcd_cd_cmd_set(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - The default value of LCD_CD."]
     #[inline(always)]
-    pub fn lcd_cd_idle_edge(&self) -> LCD_CD_IDLE_EDGE_R {
-        LCD_CD_IDLE_EDGE_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LCD_MISC")
-            .field("lcd_rgb_mode_en", &self.lcd_rgb_mode_en())
-            .field("lcd_wire_mode", &self.lcd_wire_mode())
-            .field("lcd_vfk_cyclelen", &self.lcd_vfk_cyclelen())
-            .field("lcd_vbk_cyclelen", &self.lcd_vbk_cyclelen())
-            .field("lcd_next_frame_en", &self.lcd_next_frame_en())
-            .field("lcd_bk_en", &self.lcd_bk_en())
-            .field("lcd_cd_data_set", &self.lcd_cd_data_set())
-            .field("lcd_cd_dummy_set", &self.lcd_cd_dummy_set())
-            .field("lcd_cd_cmd_set", &self.lcd_cd_cmd_set())
-            .field("lcd_cd_idle_edge", &self.lcd_cd_idle_edge())
-            .finish()
+    pub fn lcd_cd_idle_edge(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 3 - 1: Enable LCD RGB mode. 0: Disable LCD RGB mode."]
     #[inline(always)]
-    pub fn lcd_rgb_mode_en(&mut self) -> LCD_RGB_MODE_EN_W<'_, LCD_MISC_SPEC> {
-        LCD_RGB_MODE_EN_W::new(self, 3)
+    pub fn lcd_rgb_mode_en(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 3)
     }
     #[doc = "Bits 4:5 - The wire width of LCD output. 0: 8bit. 1: 16bit 2: 24bit"]
     #[inline(always)]
-    pub fn lcd_wire_mode(&mut self) -> LCD_WIRE_MODE_W<'_, LCD_MISC_SPEC> {
-        LCD_WIRE_MODE_W::new(self, 4)
+    pub fn lcd_wire_mode(&mut self) -> crate::FieldWriter<'_, LCD_MISC_SPEC, 2> {
+        <crate::FieldWriter<'_, LCD_MISC_SPEC, 2>>::new(self, 4)
     }
     #[doc = "Bits 6:11 - The setup cycle length minus 1 in LCD non-RGB mode."]
     #[inline(always)]
-    pub fn lcd_vfk_cyclelen(&mut self) -> LCD_VFK_CYCLELEN_W<'_, LCD_MISC_SPEC> {
-        LCD_VFK_CYCLELEN_W::new(self, 6)
+    pub fn lcd_vfk_cyclelen(&mut self) -> crate::FieldWriter<'_, LCD_MISC_SPEC, 6> {
+        <crate::FieldWriter<'_, LCD_MISC_SPEC, 6>>::new(self, 6)
     }
     #[doc = "Bits 12:24 - The vertical back blank region cycle length minus 1 in LCD RGB mode, or the hold time cycle length in LCD non-RGB mode."]
     #[inline(always)]
-    pub fn lcd_vbk_cyclelen(&mut self) -> LCD_VBK_CYCLELEN_W<'_, LCD_MISC_SPEC> {
-        LCD_VBK_CYCLELEN_W::new(self, 12)
+    pub fn lcd_vbk_cyclelen(&mut self) -> crate::FieldWriter<'_, LCD_MISC_SPEC, 13, u16> {
+        <crate::FieldWriter<'_, LCD_MISC_SPEC, 13, u16>>::new(self, 12)
     }
     #[doc = "Bit 25 - 1: Send the next frame data when the current frame is sent out. 0: LCD stops when the current frame is sent out."]
     #[inline(always)]
-    pub fn lcd_next_frame_en(&mut self) -> LCD_NEXT_FRAME_EN_W<'_, LCD_MISC_SPEC> {
-        LCD_NEXT_FRAME_EN_W::new(self, 25)
+    pub fn lcd_next_frame_en(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 25)
     }
     #[doc = "Bit 26 - 1: Enable blank region when LCD sends data out. 0: No blank region."]
     #[inline(always)]
-    pub fn lcd_bk_en(&mut self) -> LCD_BK_EN_W<'_, LCD_MISC_SPEC> {
-        LCD_BK_EN_W::new(self, 26)
+    pub fn lcd_bk_en(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - LCD AFIFO reset signal."]
     #[inline(always)]
-    pub fn lcd_afifo_reset(&mut self) -> LCD_AFIFO_RESET_W<'_, LCD_MISC_SPEC> {
-        LCD_AFIFO_RESET_W::new(self, 27)
+    pub fn lcd_afifo_reset(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 27)
     }
     #[doc = "Bit 28 - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DOUT state. 0: LCD_CD = reg_cd_idle_edge."]
     #[inline(always)]
-    pub fn lcd_cd_data_set(&mut self) -> LCD_CD_DATA_SET_W<'_, LCD_MISC_SPEC> {
-        LCD_CD_DATA_SET_W::new(self, 28)
+    pub fn lcd_cd_data_set(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 28)
     }
     #[doc = "Bit 29 - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_DUMMY state. 0: LCD_CD = reg_cd_idle_edge."]
     #[inline(always)]
-    pub fn lcd_cd_dummy_set(&mut self) -> LCD_CD_DUMMY_SET_W<'_, LCD_MISC_SPEC> {
-        LCD_CD_DUMMY_SET_W::new(self, 29)
+    pub fn lcd_cd_dummy_set(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 29)
     }
     #[doc = "Bit 30 - 1: LCD_CD = !reg_cd_idle_edge when lcd_st\\[2:0\\] is in LCD_CMD state. 0: LCD_CD = reg_cd_idle_edge."]
     #[inline(always)]
-    pub fn lcd_cd_cmd_set(&mut self) -> LCD_CD_CMD_SET_W<'_, LCD_MISC_SPEC> {
-        LCD_CD_CMD_SET_W::new(self, 30)
+    pub fn lcd_cd_cmd_set(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - The default value of LCD_CD."]
     #[inline(always)]
-    pub fn lcd_cd_idle_edge(&mut self) -> LCD_CD_IDLE_EDGE_W<'_, LCD_MISC_SPEC> {
-        LCD_CD_IDLE_EDGE_W::new(self, 31)
+    pub fn lcd_cd_idle_edge(&mut self) -> crate::BitWriter<'_, LCD_MISC_SPEC> {
+        <crate::BitWriter<'_, LCD_MISC_SPEC>>::new(self, 31)
     }
 }
-#[doc = "LCD config register.\n\nYou can [`read`](crate::Reg::read) this register and get [`lcd_misc::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lcd_misc::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LCD_MISC` register"]
 pub struct LCD_MISC_SPEC;
-impl crate::RegisterSpec for LCD_MISC_SPEC {
+unsafe impl crate::RegisterSpec for LCD_MISC_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`lcd_misc::R`](R) reader structure"]
-impl crate::Readable for LCD_MISC_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`lcd_misc::W`](W) writer structure"]
-impl crate::Writable for LCD_MISC_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LCD_MISC to value 0xc0"]
-impl crate::Resettable for LCD_MISC_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0xc0;
 }

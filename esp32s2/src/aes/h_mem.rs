@@ -1,26 +1,25 @@
 #[doc = "Register `H_MEM[%s]` reader"]
-pub type R = crate::R<H_MEM_SPEC>;
-#[doc = "Field `H` reader - GCM hash subkey"]
-pub type H_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - GCM hash subkey"]
     #[inline(always)]
-    pub fn h(&self) -> H_R {
-        H_R::new(self.bits)
+    pub fn h(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("H_MEM").field("h", &self.h()).finish()
-    }
-}
-#[doc = "GCM hash subkey\n\nYou can [`read`](crate::Reg::read) this register and get [`h_mem::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`H_MEM[%s]` register"]
 pub struct H_MEM_SPEC;
-impl crate::RegisterSpec for H_MEM_SPEC {
+unsafe impl crate::RegisterSpec for H_MEM_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`h_mem::R`](R) reader structure"]
-impl crate::Readable for H_MEM_SPEC {}
-#[doc = "`reset()` method sets H_MEM[%s] to value 0"]
-impl crate::Resettable for H_MEM_SPEC {}

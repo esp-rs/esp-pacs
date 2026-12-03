@@ -1,28 +1,25 @@
 #[doc = "Register `BUFADDR` reader"]
-pub type R = crate::R<BUFADDR_SPEC>;
-#[doc = "Field `BUFADDR` reader - Host Buffer Address Pointer, updated by IDMAC during operation and cleared on reset. This register points to the current Data Buffer Address being accessed by the IDMAC."]
-pub type BUFADDR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Host Buffer Address Pointer, updated by IDMAC during operation and cleared on reset. This register points to the current Data Buffer Address being accessed by the IDMAC."]
     #[inline(always)]
-    pub fn bufaddr(&self) -> BUFADDR_R {
-        BUFADDR_R::new(self.bits)
+    pub fn bufaddr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BUFADDR")
-            .field("bufaddr", &self.bufaddr())
-            .finish()
-    }
-}
-#[doc = "Host buffer address pointer register\n\nYou can [`read`](crate::Reg::read) this register and get [`bufaddr::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BUFADDR` register"]
 pub struct BUFADDR_SPEC;
-impl crate::RegisterSpec for BUFADDR_SPEC {
+unsafe impl crate::RegisterSpec for BUFADDR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`bufaddr::R`](R) reader structure"]
-impl crate::Readable for BUFADDR_SPEC {}
-#[doc = "`reset()` method sets BUFADDR to value 0"]
-impl crate::Resettable for BUFADDR_SPEC {}

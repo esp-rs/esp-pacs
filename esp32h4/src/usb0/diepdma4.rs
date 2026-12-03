@@ -1,43 +1,43 @@
 #[doc = "Register `DIEPDMA4` reader"]
-pub type R = crate::R<DIEPDMA4_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DIEPDMA4` writer"]
-pub type W = crate::W<DIEPDMA4_SPEC>;
-#[doc = "Field `DMAADDR` reader - Holds the start address of the external memory for storing or fetching endpoint data. Note: For control endpoints, this field stores control OUT data packets as well as SETUP transaction data packets. When more than three SETUP packets are received back-to-back, the SETUP data packet in the memory is overwritten. This register is incremented on every AHB transaction. The application can give only a DWORD-aligned address. - When Scatter/Gather DMA mode is not enabled, the application programs the start address value in this field. - When Scatter/Gather DMA mode is enabled, this field indicates the base pointer for the descriptor list."]
-pub type DMAADDR_R = crate::FieldReader<u32>;
-#[doc = "Field `DMAADDR` writer - Holds the start address of the external memory for storing or fetching endpoint data. Note: For control endpoints, this field stores control OUT data packets as well as SETUP transaction data packets. When more than three SETUP packets are received back-to-back, the SETUP data packet in the memory is overwritten. This register is incremented on every AHB transaction. The application can give only a DWORD-aligned address. - When Scatter/Gather DMA mode is not enabled, the application programs the start address value in this field. - When Scatter/Gather DMA mode is enabled, this field indicates the base pointer for the descriptor list."]
-pub type DMAADDR_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Holds the start address of the external memory for storing or fetching endpoint data. Note: For control endpoints, this field stores control OUT data packets as well as SETUP transaction data packets. When more than three SETUP packets are received back-to-back, the SETUP data packet in the memory is overwritten. This register is incremented on every AHB transaction. The application can give only a DWORD-aligned address. - When Scatter/Gather DMA mode is not enabled, the application programs the start address value in this field. - When Scatter/Gather DMA mode is enabled, this field indicates the base pointer for the descriptor list."]
     #[inline(always)]
-    pub fn dmaaddr(&self) -> DMAADDR_R {
-        DMAADDR_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DIEPDMA4")
-            .field("dmaaddr", &self.dmaaddr())
-            .finish()
+    pub fn dmaaddr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Holds the start address of the external memory for storing or fetching endpoint data. Note: For control endpoints, this field stores control OUT data packets as well as SETUP transaction data packets. When more than three SETUP packets are received back-to-back, the SETUP data packet in the memory is overwritten. This register is incremented on every AHB transaction. The application can give only a DWORD-aligned address. - When Scatter/Gather DMA mode is not enabled, the application programs the start address value in this field. - When Scatter/Gather DMA mode is enabled, this field indicates the base pointer for the descriptor list."]
     #[inline(always)]
-    pub fn dmaaddr(&mut self) -> DMAADDR_W<'_, DIEPDMA4_SPEC> {
-        DMAADDR_W::new(self, 0)
+    pub fn dmaaddr(&mut self) -> crate::FieldWriter<'_, DIEPDMA4_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, DIEPDMA4_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "Device IN Endpoint 4 DMA Address Register Note: This register exists for an endpoint i if the OTG_EP_DIR_i parameter is 0 or 1 for that endpoint.\n\nYou can [`read`](crate::Reg::read) this register and get [`diepdma4::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`diepdma4::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DIEPDMA4` register"]
 pub struct DIEPDMA4_SPEC;
-impl crate::RegisterSpec for DIEPDMA4_SPEC {
+unsafe impl crate::RegisterSpec for DIEPDMA4_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`diepdma4::R`](R) reader structure"]
-impl crate::Readable for DIEPDMA4_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`diepdma4::W`](W) writer structure"]
-impl crate::Writable for DIEPDMA4_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DIEPDMA4 to value 0"]
-impl crate::Resettable for DIEPDMA4_SPEC {}

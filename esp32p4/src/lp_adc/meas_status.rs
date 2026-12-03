@@ -1,28 +1,25 @@
 #[doc = "Register `MEAS_STATUS` reader"]
-pub type R = crate::R<MEAS_STATUS_SPEC>;
-#[doc = "Field `SARADC_MEAS_STATUS` reader - N/A"]
-pub type SARADC_MEAS_STATUS_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - N/A"]
     #[inline(always)]
-    pub fn saradc_meas_status(&self) -> SARADC_MEAS_STATUS_R {
-        SARADC_MEAS_STATUS_R::new((self.bits & 0xff) as u8)
+    pub fn saradc_meas_status(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MEAS_STATUS")
-            .field("saradc_meas_status", &self.saradc_meas_status())
-            .finish()
-    }
-}
-#[doc = "N/A\n\nYou can [`read`](crate::Reg::read) this register and get [`meas_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MEAS_STATUS` register"]
 pub struct MEAS_STATUS_SPEC;
-impl crate::RegisterSpec for MEAS_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for MEAS_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`meas_status::R`](R) reader structure"]
-impl crate::Readable for MEAS_STATUS_SPEC {}
-#[doc = "`reset()` method sets MEAS_STATUS to value 0"]
-impl crate::Resettable for MEAS_STATUS_SPEC {}

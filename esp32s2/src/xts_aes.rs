@@ -1,100 +1,104 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x0100],
-    plain_: [PLAIN_; 16],
-    linesize: LINESIZE,
-    destination: DESTINATION,
-    physical_address: PHYSICAL_ADDRESS,
-    trigger: TRIGGER,
-    release: RELEASE,
-    destroy: DESTROY,
-    state: STATE,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x100..0x140 - Plaintext register %s"]
     #[inline(always)]
-    pub const fn plain_(&self, n: usize) -> &PLAIN_ {
-        &self.plain_[n]
+    pub const fn plain_(self, n: usize) -> PLAIN_ {
+        #[allow(clippy::no_effect)]
+        [(); 16][n];
+        unsafe { <PLAIN_>::from_ptr(self.ptr.wrapping_add(256 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x100..0x140 - Plaintext register %s"]
     #[inline(always)]
-    pub fn plain__iter(&self) -> impl Iterator<Item = &PLAIN_> {
-        self.plain_.iter()
+    pub fn plain__iter(self) -> crate::ArrayIter<PLAIN_> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(256), 4, 16) }
     }
     #[doc = "0x140 - Configures the size of target memory space"]
     #[inline(always)]
-    pub const fn linesize(&self) -> &LINESIZE {
-        &self.linesize
+    pub const fn linesize(self) -> LINESIZE {
+        unsafe { <LINESIZE>::from_ptr(self.ptr.wrapping_add(320).cast()) }
     }
     #[doc = "0x144 - Configures the type of the external memory"]
     #[inline(always)]
-    pub const fn destination(&self) -> &DESTINATION {
-        &self.destination
+    pub const fn destination(self) -> DESTINATION {
+        unsafe { <DESTINATION>::from_ptr(self.ptr.wrapping_add(324).cast()) }
     }
     #[doc = "0x148 - Physical address"]
     #[inline(always)]
-    pub const fn physical_address(&self) -> &PHYSICAL_ADDRESS {
-        &self.physical_address
+    pub const fn physical_address(self) -> PHYSICAL_ADDRESS {
+        unsafe { <PHYSICAL_ADDRESS>::from_ptr(self.ptr.wrapping_add(328).cast()) }
     }
     #[doc = "0x14c - Activates AES algorithm"]
     #[inline(always)]
-    pub const fn trigger(&self) -> &TRIGGER {
-        &self.trigger
+    pub const fn trigger(self) -> TRIGGER {
+        unsafe { <TRIGGER>::from_ptr(self.ptr.wrapping_add(332).cast()) }
     }
     #[doc = "0x150 - Release control"]
     #[inline(always)]
-    pub const fn release(&self) -> &RELEASE {
-        &self.release
+    pub const fn release(self) -> RELEASE {
+        unsafe { <RELEASE>::from_ptr(self.ptr.wrapping_add(336).cast()) }
     }
     #[doc = "0x154 - Destroys control"]
     #[inline(always)]
-    pub const fn destroy(&self) -> &DESTROY {
-        &self.destroy
+    pub const fn destroy(self) -> DESTROY {
+        unsafe { <DESTROY>::from_ptr(self.ptr.wrapping_add(340).cast()) }
     }
     #[doc = "0x158 - Status register"]
     #[inline(always)]
-    pub const fn state(&self) -> &STATE {
-        &self.state
+    pub const fn state(self) -> STATE {
+        unsafe { <STATE>::from_ptr(self.ptr.wrapping_add(344).cast()) }
     }
     #[doc = "0x15c - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(348).cast()) }
     }
 }
-#[doc = "PLAIN_ (rw) register accessor: Plaintext register %s\n\nYou can [`read`](crate::Reg::read) this register and get [`plain_::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`plain_::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@plain_`] module"]
+#[doc = "Plaintext register %s\n\nRead-write, reset value `0`. Fields: [`R`](plain_::R), [`W`](plain_::W)."]
 pub type PLAIN_ = crate::Reg<plain_::PLAIN__SPEC>;
 #[doc = "Plaintext register %s"]
 pub mod plain_;
-#[doc = "LINESIZE (rw) register accessor: Configures the size of target memory space\n\nYou can [`read`](crate::Reg::read) this register and get [`linesize::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`linesize::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@linesize`] module"]
+#[doc = "Configures the size of target memory space\n\nRead-write, reset value `0`. Fields: [`R`](linesize::R), [`W`](linesize::W)."]
 pub type LINESIZE = crate::Reg<linesize::LINESIZE_SPEC>;
 #[doc = "Configures the size of target memory space"]
 pub mod linesize;
-#[doc = "DESTINATION (rw) register accessor: Configures the type of the external memory\n\nYou can [`read`](crate::Reg::read) this register and get [`destination::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`destination::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@destination`] module"]
+#[doc = "Configures the type of the external memory\n\nRead-write, reset value `0`. Fields: [`R`](destination::R), [`W`](destination::W)."]
 pub type DESTINATION = crate::Reg<destination::DESTINATION_SPEC>;
 #[doc = "Configures the type of the external memory"]
 pub mod destination;
-#[doc = "PHYSICAL_ADDRESS (rw) register accessor: Physical address\n\nYou can [`read`](crate::Reg::read) this register and get [`physical_address::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`physical_address::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@physical_address`] module"]
+#[doc = "Physical address\n\nRead-write, reset value `0`. Fields: [`R`](physical_address::R), [`W`](physical_address::W)."]
 pub type PHYSICAL_ADDRESS = crate::Reg<physical_address::PHYSICAL_ADDRESS_SPEC>;
 #[doc = "Physical address"]
 pub mod physical_address;
-#[doc = "TRIGGER (w) register accessor: Activates AES algorithm\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`trigger::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@trigger`] module"]
+#[doc = "Activates AES algorithm\n\nWrite-only, reset value `0`. Fields: [`W`](trigger::W)."]
 pub type TRIGGER = crate::Reg<trigger::TRIGGER_SPEC>;
 #[doc = "Activates AES algorithm"]
 pub mod trigger;
-#[doc = "RELEASE (w) register accessor: Release control\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`release::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@release`] module"]
+#[doc = "Release control\n\nWrite-only, reset value `0`. Fields: [`W`](release::W)."]
 pub type RELEASE = crate::Reg<release::RELEASE_SPEC>;
 #[doc = "Release control"]
 pub mod release;
-#[doc = "DESTROY (w) register accessor: Destroys control\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`destroy::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@destroy`] module"]
+#[doc = "Destroys control\n\nWrite-only, reset value `0`. Fields: [`W`](destroy::W)."]
 pub type DESTROY = crate::Reg<destroy::DESTROY_SPEC>;
 #[doc = "Destroys control"]
 pub mod destroy;
-#[doc = "STATE (r) register accessor: Status register\n\nYou can [`read`](crate::Reg::read) this register and get [`state::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@state`] module"]
+#[doc = "Status register\n\nRead-only, reset value `0`. Fields: [`R`](state::R)."]
 pub type STATE = crate::Reg<state::STATE_SPEC>;
 #[doc = "Status register"]
 pub mod state;

@@ -1,45 +1,43 @@
 #[doc = "Register `ADC_INV_PHASE_CONF` reader"]
-pub type R = crate::R<ADC_INV_PHASE_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ADC_INV_PHASE_CONF` writer"]
-pub type W = crate::W<ADC_INV_PHASE_CONF_SPEC>;
-#[doc = "Field `CLK_ADC_INV_PHASE_ENA` reader - xxxx"]
-pub type CLK_ADC_INV_PHASE_ENA_R = crate::BitReader;
-#[doc = "Field `CLK_ADC_INV_PHASE_ENA` writer - xxxx"]
-pub type CLK_ADC_INV_PHASE_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - xxxx"]
     #[inline(always)]
-    pub fn clk_adc_inv_phase_ena(&self) -> CLK_ADC_INV_PHASE_ENA_R {
-        CLK_ADC_INV_PHASE_ENA_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ADC_INV_PHASE_CONF")
-            .field("clk_adc_inv_phase_ena", &self.clk_adc_inv_phase_ena())
-            .finish()
+    pub fn clk_adc_inv_phase_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - xxxx"]
     #[inline(always)]
-    pub fn clk_adc_inv_phase_ena(
-        &mut self,
-    ) -> CLK_ADC_INV_PHASE_ENA_W<'_, ADC_INV_PHASE_CONF_SPEC> {
-        CLK_ADC_INV_PHASE_ENA_W::new(self, 0)
+    pub fn clk_adc_inv_phase_ena(&mut self) -> crate::BitWriter<'_, ADC_INV_PHASE_CONF_SPEC> {
+        <crate::BitWriter<'_, ADC_INV_PHASE_CONF_SPEC>>::new(self, 0)
     }
 }
-#[doc = "xxxx\n\nYou can [`read`](crate::Reg::read) this register and get [`adc_inv_phase_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`adc_inv_phase_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ADC_INV_PHASE_CONF` register"]
 pub struct ADC_INV_PHASE_CONF_SPEC;
-impl crate::RegisterSpec for ADC_INV_PHASE_CONF_SPEC {
+unsafe impl crate::RegisterSpec for ADC_INV_PHASE_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`adc_inv_phase_conf::R`](R) reader structure"]
-impl crate::Readable for ADC_INV_PHASE_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`adc_inv_phase_conf::W`](W) writer structure"]
-impl crate::Writable for ADC_INV_PHASE_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ADC_INV_PHASE_CONF to value 0"]
-impl crate::Resettable for ADC_INV_PHASE_CONF_SPEC {}

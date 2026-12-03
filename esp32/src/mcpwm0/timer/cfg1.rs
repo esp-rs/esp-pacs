@@ -1,58 +1,53 @@
 #[doc = "Register `CFG1` reader"]
-pub type R = crate::R<CFG1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CFG1` writer"]
-pub type W = crate::W<CFG1_SPEC>;
-#[doc = "Field `START` reader - "]
-pub type START_R = crate::FieldReader;
-#[doc = "Field `START` writer - "]
-pub type START_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `MOD` reader - "]
-pub type MOD_R = crate::FieldReader;
-#[doc = "Field `MOD` writer - "]
-pub type MOD_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:2"]
     #[inline(always)]
-    pub fn start(&self) -> START_R {
-        START_R::new((self.bits & 7) as u8)
+    pub fn start(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 7) as u8)
     }
     #[doc = "Bits 3:4"]
     #[inline(always)]
-    pub fn mod_(&self) -> MOD_R {
-        MOD_R::new(((self.bits >> 3) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CFG1")
-            .field("start", &self.start())
-            .field("mod_", &self.mod_())
-            .finish()
+    pub fn mod_(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 3) & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:2"]
     #[inline(always)]
-    pub fn start(&mut self) -> START_W<'_, CFG1_SPEC> {
-        START_W::new(self, 0)
+    pub fn start(&mut self) -> crate::FieldWriter<'_, CFG1_SPEC, 3> {
+        <crate::FieldWriter<'_, CFG1_SPEC, 3>>::new(self, 0)
     }
     #[doc = "Bits 3:4"]
     #[inline(always)]
-    pub fn mod_(&mut self) -> MOD_W<'_, CFG1_SPEC> {
-        MOD_W::new(self, 3)
+    pub fn mod_(&mut self) -> crate::FieldWriter<'_, CFG1_SPEC, 2> {
+        <crate::FieldWriter<'_, CFG1_SPEC, 2>>::new(self, 3)
     }
 }
-#[doc = "PWM TIMERx working mode and start/stop control configuration register.\n\nYou can [`read`](crate::Reg::read) this register and get [`cfg1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cfg1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CFG1` register"]
 pub struct CFG1_SPEC;
-impl crate::RegisterSpec for CFG1_SPEC {
+unsafe impl crate::RegisterSpec for CFG1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cfg1::R`](R) reader structure"]
-impl crate::Readable for CFG1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cfg1::W`](W) writer structure"]
-impl crate::Writable for CFG1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CFG1 to value 0"]
-impl crate::Resettable for CFG1_SPEC {}

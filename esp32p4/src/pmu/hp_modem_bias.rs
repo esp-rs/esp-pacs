@@ -1,63 +1,51 @@
 #[doc = "Register `HP_MODEM_BIAS` writer"]
-pub type W = crate::W<HP_MODEM_BIAS_SPEC>;
-#[doc = "Field `HP_MODEM_DCM_VSET` writer - need_des"]
-pub type HP_MODEM_DCM_VSET_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
-#[doc = "Field `HP_MODEM_DCM_MODE` writer - need_des"]
-pub type HP_MODEM_DCM_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `HP_MODEM_XPD_BIAS` writer - need_des"]
-pub type HP_MODEM_XPD_BIAS_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HP_MODEM_DBG_ATTEN` writer - need_des"]
-pub type HP_MODEM_DBG_ATTEN_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `HP_MODEM_PD_CUR` writer - need_des"]
-pub type HP_MODEM_PD_CUR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SLEEP` writer - need_des"]
-pub type SLEEP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<HP_MODEM_BIAS_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 18:22 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_dcm_vset(&mut self) -> HP_MODEM_DCM_VSET_W<'_, HP_MODEM_BIAS_SPEC> {
-        HP_MODEM_DCM_VSET_W::new(self, 18)
+    pub fn hp_modem_dcm_vset(&mut self) -> crate::FieldWriter<'_, HP_MODEM_BIAS_SPEC, 5> {
+        <crate::FieldWriter<'_, HP_MODEM_BIAS_SPEC, 5>>::new(self, 18)
     }
     #[doc = "Bits 23:24 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_dcm_mode(&mut self) -> HP_MODEM_DCM_MODE_W<'_, HP_MODEM_BIAS_SPEC> {
-        HP_MODEM_DCM_MODE_W::new(self, 23)
+    pub fn hp_modem_dcm_mode(&mut self) -> crate::FieldWriter<'_, HP_MODEM_BIAS_SPEC, 2> {
+        <crate::FieldWriter<'_, HP_MODEM_BIAS_SPEC, 2>>::new(self, 23)
     }
     #[doc = "Bit 25 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_xpd_bias(&mut self) -> HP_MODEM_XPD_BIAS_W<'_, HP_MODEM_BIAS_SPEC> {
-        HP_MODEM_XPD_BIAS_W::new(self, 25)
+    pub fn hp_modem_xpd_bias(&mut self) -> crate::BitWriter<'_, HP_MODEM_BIAS_SPEC> {
+        <crate::BitWriter<'_, HP_MODEM_BIAS_SPEC>>::new(self, 25)
     }
     #[doc = "Bits 26:29 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_dbg_atten(&mut self) -> HP_MODEM_DBG_ATTEN_W<'_, HP_MODEM_BIAS_SPEC> {
-        HP_MODEM_DBG_ATTEN_W::new(self, 26)
+    pub fn hp_modem_dbg_atten(&mut self) -> crate::FieldWriter<'_, HP_MODEM_BIAS_SPEC, 4> {
+        <crate::FieldWriter<'_, HP_MODEM_BIAS_SPEC, 4>>::new(self, 26)
     }
     #[doc = "Bit 30 - need_des"]
     #[inline(always)]
-    pub fn hp_modem_pd_cur(&mut self) -> HP_MODEM_PD_CUR_W<'_, HP_MODEM_BIAS_SPEC> {
-        HP_MODEM_PD_CUR_W::new(self, 30)
+    pub fn hp_modem_pd_cur(&mut self) -> crate::BitWriter<'_, HP_MODEM_BIAS_SPEC> {
+        <crate::BitWriter<'_, HP_MODEM_BIAS_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - need_des"]
     #[inline(always)]
-    pub fn sleep(&mut self) -> SLEEP_W<'_, HP_MODEM_BIAS_SPEC> {
-        SLEEP_W::new(self, 31)
+    pub fn sleep(&mut self) -> crate::BitWriter<'_, HP_MODEM_BIAS_SPEC> {
+        <crate::BitWriter<'_, HP_MODEM_BIAS_SPEC>>::new(self, 31)
     }
 }
-#[doc = "need_des\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hp_modem_bias::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HP_MODEM_BIAS` register"]
 pub struct HP_MODEM_BIAS_SPEC;
-impl crate::RegisterSpec for HP_MODEM_BIAS_SPEC {
+unsafe impl crate::RegisterSpec for HP_MODEM_BIAS_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`hp_modem_bias::W`](W) writer structure"]
-impl crate::Writable for HP_MODEM_BIAS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HP_MODEM_BIAS to value 0"]
-impl crate::Resettable for HP_MODEM_BIAS_SPEC {}

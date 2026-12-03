@@ -1,43 +1,43 @@
 #[doc = "Register `MODEM_32K_CLK_CONF` reader"]
-pub type R = crate::R<MODEM_32K_CLK_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MODEM_32K_CLK_CONF` writer"]
-pub type W = crate::W<MODEM_32K_CLK_CONF_SPEC>;
-#[doc = "Field `CLK_MODEM_32K_SEL` reader - "]
-pub type CLK_MODEM_32K_SEL_R = crate::FieldReader;
-#[doc = "Field `CLK_MODEM_32K_SEL` writer - "]
-pub type CLK_MODEM_32K_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn clk_modem_32k_sel(&self) -> CLK_MODEM_32K_SEL_R {
-        CLK_MODEM_32K_SEL_R::new((self.bits & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MODEM_32K_CLK_CONF")
-            .field("clk_modem_32k_sel", &self.clk_modem_32k_sel())
-            .finish()
+    pub fn clk_modem_32k_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn clk_modem_32k_sel(&mut self) -> CLK_MODEM_32K_SEL_W<'_, MODEM_32K_CLK_CONF_SPEC> {
-        CLK_MODEM_32K_SEL_W::new(self, 0)
+    pub fn clk_modem_32k_sel(&mut self) -> crate::FieldWriter<'_, MODEM_32K_CLK_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, MODEM_32K_CLK_CONF_SPEC, 2>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`modem_32k_clk_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`modem_32k_clk_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MODEM_32K_CLK_CONF` register"]
 pub struct MODEM_32K_CLK_CONF_SPEC;
-impl crate::RegisterSpec for MODEM_32K_CLK_CONF_SPEC {
+unsafe impl crate::RegisterSpec for MODEM_32K_CLK_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`modem_32k_clk_conf::R`](R) reader structure"]
-impl crate::Readable for MODEM_32K_CLK_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`modem_32k_clk_conf::W`](W) writer structure"]
-impl crate::Writable for MODEM_32K_CLK_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MODEM_32K_CLK_CONF to value 0"]
-impl crate::Resettable for MODEM_32K_CLK_CONF_SPEC {}

@@ -1,133 +1,103 @@
 #[doc = "Register `BIAS_CONF` reader"]
-pub type R = crate::R<BIAS_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BIAS_CONF` writer"]
-pub type W = crate::W<BIAS_CONF_SPEC>;
-#[doc = "Field `DBG_ATTEN` reader - DBG_ATTEN"]
-pub type DBG_ATTEN_R = crate::FieldReader;
-#[doc = "Field `DBG_ATTEN` writer - DBG_ATTEN"]
-pub type DBG_ATTEN_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `ENB_SCK_XTAL` reader - ENB_SCK_XTAL"]
-pub type ENB_SCK_XTAL_R = crate::BitReader;
-#[doc = "Field `ENB_SCK_XTAL` writer - ENB_SCK_XTAL"]
-pub type ENB_SCK_XTAL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `INC_HEARTBEAT_REFRESH` reader - INC_HEARTBEAT_REFRESH"]
-pub type INC_HEARTBEAT_REFRESH_R = crate::BitReader;
-#[doc = "Field `INC_HEARTBEAT_REFRESH` writer - INC_HEARTBEAT_REFRESH"]
-pub type INC_HEARTBEAT_REFRESH_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DEC_HEARTBEAT_PERIOD` reader - DEC_HEARTBEAT_PERIOD"]
-pub type DEC_HEARTBEAT_PERIOD_R = crate::BitReader;
-#[doc = "Field `DEC_HEARTBEAT_PERIOD` writer - DEC_HEARTBEAT_PERIOD"]
-pub type DEC_HEARTBEAT_PERIOD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `INC_HEARTBEAT_PERIOD` reader - INC_HEARTBEAT_PERIOD"]
-pub type INC_HEARTBEAT_PERIOD_R = crate::BitReader;
-#[doc = "Field `INC_HEARTBEAT_PERIOD` writer - INC_HEARTBEAT_PERIOD"]
-pub type INC_HEARTBEAT_PERIOD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DEC_HEARTBEAT_WIDTH` reader - DEC_HEARTBEAT_WIDTH"]
-pub type DEC_HEARTBEAT_WIDTH_R = crate::BitReader;
-#[doc = "Field `DEC_HEARTBEAT_WIDTH` writer - DEC_HEARTBEAT_WIDTH"]
-pub type DEC_HEARTBEAT_WIDTH_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RST_BIAS_I2C` reader - RST_BIAS_I2C"]
-pub type RST_BIAS_I2C_R = crate::BitReader;
-#[doc = "Field `RST_BIAS_I2C` writer - RST_BIAS_I2C"]
-pub type RST_BIAS_I2C_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 24:25 - DBG_ATTEN"]
     #[inline(always)]
-    pub fn dbg_atten(&self) -> DBG_ATTEN_R {
-        DBG_ATTEN_R::new(((self.bits >> 24) & 3) as u8)
+    pub fn dbg_atten(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 24) & 3) as u8)
     }
     #[doc = "Bit 26 - ENB_SCK_XTAL"]
     #[inline(always)]
-    pub fn enb_sck_xtal(&self) -> ENB_SCK_XTAL_R {
-        ENB_SCK_XTAL_R::new(((self.bits >> 26) & 1) != 0)
+    pub fn enb_sck_xtal(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - INC_HEARTBEAT_REFRESH"]
     #[inline(always)]
-    pub fn inc_heartbeat_refresh(&self) -> INC_HEARTBEAT_REFRESH_R {
-        INC_HEARTBEAT_REFRESH_R::new(((self.bits >> 27) & 1) != 0)
+    pub fn inc_heartbeat_refresh(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bit 28 - DEC_HEARTBEAT_PERIOD"]
     #[inline(always)]
-    pub fn dec_heartbeat_period(&self) -> DEC_HEARTBEAT_PERIOD_R {
-        DEC_HEARTBEAT_PERIOD_R::new(((self.bits >> 28) & 1) != 0)
+    pub fn dec_heartbeat_period(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bit 29 - INC_HEARTBEAT_PERIOD"]
     #[inline(always)]
-    pub fn inc_heartbeat_period(&self) -> INC_HEARTBEAT_PERIOD_R {
-        INC_HEARTBEAT_PERIOD_R::new(((self.bits >> 29) & 1) != 0)
+    pub fn inc_heartbeat_period(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - DEC_HEARTBEAT_WIDTH"]
     #[inline(always)]
-    pub fn dec_heartbeat_width(&self) -> DEC_HEARTBEAT_WIDTH_R {
-        DEC_HEARTBEAT_WIDTH_R::new(((self.bits >> 30) & 1) != 0)
+    pub fn dec_heartbeat_width(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - RST_BIAS_I2C"]
     #[inline(always)]
-    pub fn rst_bias_i2c(&self) -> RST_BIAS_I2C_R {
-        RST_BIAS_I2C_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BIAS_CONF")
-            .field("dbg_atten", &self.dbg_atten())
-            .field("enb_sck_xtal", &self.enb_sck_xtal())
-            .field("inc_heartbeat_refresh", &self.inc_heartbeat_refresh())
-            .field("dec_heartbeat_period", &self.dec_heartbeat_period())
-            .field("inc_heartbeat_period", &self.inc_heartbeat_period())
-            .field("dec_heartbeat_width", &self.dec_heartbeat_width())
-            .field("rst_bias_i2c", &self.rst_bias_i2c())
-            .finish()
+    pub fn rst_bias_i2c(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 24:25 - DBG_ATTEN"]
     #[inline(always)]
-    pub fn dbg_atten(&mut self) -> DBG_ATTEN_W<'_, BIAS_CONF_SPEC> {
-        DBG_ATTEN_W::new(self, 24)
+    pub fn dbg_atten(&mut self) -> crate::FieldWriter<'_, BIAS_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, BIAS_CONF_SPEC, 2>>::new(self, 24)
     }
     #[doc = "Bit 26 - ENB_SCK_XTAL"]
     #[inline(always)]
-    pub fn enb_sck_xtal(&mut self) -> ENB_SCK_XTAL_W<'_, BIAS_CONF_SPEC> {
-        ENB_SCK_XTAL_W::new(self, 26)
+    pub fn enb_sck_xtal(&mut self) -> crate::BitWriter<'_, BIAS_CONF_SPEC> {
+        <crate::BitWriter<'_, BIAS_CONF_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - INC_HEARTBEAT_REFRESH"]
     #[inline(always)]
-    pub fn inc_heartbeat_refresh(&mut self) -> INC_HEARTBEAT_REFRESH_W<'_, BIAS_CONF_SPEC> {
-        INC_HEARTBEAT_REFRESH_W::new(self, 27)
+    pub fn inc_heartbeat_refresh(&mut self) -> crate::BitWriter<'_, BIAS_CONF_SPEC> {
+        <crate::BitWriter<'_, BIAS_CONF_SPEC>>::new(self, 27)
     }
     #[doc = "Bit 28 - DEC_HEARTBEAT_PERIOD"]
     #[inline(always)]
-    pub fn dec_heartbeat_period(&mut self) -> DEC_HEARTBEAT_PERIOD_W<'_, BIAS_CONF_SPEC> {
-        DEC_HEARTBEAT_PERIOD_W::new(self, 28)
+    pub fn dec_heartbeat_period(&mut self) -> crate::BitWriter<'_, BIAS_CONF_SPEC> {
+        <crate::BitWriter<'_, BIAS_CONF_SPEC>>::new(self, 28)
     }
     #[doc = "Bit 29 - INC_HEARTBEAT_PERIOD"]
     #[inline(always)]
-    pub fn inc_heartbeat_period(&mut self) -> INC_HEARTBEAT_PERIOD_W<'_, BIAS_CONF_SPEC> {
-        INC_HEARTBEAT_PERIOD_W::new(self, 29)
+    pub fn inc_heartbeat_period(&mut self) -> crate::BitWriter<'_, BIAS_CONF_SPEC> {
+        <crate::BitWriter<'_, BIAS_CONF_SPEC>>::new(self, 29)
     }
     #[doc = "Bit 30 - DEC_HEARTBEAT_WIDTH"]
     #[inline(always)]
-    pub fn dec_heartbeat_width(&mut self) -> DEC_HEARTBEAT_WIDTH_W<'_, BIAS_CONF_SPEC> {
-        DEC_HEARTBEAT_WIDTH_W::new(self, 30)
+    pub fn dec_heartbeat_width(&mut self) -> crate::BitWriter<'_, BIAS_CONF_SPEC> {
+        <crate::BitWriter<'_, BIAS_CONF_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - RST_BIAS_I2C"]
     #[inline(always)]
-    pub fn rst_bias_i2c(&mut self) -> RST_BIAS_I2C_W<'_, BIAS_CONF_SPEC> {
-        RST_BIAS_I2C_W::new(self, 31)
+    pub fn rst_bias_i2c(&mut self) -> crate::BitWriter<'_, BIAS_CONF_SPEC> {
+        <crate::BitWriter<'_, BIAS_CONF_SPEC>>::new(self, 31)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`bias_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bias_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BIAS_CONF` register"]
 pub struct BIAS_CONF_SPEC;
-impl crate::RegisterSpec for BIAS_CONF_SPEC {
+unsafe impl crate::RegisterSpec for BIAS_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`bias_conf::R`](R) reader structure"]
-impl crate::Readable for BIAS_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`bias_conf::W`](W) writer structure"]
-impl crate::Writable for BIAS_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BIAS_CONF to value 0"]
-impl crate::Resettable for BIAS_CONF_SPEC {}

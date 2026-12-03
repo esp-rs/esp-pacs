@@ -1,28 +1,25 @@
 #[doc = "Register `IBUS_ACS_CNT` reader"]
-pub type R = crate::R<IBUS_ACS_CNT_SPEC>;
-#[doc = "Field `IBUS_ACS_CNT` reader - The bits are used to count the number of ibus access flash/spiram through icache."]
-pub type IBUS_ACS_CNT_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The bits are used to count the number of ibus access flash/spiram through icache."]
     #[inline(always)]
-    pub fn ibus_acs_cnt(&self) -> IBUS_ACS_CNT_R {
-        IBUS_ACS_CNT_R::new(self.bits)
+    pub fn ibus_acs_cnt(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("IBUS_ACS_CNT")
-            .field("ibus_acs_cnt", &self.ibus_acs_cnt())
-            .finish()
-    }
-}
-#[doc = "******* Description ***********\n\nYou can [`read`](crate::Reg::read) this register and get [`ibus_acs_cnt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`IBUS_ACS_CNT` register"]
 pub struct IBUS_ACS_CNT_SPEC;
-impl crate::RegisterSpec for IBUS_ACS_CNT_SPEC {
+unsafe impl crate::RegisterSpec for IBUS_ACS_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`ibus_acs_cnt::R`](R) reader structure"]
-impl crate::Readable for IBUS_ACS_CNT_SPEC {}
-#[doc = "`reset()` method sets IBUS_ACS_CNT to value 0"]
-impl crate::Resettable for IBUS_ACS_CNT_SPEC {}

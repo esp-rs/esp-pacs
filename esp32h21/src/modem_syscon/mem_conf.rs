@@ -1,90 +1,74 @@
 #[doc = "Register `MEM_CONF` reader"]
-pub type R = crate::R<MEM_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MEM_CONF` writer"]
-pub type W = crate::W<MEM_CONF_SPEC>;
-#[doc = "Field `MODEM_MEM_WP` reader - "]
-pub type MODEM_MEM_WP_R = crate::FieldReader;
-#[doc = "Field `MODEM_MEM_WP` writer - "]
-pub type MODEM_MEM_WP_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `MODEM_MEM_WA` reader - "]
-pub type MODEM_MEM_WA_R = crate::FieldReader;
-#[doc = "Field `MODEM_MEM_WA` writer - "]
-pub type MODEM_MEM_WA_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `MODEM_MEM_RA` reader - "]
-pub type MODEM_MEM_RA_R = crate::FieldReader;
-#[doc = "Field `MODEM_MEM_RA` writer - "]
-pub type MODEM_MEM_RA_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `MODEM_MEM_RM` reader - "]
-pub type MODEM_MEM_RM_R = crate::FieldReader;
-#[doc = "Field `MODEM_MEM_RM` writer - "]
-pub type MODEM_MEM_RM_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:2"]
     #[inline(always)]
-    pub fn modem_mem_wp(&self) -> MODEM_MEM_WP_R {
-        MODEM_MEM_WP_R::new((self.bits & 7) as u8)
+    pub fn modem_mem_wp(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 7) as u8)
     }
     #[doc = "Bits 3:5"]
     #[inline(always)]
-    pub fn modem_mem_wa(&self) -> MODEM_MEM_WA_R {
-        MODEM_MEM_WA_R::new(((self.bits >> 3) & 7) as u8)
+    pub fn modem_mem_wa(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 3) & 7) as u8)
     }
     #[doc = "Bits 6:7"]
     #[inline(always)]
-    pub fn modem_mem_ra(&self) -> MODEM_MEM_RA_R {
-        MODEM_MEM_RA_R::new(((self.bits >> 6) & 3) as u8)
+    pub fn modem_mem_ra(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 6) & 3) as u8)
     }
     #[doc = "Bits 8:11"]
     #[inline(always)]
-    pub fn modem_mem_rm(&self) -> MODEM_MEM_RM_R {
-        MODEM_MEM_RM_R::new(((self.bits >> 8) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MEM_CONF")
-            .field("modem_mem_wp", &self.modem_mem_wp())
-            .field("modem_mem_wa", &self.modem_mem_wa())
-            .field("modem_mem_ra", &self.modem_mem_ra())
-            .field("modem_mem_rm", &self.modem_mem_rm())
-            .finish()
+    pub fn modem_mem_rm(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 8) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:2"]
     #[inline(always)]
-    pub fn modem_mem_wp(&mut self) -> MODEM_MEM_WP_W<'_, MEM_CONF_SPEC> {
-        MODEM_MEM_WP_W::new(self, 0)
+    pub fn modem_mem_wp(&mut self) -> crate::FieldWriter<'_, MEM_CONF_SPEC, 3> {
+        <crate::FieldWriter<'_, MEM_CONF_SPEC, 3>>::new(self, 0)
     }
     #[doc = "Bits 3:5"]
     #[inline(always)]
-    pub fn modem_mem_wa(&mut self) -> MODEM_MEM_WA_W<'_, MEM_CONF_SPEC> {
-        MODEM_MEM_WA_W::new(self, 3)
+    pub fn modem_mem_wa(&mut self) -> crate::FieldWriter<'_, MEM_CONF_SPEC, 3> {
+        <crate::FieldWriter<'_, MEM_CONF_SPEC, 3>>::new(self, 3)
     }
     #[doc = "Bits 6:7"]
     #[inline(always)]
-    pub fn modem_mem_ra(&mut self) -> MODEM_MEM_RA_W<'_, MEM_CONF_SPEC> {
-        MODEM_MEM_RA_W::new(self, 6)
+    pub fn modem_mem_ra(&mut self) -> crate::FieldWriter<'_, MEM_CONF_SPEC, 2> {
+        <crate::FieldWriter<'_, MEM_CONF_SPEC, 2>>::new(self, 6)
     }
     #[doc = "Bits 8:11"]
     #[inline(always)]
-    pub fn modem_mem_rm(&mut self) -> MODEM_MEM_RM_W<'_, MEM_CONF_SPEC> {
-        MODEM_MEM_RM_W::new(self, 8)
+    pub fn modem_mem_rm(&mut self) -> crate::FieldWriter<'_, MEM_CONF_SPEC, 4> {
+        <crate::FieldWriter<'_, MEM_CONF_SPEC, 4>>::new(self, 8)
     }
 }
-#[doc = "MEM_CONF\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MEM_CONF` register"]
 pub struct MEM_CONF_SPEC;
-impl crate::RegisterSpec for MEM_CONF_SPEC {
+unsafe impl crate::RegisterSpec for MEM_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`mem_conf::R`](R) reader structure"]
-impl crate::Readable for MEM_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`mem_conf::W`](W) writer structure"]
-impl crate::Writable for MEM_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MEM_CONF to value 0x0228"]
-impl crate::Resettable for MEM_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0228;
 }

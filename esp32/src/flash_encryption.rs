@@ -1,53 +1,63 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    buffer_: [BUFFER_; 8],
-    start: START,
-    address: ADDRESS,
-    done: DONE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x20 - "]
     #[inline(always)]
-    pub const fn buffer_(&self, n: usize) -> &BUFFER_ {
-        &self.buffer_[n]
+    pub const fn buffer_(self, n: usize) -> BUFFER_ {
+        #[allow(clippy::no_effect)]
+        [(); 8][n];
+        unsafe { <BUFFER_>::from_ptr(self.ptr.wrapping_add(0 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x20 - "]
     #[inline(always)]
-    pub fn buffer__iter(&self) -> impl Iterator<Item = &BUFFER_> {
-        self.buffer_.iter()
+    pub fn buffer__iter(self) -> crate::ArrayIter<BUFFER_> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 4, 8) }
     }
     #[doc = "0x20 - "]
     #[inline(always)]
-    pub const fn start(&self) -> &START {
-        &self.start
+    pub const fn start(self) -> START {
+        unsafe { <START>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - "]
     #[inline(always)]
-    pub const fn address(&self) -> &ADDRESS {
-        &self.address
+    pub const fn address(self) -> ADDRESS {
+        unsafe { <ADDRESS>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - "]
     #[inline(always)]
-    pub const fn done(&self) -> &DONE {
-        &self.done
+    pub const fn done(self) -> DONE {
+        unsafe { <DONE>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
 }
-#[doc = "BUFFER_ (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`buffer_::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@buffer_`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](buffer_::W)."]
 pub type BUFFER_ = crate::Reg<buffer_::BUFFER__SPEC>;
 #[doc = ""]
 pub mod buffer_;
-#[doc = "START (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`start::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@start`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](start::W)."]
 pub type START = crate::Reg<start::START_SPEC>;
 #[doc = ""]
 pub mod start;
-#[doc = "ADDRESS (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`address::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@address`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](address::W)."]
 pub type ADDRESS = crate::Reg<address::ADDRESS_SPEC>;
 #[doc = ""]
 pub mod address;
-#[doc = "DONE (r) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`done::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@done`] module"]
+#[doc = "Read-only, reset value `0`. Fields: [`R`](done::R)."]
 pub type DONE = crate::Reg<done::DONE_SPEC>;
 #[doc = ""]
 pub mod done;

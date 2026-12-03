@@ -1,58 +1,53 @@
 #[doc = "Register `SEL_AG4_METRIC_RANGE1` reader"]
-pub type R = crate::R<SEL_AG4_METRIC_RANGE1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SEL_AG4_METRIC_RANGE1` writer"]
-pub type W = crate::W<SEL_AG4_METRIC_RANGE1_SPEC>;
-#[doc = "Field `CNT_HIGH` reader - The x Upper limit of interval statistics for sel metric in sel agent"]
-pub type CNT_HIGH_R = crate::FieldReader<u16>;
-#[doc = "Field `CNT_HIGH` writer - The x Upper limit of interval statistics for sel metric in sel agent"]
-pub type CNT_HIGH_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
-#[doc = "Field `CNT_LOW` reader - The x Lower limit of interval statistics for sel metric in sel agent"]
-pub type CNT_LOW_R = crate::FieldReader<u16>;
-#[doc = "Field `CNT_LOW` writer - The x Lower limit of interval statistics for sel metric in sel agent"]
-pub type CNT_LOW_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - The x Upper limit of interval statistics for sel metric in sel agent"]
     #[inline(always)]
-    pub fn cnt_high(&self) -> CNT_HIGH_R {
-        CNT_HIGH_R::new((self.bits & 0xffff) as u16)
+    pub fn cnt_high(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bits 16:31 - The x Lower limit of interval statistics for sel metric in sel agent"]
     #[inline(always)]
-    pub fn cnt_low(&self) -> CNT_LOW_R {
-        CNT_LOW_R::new(((self.bits >> 16) & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SEL_AG4_METRIC_RANGE1")
-            .field("cnt_high", &self.cnt_high())
-            .field("cnt_low", &self.cnt_low())
-            .finish()
+    pub fn cnt_low(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - The x Upper limit of interval statistics for sel metric in sel agent"]
     #[inline(always)]
-    pub fn cnt_high(&mut self) -> CNT_HIGH_W<'_, SEL_AG4_METRIC_RANGE1_SPEC> {
-        CNT_HIGH_W::new(self, 0)
+    pub fn cnt_high(&mut self) -> crate::FieldWriter<'_, SEL_AG4_METRIC_RANGE1_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, SEL_AG4_METRIC_RANGE1_SPEC, 16, u16>>::new(self, 0)
     }
     #[doc = "Bits 16:31 - The x Lower limit of interval statistics for sel metric in sel agent"]
     #[inline(always)]
-    pub fn cnt_low(&mut self) -> CNT_LOW_W<'_, SEL_AG4_METRIC_RANGE1_SPEC> {
-        CNT_LOW_W::new(self, 16)
+    pub fn cnt_low(&mut self) -> crate::FieldWriter<'_, SEL_AG4_METRIC_RANGE1_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, SEL_AG4_METRIC_RANGE1_SPEC, 16, u16>>::new(self, 16)
     }
 }
-#[doc = "reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`sel_ag4_metric_range1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sel_ag4_metric_range1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SEL_AG4_METRIC_RANGE1` register"]
 pub struct SEL_AG4_METRIC_RANGE1_SPEC;
-impl crate::RegisterSpec for SEL_AG4_METRIC_RANGE1_SPEC {
+unsafe impl crate::RegisterSpec for SEL_AG4_METRIC_RANGE1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sel_ag4_metric_range1::R`](R) reader structure"]
-impl crate::Readable for SEL_AG4_METRIC_RANGE1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sel_ag4_metric_range1::W`](W) writer structure"]
-impl crate::Writable for SEL_AG4_METRIC_RANGE1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SEL_AG4_METRIC_RANGE1 to value 0"]
-impl crate::Resettable for SEL_AG4_METRIC_RANGE1_SPEC {}

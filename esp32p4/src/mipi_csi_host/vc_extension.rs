@@ -1,43 +1,43 @@
 #[doc = "Register `VC_EXTENSION` reader"]
-pub type R = crate::R<VC_EXTENSION_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `VC_EXTENSION` writer"]
-pub type W = crate::W<VC_EXTENSION_SPEC>;
-#[doc = "Field `VCX` reader - NA"]
-pub type VCX_R = crate::BitReader;
-#[doc = "Field `VCX` writer - NA"]
-pub type VCX_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn vcx(&self) -> VCX_R {
-        VCX_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("VC_EXTENSION")
-            .field("vcx", &self.vcx())
-            .finish()
+    pub fn vcx(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn vcx(&mut self) -> VCX_W<'_, VC_EXTENSION_SPEC> {
-        VCX_W::new(self, 0)
+    pub fn vcx(&mut self) -> crate::BitWriter<'_, VC_EXTENSION_SPEC> {
+        <crate::BitWriter<'_, VC_EXTENSION_SPEC>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`vc_extension::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`vc_extension::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`VC_EXTENSION` register"]
 pub struct VC_EXTENSION_SPEC;
-impl crate::RegisterSpec for VC_EXTENSION_SPEC {
+unsafe impl crate::RegisterSpec for VC_EXTENSION_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`vc_extension::R`](R) reader structure"]
-impl crate::Readable for VC_EXTENSION_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`vc_extension::W`](W) writer structure"]
-impl crate::Writable for VC_EXTENSION_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets VC_EXTENSION to value 0"]
-impl crate::Resettable for VC_EXTENSION_SPEC {}

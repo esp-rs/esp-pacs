@@ -1,48 +1,45 @@
 #[doc = "Register `CORE_0_REGION_PMS_CONSTRAIN_14` reader"]
-pub type R = crate::R<CORE_0_REGION_PMS_CONSTRAIN_14_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE_0_REGION_PMS_CONSTRAIN_14` writer"]
-pub type W = crate::W<CORE_0_REGION_PMS_CONSTRAIN_14_SPEC>;
-#[doc = "Field `CORE_0_REGION_PMS_CONSTRAIN_ADDR_11` reader - Region 10 end address for core0."]
-pub type CORE_0_REGION_PMS_CONSTRAIN_ADDR_11_R = crate::FieldReader<u32>;
-#[doc = "Field `CORE_0_REGION_PMS_CONSTRAIN_ADDR_11` writer - Region 10 end address for core0."]
-pub type CORE_0_REGION_PMS_CONSTRAIN_ADDR_11_W<'a, REG> = crate::FieldWriter<'a, REG, 30, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:29 - Region 10 end address for core0."]
     #[inline(always)]
-    pub fn core_0_region_pms_constrain_addr_11(&self) -> CORE_0_REGION_PMS_CONSTRAIN_ADDR_11_R {
-        CORE_0_REGION_PMS_CONSTRAIN_ADDR_11_R::new(self.bits & 0x3fff_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_0_REGION_PMS_CONSTRAIN_14")
-            .field(
-                "core_0_region_pms_constrain_addr_11",
-                &self.core_0_region_pms_constrain_addr_11(),
-            )
-            .finish()
+    pub fn core_0_region_pms_constrain_addr_11(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x3fff_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:29 - Region 10 end address for core0."]
     #[inline(always)]
     pub fn core_0_region_pms_constrain_addr_11(
         &mut self,
-    ) -> CORE_0_REGION_PMS_CONSTRAIN_ADDR_11_W<'_, CORE_0_REGION_PMS_CONSTRAIN_14_SPEC> {
-        CORE_0_REGION_PMS_CONSTRAIN_ADDR_11_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, CORE_0_REGION_PMS_CONSTRAIN_14_SPEC, 30, u32> {
+        <crate::FieldWriter<'_, CORE_0_REGION_PMS_CONSTRAIN_14_SPEC, 30, u32>>::new(self, 0)
     }
 }
-#[doc = "Core0 region permission register 14.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_14::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_14::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_0_REGION_PMS_CONSTRAIN_14` register"]
 pub struct CORE_0_REGION_PMS_CONSTRAIN_14_SPEC;
-impl crate::RegisterSpec for CORE_0_REGION_PMS_CONSTRAIN_14_SPEC {
+unsafe impl crate::RegisterSpec for CORE_0_REGION_PMS_CONSTRAIN_14_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`core_0_region_pms_constrain_14::R`](R) reader structure"]
-impl crate::Readable for CORE_0_REGION_PMS_CONSTRAIN_14_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core_0_region_pms_constrain_14::W`](W) writer structure"]
-impl crate::Writable for CORE_0_REGION_PMS_CONSTRAIN_14_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE_0_REGION_PMS_CONSTRAIN_14 to value 0"]
-impl crate::Resettable for CORE_0_REGION_PMS_CONSTRAIN_14_SPEC {}

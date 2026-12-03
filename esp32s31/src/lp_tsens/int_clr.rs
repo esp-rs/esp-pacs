@@ -1,28 +1,26 @@
 #[doc = "Register `INT_CLR` writer"]
-pub type W = crate::W<INT_CLR_SPEC>;
-#[doc = "Field `COCPU_TSENS_WAKE_INT_CLR` writer - Tsens wakeup interrupt clear."]
-pub type COCPU_TSENS_WAKE_INT_CLR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<INT_CLR_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Tsens wakeup interrupt clear."]
     #[inline(always)]
-    pub fn cocpu_tsens_wake_int_clr(&mut self) -> COCPU_TSENS_WAKE_INT_CLR_W<'_, INT_CLR_SPEC> {
-        COCPU_TSENS_WAKE_INT_CLR_W::new(self, 0)
+    pub fn cocpu_tsens_wake_int_clr(&mut self) -> crate::BitWriter<'_, INT_CLR_SPEC> {
+        <crate::BitWriter<'_, INT_CLR_SPEC>>::new(self, 0)
     }
 }
-#[doc = "Tsens interrupt clear registers.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_CLR` register"]
 pub struct INT_CLR_SPEC;
-impl crate::RegisterSpec for INT_CLR_SPEC {
+unsafe impl crate::RegisterSpec for INT_CLR_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`int_clr::W`](W) writer structure"]
-impl crate::Writable for INT_CLR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_CLR to value 0"]
-impl crate::Resettable for INT_CLR_SPEC {}

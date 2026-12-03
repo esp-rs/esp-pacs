@@ -1,48 +1,45 @@
 #[doc = "Register `L2_MEM_SW_ECC_BWE_MASK` reader"]
-pub type R = crate::R<L2_MEM_SW_ECC_BWE_MASK_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `L2_MEM_SW_ECC_BWE_MASK` writer"]
-pub type W = crate::W<L2_MEM_SW_ECC_BWE_MASK_SPEC>;
-#[doc = "Field `REG_L2_MEM_SW_ECC_BWE_MASK_CTRL` reader - Set 1 to mask bwe hamming code bit"]
-pub type REG_L2_MEM_SW_ECC_BWE_MASK_CTRL_R = crate::BitReader;
-#[doc = "Field `REG_L2_MEM_SW_ECC_BWE_MASK_CTRL` writer - Set 1 to mask bwe hamming code bit"]
-pub type REG_L2_MEM_SW_ECC_BWE_MASK_CTRL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set 1 to mask bwe hamming code bit"]
     #[inline(always)]
-    pub fn reg_l2_mem_sw_ecc_bwe_mask_ctrl(&self) -> REG_L2_MEM_SW_ECC_BWE_MASK_CTRL_R {
-        REG_L2_MEM_SW_ECC_BWE_MASK_CTRL_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L2_MEM_SW_ECC_BWE_MASK")
-            .field(
-                "reg_l2_mem_sw_ecc_bwe_mask_ctrl",
-                &self.reg_l2_mem_sw_ecc_bwe_mask_ctrl(),
-            )
-            .finish()
+    pub fn reg_l2_mem_sw_ecc_bwe_mask_ctrl(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set 1 to mask bwe hamming code bit"]
     #[inline(always)]
     pub fn reg_l2_mem_sw_ecc_bwe_mask_ctrl(
         &mut self,
-    ) -> REG_L2_MEM_SW_ECC_BWE_MASK_CTRL_W<'_, L2_MEM_SW_ECC_BWE_MASK_SPEC> {
-        REG_L2_MEM_SW_ECC_BWE_MASK_CTRL_W::new(self, 0)
+    ) -> crate::BitWriter<'_, L2_MEM_SW_ECC_BWE_MASK_SPEC> {
+        <crate::BitWriter<'_, L2_MEM_SW_ECC_BWE_MASK_SPEC>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`l2_mem_sw_ecc_bwe_mask::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`l2_mem_sw_ecc_bwe_mask::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L2_MEM_SW_ECC_BWE_MASK` register"]
 pub struct L2_MEM_SW_ECC_BWE_MASK_SPEC;
-impl crate::RegisterSpec for L2_MEM_SW_ECC_BWE_MASK_SPEC {
+unsafe impl crate::RegisterSpec for L2_MEM_SW_ECC_BWE_MASK_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`l2_mem_sw_ecc_bwe_mask::R`](R) reader structure"]
-impl crate::Readable for L2_MEM_SW_ECC_BWE_MASK_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`l2_mem_sw_ecc_bwe_mask::W`](W) writer structure"]
-impl crate::Writable for L2_MEM_SW_ECC_BWE_MASK_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets L2_MEM_SW_ECC_BWE_MASK to value 0"]
-impl crate::Resettable for L2_MEM_SW_ECC_BWE_MASK_SPEC {}

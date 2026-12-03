@@ -1,246 +1,234 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    mode: MODE,
-    cmd: CMD,
-    status: STATUS,
-    int_raw: INT_RAW,
-    int_ena: INT_ENA,
-    _reserved5: [u8; 0x04],
-    bus_timing_0: BUS_TIMING_0,
-    bus_timing_1: BUS_TIMING_1,
-    _reserved7: [u8; 0x0c],
-    arb_lost_cap: ARB_LOST_CAP,
-    err_code_cap: ERR_CODE_CAP,
-    err_warning_limit: ERR_WARNING_LIMIT,
-    rx_err_cnt: RX_ERR_CNT,
-    tx_err_cnt: TX_ERR_CNT,
-    data: [DATA; 13],
-    rx_message_cnt: RX_MESSAGE_CNT,
-    _reserved14: [u8; 0x04],
-    clock_divider: CLOCK_DIVIDER,
-    sw_standby_cfg: SW_STANDBY_CFG,
-    hw_cfg: HW_CFG,
-    hw_standby_cnt: HW_STANDBY_CNT,
-    idle_intr_cnt: IDLE_INTR_CNT,
-    eco_cfg: ECO_CFG,
-    timestamp_data: TIMESTAMP_DATA,
-    timestamp_prescaler: TIMESTAMP_PRESCALER,
-    timestamp_cfg: TIMESTAMP_CFG,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - TWAI mode register."]
     #[inline(always)]
-    pub const fn mode(&self) -> &MODE {
-        &self.mode
+    pub const fn mode(self) -> MODE {
+        unsafe { <MODE>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - TWAI command register."]
     #[inline(always)]
-    pub const fn cmd(&self) -> &CMD {
-        &self.cmd
+    pub const fn cmd(self) -> CMD {
+        unsafe { <CMD>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - TWAI status register."]
     #[inline(always)]
-    pub const fn status(&self) -> &STATUS {
-        &self.status
+    pub const fn status(self) -> STATUS {
+        unsafe { <STATUS>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - Interrupt signals' register."]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Interrupt enable register."]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x18 - Bit timing configuration register 0."]
     #[inline(always)]
-    pub const fn bus_timing_0(&self) -> &BUS_TIMING_0 {
-        &self.bus_timing_0
+    pub const fn bus_timing_0(self) -> BUS_TIMING_0 {
+        unsafe { <BUS_TIMING_0>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Bit timing configuration register 1."]
     #[inline(always)]
-    pub const fn bus_timing_1(&self) -> &BUS_TIMING_1 {
-        &self.bus_timing_1
+    pub const fn bus_timing_1(self) -> BUS_TIMING_1 {
+        unsafe { <BUS_TIMING_1>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x2c - TWAI arbiter lost capture register."]
     #[inline(always)]
-    pub const fn arb_lost_cap(&self) -> &ARB_LOST_CAP {
-        &self.arb_lost_cap
+    pub const fn arb_lost_cap(self) -> ARB_LOST_CAP {
+        unsafe { <ARB_LOST_CAP>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - TWAI error info capture register."]
     #[inline(always)]
-    pub const fn err_code_cap(&self) -> &ERR_CODE_CAP {
-        &self.err_code_cap
+    pub const fn err_code_cap(self) -> ERR_CODE_CAP {
+        unsafe { <ERR_CODE_CAP>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x34 - TWAI error threshold configuration register."]
     #[inline(always)]
-    pub const fn err_warning_limit(&self) -> &ERR_WARNING_LIMIT {
-        &self.err_warning_limit
+    pub const fn err_warning_limit(self) -> ERR_WARNING_LIMIT {
+        unsafe { <ERR_WARNING_LIMIT>::from_ptr(self.ptr.wrapping_add(52).cast()) }
     }
     #[doc = "0x38 - Rx error counter register."]
     #[inline(always)]
-    pub const fn rx_err_cnt(&self) -> &RX_ERR_CNT {
-        &self.rx_err_cnt
+    pub const fn rx_err_cnt(self) -> RX_ERR_CNT {
+        unsafe { <RX_ERR_CNT>::from_ptr(self.ptr.wrapping_add(56).cast()) }
     }
     #[doc = "0x3c - Tx error counter register."]
     #[inline(always)]
-    pub const fn tx_err_cnt(&self) -> &TX_ERR_CNT {
-        &self.tx_err_cnt
+    pub const fn tx_err_cnt(self) -> TX_ERR_CNT {
+        unsafe { <TX_ERR_CNT>::from_ptr(self.ptr.wrapping_add(60).cast()) }
     }
     #[doc = "0x40..0x74 - Data register %s."]
     #[inline(always)]
-    pub const fn data(&self, n: usize) -> &DATA {
-        &self.data[n]
+    pub const fn data(self, n: usize) -> DATA {
+        #[allow(clippy::no_effect)]
+        [(); 13][n];
+        unsafe { <DATA>::from_ptr(self.ptr.wrapping_add(64 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x40..0x74 - Data register %s."]
     #[inline(always)]
-    pub fn data_iter(&self) -> impl Iterator<Item = &DATA> {
-        self.data.iter()
+    pub fn data_iter(self) -> crate::ArrayIter<DATA> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(64), 4, 13) }
     }
     #[doc = "0x74 - Received message counter register."]
     #[inline(always)]
-    pub const fn rx_message_cnt(&self) -> &RX_MESSAGE_CNT {
-        &self.rx_message_cnt
+    pub const fn rx_message_cnt(self) -> RX_MESSAGE_CNT {
+        unsafe { <RX_MESSAGE_CNT>::from_ptr(self.ptr.wrapping_add(116).cast()) }
     }
     #[doc = "0x7c - Clock divider register."]
     #[inline(always)]
-    pub const fn clock_divider(&self) -> &CLOCK_DIVIDER {
-        &self.clock_divider
+    pub const fn clock_divider(self) -> CLOCK_DIVIDER {
+        unsafe { <CLOCK_DIVIDER>::from_ptr(self.ptr.wrapping_add(124).cast()) }
     }
     #[doc = "0x80 - Software configure standby pin directly."]
     #[inline(always)]
-    pub const fn sw_standby_cfg(&self) -> &SW_STANDBY_CFG {
-        &self.sw_standby_cfg
+    pub const fn sw_standby_cfg(self) -> SW_STANDBY_CFG {
+        unsafe { <SW_STANDBY_CFG>::from_ptr(self.ptr.wrapping_add(128).cast()) }
     }
     #[doc = "0x84 - Hardware configure standby pin."]
     #[inline(always)]
-    pub const fn hw_cfg(&self) -> &HW_CFG {
-        &self.hw_cfg
+    pub const fn hw_cfg(self) -> HW_CFG {
+        unsafe { <HW_CFG>::from_ptr(self.ptr.wrapping_add(132).cast()) }
     }
     #[doc = "0x88 - Configure standby counter."]
     #[inline(always)]
-    pub const fn hw_standby_cnt(&self) -> &HW_STANDBY_CNT {
-        &self.hw_standby_cnt
+    pub const fn hw_standby_cnt(self) -> HW_STANDBY_CNT {
+        unsafe { <HW_STANDBY_CNT>::from_ptr(self.ptr.wrapping_add(136).cast()) }
     }
     #[doc = "0x8c - Configure idle interrupt counter."]
     #[inline(always)]
-    pub const fn idle_intr_cnt(&self) -> &IDLE_INTR_CNT {
-        &self.idle_intr_cnt
+    pub const fn idle_intr_cnt(self) -> IDLE_INTR_CNT {
+        unsafe { <IDLE_INTR_CNT>::from_ptr(self.ptr.wrapping_add(140).cast()) }
     }
     #[doc = "0x90 - ECO configuration register."]
     #[inline(always)]
-    pub const fn eco_cfg(&self) -> &ECO_CFG {
-        &self.eco_cfg
+    pub const fn eco_cfg(self) -> ECO_CFG {
+        unsafe { <ECO_CFG>::from_ptr(self.ptr.wrapping_add(144).cast()) }
     }
     #[doc = "0x94 - Timestamp data register"]
     #[inline(always)]
-    pub const fn timestamp_data(&self) -> &TIMESTAMP_DATA {
-        &self.timestamp_data
+    pub const fn timestamp_data(self) -> TIMESTAMP_DATA {
+        unsafe { <TIMESTAMP_DATA>::from_ptr(self.ptr.wrapping_add(148).cast()) }
     }
     #[doc = "0x98 - Timestamp configuration register"]
     #[inline(always)]
-    pub const fn timestamp_prescaler(&self) -> &TIMESTAMP_PRESCALER {
-        &self.timestamp_prescaler
+    pub const fn timestamp_prescaler(self) -> TIMESTAMP_PRESCALER {
+        unsafe { <TIMESTAMP_PRESCALER>::from_ptr(self.ptr.wrapping_add(152).cast()) }
     }
     #[doc = "0x9c - Timestamp configuration register"]
     #[inline(always)]
-    pub const fn timestamp_cfg(&self) -> &TIMESTAMP_CFG {
-        &self.timestamp_cfg
+    pub const fn timestamp_cfg(self) -> TIMESTAMP_CFG {
+        unsafe { <TIMESTAMP_CFG>::from_ptr(self.ptr.wrapping_add(156).cast()) }
     }
 }
-#[doc = "MODE (rw) register accessor: TWAI mode register.\n\nYou can [`read`](crate::Reg::read) this register and get [`mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mode`] module"]
+#[doc = "TWAI mode register.\n\nRead-write, reset value `0x01`. Fields: [`R`](mode::R), [`W`](mode::W)."]
 pub type MODE = crate::Reg<mode::MODE_SPEC>;
 #[doc = "TWAI mode register."]
 pub mod mode;
-#[doc = "CMD (w) register accessor: TWAI command register.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cmd::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cmd`] module"]
+#[doc = "TWAI command register.\n\nWrite-only, reset value `0`. Fields: [`W`](cmd::W)."]
 pub type CMD = crate::Reg<cmd::CMD_SPEC>;
 #[doc = "TWAI command register."]
 pub mod cmd;
-#[doc = "STATUS (r) register accessor: TWAI status register.\n\nYou can [`read`](crate::Reg::read) this register and get [`status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status`] module"]
+#[doc = "TWAI status register.\n\nRead-only, reset value `0`. Fields: [`R`](status::R)."]
 pub type STATUS = crate::Reg<status::STATUS_SPEC>;
 #[doc = "TWAI status register."]
 pub mod status;
-#[doc = "INT_RAW (r) register accessor: Interrupt signals' register.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "Interrupt signals' register.\n\nRead-only, reset value `0`. Fields: [`R`](int_raw::R)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "Interrupt signals' register."]
 pub mod int_raw;
-#[doc = "INT_ENA (rw) register accessor: Interrupt enable register.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "Interrupt enable register.\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "Interrupt enable register."]
 pub mod int_ena;
-#[doc = "BUS_TIMING_0 (rw) register accessor: Bit timing configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`bus_timing_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bus_timing_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bus_timing_0`] module"]
+#[doc = "Bit timing configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](bus_timing_0::R), [`W`](bus_timing_0::W)."]
 pub type BUS_TIMING_0 = crate::Reg<bus_timing_0::BUS_TIMING_0_SPEC>;
 #[doc = "Bit timing configuration register 0."]
 pub mod bus_timing_0;
-#[doc = "BUS_TIMING_1 (rw) register accessor: Bit timing configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`bus_timing_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bus_timing_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bus_timing_1`] module"]
+#[doc = "Bit timing configuration register 1.\n\nRead-write, reset value `0`. Fields: [`R`](bus_timing_1::R), [`W`](bus_timing_1::W)."]
 pub type BUS_TIMING_1 = crate::Reg<bus_timing_1::BUS_TIMING_1_SPEC>;
 #[doc = "Bit timing configuration register 1."]
 pub mod bus_timing_1;
-#[doc = "ARB_LOST_CAP (r) register accessor: TWAI arbiter lost capture register.\n\nYou can [`read`](crate::Reg::read) this register and get [`arb_lost_cap::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@arb_lost_cap`] module"]
+#[doc = "TWAI arbiter lost capture register.\n\nRead-only, reset value `0`. Fields: [`R`](arb_lost_cap::R)."]
 pub type ARB_LOST_CAP = crate::Reg<arb_lost_cap::ARB_LOST_CAP_SPEC>;
 #[doc = "TWAI arbiter lost capture register."]
 pub mod arb_lost_cap;
-#[doc = "ERR_CODE_CAP (r) register accessor: TWAI error info capture register.\n\nYou can [`read`](crate::Reg::read) this register and get [`err_code_cap::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@err_code_cap`] module"]
+#[doc = "TWAI error info capture register.\n\nRead-only, reset value `0`. Fields: [`R`](err_code_cap::R)."]
 pub type ERR_CODE_CAP = crate::Reg<err_code_cap::ERR_CODE_CAP_SPEC>;
 #[doc = "TWAI error info capture register."]
 pub mod err_code_cap;
-#[doc = "ERR_WARNING_LIMIT (rw) register accessor: TWAI error threshold configuration register.\n\nYou can [`read`](crate::Reg::read) this register and get [`err_warning_limit::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`err_warning_limit::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@err_warning_limit`] module"]
+#[doc = "TWAI error threshold configuration register.\n\nRead-write, reset value `0x60`. Fields: [`R`](err_warning_limit::R), [`W`](err_warning_limit::W)."]
 pub type ERR_WARNING_LIMIT = crate::Reg<err_warning_limit::ERR_WARNING_LIMIT_SPEC>;
 #[doc = "TWAI error threshold configuration register."]
 pub mod err_warning_limit;
-#[doc = "RX_ERR_CNT (rw) register accessor: Rx error counter register.\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_err_cnt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_err_cnt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_err_cnt`] module"]
+#[doc = "Rx error counter register.\n\nRead-write, reset value `0`. Fields: [`R`](rx_err_cnt::R), [`W`](rx_err_cnt::W)."]
 pub type RX_ERR_CNT = crate::Reg<rx_err_cnt::RX_ERR_CNT_SPEC>;
 #[doc = "Rx error counter register."]
 pub mod rx_err_cnt;
-#[doc = "TX_ERR_CNT (rw) register accessor: Tx error counter register.\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_err_cnt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_err_cnt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_err_cnt`] module"]
+#[doc = "Tx error counter register.\n\nRead-write, reset value `0`. Fields: [`R`](tx_err_cnt::R), [`W`](tx_err_cnt::W)."]
 pub type TX_ERR_CNT = crate::Reg<tx_err_cnt::TX_ERR_CNT_SPEC>;
 #[doc = "Tx error counter register."]
 pub mod tx_err_cnt;
-#[doc = "DATA (rw) register accessor: Data register %s.\n\nYou can [`read`](crate::Reg::read) this register and get [`data::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`data::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@data`] module"]
+#[doc = "Data register %s.\n\nRead-write, reset value `0`. Fields: [`R`](data::R), [`W`](data::W)."]
 pub type DATA = crate::Reg<data::DATA_SPEC>;
 #[doc = "Data register %s."]
 pub mod data;
-#[doc = "RX_MESSAGE_CNT (r) register accessor: Received message counter register.\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_message_cnt::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_message_cnt`] module"]
+#[doc = "Received message counter register.\n\nRead-only, reset value `0`. Fields: [`R`](rx_message_cnt::R)."]
 pub type RX_MESSAGE_CNT = crate::Reg<rx_message_cnt::RX_MESSAGE_CNT_SPEC>;
 #[doc = "Received message counter register."]
 pub mod rx_message_cnt;
-#[doc = "CLOCK_DIVIDER (rw) register accessor: Clock divider register.\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_divider::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_divider::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_divider`] module"]
+#[doc = "Clock divider register.\n\nRead-write, reset value `0`. Fields: [`R`](clock_divider::R), [`W`](clock_divider::W)."]
 pub type CLOCK_DIVIDER = crate::Reg<clock_divider::CLOCK_DIVIDER_SPEC>;
 #[doc = "Clock divider register."]
 pub mod clock_divider;
-#[doc = "SW_STANDBY_CFG (rw) register accessor: Software configure standby pin directly.\n\nYou can [`read`](crate::Reg::read) this register and get [`sw_standby_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sw_standby_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sw_standby_cfg`] module"]
+#[doc = "Software configure standby pin directly.\n\nRead-write, reset value `0x02`. Fields: [`R`](sw_standby_cfg::R), [`W`](sw_standby_cfg::W)."]
 pub type SW_STANDBY_CFG = crate::Reg<sw_standby_cfg::SW_STANDBY_CFG_SPEC>;
 #[doc = "Software configure standby pin directly."]
 pub mod sw_standby_cfg;
-#[doc = "HW_CFG (rw) register accessor: Hardware configure standby pin.\n\nYou can [`read`](crate::Reg::read) this register and get [`hw_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hw_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hw_cfg`] module"]
+#[doc = "Hardware configure standby pin.\n\nRead-write, reset value `0`. Fields: [`R`](hw_cfg::R), [`W`](hw_cfg::W)."]
 pub type HW_CFG = crate::Reg<hw_cfg::HW_CFG_SPEC>;
 #[doc = "Hardware configure standby pin."]
 pub mod hw_cfg;
-#[doc = "HW_STANDBY_CNT (rw) register accessor: Configure standby counter.\n\nYou can [`read`](crate::Reg::read) this register and get [`hw_standby_cnt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hw_standby_cnt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hw_standby_cnt`] module"]
+#[doc = "Configure standby counter.\n\nRead-write, reset value `0x01`. Fields: [`R`](hw_standby_cnt::R), [`W`](hw_standby_cnt::W)."]
 pub type HW_STANDBY_CNT = crate::Reg<hw_standby_cnt::HW_STANDBY_CNT_SPEC>;
 #[doc = "Configure standby counter."]
 pub mod hw_standby_cnt;
-#[doc = "IDLE_INTR_CNT (rw) register accessor: Configure idle interrupt counter.\n\nYou can [`read`](crate::Reg::read) this register and get [`idle_intr_cnt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`idle_intr_cnt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@idle_intr_cnt`] module"]
+#[doc = "Configure idle interrupt counter.\n\nRead-write, reset value `0x01`. Fields: [`R`](idle_intr_cnt::R), [`W`](idle_intr_cnt::W)."]
 pub type IDLE_INTR_CNT = crate::Reg<idle_intr_cnt::IDLE_INTR_CNT_SPEC>;
 #[doc = "Configure idle interrupt counter."]
 pub mod idle_intr_cnt;
-#[doc = "ECO_CFG (rw) register accessor: ECO configuration register.\n\nYou can [`read`](crate::Reg::read) this register and get [`eco_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`eco_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@eco_cfg`] module"]
+#[doc = "ECO configuration register.\n\nRead-write, reset value `0x02`. Fields: [`R`](eco_cfg::R), [`W`](eco_cfg::W)."]
 pub type ECO_CFG = crate::Reg<eco_cfg::ECO_CFG_SPEC>;
 #[doc = "ECO configuration register."]
 pub mod eco_cfg;
-#[doc = "TIMESTAMP_DATA (r) register accessor: Timestamp data register\n\nYou can [`read`](crate::Reg::read) this register and get [`timestamp_data::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timestamp_data`] module"]
+#[doc = "Timestamp data register\n\nRead-only, reset value `0`. Fields: [`R`](timestamp_data::R)."]
 pub type TIMESTAMP_DATA = crate::Reg<timestamp_data::TIMESTAMP_DATA_SPEC>;
 #[doc = "Timestamp data register"]
 pub mod timestamp_data;
-#[doc = "TIMESTAMP_PRESCALER (rw) register accessor: Timestamp configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`timestamp_prescaler::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timestamp_prescaler::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timestamp_prescaler`] module"]
+#[doc = "Timestamp configuration register\n\nRead-write, reset value `0x1f`. Fields: [`R`](timestamp_prescaler::R), [`W`](timestamp_prescaler::W)."]
 pub type TIMESTAMP_PRESCALER = crate::Reg<timestamp_prescaler::TIMESTAMP_PRESCALER_SPEC>;
 #[doc = "Timestamp configuration register"]
 pub mod timestamp_prescaler;
-#[doc = "TIMESTAMP_CFG (rw) register accessor: Timestamp configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`timestamp_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timestamp_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timestamp_cfg`] module"]
+#[doc = "Timestamp configuration register\n\nRead-write, reset value `0`. Fields: [`R`](timestamp_cfg::R), [`W`](timestamp_cfg::W)."]
 pub type TIMESTAMP_CFG = crate::Reg<timestamp_cfg::TIMESTAMP_CFG_SPEC>;
 #[doc = "Timestamp configuration register"]
 pub mod timestamp_cfg;

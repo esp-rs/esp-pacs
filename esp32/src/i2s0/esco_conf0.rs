@@ -1,163 +1,123 @@
 #[doc = "Register `ESCO_CONF0` reader"]
-pub type R = crate::R<ESCO_CONF0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ESCO_CONF0` writer"]
-pub type W = crate::W<ESCO_CONF0_SPEC>;
-#[doc = "Field `ESCO_EN` reader - "]
-pub type ESCO_EN_R = crate::BitReader;
-#[doc = "Field `ESCO_EN` writer - "]
-pub type ESCO_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ESCO_CHAN_MOD` reader - "]
-pub type ESCO_CHAN_MOD_R = crate::BitReader;
-#[doc = "Field `ESCO_CHAN_MOD` writer - "]
-pub type ESCO_CHAN_MOD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ESCO_CVSD_DEC_PACK_ERR` reader - "]
-pub type ESCO_CVSD_DEC_PACK_ERR_R = crate::BitReader;
-#[doc = "Field `ESCO_CVSD_DEC_PACK_ERR` writer - "]
-pub type ESCO_CVSD_DEC_PACK_ERR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ESCO_CVSD_PACK_LEN_8K` reader - "]
-pub type ESCO_CVSD_PACK_LEN_8K_R = crate::FieldReader;
-#[doc = "Field `ESCO_CVSD_PACK_LEN_8K` writer - "]
-pub type ESCO_CVSD_PACK_LEN_8K_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
-#[doc = "Field `ESCO_CVSD_INF_EN` reader - "]
-pub type ESCO_CVSD_INF_EN_R = crate::BitReader;
-#[doc = "Field `ESCO_CVSD_INF_EN` writer - "]
-pub type ESCO_CVSD_INF_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CVSD_DEC_START` reader - "]
-pub type CVSD_DEC_START_R = crate::BitReader;
-#[doc = "Field `CVSD_DEC_START` writer - "]
-pub type CVSD_DEC_START_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CVSD_DEC_RESET` reader - "]
-pub type CVSD_DEC_RESET_R = crate::BitReader;
-#[doc = "Field `CVSD_DEC_RESET` writer - "]
-pub type CVSD_DEC_RESET_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PLC_EN` reader - "]
-pub type PLC_EN_R = crate::BitReader;
-#[doc = "Field `PLC_EN` writer - "]
-pub type PLC_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PLC2DMA_EN` reader - "]
-pub type PLC2DMA_EN_R = crate::BitReader;
-#[doc = "Field `PLC2DMA_EN` writer - "]
-pub type PLC2DMA_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn esco_en(&self) -> ESCO_EN_R {
-        ESCO_EN_R::new((self.bits & 1) != 0)
+    pub fn esco_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn esco_chan_mod(&self) -> ESCO_CHAN_MOD_R {
-        ESCO_CHAN_MOD_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn esco_chan_mod(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn esco_cvsd_dec_pack_err(&self) -> ESCO_CVSD_DEC_PACK_ERR_R {
-        ESCO_CVSD_DEC_PACK_ERR_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn esco_cvsd_dec_pack_err(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bits 3:7"]
     #[inline(always)]
-    pub fn esco_cvsd_pack_len_8k(&self) -> ESCO_CVSD_PACK_LEN_8K_R {
-        ESCO_CVSD_PACK_LEN_8K_R::new(((self.bits >> 3) & 0x1f) as u8)
+    pub fn esco_cvsd_pack_len_8k(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 3) & 0x1f) as u8)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn esco_cvsd_inf_en(&self) -> ESCO_CVSD_INF_EN_R {
-        ESCO_CVSD_INF_EN_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn esco_cvsd_inf_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn cvsd_dec_start(&self) -> CVSD_DEC_START_R {
-        CVSD_DEC_START_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn cvsd_dec_start(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10"]
     #[inline(always)]
-    pub fn cvsd_dec_reset(&self) -> CVSD_DEC_RESET_R {
-        CVSD_DEC_RESET_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn cvsd_dec_reset(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn plc_en(&self) -> PLC_EN_R {
-        PLC_EN_R::new(((self.bits >> 11) & 1) != 0)
+    pub fn plc_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn plc2dma_en(&self) -> PLC2DMA_EN_R {
-        PLC2DMA_EN_R::new(((self.bits >> 12) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ESCO_CONF0")
-            .field("esco_en", &self.esco_en())
-            .field("esco_chan_mod", &self.esco_chan_mod())
-            .field("esco_cvsd_dec_pack_err", &self.esco_cvsd_dec_pack_err())
-            .field("esco_cvsd_pack_len_8k", &self.esco_cvsd_pack_len_8k())
-            .field("esco_cvsd_inf_en", &self.esco_cvsd_inf_en())
-            .field("cvsd_dec_start", &self.cvsd_dec_start())
-            .field("cvsd_dec_reset", &self.cvsd_dec_reset())
-            .field("plc_en", &self.plc_en())
-            .field("plc2dma_en", &self.plc2dma_en())
-            .finish()
+    pub fn plc2dma_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn esco_en(&mut self) -> ESCO_EN_W<'_, ESCO_CONF0_SPEC> {
-        ESCO_EN_W::new(self, 0)
+    pub fn esco_en(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn esco_chan_mod(&mut self) -> ESCO_CHAN_MOD_W<'_, ESCO_CONF0_SPEC> {
-        ESCO_CHAN_MOD_W::new(self, 1)
+    pub fn esco_chan_mod(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn esco_cvsd_dec_pack_err(&mut self) -> ESCO_CVSD_DEC_PACK_ERR_W<'_, ESCO_CONF0_SPEC> {
-        ESCO_CVSD_DEC_PACK_ERR_W::new(self, 2)
+    pub fn esco_cvsd_dec_pack_err(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 2)
     }
     #[doc = "Bits 3:7"]
     #[inline(always)]
-    pub fn esco_cvsd_pack_len_8k(&mut self) -> ESCO_CVSD_PACK_LEN_8K_W<'_, ESCO_CONF0_SPEC> {
-        ESCO_CVSD_PACK_LEN_8K_W::new(self, 3)
+    pub fn esco_cvsd_pack_len_8k(&mut self) -> crate::FieldWriter<'_, ESCO_CONF0_SPEC, 5> {
+        <crate::FieldWriter<'_, ESCO_CONF0_SPEC, 5>>::new(self, 3)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn esco_cvsd_inf_en(&mut self) -> ESCO_CVSD_INF_EN_W<'_, ESCO_CONF0_SPEC> {
-        ESCO_CVSD_INF_EN_W::new(self, 8)
+    pub fn esco_cvsd_inf_en(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn cvsd_dec_start(&mut self) -> CVSD_DEC_START_W<'_, ESCO_CONF0_SPEC> {
-        CVSD_DEC_START_W::new(self, 9)
+    pub fn cvsd_dec_start(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10"]
     #[inline(always)]
-    pub fn cvsd_dec_reset(&mut self) -> CVSD_DEC_RESET_W<'_, ESCO_CONF0_SPEC> {
-        CVSD_DEC_RESET_W::new(self, 10)
+    pub fn cvsd_dec_reset(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 10)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn plc_en(&mut self) -> PLC_EN_W<'_, ESCO_CONF0_SPEC> {
-        PLC_EN_W::new(self, 11)
+    pub fn plc_en(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 11)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn plc2dma_en(&mut self) -> PLC2DMA_EN_W<'_, ESCO_CONF0_SPEC> {
-        PLC2DMA_EN_W::new(self, 12)
+    pub fn plc2dma_en(&mut self) -> crate::BitWriter<'_, ESCO_CONF0_SPEC> {
+        <crate::BitWriter<'_, ESCO_CONF0_SPEC>>::new(self, 12)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`esco_conf0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`esco_conf0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ESCO_CONF0` register"]
 pub struct ESCO_CONF0_SPEC;
-impl crate::RegisterSpec for ESCO_CONF0_SPEC {
+unsafe impl crate::RegisterSpec for ESCO_CONF0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`esco_conf0::R`](R) reader structure"]
-impl crate::Readable for ESCO_CONF0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`esco_conf0::W`](W) writer structure"]
-impl crate::Writable for ESCO_CONF0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ESCO_CONF0 to value 0"]
-impl crate::Resettable for ESCO_CONF0_SPEC {}

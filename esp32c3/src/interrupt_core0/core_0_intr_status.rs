@@ -1,28 +1,25 @@
 #[doc = "Register `CORE_0_INTR_STATUS%s` reader"]
-pub type R = crate::R<CORE_0_INTR_STATUS_SPEC>;
-#[doc = "Field `INTR_STATUS_0` reader - reg_core0_intr_status_0"]
-pub type INTR_STATUS_0_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - reg_core0_intr_status_0"]
     #[inline(always)]
-    pub fn intr_status_0(&self) -> INTR_STATUS_0_R {
-        INTR_STATUS_0_R::new(self.bits)
+    pub fn intr_status_0(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_0_INTR_STATUS")
-            .field("intr_status_0", &self.intr_status_0())
-            .finish()
-    }
-}
-#[doc = "mac intr map register\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_intr_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_0_INTR_STATUS%s` register"]
 pub struct CORE_0_INTR_STATUS_SPEC;
-impl crate::RegisterSpec for CORE_0_INTR_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for CORE_0_INTR_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`core_0_intr_status::R`](R) reader structure"]
-impl crate::Readable for CORE_0_INTR_STATUS_SPEC {}
-#[doc = "`reset()` method sets CORE_0_INTR_STATUS%s to value 0"]
-impl crate::Resettable for CORE_0_INTR_STATUS_SPEC {}

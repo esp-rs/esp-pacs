@@ -1,67 +1,74 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    region_filter_en: REGION_FILTER_EN,
-    region: [REGION; 8],
-    _reserved2: [u8; 0x60],
-    func_ctrl: FUNC_CTRL,
-    m: [M; 2],
-    int_en: INT_EN,
-    clock_gate: CLOCK_GATE,
-    _reserved6: [u8; 0x0c],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn region_filter_en(&self) -> &REGION_FILTER_EN {
-        &self.region_filter_en
+    pub const fn region_filter_en(self) -> REGION_FILTER_EN {
+        unsafe { <REGION_FILTER_EN>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04..0x64 - Cluster REGION%s, containing REGION*_ADDR_START, REGION*_ADDR_END, REGION*_ATTR"]
     #[inline(always)]
-    pub const fn region(&self, n: usize) -> &REGION {
-        &self.region[n]
+    pub const fn region(self, n: usize) -> REGION {
+        #[allow(clippy::no_effect)]
+        [(); 8][n];
+        unsafe { <REGION>::from_ptr(self.ptr.wrapping_add(4 + n * 12).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x04..0x64 - Cluster REGION%s, containing REGION*_ADDR_START, REGION*_ADDR_END, REGION*_ATTR"]
     #[inline(always)]
-    pub fn region_iter(&self) -> impl Iterator<Item = &REGION> {
-        self.region.iter()
+    pub fn region_iter(self) -> crate::ArrayIter<REGION> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4), 12, 8) }
     }
     #[doc = "0xc4 - APM access path permission management register"]
     #[inline(always)]
-    pub const fn func_ctrl(&self) -> &FUNC_CTRL {
-        &self.func_ctrl
+    pub const fn func_ctrl(self) -> FUNC_CTRL {
+        unsafe { <FUNC_CTRL>::from_ptr(self.ptr.wrapping_add(196).cast()) }
     }
     #[doc = "0xc8..0xe8 - Cluster M%s, containing M?_STATUS, M?_STATUS_CLR, M?_EXCEPTION_INFO0, M?_EXCEPTION_INFO1"]
     #[inline(always)]
-    pub const fn m(&self, n: usize) -> &M {
-        &self.m[n]
+    pub const fn m(self, n: usize) -> M {
+        #[allow(clippy::no_effect)]
+        [(); 2][n];
+        unsafe { <M>::from_ptr(self.ptr.wrapping_add(200 + n * 16).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0xc8..0xe8 - Cluster M%s, containing M?_STATUS, M?_STATUS_CLR, M?_EXCEPTION_INFO0, M?_EXCEPTION_INFO1"]
     #[inline(always)]
-    pub fn m_iter(&self) -> impl Iterator<Item = &M> {
-        self.m.iter()
+    pub fn m_iter(self) -> crate::ArrayIter<M> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(200), 16, 2) }
     }
     #[doc = "0xe8 - LP_APM_CTRL M0/1 interrupt enable register"]
     #[inline(always)]
-    pub const fn int_en(&self) -> &INT_EN {
-        &self.int_en
+    pub const fn int_en(self) -> INT_EN {
+        unsafe { <INT_EN>::from_ptr(self.ptr.wrapping_add(232).cast()) }
     }
     #[doc = "0xec - Clock gating register"]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(236).cast()) }
     }
     #[doc = "0xfc - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(252).cast()) }
     }
 }
-#[doc = "REGION_FILTER_EN (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`region_filter_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`region_filter_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@region_filter_en`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](region_filter_en::R), [`W`](region_filter_en::W)."]
 pub type REGION_FILTER_EN = crate::Reg<region_filter_en::REGION_FILTER_EN_SPEC>;
 #[doc = ""]
 pub mod region_filter_en;
@@ -70,7 +77,7 @@ pub use self::region::REGION;
 #[doc = r"Cluster"]
 #[doc = "Cluster REGION%s, containing REGION*_ADDR_START, REGION*_ADDR_END, REGION*_ATTR"]
 pub mod region;
-#[doc = "FUNC_CTRL (rw) register accessor: APM access path permission management register\n\nYou can [`read`](crate::Reg::read) this register and get [`func_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`func_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@func_ctrl`] module"]
+#[doc = "APM access path permission management register\n\nRead-write, reset value `0`. Fields: [`R`](func_ctrl::R), [`W`](func_ctrl::W)."]
 pub type FUNC_CTRL = crate::Reg<func_ctrl::FUNC_CTRL_SPEC>;
 #[doc = "APM access path permission management register"]
 pub mod func_ctrl;
@@ -79,11 +86,11 @@ pub use self::m::M;
 #[doc = r"Cluster"]
 #[doc = "Cluster M%s, containing M?_STATUS, M?_STATUS_CLR, M?_EXCEPTION_INFO0, M?_EXCEPTION_INFO1"]
 pub mod m;
-#[doc = "INT_EN (rw) register accessor: LP_APM_CTRL M0/1 interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_en`] module"]
+#[doc = "LP_APM_CTRL M0/1 interrupt enable register\n\nRead-write, reset value `0`. Fields: [`R`](int_en::R), [`W`](int_en::W)."]
 pub type INT_EN = crate::Reg<int_en::INT_EN_SPEC>;
 #[doc = "LP_APM_CTRL M0/1 interrupt enable register"]
 pub mod int_en;
-#[doc = "CLOCK_GATE (rw) register accessor: Clock gating register\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "Clock gating register\n\nRead-write, reset value `0`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "Clock gating register"]
 pub mod clock_gate;

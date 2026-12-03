@@ -1,160 +1,154 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    scl_low_period: SCL_LOW_PERIOD,
-    ctrl: CTRL,
-    debug_status: DEBUG_STATUS,
-    timeout: TIMEOUT,
-    slave_addr: SLAVE_ADDR,
-    _reserved5: [u8; 0x08],
-    data: DATA,
-    int_raw: INT_RAW,
-    int_clr: INT_CLR,
-    int_ena: INT_ENA,
-    int_st: INT_ST,
-    sda_duty: SDA_DUTY,
-    _reserved11: [u8; 0x04],
-    scl_high_period: SCL_HIGH_PERIOD,
-    _reserved12: [u8; 0x04],
-    scl_start_period: SCL_START_PERIOD,
-    scl_stop_period: SCL_STOP_PERIOD,
-    cmd: CMD,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn scl_low_period(&self) -> &SCL_LOW_PERIOD {
-        &self.scl_low_period
+    pub const fn scl_low_period(self) -> SCL_LOW_PERIOD {
+        unsafe { <SCL_LOW_PERIOD>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn ctrl(&self) -> &CTRL {
-        &self.ctrl
+    pub const fn ctrl(self) -> CTRL {
+        unsafe { <CTRL>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - "]
     #[inline(always)]
-    pub const fn debug_status(&self) -> &DEBUG_STATUS {
-        &self.debug_status
+    pub const fn debug_status(self) -> DEBUG_STATUS {
+        unsafe { <DEBUG_STATUS>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - "]
     #[inline(always)]
-    pub const fn timeout(&self) -> &TIMEOUT {
-        &self.timeout
+    pub const fn timeout(self) -> TIMEOUT {
+        unsafe { <TIMEOUT>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - "]
     #[inline(always)]
-    pub const fn slave_addr(&self) -> &SLAVE_ADDR {
-        &self.slave_addr
+    pub const fn slave_addr(self) -> SLAVE_ADDR {
+        unsafe { <SLAVE_ADDR>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x1c - "]
     #[inline(always)]
-    pub const fn data(&self) -> &DATA {
-        &self.data
+    pub const fn data(self) -> DATA {
+        unsafe { <DATA>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - "]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - "]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - "]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - "]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - "]
     #[inline(always)]
-    pub const fn sda_duty(&self) -> &SDA_DUTY {
-        &self.sda_duty
+    pub const fn sda_duty(self) -> SDA_DUTY {
+        unsafe { <SDA_DUTY>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x38 - "]
     #[inline(always)]
-    pub const fn scl_high_period(&self) -> &SCL_HIGH_PERIOD {
-        &self.scl_high_period
+    pub const fn scl_high_period(self) -> SCL_HIGH_PERIOD {
+        unsafe { <SCL_HIGH_PERIOD>::from_ptr(self.ptr.wrapping_add(56).cast()) }
     }
     #[doc = "0x40 - "]
     #[inline(always)]
-    pub const fn scl_start_period(&self) -> &SCL_START_PERIOD {
-        &self.scl_start_period
+    pub const fn scl_start_period(self) -> SCL_START_PERIOD {
+        unsafe { <SCL_START_PERIOD>::from_ptr(self.ptr.wrapping_add(64).cast()) }
     }
     #[doc = "0x44 - "]
     #[inline(always)]
-    pub const fn scl_stop_period(&self) -> &SCL_STOP_PERIOD {
-        &self.scl_stop_period
+    pub const fn scl_stop_period(self) -> SCL_STOP_PERIOD {
+        unsafe { <SCL_STOP_PERIOD>::from_ptr(self.ptr.wrapping_add(68).cast()) }
     }
     #[doc = "0x48 - "]
     #[inline(always)]
-    pub const fn cmd(&self) -> &CMD {
-        &self.cmd
+    pub const fn cmd(self) -> CMD {
+        unsafe { <CMD>::from_ptr(self.ptr.wrapping_add(72).cast()) }
     }
 }
-#[doc = "SCL_LOW_PERIOD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`scl_low_period::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_low_period::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_low_period`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](scl_low_period::R), [`W`](scl_low_period::W)."]
 pub type SCL_LOW_PERIOD = crate::Reg<scl_low_period::SCL_LOW_PERIOD_SPEC>;
 #[doc = ""]
 pub mod scl_low_period;
-#[doc = "CTRL (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](ctrl::R), [`W`](ctrl::W)."]
 pub type CTRL = crate::Reg<ctrl::CTRL_SPEC>;
 #[doc = ""]
 pub mod ctrl;
-#[doc = "DEBUG_STATUS (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`debug_status::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`debug_status::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@debug_status`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](debug_status::R), [`W`](debug_status::W)."]
 pub type DEBUG_STATUS = crate::Reg<debug_status::DEBUG_STATUS_SPEC>;
 #[doc = ""]
 pub mod debug_status;
-#[doc = "TIMEOUT (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`timeout::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timeout::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timeout`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](timeout::R), [`W`](timeout::W)."]
 pub type TIMEOUT = crate::Reg<timeout::TIMEOUT_SPEC>;
 #[doc = ""]
 pub mod timeout;
-#[doc = "SLAVE_ADDR (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`slave_addr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`slave_addr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@slave_addr`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](slave_addr::R), [`W`](slave_addr::W)."]
 pub type SLAVE_ADDR = crate::Reg<slave_addr::SLAVE_ADDR_SPEC>;
 #[doc = ""]
 pub mod slave_addr;
-#[doc = "DATA (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`data::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`data::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@data`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](data::R), [`W`](data::W)."]
 pub type DATA = crate::Reg<data::DATA_SPEC>;
 #[doc = ""]
 pub mod data;
-#[doc = "INT_RAW (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](int_raw::R), [`W`](int_raw::W)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = ""]
 pub mod int_raw;
-#[doc = "INT_CLR (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`int_clr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](int_clr::R), [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = ""]
 pub mod int_clr;
-#[doc = "INT_ENA (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = ""]
 pub mod int_ena;
-#[doc = "INT_ST (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_st::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](int_st::R), [`W`](int_st::W)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = ""]
 pub mod int_st;
-#[doc = "SDA_DUTY (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`sda_duty::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sda_duty::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sda_duty`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](sda_duty::R), [`W`](sda_duty::W)."]
 pub type SDA_DUTY = crate::Reg<sda_duty::SDA_DUTY_SPEC>;
 #[doc = ""]
 pub mod sda_duty;
-#[doc = "SCL_HIGH_PERIOD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`scl_high_period::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_high_period::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_high_period`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](scl_high_period::R), [`W`](scl_high_period::W)."]
 pub type SCL_HIGH_PERIOD = crate::Reg<scl_high_period::SCL_HIGH_PERIOD_SPEC>;
 #[doc = ""]
 pub mod scl_high_period;
-#[doc = "SCL_START_PERIOD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`scl_start_period::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_start_period::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_start_period`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](scl_start_period::R), [`W`](scl_start_period::W)."]
 pub type SCL_START_PERIOD = crate::Reg<scl_start_period::SCL_START_PERIOD_SPEC>;
 #[doc = ""]
 pub mod scl_start_period;
-#[doc = "SCL_STOP_PERIOD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`scl_stop_period::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_stop_period::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_stop_period`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](scl_stop_period::R), [`W`](scl_stop_period::W)."]
 pub type SCL_STOP_PERIOD = crate::Reg<scl_stop_period::SCL_STOP_PERIOD_SPEC>;
 #[doc = ""]
 pub mod scl_stop_period;
-#[doc = "CMD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`cmd::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cmd::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cmd`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](cmd::R), [`W`](cmd::W)."]
 pub type CMD = crate::Reg<cmd::CMD_SPEC>;
 #[doc = ""]
 pub mod cmd;

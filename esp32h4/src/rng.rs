@@ -1,35 +1,42 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x04],
-    cfg: CFG,
-    data: DATA,
-    _reserved2: [u8; 0x03f0],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x04 - configure rng register"]
     #[inline(always)]
-    pub const fn cfg(&self) -> &CFG {
-        &self.cfg
+    pub const fn cfg(self) -> CFG {
+        unsafe { <CFG>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - rng result sync register"]
     #[inline(always)]
-    pub const fn data(&self) -> &DATA {
-        &self.data
+    pub const fn data(self) -> DATA {
+        unsafe { <DATA>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x3fc - Date register."]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "CFG (rw) register accessor: configure rng register\n\nYou can [`read`](crate::Reg::read) this register and get [`cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cfg`] module"]
+#[doc = "configure rng register\n\nRead-write, reset value `0x0ffe`. Fields: [`R`](cfg::R), [`W`](cfg::W)."]
 pub type CFG = crate::Reg<cfg::CFG_SPEC>;
 #[doc = "configure rng register"]
 pub mod cfg;
-#[doc = "DATA (r) register accessor: rng result sync register\n\nYou can [`read`](crate::Reg::read) this register and get [`data::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@data`] module"]
+#[doc = "rng result sync register\n\nRead-only, reset value `0`. Fields: [`R`](data::R)."]
 pub type DATA = crate::Reg<data::DATA_SPEC>;
 #[doc = "rng result sync register"]
 pub mod data;

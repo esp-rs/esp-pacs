@@ -1,54 +1,41 @@
 #[doc = "Register `STATE` reader"]
-pub type R = crate::R<STATE_SPEC>;
-#[doc = "Field `INLINK_DSCR_ADDR` reader - This register stores the current inlink descriptor's address."]
-pub type INLINK_DSCR_ADDR_R = crate::FieldReader<u32>;
-#[doc = "Field `IN_DSCR_STATE` reader - This register stores the current descriptor state machine state."]
-pub type IN_DSCR_STATE_R = crate::FieldReader;
-#[doc = "Field `IN_STATE` reader - This register stores the current control module state machine state."]
-pub type IN_STATE_R = crate::FieldReader;
-#[doc = "Field `IN_RESET_AVAIL` reader - This register indicate that if the channel reset is safety."]
-pub type IN_RESET_AVAIL_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:17 - This register stores the current inlink descriptor's address."]
     #[inline(always)]
-    pub fn inlink_dscr_addr(&self) -> INLINK_DSCR_ADDR_R {
-        INLINK_DSCR_ADDR_R::new(self.bits & 0x0003_ffff)
+    pub fn inlink_dscr_addr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x0003_ffff)
     }
     #[doc = "Bits 18:19 - This register stores the current descriptor state machine state."]
     #[inline(always)]
-    pub fn in_dscr_state(&self) -> IN_DSCR_STATE_R {
-        IN_DSCR_STATE_R::new(((self.bits >> 18) & 3) as u8)
+    pub fn in_dscr_state(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 18) & 3) as u8)
     }
     #[doc = "Bits 20:22 - This register stores the current control module state machine state."]
     #[inline(always)]
-    pub fn in_state(&self) -> IN_STATE_R {
-        IN_STATE_R::new(((self.bits >> 20) & 7) as u8)
+    pub fn in_state(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 20) & 7) as u8)
     }
     #[doc = "Bit 23 - This register indicate that if the channel reset is safety."]
     #[inline(always)]
-    pub fn in_reset_avail(&self) -> IN_RESET_AVAIL_R {
-        IN_RESET_AVAIL_R::new(((self.bits >> 23) & 1) != 0)
+    pub fn in_reset_avail(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 23) & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("STATE")
-            .field("inlink_dscr_addr", &self.inlink_dscr_addr())
-            .field("in_dscr_state", &self.in_dscr_state())
-            .field("in_state", &self.in_state())
-            .field("in_reset_avail", &self.in_reset_avail())
-            .finish()
-    }
-}
-#[doc = "RX CHx state register\n\nYou can [`read`](crate::Reg::read) this register and get [`state::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`STATE` register"]
 pub struct STATE_SPEC;
-impl crate::RegisterSpec for STATE_SPEC {
+unsafe impl crate::RegisterSpec for STATE_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`state::R`](R) reader structure"]
-impl crate::Readable for STATE_SPEC {}
-#[doc = "`reset()` method sets STATE to value 0x0080_0000"]
-impl crate::Resettable for STATE_SPEC {
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
     const RESET_VALUE: u32 = 0x0080_0000;
 }

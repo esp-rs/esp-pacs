@@ -1,60 +1,56 @@
 #[doc = "Register `TOUCH_TIMEOUT_CTRL` reader"]
-pub type R = crate::R<TOUCH_TIMEOUT_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TOUCH_TIMEOUT_CTRL` writer"]
-pub type W = crate::W<TOUCH_TIMEOUT_CTRL_SPEC>;
-#[doc = "Field `TOUCH_TIMEOUT_NUM` reader - Set touch timeout threshold."]
-pub type TOUCH_TIMEOUT_NUM_R = crate::FieldReader<u32>;
-#[doc = "Field `TOUCH_TIMEOUT_NUM` writer - Set touch timeout threshold."]
-pub type TOUCH_TIMEOUT_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 22, u32>;
-#[doc = "Field `TOUCH_TIMEOUT_EN` reader - Enable touch timeout."]
-pub type TOUCH_TIMEOUT_EN_R = crate::BitReader;
-#[doc = "Field `TOUCH_TIMEOUT_EN` writer - Enable touch timeout."]
-pub type TOUCH_TIMEOUT_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:21 - Set touch timeout threshold."]
     #[inline(always)]
-    pub fn touch_timeout_num(&self) -> TOUCH_TIMEOUT_NUM_R {
-        TOUCH_TIMEOUT_NUM_R::new(self.bits & 0x003f_ffff)
+    pub fn touch_timeout_num(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x003f_ffff)
     }
     #[doc = "Bit 22 - Enable touch timeout."]
     #[inline(always)]
-    pub fn touch_timeout_en(&self) -> TOUCH_TIMEOUT_EN_R {
-        TOUCH_TIMEOUT_EN_R::new(((self.bits >> 22) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TOUCH_TIMEOUT_CTRL")
-            .field("touch_timeout_num", &self.touch_timeout_num())
-            .field("touch_timeout_en", &self.touch_timeout_en())
-            .finish()
+    pub fn touch_timeout_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 22) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:21 - Set touch timeout threshold."]
     #[inline(always)]
-    pub fn touch_timeout_num(&mut self) -> TOUCH_TIMEOUT_NUM_W<'_, TOUCH_TIMEOUT_CTRL_SPEC> {
-        TOUCH_TIMEOUT_NUM_W::new(self, 0)
+    pub fn touch_timeout_num(
+        &mut self,
+    ) -> crate::FieldWriter<'_, TOUCH_TIMEOUT_CTRL_SPEC, 22, u32> {
+        <crate::FieldWriter<'_, TOUCH_TIMEOUT_CTRL_SPEC, 22, u32>>::new(self, 0)
     }
     #[doc = "Bit 22 - Enable touch timeout."]
     #[inline(always)]
-    pub fn touch_timeout_en(&mut self) -> TOUCH_TIMEOUT_EN_W<'_, TOUCH_TIMEOUT_CTRL_SPEC> {
-        TOUCH_TIMEOUT_EN_W::new(self, 22)
+    pub fn touch_timeout_en(&mut self) -> crate::BitWriter<'_, TOUCH_TIMEOUT_CTRL_SPEC> {
+        <crate::BitWriter<'_, TOUCH_TIMEOUT_CTRL_SPEC>>::new(self, 22)
     }
 }
-#[doc = "Configure touch timeout settings\n\nYou can [`read`](crate::Reg::read) this register and get [`touch_timeout_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`touch_timeout_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TOUCH_TIMEOUT_CTRL` register"]
 pub struct TOUCH_TIMEOUT_CTRL_SPEC;
-impl crate::RegisterSpec for TOUCH_TIMEOUT_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for TOUCH_TIMEOUT_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`touch_timeout_ctrl::R`](R) reader structure"]
-impl crate::Readable for TOUCH_TIMEOUT_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`touch_timeout_ctrl::W`](W) writer structure"]
-impl crate::Writable for TOUCH_TIMEOUT_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TOUCH_TIMEOUT_CTRL to value 0x007f_ffff"]
-impl crate::Resettable for TOUCH_TIMEOUT_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x007f_ffff;
 }

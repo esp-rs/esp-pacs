@@ -1,43 +1,43 @@
 #[doc = "Register `CLKSRC` reader"]
-pub type R = crate::R<CLKSRC_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CLKSRC` writer"]
-pub type W = crate::W<CLKSRC_SPEC>;
-#[doc = "Field `CLKSRC` reader - Clock divider source for two SD cards is supported. Each card has two bits assigned to it. For example, bit\\[1:0\\] are assigned for card 0, bit\\[3:2\\] are assigned for card 1. Card 0 maps and internally routes clock divider\\[0:3\\] outputs to cclk_out\\[1:0\\] pins, depending on bit value. 00 : Clock divider 0; 01 : Clock divider 1; 10 : Clock divider 2; 11 : Clock divider 3."]
-pub type CLKSRC_R = crate::FieldReader;
-#[doc = "Field `CLKSRC` writer - Clock divider source for two SD cards is supported. Each card has two bits assigned to it. For example, bit\\[1:0\\] are assigned for card 0, bit\\[3:2\\] are assigned for card 1. Card 0 maps and internally routes clock divider\\[0:3\\] outputs to cclk_out\\[1:0\\] pins, depending on bit value. 00 : Clock divider 0; 01 : Clock divider 1; 10 : Clock divider 2; 11 : Clock divider 3."]
-pub type CLKSRC_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - Clock divider source for two SD cards is supported. Each card has two bits assigned to it. For example, bit\\[1:0\\] are assigned for card 0, bit\\[3:2\\] are assigned for card 1. Card 0 maps and internally routes clock divider\\[0:3\\] outputs to cclk_out\\[1:0\\] pins, depending on bit value. 00 : Clock divider 0; 01 : Clock divider 1; 10 : Clock divider 2; 11 : Clock divider 3."]
     #[inline(always)]
-    pub fn clksrc(&self) -> CLKSRC_R {
-        CLKSRC_R::new((self.bits & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CLKSRC")
-            .field("clksrc", &self.clksrc())
-            .finish()
+    pub fn clksrc(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - Clock divider source for two SD cards is supported. Each card has two bits assigned to it. For example, bit\\[1:0\\] are assigned for card 0, bit\\[3:2\\] are assigned for card 1. Card 0 maps and internally routes clock divider\\[0:3\\] outputs to cclk_out\\[1:0\\] pins, depending on bit value. 00 : Clock divider 0; 01 : Clock divider 1; 10 : Clock divider 2; 11 : Clock divider 3."]
     #[inline(always)]
-    pub fn clksrc(&mut self) -> CLKSRC_W<'_, CLKSRC_SPEC> {
-        CLKSRC_W::new(self, 0)
+    pub fn clksrc(&mut self) -> crate::FieldWriter<'_, CLKSRC_SPEC, 4> {
+        <crate::FieldWriter<'_, CLKSRC_SPEC, 4>>::new(self, 0)
     }
 }
-#[doc = "Clock source selection register\n\nYou can [`read`](crate::Reg::read) this register and get [`clksrc::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clksrc::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLKSRC` register"]
 pub struct CLKSRC_SPEC;
-impl crate::RegisterSpec for CLKSRC_SPEC {
+unsafe impl crate::RegisterSpec for CLKSRC_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`clksrc::R`](R) reader structure"]
-impl crate::Readable for CLKSRC_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`clksrc::W`](W) writer structure"]
-impl crate::Writable for CLKSRC_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CLKSRC to value 0"]
-impl crate::Resettable for CLKSRC_SPEC {}

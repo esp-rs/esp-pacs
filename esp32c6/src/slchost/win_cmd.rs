@@ -1,43 +1,43 @@
 #[doc = "Register `WIN_CMD` reader"]
-pub type R = crate::R<WIN_CMD_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `WIN_CMD` writer"]
-pub type W = crate::W<WIN_CMD_SPEC>;
-#[doc = "Field `SLCHOST_WIN_CMD` reader - *******Description***********"]
-pub type SLCHOST_WIN_CMD_R = crate::FieldReader<u16>;
-#[doc = "Field `SLCHOST_WIN_CMD` writer - *******Description***********"]
-pub type SLCHOST_WIN_CMD_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - *******Description***********"]
     #[inline(always)]
-    pub fn slchost_win_cmd(&self) -> SLCHOST_WIN_CMD_R {
-        SLCHOST_WIN_CMD_R::new((self.bits & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("WIN_CMD")
-            .field("slchost_win_cmd", &self.slchost_win_cmd())
-            .finish()
+    pub fn slchost_win_cmd(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - *******Description***********"]
     #[inline(always)]
-    pub fn slchost_win_cmd(&mut self) -> SLCHOST_WIN_CMD_W<'_, WIN_CMD_SPEC> {
-        SLCHOST_WIN_CMD_W::new(self, 0)
+    pub fn slchost_win_cmd(&mut self) -> crate::FieldWriter<'_, WIN_CMD_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, WIN_CMD_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "*******Description***********\n\nYou can [`read`](crate::Reg::read) this register and get [`win_cmd::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`win_cmd::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`WIN_CMD` register"]
 pub struct WIN_CMD_SPEC;
-impl crate::RegisterSpec for WIN_CMD_SPEC {
+unsafe impl crate::RegisterSpec for WIN_CMD_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`win_cmd::R`](R) reader structure"]
-impl crate::Readable for WIN_CMD_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`win_cmd::W`](W) writer structure"]
-impl crate::Writable for WIN_CMD_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets WIN_CMD to value 0"]
-impl crate::Resettable for WIN_CMD_SPEC {}

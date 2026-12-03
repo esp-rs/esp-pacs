@@ -1,103 +1,83 @@
 #[doc = "Register `TX_SIM` reader"]
-pub type R = crate::R<TX_SIM_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TX_SIM` writer"]
-pub type W = crate::W<TX_SIM_SPEC>;
-#[doc = "Field `CH0` reader - Set this bit to enable CHANNEL0 to start sending data synchronously with other enabled channels."]
-pub type CH0_R = crate::BitReader;
-#[doc = "Field `CH0` writer - Set this bit to enable CHANNEL0 to start sending data synchronously with other enabled channels."]
-pub type CH0_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1` reader - Set this bit to enable CHANNEL1 to start sending data synchronously with other enabled channels."]
-pub type CH1_R = crate::BitReader;
-#[doc = "Field `CH1` writer - Set this bit to enable CHANNEL1 to start sending data synchronously with other enabled channels."]
-pub type CH1_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH2` reader - Set this bit to enable CHANNEL2 to start sending data synchronously with other enabled channels."]
-pub type CH2_R = crate::BitReader;
-#[doc = "Field `CH2` writer - Set this bit to enable CHANNEL2 to start sending data synchronously with other enabled channels."]
-pub type CH2_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH3` reader - Set this bit to enable CHANNEL3 to start sending data synchronously with other enabled channels."]
-pub type CH3_R = crate::BitReader;
-#[doc = "Field `CH3` writer - Set this bit to enable CHANNEL3 to start sending data synchronously with other enabled channels."]
-pub type CH3_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `EN` reader - This register is used to enable multiple of channels to start sending data synchronously."]
-pub type EN_R = crate::BitReader;
-#[doc = "Field `EN` writer - This register is used to enable multiple of channels to start sending data synchronously."]
-pub type EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set this bit to enable CHANNEL0 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch0(&self) -> CH0_R {
-        CH0_R::new((self.bits & 1) != 0)
+    pub fn ch0(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Set this bit to enable CHANNEL1 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch1(&self) -> CH1_R {
-        CH1_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn ch1(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - Set this bit to enable CHANNEL2 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch2(&self) -> CH2_R {
-        CH2_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn ch2(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - Set this bit to enable CHANNEL3 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch3(&self) -> CH3_R {
-        CH3_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn ch3(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - This register is used to enable multiple of channels to start sending data synchronously."]
     #[inline(always)]
-    pub fn en(&self) -> EN_R {
-        EN_R::new(((self.bits >> 4) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TX_SIM")
-            .field("ch0", &self.ch0())
-            .field("ch1", &self.ch1())
-            .field("ch2", &self.ch2())
-            .field("ch3", &self.ch3())
-            .field("en", &self.en())
-            .finish()
+    pub fn en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set this bit to enable CHANNEL0 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch0(&mut self) -> CH0_W<'_, TX_SIM_SPEC> {
-        CH0_W::new(self, 0)
+    pub fn ch0(&mut self) -> crate::BitWriter<'_, TX_SIM_SPEC> {
+        <crate::BitWriter<'_, TX_SIM_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Set this bit to enable CHANNEL1 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch1(&mut self) -> CH1_W<'_, TX_SIM_SPEC> {
-        CH1_W::new(self, 1)
+    pub fn ch1(&mut self) -> crate::BitWriter<'_, TX_SIM_SPEC> {
+        <crate::BitWriter<'_, TX_SIM_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - Set this bit to enable CHANNEL2 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch2(&mut self) -> CH2_W<'_, TX_SIM_SPEC> {
-        CH2_W::new(self, 2)
+    pub fn ch2(&mut self) -> crate::BitWriter<'_, TX_SIM_SPEC> {
+        <crate::BitWriter<'_, TX_SIM_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - Set this bit to enable CHANNEL3 to start sending data synchronously with other enabled channels."]
     #[inline(always)]
-    pub fn ch3(&mut self) -> CH3_W<'_, TX_SIM_SPEC> {
-        CH3_W::new(self, 3)
+    pub fn ch3(&mut self) -> crate::BitWriter<'_, TX_SIM_SPEC> {
+        <crate::BitWriter<'_, TX_SIM_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - This register is used to enable multiple of channels to start sending data synchronously."]
     #[inline(always)]
-    pub fn en(&mut self) -> EN_W<'_, TX_SIM_SPEC> {
-        EN_W::new(self, 4)
+    pub fn en(&mut self) -> crate::BitWriter<'_, TX_SIM_SPEC> {
+        <crate::BitWriter<'_, TX_SIM_SPEC>>::new(self, 4)
     }
 }
-#[doc = "RMT TX synchronous register\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_sim::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_sim::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TX_SIM` register"]
 pub struct TX_SIM_SPEC;
-impl crate::RegisterSpec for TX_SIM_SPEC {
+unsafe impl crate::RegisterSpec for TX_SIM_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tx_sim::R`](R) reader structure"]
-impl crate::Readable for TX_SIM_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tx_sim::W`](W) writer structure"]
-impl crate::Writable for TX_SIM_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TX_SIM to value 0"]
-impl crate::Resettable for TX_SIM_SPEC {}

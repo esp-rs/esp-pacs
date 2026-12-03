@@ -1,30 +1,26 @@
 #[doc = "Register `HP_PERI_PMS_CONF` writer"]
-pub type W = crate::W<HP_PERI_PMS_CONF_SPEC>;
-#[doc = "Field `HP_PERI_PMS_EXCEPTION_CLR` writer - Configures whether or not to clear hp peri_pms_record_reg.\\\\ 0: No clear\\\\ 1: Clear peri_pms_record_reg\\\\"]
-pub type HP_PERI_PMS_EXCEPTION_CLR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<HP_PERI_PMS_CONF_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configures whether or not to clear hp peri_pms_record_reg.\\\\ 0: No clear\\\\ 1: Clear peri_pms_record_reg\\\\"]
     #[inline(always)]
-    pub fn hp_peri_pms_exception_clr(
-        &mut self,
-    ) -> HP_PERI_PMS_EXCEPTION_CLR_W<'_, HP_PERI_PMS_CONF_SPEC> {
-        HP_PERI_PMS_EXCEPTION_CLR_W::new(self, 0)
+    pub fn hp_peri_pms_exception_clr(&mut self) -> crate::BitWriter<'_, HP_PERI_PMS_CONF_SPEC> {
+        <crate::BitWriter<'_, HP_PERI_PMS_CONF_SPEC>>::new(self, 0)
     }
 }
-#[doc = "HP Peripherals PMS configuration register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hp_peri_pms_conf::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HP_PERI_PMS_CONF` register"]
 pub struct HP_PERI_PMS_CONF_SPEC;
-impl crate::RegisterSpec for HP_PERI_PMS_CONF_SPEC {
+unsafe impl crate::RegisterSpec for HP_PERI_PMS_CONF_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`hp_peri_pms_conf::W`](W) writer structure"]
-impl crate::Writable for HP_PERI_PMS_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HP_PERI_PMS_CONF to value 0"]
-impl crate::Resettable for HP_PERI_PMS_CONF_SPEC {}

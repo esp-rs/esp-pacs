@@ -1,204 +1,153 @@
 #[doc = "Register `CHEN0` reader"]
-pub type R = crate::R<CHEN0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CHEN0` writer"]
-pub type W = crate::W<CHEN0_SPEC>;
-#[doc = "Field `CH1_EN` reader - NA"]
-pub type CH1_EN_R = crate::BitReader;
-#[doc = "Field `CH1_EN` writer - NA"]
-pub type CH1_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH2_EN` reader - NA"]
-pub type CH2_EN_R = crate::BitReader;
-#[doc = "Field `CH2_EN` writer - NA"]
-pub type CH2_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH3_EN` reader - NA"]
-pub type CH3_EN_R = crate::BitReader;
-#[doc = "Field `CH3_EN` writer - NA"]
-pub type CH3_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH4_EN` reader - NA"]
-pub type CH4_EN_R = crate::BitReader;
-#[doc = "Field `CH4_EN` writer - NA"]
-pub type CH4_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_EN_WE` writer - NA"]
-pub type CH1_EN_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH2_EN_WE` writer - NA"]
-pub type CH2_EN_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH3_EN_WE` writer - NA"]
-pub type CH3_EN_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH4_EN_WE` writer - NA"]
-pub type CH4_EN_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_SUSP` reader - NA"]
-pub type CH1_SUSP_R = crate::BitReader;
-#[doc = "Field `CH1_SUSP` writer - NA"]
-pub type CH1_SUSP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH2_SUSP` reader - NA"]
-pub type CH2_SUSP_R = crate::BitReader;
-#[doc = "Field `CH2_SUSP` writer - NA"]
-pub type CH2_SUSP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH3_SUSP` reader - NA"]
-pub type CH3_SUSP_R = crate::BitReader;
-#[doc = "Field `CH3_SUSP` writer - NA"]
-pub type CH3_SUSP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH4_SUSP` reader - NA"]
-pub type CH4_SUSP_R = crate::BitReader;
-#[doc = "Field `CH4_SUSP` writer - NA"]
-pub type CH4_SUSP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_SUSP_WE` writer - NA"]
-pub type CH1_SUSP_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH2_SUSP_WE` writer - NA"]
-pub type CH2_SUSP_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH3_SUSP_WE` writer - NA"]
-pub type CH3_SUSP_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH4_SUSP_WE` writer - NA"]
-pub type CH4_SUSP_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn ch1_en(&self) -> CH1_EN_R {
-        CH1_EN_R::new((self.bits & 1) != 0)
+    pub fn ch1_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
-    pub fn ch2_en(&self) -> CH2_EN_R {
-        CH2_EN_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn ch2_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn ch3_en(&self) -> CH3_EN_R {
-        CH3_EN_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn ch3_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
-    pub fn ch4_en(&self) -> CH4_EN_R {
-        CH4_EN_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn ch4_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 16 - NA"]
     #[inline(always)]
-    pub fn ch1_susp(&self) -> CH1_SUSP_R {
-        CH1_SUSP_R::new(((self.bits >> 16) & 1) != 0)
+    pub fn ch1_susp(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
     #[doc = "Bit 17 - NA"]
     #[inline(always)]
-    pub fn ch2_susp(&self) -> CH2_SUSP_R {
-        CH2_SUSP_R::new(((self.bits >> 17) & 1) != 0)
+    pub fn ch2_susp(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 17) & 1) != 0)
     }
     #[doc = "Bit 18 - NA"]
     #[inline(always)]
-    pub fn ch3_susp(&self) -> CH3_SUSP_R {
-        CH3_SUSP_R::new(((self.bits >> 18) & 1) != 0)
+    pub fn ch3_susp(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - NA"]
     #[inline(always)]
-    pub fn ch4_susp(&self) -> CH4_SUSP_R {
-        CH4_SUSP_R::new(((self.bits >> 19) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CHEN0")
-            .field("ch1_en", &self.ch1_en())
-            .field("ch2_en", &self.ch2_en())
-            .field("ch3_en", &self.ch3_en())
-            .field("ch4_en", &self.ch4_en())
-            .field("ch1_susp", &self.ch1_susp())
-            .field("ch2_susp", &self.ch2_susp())
-            .field("ch3_susp", &self.ch3_susp())
-            .field("ch4_susp", &self.ch4_susp())
-            .finish()
+    pub fn ch4_susp(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 19) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn ch1_en(&mut self) -> CH1_EN_W<'_, CHEN0_SPEC> {
-        CH1_EN_W::new(self, 0)
+    pub fn ch1_en(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
-    pub fn ch2_en(&mut self) -> CH2_EN_W<'_, CHEN0_SPEC> {
-        CH2_EN_W::new(self, 1)
+    pub fn ch2_en(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn ch3_en(&mut self) -> CH3_EN_W<'_, CHEN0_SPEC> {
-        CH3_EN_W::new(self, 2)
+    pub fn ch3_en(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
-    pub fn ch4_en(&mut self) -> CH4_EN_W<'_, CHEN0_SPEC> {
-        CH4_EN_W::new(self, 3)
+    pub fn ch4_en(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 8 - NA"]
     #[inline(always)]
-    pub fn ch1_en_we(&mut self) -> CH1_EN_WE_W<'_, CHEN0_SPEC> {
-        CH1_EN_WE_W::new(self, 8)
+    pub fn ch1_en_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9 - NA"]
     #[inline(always)]
-    pub fn ch2_en_we(&mut self) -> CH2_EN_WE_W<'_, CHEN0_SPEC> {
-        CH2_EN_WE_W::new(self, 9)
+    pub fn ch2_en_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10 - NA"]
     #[inline(always)]
-    pub fn ch3_en_we(&mut self) -> CH3_EN_WE_W<'_, CHEN0_SPEC> {
-        CH3_EN_WE_W::new(self, 10)
+    pub fn ch3_en_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 10)
     }
     #[doc = "Bit 11 - NA"]
     #[inline(always)]
-    pub fn ch4_en_we(&mut self) -> CH4_EN_WE_W<'_, CHEN0_SPEC> {
-        CH4_EN_WE_W::new(self, 11)
+    pub fn ch4_en_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 11)
     }
     #[doc = "Bit 16 - NA"]
     #[inline(always)]
-    pub fn ch1_susp(&mut self) -> CH1_SUSP_W<'_, CHEN0_SPEC> {
-        CH1_SUSP_W::new(self, 16)
+    pub fn ch1_susp(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 16)
     }
     #[doc = "Bit 17 - NA"]
     #[inline(always)]
-    pub fn ch2_susp(&mut self) -> CH2_SUSP_W<'_, CHEN0_SPEC> {
-        CH2_SUSP_W::new(self, 17)
+    pub fn ch2_susp(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 17)
     }
     #[doc = "Bit 18 - NA"]
     #[inline(always)]
-    pub fn ch3_susp(&mut self) -> CH3_SUSP_W<'_, CHEN0_SPEC> {
-        CH3_SUSP_W::new(self, 18)
+    pub fn ch3_susp(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 18)
     }
     #[doc = "Bit 19 - NA"]
     #[inline(always)]
-    pub fn ch4_susp(&mut self) -> CH4_SUSP_W<'_, CHEN0_SPEC> {
-        CH4_SUSP_W::new(self, 19)
+    pub fn ch4_susp(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 19)
     }
     #[doc = "Bit 24 - NA"]
     #[inline(always)]
-    pub fn ch1_susp_we(&mut self) -> CH1_SUSP_WE_W<'_, CHEN0_SPEC> {
-        CH1_SUSP_WE_W::new(self, 24)
+    pub fn ch1_susp_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 24)
     }
     #[doc = "Bit 25 - NA"]
     #[inline(always)]
-    pub fn ch2_susp_we(&mut self) -> CH2_SUSP_WE_W<'_, CHEN0_SPEC> {
-        CH2_SUSP_WE_W::new(self, 25)
+    pub fn ch2_susp_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 25)
     }
     #[doc = "Bit 26 - NA"]
     #[inline(always)]
-    pub fn ch3_susp_we(&mut self) -> CH3_SUSP_WE_W<'_, CHEN0_SPEC> {
-        CH3_SUSP_WE_W::new(self, 26)
+    pub fn ch3_susp_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - NA"]
     #[inline(always)]
-    pub fn ch4_susp_we(&mut self) -> CH4_SUSP_WE_W<'_, CHEN0_SPEC> {
-        CH4_SUSP_WE_W::new(self, 27)
+    pub fn ch4_susp_we(&mut self) -> crate::BitWriter<'_, CHEN0_SPEC> {
+        <crate::BitWriter<'_, CHEN0_SPEC>>::new(self, 27)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`chen0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`chen0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CHEN0` register"]
 pub struct CHEN0_SPEC;
-impl crate::RegisterSpec for CHEN0_SPEC {
+unsafe impl crate::RegisterSpec for CHEN0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`chen0::R`](R) reader structure"]
-impl crate::Readable for CHEN0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`chen0::W`](W) writer structure"]
-impl crate::Writable for CHEN0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CHEN0 to value 0"]
-impl crate::Resettable for CHEN0_SPEC {}

@@ -1,43 +1,43 @@
 #[doc = "Register `MODE_ENABLE` reader"]
-pub type R = crate::R<MODE_ENABLE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MODE_ENABLE` writer"]
-pub type W = crate::W<MODE_ENABLE_SPEC>;
-#[doc = "Field `OUT_TEST_MODE_ENABLE` reader - tx CH0 test mode enable.0 : H264_DMA work in normal mode.1 : H264_DMA work in test mode"]
-pub type OUT_TEST_MODE_ENABLE_R = crate::BitReader;
-#[doc = "Field `OUT_TEST_MODE_ENABLE` writer - tx CH0 test mode enable.0 : H264_DMA work in normal mode.1 : H264_DMA work in test mode"]
-pub type OUT_TEST_MODE_ENABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - tx CH0 test mode enable.0 : H264_DMA work in normal mode.1 : H264_DMA work in test mode"]
     #[inline(always)]
-    pub fn out_test_mode_enable(&self) -> OUT_TEST_MODE_ENABLE_R {
-        OUT_TEST_MODE_ENABLE_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MODE_ENABLE")
-            .field("out_test_mode_enable", &self.out_test_mode_enable())
-            .finish()
+    pub fn out_test_mode_enable(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - tx CH0 test mode enable.0 : H264_DMA work in normal mode.1 : H264_DMA work in test mode"]
     #[inline(always)]
-    pub fn out_test_mode_enable(&mut self) -> OUT_TEST_MODE_ENABLE_W<'_, MODE_ENABLE_SPEC> {
-        OUT_TEST_MODE_ENABLE_W::new(self, 0)
+    pub fn out_test_mode_enable(&mut self) -> crate::BitWriter<'_, MODE_ENABLE_SPEC> {
+        <crate::BitWriter<'_, MODE_ENABLE_SPEC>>::new(self, 0)
     }
 }
-#[doc = "TX CHx mode enable register. Available on CH0\n\nYou can [`read`](crate::Reg::read) this register and get [`mode_enable::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mode_enable::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MODE_ENABLE` register"]
 pub struct MODE_ENABLE_SPEC;
-impl crate::RegisterSpec for MODE_ENABLE_SPEC {
+unsafe impl crate::RegisterSpec for MODE_ENABLE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`mode_enable::R`](R) reader structure"]
-impl crate::Readable for MODE_ENABLE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`mode_enable::W`](W) writer structure"]
-impl crate::Writable for MODE_ENABLE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MODE_ENABLE to value 0"]
-impl crate::Resettable for MODE_ENABLE_SPEC {}

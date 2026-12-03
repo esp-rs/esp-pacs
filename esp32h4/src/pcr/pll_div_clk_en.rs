@@ -1,120 +1,94 @@
 #[doc = "Register `PLL_DIV_CLK_EN` reader"]
-pub type R = crate::R<PLL_DIV_CLK_EN_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PLL_DIV_CLK_EN` writer"]
-pub type W = crate::W<PLL_DIV_CLK_EN_SPEC>;
-#[doc = "Field `PLL_96M_CLK_EN` reader - This field is used to open 96 MHz clock drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_96M_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PLL_96M_CLK_EN` writer - This field is used to open 96 MHz clock drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_96M_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PLL_64M_CLK_EN` reader - This field is used to open 64 MHz clock drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_64M_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PLL_64M_CLK_EN` writer - This field is used to open 64 MHz clock drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_64M_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PLL_48M_CLK_EN` reader - This field is used to open 48 MHz clock (div2 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_48M_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PLL_48M_CLK_EN` writer - This field is used to open 48 MHz clock (div2 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_48M_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PLL_32M_CLK_EN` reader - This field is used to open 32 MHz clock (div2 of SPLL) drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_32M_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PLL_32M_CLK_EN` writer - This field is used to open 32 MHz clock (div2 of SPLL) drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_32M_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PLL_16M_CLK_EN` reader - This field is used to open 16 MHz clock (div6 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_16M_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PLL_16M_CLK_EN` writer - This field is used to open 16 MHz clock (div6 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_16M_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PLL_8M_CLK_EN` reader - This field is used to open 8 MHz clock (div12 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_8M_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PLL_8M_CLK_EN` writer - This field is used to open 8 MHz clock (div12 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
-pub type PLL_8M_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - This field is used to open 96 MHz clock drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_96m_clk_en(&self) -> PLL_96M_CLK_EN_R {
-        PLL_96M_CLK_EN_R::new((self.bits & 1) != 0)
+    pub fn pll_96m_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - This field is used to open 64 MHz clock drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_64m_clk_en(&self) -> PLL_64M_CLK_EN_R {
-        PLL_64M_CLK_EN_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn pll_64m_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - This field is used to open 48 MHz clock (div2 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_48m_clk_en(&self) -> PLL_48M_CLK_EN_R {
-        PLL_48M_CLK_EN_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn pll_48m_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - This field is used to open 32 MHz clock (div2 of SPLL) drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_32m_clk_en(&self) -> PLL_32M_CLK_EN_R {
-        PLL_32M_CLK_EN_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn pll_32m_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - This field is used to open 16 MHz clock (div6 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_16m_clk_en(&self) -> PLL_16M_CLK_EN_R {
-        PLL_16M_CLK_EN_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn pll_16m_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - This field is used to open 8 MHz clock (div12 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_8m_clk_en(&self) -> PLL_8M_CLK_EN_R {
-        PLL_8M_CLK_EN_R::new(((self.bits >> 5) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PLL_DIV_CLK_EN")
-            .field("pll_96m_clk_en", &self.pll_96m_clk_en())
-            .field("pll_64m_clk_en", &self.pll_64m_clk_en())
-            .field("pll_48m_clk_en", &self.pll_48m_clk_en())
-            .field("pll_32m_clk_en", &self.pll_32m_clk_en())
-            .field("pll_16m_clk_en", &self.pll_16m_clk_en())
-            .field("pll_8m_clk_en", &self.pll_8m_clk_en())
-            .finish()
+    pub fn pll_8m_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - This field is used to open 96 MHz clock drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_96m_clk_en(&mut self) -> PLL_96M_CLK_EN_W<'_, PLL_DIV_CLK_EN_SPEC> {
-        PLL_96M_CLK_EN_W::new(self, 0)
+    pub fn pll_96m_clk_en(&mut self) -> crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - This field is used to open 64 MHz clock drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_64m_clk_en(&mut self) -> PLL_64M_CLK_EN_W<'_, PLL_DIV_CLK_EN_SPEC> {
-        PLL_64M_CLK_EN_W::new(self, 1)
+    pub fn pll_64m_clk_en(&mut self) -> crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - This field is used to open 48 MHz clock (div2 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_48m_clk_en(&mut self) -> PLL_48M_CLK_EN_W<'_, PLL_DIV_CLK_EN_SPEC> {
-        PLL_48M_CLK_EN_W::new(self, 2)
+    pub fn pll_48m_clk_en(&mut self) -> crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - This field is used to open 32 MHz clock (div2 of SPLL) drived from SPLL 64M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_32m_clk_en(&mut self) -> PLL_32M_CLK_EN_W<'_, PLL_DIV_CLK_EN_SPEC> {
-        PLL_32M_CLK_EN_W::new(self, 3)
+    pub fn pll_32m_clk_en(&mut self) -> crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - This field is used to open 16 MHz clock (div6 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_16m_clk_en(&mut self) -> PLL_16M_CLK_EN_W<'_, PLL_DIV_CLK_EN_SPEC> {
-        PLL_16M_CLK_EN_W::new(self, 4)
+    pub fn pll_16m_clk_en(&mut self) -> crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - This field is used to open 8 MHz clock (div12 of SPLL) drived from SPLL 96M. 0: close, 1: open(default). Only avaliable when high-speed clock-source SPLL is active."]
     #[inline(always)]
-    pub fn pll_8m_clk_en(&mut self) -> PLL_8M_CLK_EN_W<'_, PLL_DIV_CLK_EN_SPEC> {
-        PLL_8M_CLK_EN_W::new(self, 5)
+    pub fn pll_8m_clk_en(&mut self) -> crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, PLL_DIV_CLK_EN_SPEC>>::new(self, 5)
     }
 }
-#[doc = "SPLL DIV clock-gating configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`pll_div_clk_en::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pll_div_clk_en::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PLL_DIV_CLK_EN` register"]
 pub struct PLL_DIV_CLK_EN_SPEC;
-impl crate::RegisterSpec for PLL_DIV_CLK_EN_SPEC {
+unsafe impl crate::RegisterSpec for PLL_DIV_CLK_EN_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`pll_div_clk_en::R`](R) reader structure"]
-impl crate::Readable for PLL_DIV_CLK_EN_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pll_div_clk_en::W`](W) writer structure"]
-impl crate::Writable for PLL_DIV_CLK_EN_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PLL_DIV_CLK_EN to value 0x3f"]
-impl crate::Resettable for PLL_DIV_CLK_EN_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x3f;
 }

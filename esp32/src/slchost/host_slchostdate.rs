@@ -1,45 +1,44 @@
 #[doc = "Register `HOST_SLCHOSTDATE` reader"]
-pub type R = crate::R<HOST_SLCHOSTDATE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `HOST_SLCHOSTDATE` writer"]
-pub type W = crate::W<HOST_SLCHOSTDATE_SPEC>;
-#[doc = "Field `HOST_SLCHOST_DATE` reader - "]
-pub type HOST_SLCHOST_DATE_R = crate::FieldReader<u32>;
-#[doc = "Field `HOST_SLCHOST_DATE` writer - "]
-pub type HOST_SLCHOST_DATE_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn host_slchost_date(&self) -> HOST_SLCHOST_DATE_R {
-        HOST_SLCHOST_DATE_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HOST_SLCHOSTDATE")
-            .field("host_slchost_date", &self.host_slchost_date())
-            .finish()
+    pub fn host_slchost_date(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn host_slchost_date(&mut self) -> HOST_SLCHOST_DATE_W<'_, HOST_SLCHOSTDATE_SPEC> {
-        HOST_SLCHOST_DATE_W::new(self, 0)
+    pub fn host_slchost_date(&mut self) -> crate::FieldWriter<'_, HOST_SLCHOSTDATE_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, HOST_SLCHOSTDATE_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`host_slchostdate::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`host_slchostdate::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HOST_SLCHOSTDATE` register"]
 pub struct HOST_SLCHOSTDATE_SPEC;
-impl crate::RegisterSpec for HOST_SLCHOSTDATE_SPEC {
+unsafe impl crate::RegisterSpec for HOST_SLCHOSTDATE_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`host_slchostdate::R`](R) reader structure"]
-impl crate::Readable for HOST_SLCHOSTDATE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`host_slchostdate::W`](W) writer structure"]
-impl crate::Writable for HOST_SLCHOSTDATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HOST_SLCHOSTDATE to value 0x1602_2500"]
-impl crate::Resettable for HOST_SLCHOSTDATE_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x1602_2500;
 }

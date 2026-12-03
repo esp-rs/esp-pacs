@@ -1,45 +1,44 @@
 #[doc = "Register `OUT_WIGHT` reader"]
-pub type R = crate::R<OUT_WIGHT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `OUT_WIGHT` writer"]
-pub type W = crate::W<OUT_WIGHT_SPEC>;
-#[doc = "Field `TX_WEIGHT` reader - The weight of Tx channel 0."]
-pub type TX_WEIGHT_R = crate::FieldReader;
-#[doc = "Field `TX_WEIGHT` writer - The weight of Tx channel 0."]
-pub type TX_WEIGHT_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 8:11 - The weight of Tx channel 0."]
     #[inline(always)]
-    pub fn tx_weight(&self) -> TX_WEIGHT_R {
-        TX_WEIGHT_R::new(((self.bits >> 8) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("OUT_WIGHT")
-            .field("tx_weight", &self.tx_weight())
-            .finish()
+    pub fn tx_weight(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 8) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 8:11 - The weight of Tx channel 0."]
     #[inline(always)]
-    pub fn tx_weight(&mut self) -> TX_WEIGHT_W<'_, OUT_WIGHT_SPEC> {
-        TX_WEIGHT_W::new(self, 8)
+    pub fn tx_weight(&mut self) -> crate::FieldWriter<'_, OUT_WIGHT_SPEC, 4> {
+        <crate::FieldWriter<'_, OUT_WIGHT_SPEC, 4>>::new(self, 8)
     }
 }
-#[doc = "Weight register of Rx channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_wight::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_wight::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`OUT_WIGHT` register"]
 pub struct OUT_WIGHT_SPEC;
-impl crate::RegisterSpec for OUT_WIGHT_SPEC {
+unsafe impl crate::RegisterSpec for OUT_WIGHT_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`out_wight::R`](R) reader structure"]
-impl crate::Readable for OUT_WIGHT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`out_wight::W`](W) writer structure"]
-impl crate::Writable for OUT_WIGHT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets OUT_WIGHT to value 0x0f00"]
-impl crate::Resettable for OUT_WIGHT_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0f00;
 }

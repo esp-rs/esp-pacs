@@ -1,45 +1,45 @@
 #[doc = "Register `SEL_AG0_METRIC_SELECT2` reader"]
-pub type R = crate::R<SEL_AG0_METRIC_SELECT2_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SEL_AG0_METRIC_SELECT2` writer"]
-pub type W = crate::W<SEL_AG0_METRIC_SELECT2_SPEC>;
-#[doc = "Field `SEL_AG0_METRIC_SELECT2` reader - Metric select Reg for sel agent, each agent use 8 bits, low 5 bits means which metric is selected for current counter, high 3 bits means range metric this counter measured, a counter can use metric and range measure at the same time"]
-pub type SEL_AG0_METRIC_SELECT2_R = crate::FieldReader<u32>;
-#[doc = "Field `SEL_AG0_METRIC_SELECT2` writer - Metric select Reg for sel agent, each agent use 8 bits, low 5 bits means which metric is selected for current counter, high 3 bits means range metric this counter measured, a counter can use metric and range measure at the same time"]
-pub type SEL_AG0_METRIC_SELECT2_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Metric select Reg for sel agent, each agent use 8 bits, low 5 bits means which metric is selected for current counter, high 3 bits means range metric this counter measured, a counter can use metric and range measure at the same time"]
     #[inline(always)]
-    pub fn sel_ag0_metric_select2(&self) -> SEL_AG0_METRIC_SELECT2_R {
-        SEL_AG0_METRIC_SELECT2_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SEL_AG0_METRIC_SELECT2")
-            .field("sel_ag0_metric_select2", &self.sel_ag0_metric_select2())
-            .finish()
+    pub fn sel_ag0_metric_select2(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Metric select Reg for sel agent, each agent use 8 bits, low 5 bits means which metric is selected for current counter, high 3 bits means range metric this counter measured, a counter can use metric and range measure at the same time"]
     #[inline(always)]
     pub fn sel_ag0_metric_select2(
         &mut self,
-    ) -> SEL_AG0_METRIC_SELECT2_W<'_, SEL_AG0_METRIC_SELECT2_SPEC> {
-        SEL_AG0_METRIC_SELECT2_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, SEL_AG0_METRIC_SELECT2_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, SEL_AG0_METRIC_SELECT2_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`sel_ag0_metric_select2::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sel_ag0_metric_select2::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SEL_AG0_METRIC_SELECT2` register"]
 pub struct SEL_AG0_METRIC_SELECT2_SPEC;
-impl crate::RegisterSpec for SEL_AG0_METRIC_SELECT2_SPEC {
+unsafe impl crate::RegisterSpec for SEL_AG0_METRIC_SELECT2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sel_ag0_metric_select2::R`](R) reader structure"]
-impl crate::Readable for SEL_AG0_METRIC_SELECT2_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sel_ag0_metric_select2::W`](W) writer structure"]
-impl crate::Writable for SEL_AG0_METRIC_SELECT2_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SEL_AG0_METRIC_SELECT2 to value 0"]
-impl crate::Resettable for SEL_AG0_METRIC_SELECT2_SPEC {}

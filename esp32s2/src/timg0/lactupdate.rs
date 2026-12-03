@@ -1,28 +1,26 @@
 #[doc = "Register `LACTUPDATE` writer"]
-pub type W = crate::W<LACTUPDATE_SPEC>;
-#[doc = "Field `UPDATE` writer - Reserved."]
-pub type UPDATE_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<LACTUPDATE_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Reserved."]
     #[inline(always)]
-    pub fn update(&mut self) -> UPDATE_W<'_, LACTUPDATE_SPEC> {
-        UPDATE_W::new(self, 0)
+    pub fn update(&mut self) -> crate::FieldWriter<'_, LACTUPDATE_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, LACTUPDATE_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "LACT update register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lactupdate::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LACTUPDATE` register"]
 pub struct LACTUPDATE_SPEC;
-impl crate::RegisterSpec for LACTUPDATE_SPEC {
+unsafe impl crate::RegisterSpec for LACTUPDATE_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`lactupdate::W`](W) writer structure"]
-impl crate::Writable for LACTUPDATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LACTUPDATE to value 0"]
-impl crate::Resettable for LACTUPDATE_SPEC {}

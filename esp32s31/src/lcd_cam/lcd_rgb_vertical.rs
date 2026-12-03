@@ -1,58 +1,53 @@
 #[doc = "Register `LCD_RGB_VERTICAL` reader"]
-pub type R = crate::R<LCD_RGB_VERTICAL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LCD_RGB_VERTICAL` writer"]
-pub type W = crate::W<LCD_RGB_VERTICAL_SPEC>;
-#[doc = "Field `LCD_VA_HEIGHT` reader - It is the vertical active height of a frame."]
-pub type LCD_VA_HEIGHT_R = crate::FieldReader<u16>;
-#[doc = "Field `LCD_VA_HEIGHT` writer - It is the vertical active height of a frame."]
-pub type LCD_VA_HEIGHT_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
-#[doc = "Field `LCD_VT_HEIGHT` reader - It is the vertical total height of a frame."]
-pub type LCD_VT_HEIGHT_R = crate::FieldReader<u16>;
-#[doc = "Field `LCD_VT_HEIGHT` writer - It is the vertical total height of a frame."]
-pub type LCD_VT_HEIGHT_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - It is the vertical active height of a frame."]
     #[inline(always)]
-    pub fn lcd_va_height(&self) -> LCD_VA_HEIGHT_R {
-        LCD_VA_HEIGHT_R::new((self.bits & 0xffff) as u16)
+    pub fn lcd_va_height(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bits 16:31 - It is the vertical total height of a frame."]
     #[inline(always)]
-    pub fn lcd_vt_height(&self) -> LCD_VT_HEIGHT_R {
-        LCD_VT_HEIGHT_R::new(((self.bits >> 16) & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LCD_RGB_VERTICAL")
-            .field("lcd_va_height", &self.lcd_va_height())
-            .field("lcd_vt_height", &self.lcd_vt_height())
-            .finish()
+    pub fn lcd_vt_height(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - It is the vertical active height of a frame."]
     #[inline(always)]
-    pub fn lcd_va_height(&mut self) -> LCD_VA_HEIGHT_W<'_, LCD_RGB_VERTICAL_SPEC> {
-        LCD_VA_HEIGHT_W::new(self, 0)
+    pub fn lcd_va_height(&mut self) -> crate::FieldWriter<'_, LCD_RGB_VERTICAL_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, LCD_RGB_VERTICAL_SPEC, 16, u16>>::new(self, 0)
     }
     #[doc = "Bits 16:31 - It is the vertical total height of a frame."]
     #[inline(always)]
-    pub fn lcd_vt_height(&mut self) -> LCD_VT_HEIGHT_W<'_, LCD_RGB_VERTICAL_SPEC> {
-        LCD_VT_HEIGHT_W::new(self, 16)
+    pub fn lcd_vt_height(&mut self) -> crate::FieldWriter<'_, LCD_RGB_VERTICAL_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, LCD_RGB_VERTICAL_SPEC, 16, u16>>::new(self, 16)
     }
 }
-#[doc = "LCD config register.\n\nYou can [`read`](crate::Reg::read) this register and get [`lcd_rgb_vertical::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lcd_rgb_vertical::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LCD_RGB_VERTICAL` register"]
 pub struct LCD_RGB_VERTICAL_SPEC;
-impl crate::RegisterSpec for LCD_RGB_VERTICAL_SPEC {
+unsafe impl crate::RegisterSpec for LCD_RGB_VERTICAL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`lcd_rgb_vertical::R`](R) reader structure"]
-impl crate::Readable for LCD_RGB_VERTICAL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`lcd_rgb_vertical::W`](W) writer structure"]
-impl crate::Writable for LCD_RGB_VERTICAL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LCD_RGB_VERTICAL to value 0"]
-impl crate::Resettable for LCD_RGB_VERTICAL_SPEC {}

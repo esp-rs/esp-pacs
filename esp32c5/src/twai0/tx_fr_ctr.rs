@@ -1,28 +1,25 @@
 #[doc = "Register `TX_FR_CTR` reader"]
-pub type R = crate::R<TX_FR_CTR_SPEC>;
-#[doc = "Field `TX_CTR_VAL` reader - Number of transmitted frames by CTU CAN FD."]
-pub type TX_CTR_VAL_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Number of transmitted frames by CTU CAN FD."]
     #[inline(always)]
-    pub fn tx_ctr_val(&self) -> TX_CTR_VAL_R {
-        TX_CTR_VAL_R::new(self.bits)
+    pub fn tx_ctr_val(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TX_FR_CTR")
-            .field("tx_ctr_val", &self.tx_ctr_val())
-            .finish()
-    }
-}
-#[doc = "TWAI FD transmitted frame counter register\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_fr_ctr::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TX_FR_CTR` register"]
 pub struct TX_FR_CTR_SPEC;
-impl crate::RegisterSpec for TX_FR_CTR_SPEC {
+unsafe impl crate::RegisterSpec for TX_FR_CTR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`tx_fr_ctr::R`](R) reader structure"]
-impl crate::Readable for TX_FR_CTR_SPEC {}
-#[doc = "`reset()` method sets TX_FR_CTR to value 0"]
-impl crate::Resettable for TX_FR_CTR_SPEC {}

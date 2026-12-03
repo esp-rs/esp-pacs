@@ -1,28 +1,26 @@
 #[doc = "Register `CLEAR_IRQ` writer"]
-pub type W = crate::W<CLEAR_IRQ_SPEC>;
-#[doc = "Field `CLEAR_INTERRUPT` writer - Write 1 to clear DMA-SHA interrupt."]
-pub type CLEAR_INTERRUPT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<CLEAR_IRQ_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Write 1 to clear DMA-SHA interrupt."]
     #[inline(always)]
-    pub fn clear_interrupt(&mut self) -> CLEAR_INTERRUPT_W<'_, CLEAR_IRQ_SPEC> {
-        CLEAR_INTERRUPT_W::new(self, 0)
+    pub fn clear_interrupt(&mut self) -> crate::BitWriter<'_, CLEAR_IRQ_SPEC> {
+        <crate::BitWriter<'_, CLEAR_IRQ_SPEC>>::new(self, 0)
     }
 }
-#[doc = "DMA-SHA interrupt clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clear_irq::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLEAR_IRQ` register"]
 pub struct CLEAR_IRQ_SPEC;
-impl crate::RegisterSpec for CLEAR_IRQ_SPEC {
+unsafe impl crate::RegisterSpec for CLEAR_IRQ_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`clear_irq::W`](W) writer structure"]
-impl crate::Writable for CLEAR_IRQ_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CLEAR_IRQ to value 0"]
-impl crate::Resettable for CLEAR_IRQ_SPEC {}

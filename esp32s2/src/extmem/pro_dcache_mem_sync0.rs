@@ -1,45 +1,45 @@
 #[doc = "Register `PRO_DCACHE_MEM_SYNC0` reader"]
-pub type R = crate::R<PRO_DCACHE_MEM_SYNC0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PRO_DCACHE_MEM_SYNC0` writer"]
-pub type W = crate::W<PRO_DCACHE_MEM_SYNC0_SPEC>;
-#[doc = "Field `PRO_DCACHE_MEMSYNC_ADDR` reader - The bits are used to configure the start virtual address for invalidate, flush, clean, lock and unlock operations. The manual operations will be issued if the address is validate. The auto operations will be issued if the address is invalidate. It should be combined with PRO_DCACHE_MEM_SYNC1."]
-pub type PRO_DCACHE_MEMSYNC_ADDR_R = crate::FieldReader<u32>;
-#[doc = "Field `PRO_DCACHE_MEMSYNC_ADDR` writer - The bits are used to configure the start virtual address for invalidate, flush, clean, lock and unlock operations. The manual operations will be issued if the address is validate. The auto operations will be issued if the address is invalidate. It should be combined with PRO_DCACHE_MEM_SYNC1."]
-pub type PRO_DCACHE_MEMSYNC_ADDR_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The bits are used to configure the start virtual address for invalidate, flush, clean, lock and unlock operations. The manual operations will be issued if the address is validate. The auto operations will be issued if the address is invalidate. It should be combined with PRO_DCACHE_MEM_SYNC1."]
     #[inline(always)]
-    pub fn pro_dcache_memsync_addr(&self) -> PRO_DCACHE_MEMSYNC_ADDR_R {
-        PRO_DCACHE_MEMSYNC_ADDR_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PRO_DCACHE_MEM_SYNC0")
-            .field("pro_dcache_memsync_addr", &self.pro_dcache_memsync_addr())
-            .finish()
+    pub fn pro_dcache_memsync_addr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - The bits are used to configure the start virtual address for invalidate, flush, clean, lock and unlock operations. The manual operations will be issued if the address is validate. The auto operations will be issued if the address is invalidate. It should be combined with PRO_DCACHE_MEM_SYNC1."]
     #[inline(always)]
     pub fn pro_dcache_memsync_addr(
         &mut self,
-    ) -> PRO_DCACHE_MEMSYNC_ADDR_W<'_, PRO_DCACHE_MEM_SYNC0_SPEC> {
-        PRO_DCACHE_MEMSYNC_ADDR_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, PRO_DCACHE_MEM_SYNC0_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, PRO_DCACHE_MEM_SYNC0_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "register description\n\nYou can [`read`](crate::Reg::read) this register and get [`pro_dcache_mem_sync0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pro_dcache_mem_sync0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PRO_DCACHE_MEM_SYNC0` register"]
 pub struct PRO_DCACHE_MEM_SYNC0_SPEC;
-impl crate::RegisterSpec for PRO_DCACHE_MEM_SYNC0_SPEC {
+unsafe impl crate::RegisterSpec for PRO_DCACHE_MEM_SYNC0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`pro_dcache_mem_sync0::R`](R) reader structure"]
-impl crate::Readable for PRO_DCACHE_MEM_SYNC0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pro_dcache_mem_sync0::W`](W) writer structure"]
-impl crate::Writable for PRO_DCACHE_MEM_SYNC0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PRO_DCACHE_MEM_SYNC0 to value 0"]
-impl crate::Resettable for PRO_DCACHE_MEM_SYNC0_SPEC {}

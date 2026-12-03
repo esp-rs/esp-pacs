@@ -1,92 +1,74 @@
 #[doc = "Register `EXT_LDO_P1_0P1A_ANA` reader"]
-pub type R = crate::R<EXT_LDO_P1_0P1A_ANA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `EXT_LDO_P1_0P1A_ANA` writer"]
-pub type W = crate::W<EXT_LDO_P1_0P1A_ANA_SPEC>;
-#[doc = "Field `ANA_0P1A_MUL_1` reader - need_des"]
-pub type ANA_0P1A_MUL_1_R = crate::FieldReader;
-#[doc = "Field `ANA_0P1A_MUL_1` writer - need_des"]
-pub type ANA_0P1A_MUL_1_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `ANA_0P1A_EN_VDET_1` reader - need_des"]
-pub type ANA_0P1A_EN_VDET_1_R = crate::BitReader;
-#[doc = "Field `ANA_0P1A_EN_VDET_1` writer - need_des"]
-pub type ANA_0P1A_EN_VDET_1_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ANA_0P1A_EN_CUR_LIM_1` reader - need_des"]
-pub type ANA_0P1A_EN_CUR_LIM_1_R = crate::BitReader;
-#[doc = "Field `ANA_0P1A_EN_CUR_LIM_1` writer - need_des"]
-pub type ANA_0P1A_EN_CUR_LIM_1_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `ANA_0P1A_DREF_1` reader - need_des"]
-pub type ANA_0P1A_DREF_1_R = crate::FieldReader;
-#[doc = "Field `ANA_0P1A_DREF_1` writer - need_des"]
-pub type ANA_0P1A_DREF_1_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 23:25 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_mul_1(&self) -> ANA_0P1A_MUL_1_R {
-        ANA_0P1A_MUL_1_R::new(((self.bits >> 23) & 7) as u8)
+    pub fn ana_0p1a_mul_1(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 23) & 7) as u8)
     }
     #[doc = "Bit 26 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_en_vdet_1(&self) -> ANA_0P1A_EN_VDET_1_R {
-        ANA_0P1A_EN_VDET_1_R::new(((self.bits >> 26) & 1) != 0)
+    pub fn ana_0p1a_en_vdet_1(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_en_cur_lim_1(&self) -> ANA_0P1A_EN_CUR_LIM_1_R {
-        ANA_0P1A_EN_CUR_LIM_1_R::new(((self.bits >> 27) & 1) != 0)
+    pub fn ana_0p1a_en_cur_lim_1(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bits 28:31 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_dref_1(&self) -> ANA_0P1A_DREF_1_R {
-        ANA_0P1A_DREF_1_R::new(((self.bits >> 28) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("EXT_LDO_P1_0P1A_ANA")
-            .field("ana_0p1a_mul_1", &self.ana_0p1a_mul_1())
-            .field("ana_0p1a_en_vdet_1", &self.ana_0p1a_en_vdet_1())
-            .field("ana_0p1a_en_cur_lim_1", &self.ana_0p1a_en_cur_lim_1())
-            .field("ana_0p1a_dref_1", &self.ana_0p1a_dref_1())
-            .finish()
+    pub fn ana_0p1a_dref_1(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 28) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 23:25 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_mul_1(&mut self) -> ANA_0P1A_MUL_1_W<'_, EXT_LDO_P1_0P1A_ANA_SPEC> {
-        ANA_0P1A_MUL_1_W::new(self, 23)
+    pub fn ana_0p1a_mul_1(&mut self) -> crate::FieldWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC, 3> {
+        <crate::FieldWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC, 3>>::new(self, 23)
     }
     #[doc = "Bit 26 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_en_vdet_1(&mut self) -> ANA_0P1A_EN_VDET_1_W<'_, EXT_LDO_P1_0P1A_ANA_SPEC> {
-        ANA_0P1A_EN_VDET_1_W::new(self, 26)
+    pub fn ana_0p1a_en_vdet_1(&mut self) -> crate::BitWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC> {
+        <crate::BitWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_en_cur_lim_1(
-        &mut self,
-    ) -> ANA_0P1A_EN_CUR_LIM_1_W<'_, EXT_LDO_P1_0P1A_ANA_SPEC> {
-        ANA_0P1A_EN_CUR_LIM_1_W::new(self, 27)
+    pub fn ana_0p1a_en_cur_lim_1(&mut self) -> crate::BitWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC> {
+        <crate::BitWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC>>::new(self, 27)
     }
     #[doc = "Bits 28:31 - need_des"]
     #[inline(always)]
-    pub fn ana_0p1a_dref_1(&mut self) -> ANA_0P1A_DREF_1_W<'_, EXT_LDO_P1_0P1A_ANA_SPEC> {
-        ANA_0P1A_DREF_1_W::new(self, 28)
+    pub fn ana_0p1a_dref_1(&mut self) -> crate::FieldWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC, 4> {
+        <crate::FieldWriter<'_, EXT_LDO_P1_0P1A_ANA_SPEC, 4>>::new(self, 28)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`ext_ldo_p1_0p1a_ana::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ext_ldo_p1_0p1a_ana::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`EXT_LDO_P1_0P1A_ANA` register"]
 pub struct EXT_LDO_P1_0P1A_ANA_SPEC;
-impl crate::RegisterSpec for EXT_LDO_P1_0P1A_ANA_SPEC {
+unsafe impl crate::RegisterSpec for EXT_LDO_P1_0P1A_ANA_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`ext_ldo_p1_0p1a_ana::R`](R) reader structure"]
-impl crate::Readable for EXT_LDO_P1_0P1A_ANA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`ext_ldo_p1_0p1a_ana::W`](W) writer structure"]
-impl crate::Writable for EXT_LDO_P1_0P1A_ANA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets EXT_LDO_P1_0P1A_ANA to value 0xa000_0000"]
-impl crate::Resettable for EXT_LDO_P1_0P1A_ANA_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0xa000_0000;
 }

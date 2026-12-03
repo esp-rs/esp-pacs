@@ -1,88 +1,73 @@
 #[doc = "Register `CFG_UHS1_INT_MODE` reader"]
-pub type R = crate::R<CFG_UHS1_INT_MODE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CFG_UHS1_INT_MODE` writer"]
-pub type W = crate::W<CFG_UHS1_INT_MODE_SPEC>;
-#[doc = "Field `INTOE_END_AHEAD_MODE` reader - "]
-pub type INTOE_END_AHEAD_MODE_R = crate::FieldReader;
-#[doc = "Field `INTOE_END_AHEAD_MODE` writer - "]
-pub type INTOE_END_AHEAD_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `INT_END_AHEAD_MODE` reader - "]
-pub type INT_END_AHEAD_MODE_R = crate::FieldReader;
-#[doc = "Field `INT_END_AHEAD_MODE` writer - "]
-pub type INT_END_AHEAD_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `INTOE_ST_AHEAD_MODE` reader - "]
-pub type INTOE_ST_AHEAD_MODE_R = crate::FieldReader;
-#[doc = "Field `INTOE_ST_AHEAD_MODE` writer - "]
-pub type INTOE_ST_AHEAD_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `INT_ST_AHEAD_MODE` reader - "]
-pub type INT_ST_AHEAD_MODE_R = crate::FieldReader;
-#[doc = "Field `INT_ST_AHEAD_MODE` writer - "]
-pub type INT_ST_AHEAD_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn intoe_end_ahead_mode(&self) -> INTOE_END_AHEAD_MODE_R {
-        INTOE_END_AHEAD_MODE_R::new((self.bits & 3) as u8)
+    pub fn intoe_end_ahead_mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 3) as u8)
     }
     #[doc = "Bits 2:3"]
     #[inline(always)]
-    pub fn int_end_ahead_mode(&self) -> INT_END_AHEAD_MODE_R {
-        INT_END_AHEAD_MODE_R::new(((self.bits >> 2) & 3) as u8)
+    pub fn int_end_ahead_mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 2) & 3) as u8)
     }
     #[doc = "Bits 4:5"]
     #[inline(always)]
-    pub fn intoe_st_ahead_mode(&self) -> INTOE_ST_AHEAD_MODE_R {
-        INTOE_ST_AHEAD_MODE_R::new(((self.bits >> 4) & 3) as u8)
+    pub fn intoe_st_ahead_mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
     }
     #[doc = "Bits 6:7"]
     #[inline(always)]
-    pub fn int_st_ahead_mode(&self) -> INT_ST_AHEAD_MODE_R {
-        INT_ST_AHEAD_MODE_R::new(((self.bits >> 6) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CFG_UHS1_INT_MODE")
-            .field("intoe_end_ahead_mode", &self.intoe_end_ahead_mode())
-            .field("int_end_ahead_mode", &self.int_end_ahead_mode())
-            .field("intoe_st_ahead_mode", &self.intoe_st_ahead_mode())
-            .field("int_st_ahead_mode", &self.int_st_ahead_mode())
-            .finish()
+    pub fn int_st_ahead_mode(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 6) & 3) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:1"]
     #[inline(always)]
-    pub fn intoe_end_ahead_mode(&mut self) -> INTOE_END_AHEAD_MODE_W<'_, CFG_UHS1_INT_MODE_SPEC> {
-        INTOE_END_AHEAD_MODE_W::new(self, 0)
+    pub fn intoe_end_ahead_mode(&mut self) -> crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2> {
+        <crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2>>::new(self, 0)
     }
     #[doc = "Bits 2:3"]
     #[inline(always)]
-    pub fn int_end_ahead_mode(&mut self) -> INT_END_AHEAD_MODE_W<'_, CFG_UHS1_INT_MODE_SPEC> {
-        INT_END_AHEAD_MODE_W::new(self, 2)
+    pub fn int_end_ahead_mode(&mut self) -> crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2> {
+        <crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2>>::new(self, 2)
     }
     #[doc = "Bits 4:5"]
     #[inline(always)]
-    pub fn intoe_st_ahead_mode(&mut self) -> INTOE_ST_AHEAD_MODE_W<'_, CFG_UHS1_INT_MODE_SPEC> {
-        INTOE_ST_AHEAD_MODE_W::new(self, 4)
+    pub fn intoe_st_ahead_mode(&mut self) -> crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2> {
+        <crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2>>::new(self, 4)
     }
     #[doc = "Bits 6:7"]
     #[inline(always)]
-    pub fn int_st_ahead_mode(&mut self) -> INT_ST_AHEAD_MODE_W<'_, CFG_UHS1_INT_MODE_SPEC> {
-        INT_ST_AHEAD_MODE_W::new(self, 6)
+    pub fn int_st_ahead_mode(&mut self) -> crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2> {
+        <crate::FieldWriter<'_, CFG_UHS1_INT_MODE_SPEC, 2>>::new(self, 6)
     }
 }
-#[doc = "CFG_UHS1_INT_MODE\n\nYou can [`read`](crate::Reg::read) this register and get [`cfg_uhs1_int_mode::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cfg_uhs1_int_mode::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CFG_UHS1_INT_MODE` register"]
 pub struct CFG_UHS1_INT_MODE_SPEC;
-impl crate::RegisterSpec for CFG_UHS1_INT_MODE_SPEC {
+unsafe impl crate::RegisterSpec for CFG_UHS1_INT_MODE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cfg_uhs1_int_mode::R`](R) reader structure"]
-impl crate::Readable for CFG_UHS1_INT_MODE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cfg_uhs1_int_mode::W`](W) writer structure"]
-impl crate::Writable for CFG_UHS1_INT_MODE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CFG_UHS1_INT_MODE to value 0"]
-impl crate::Resettable for CFG_UHS1_INT_MODE_SPEC {}

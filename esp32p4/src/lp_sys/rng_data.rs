@@ -1,28 +1,25 @@
 #[doc = "Register `RNG_DATA` reader"]
-pub type R = crate::R<RNG_DATA_SPEC>;
-#[doc = "Field `RND_DATA` reader - result of rng output"]
-pub type RND_DATA_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - result of rng output"]
     #[inline(always)]
-    pub fn rnd_data(&self) -> RND_DATA_R {
-        RND_DATA_R::new(self.bits)
+    pub fn rnd_data(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RNG_DATA")
-            .field("rnd_data", &self.rnd_data())
-            .finish()
-    }
-}
-#[doc = "rng data register\n\nYou can [`read`](crate::Reg::read) this register and get [`rng_data::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RNG_DATA` register"]
 pub struct RNG_DATA_SPEC;
-impl crate::RegisterSpec for RNG_DATA_SPEC {
+unsafe impl crate::RegisterSpec for RNG_DATA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`rng_data::R`](R) reader structure"]
-impl crate::Readable for RNG_DATA_SPEC {}
-#[doc = "`reset()` method sets RNG_DATA to value 0"]
-impl crate::Resettable for RNG_DATA_SPEC {}

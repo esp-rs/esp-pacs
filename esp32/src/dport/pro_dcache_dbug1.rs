@@ -1,28 +1,25 @@
 #[doc = "Register `PRO_DCACHE_DBUG1` reader"]
-pub type R = crate::R<PRO_DCACHE_DBUG1_SPEC>;
-#[doc = "Field `PRO_CTAG_RAM_RDATA` reader - "]
-pub type PRO_CTAG_RAM_RDATA_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn pro_ctag_ram_rdata(&self) -> PRO_CTAG_RAM_RDATA_R {
-        PRO_CTAG_RAM_RDATA_R::new(self.bits)
+    pub fn pro_ctag_ram_rdata(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PRO_DCACHE_DBUG1")
-            .field("pro_ctag_ram_rdata", &self.pro_ctag_ram_rdata())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`pro_dcache_dbug1::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PRO_DCACHE_DBUG1` register"]
 pub struct PRO_DCACHE_DBUG1_SPEC;
-impl crate::RegisterSpec for PRO_DCACHE_DBUG1_SPEC {
+unsafe impl crate::RegisterSpec for PRO_DCACHE_DBUG1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`pro_dcache_dbug1::R`](R) reader structure"]
-impl crate::Readable for PRO_DCACHE_DBUG1_SPEC {}
-#[doc = "`reset()` method sets PRO_DCACHE_DBUG1 to value 0"]
-impl crate::Resettable for PRO_DCACHE_DBUG1_SPEC {}

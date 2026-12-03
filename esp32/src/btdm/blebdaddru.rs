@@ -1,58 +1,53 @@
 #[doc = "Register `BLEBDADDRU` reader"]
-pub type R = crate::R<BLEBDADDRU_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BLEBDADDRU` writer"]
-pub type W = crate::W<BLEBDADDRU_SPEC>;
-#[doc = "Field `BDADDRU` reader - "]
-pub type BDADDRU_R = crate::FieldReader<u16>;
-#[doc = "Field `BDADDRU` writer - "]
-pub type BDADDRU_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
-#[doc = "Field `PRIV_NPUB` reader - Address privacy indicator (0=public, 1=private)"]
-pub type PRIV_NPUB_R = crate::BitReader;
-#[doc = "Field `PRIV_NPUB` writer - Address privacy indicator (0=public, 1=private)"]
-pub type PRIV_NPUB_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15"]
     #[inline(always)]
-    pub fn bdaddru(&self) -> BDADDRU_R {
-        BDADDRU_R::new((self.bits & 0xffff) as u16)
+    pub fn bdaddru(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bit 16 - Address privacy indicator (0=public, 1=private)"]
     #[inline(always)]
-    pub fn priv_npub(&self) -> PRIV_NPUB_R {
-        PRIV_NPUB_R::new(((self.bits >> 16) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BLEBDADDRU")
-            .field("bdaddru", &self.bdaddru())
-            .field("priv_npub", &self.priv_npub())
-            .finish()
+    pub fn priv_npub(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15"]
     #[inline(always)]
-    pub fn bdaddru(&mut self) -> BDADDRU_W<'_, BLEBDADDRU_SPEC> {
-        BDADDRU_W::new(self, 0)
+    pub fn bdaddru(&mut self) -> crate::FieldWriter<'_, BLEBDADDRU_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, BLEBDADDRU_SPEC, 16, u16>>::new(self, 0)
     }
     #[doc = "Bit 16 - Address privacy indicator (0=public, 1=private)"]
     #[inline(always)]
-    pub fn priv_npub(&mut self) -> PRIV_NPUB_W<'_, BLEBDADDRU_SPEC> {
-        PRIV_NPUB_W::new(self, 16)
+    pub fn priv_npub(&mut self) -> crate::BitWriter<'_, BLEBDADDRU_SPEC> {
+        <crate::BitWriter<'_, BLEBDADDRU_SPEC>>::new(self, 16)
     }
 }
-#[doc = "BLE device address MSB register\n\nYou can [`read`](crate::Reg::read) this register and get [`blebdaddru::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`blebdaddru::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BLEBDADDRU` register"]
 pub struct BLEBDADDRU_SPEC;
-impl crate::RegisterSpec for BLEBDADDRU_SPEC {
+unsafe impl crate::RegisterSpec for BLEBDADDRU_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`blebdaddru::R`](R) reader structure"]
-impl crate::Readable for BLEBDADDRU_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`blebdaddru::W`](W) writer structure"]
-impl crate::Writable for BLEBDADDRU_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BLEBDADDRU to value 0"]
-impl crate::Resettable for BLEBDADDRU_SPEC {}

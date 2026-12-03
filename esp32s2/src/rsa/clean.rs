@@ -1,28 +1,25 @@
 #[doc = "Register `CLEAN` reader"]
-pub type R = crate::R<CLEAN_SPEC>;
-#[doc = "Field `CLEAN` reader - The content of this bit is 1 when memories complete initialization."]
-pub type CLEAN_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - The content of this bit is 1 when memories complete initialization."]
     #[inline(always)]
-    pub fn clean(&self) -> CLEAN_R {
-        CLEAN_R::new((self.bits & 1) != 0)
+    pub fn clean(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CLEAN")
-            .field("clean", &self.clean())
-            .finish()
-    }
-}
-#[doc = "RSA clean register\n\nYou can [`read`](crate::Reg::read) this register and get [`clean::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLEAN` register"]
 pub struct CLEAN_SPEC;
-impl crate::RegisterSpec for CLEAN_SPEC {
+unsafe impl crate::RegisterSpec for CLEAN_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`clean::R`](R) reader structure"]
-impl crate::Readable for CLEAN_SPEC {}
-#[doc = "`reset()` method sets CLEAN to value 0"]
-impl crate::Resettable for CLEAN_SPEC {}

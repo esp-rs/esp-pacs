@@ -1,78 +1,65 @@
 #[doc = "Register `PAON_DELAY` reader"]
-pub type R = crate::R<PAON_DELAY_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PAON_DELAY` writer"]
-pub type W = crate::W<PAON_DELAY_SPEC>;
-#[doc = "Field `PAON_DELAY` reader - "]
-pub type PAON_DELAY_R = crate::FieldReader<u16>;
-#[doc = "Field `PAON_DELAY` writer - "]
-pub type PAON_DELAY_W<'a, REG> = crate::FieldWriter<'a, REG, 10, u16>;
-#[doc = "Field `PLLON_TRX_DELAY_MULTI_CH` reader - "]
-pub type PLLON_TRX_DELAY_MULTI_CH_R = crate::FieldReader<u16>;
-#[doc = "Field `PLLON_TRX_DELAY_MULTI_CH` writer - "]
-pub type PLLON_TRX_DELAY_MULTI_CH_W<'a, REG> = crate::FieldWriter<'a, REG, 10, u16>;
-#[doc = "Field `PLLON_TRX_DELAY_FAST_FREQHOP` reader - "]
-pub type PLLON_TRX_DELAY_FAST_FREQHOP_R = crate::FieldReader<u16>;
-#[doc = "Field `PLLON_TRX_DELAY_FAST_FREQHOP` writer - "]
-pub type PLLON_TRX_DELAY_FAST_FREQHOP_W<'a, REG> = crate::FieldWriter<'a, REG, 10, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:9"]
     #[inline(always)]
-    pub fn paon_delay(&self) -> PAON_DELAY_R {
-        PAON_DELAY_R::new((self.bits & 0x03ff) as u16)
+    pub fn paon_delay(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x03ff) as u16)
     }
     #[doc = "Bits 10:19"]
     #[inline(always)]
-    pub fn pllon_trx_delay_multi_ch(&self) -> PLLON_TRX_DELAY_MULTI_CH_R {
-        PLLON_TRX_DELAY_MULTI_CH_R::new(((self.bits >> 10) & 0x03ff) as u16)
+    pub fn pllon_trx_delay_multi_ch(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 10) & 0x03ff) as u16)
     }
     #[doc = "Bits 20:29"]
     #[inline(always)]
-    pub fn pllon_trx_delay_fast_freqhop(&self) -> PLLON_TRX_DELAY_FAST_FREQHOP_R {
-        PLLON_TRX_DELAY_FAST_FREQHOP_R::new(((self.bits >> 20) & 0x03ff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PAON_DELAY")
-            .field("paon_delay", &self.paon_delay())
-            .field("pllon_trx_delay_multi_ch", &self.pllon_trx_delay_multi_ch())
-            .field(
-                "pllon_trx_delay_fast_freqhop",
-                &self.pllon_trx_delay_fast_freqhop(),
-            )
-            .finish()
+    pub fn pllon_trx_delay_fast_freqhop(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 20) & 0x03ff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:9"]
     #[inline(always)]
-    pub fn paon_delay(&mut self) -> PAON_DELAY_W<'_, PAON_DELAY_SPEC> {
-        PAON_DELAY_W::new(self, 0)
+    pub fn paon_delay(&mut self) -> crate::FieldWriter<'_, PAON_DELAY_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, PAON_DELAY_SPEC, 10, u16>>::new(self, 0)
     }
     #[doc = "Bits 10:19"]
     #[inline(always)]
-    pub fn pllon_trx_delay_multi_ch(&mut self) -> PLLON_TRX_DELAY_MULTI_CH_W<'_, PAON_DELAY_SPEC> {
-        PLLON_TRX_DELAY_MULTI_CH_W::new(self, 10)
+    pub fn pllon_trx_delay_multi_ch(&mut self) -> crate::FieldWriter<'_, PAON_DELAY_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, PAON_DELAY_SPEC, 10, u16>>::new(self, 10)
     }
     #[doc = "Bits 20:29"]
     #[inline(always)]
     pub fn pllon_trx_delay_fast_freqhop(
         &mut self,
-    ) -> PLLON_TRX_DELAY_FAST_FREQHOP_W<'_, PAON_DELAY_SPEC> {
-        PLLON_TRX_DELAY_FAST_FREQHOP_W::new(self, 20)
+    ) -> crate::FieldWriter<'_, PAON_DELAY_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, PAON_DELAY_SPEC, 10, u16>>::new(self, 20)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`paon_delay::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`paon_delay::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PAON_DELAY` register"]
 pub struct PAON_DELAY_SPEC;
-impl crate::RegisterSpec for PAON_DELAY_SPEC {
+unsafe impl crate::RegisterSpec for PAON_DELAY_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`paon_delay::R`](R) reader structure"]
-impl crate::Readable for PAON_DELAY_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`paon_delay::W`](W) writer structure"]
-impl crate::Writable for PAON_DELAY_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PAON_DELAY to value 0"]
-impl crate::Resettable for PAON_DELAY_SPEC {}

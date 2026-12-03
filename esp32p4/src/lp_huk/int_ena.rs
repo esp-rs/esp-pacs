@@ -1,73 +1,63 @@
 #[doc = "Register `INT_ENA` reader"]
-pub type R = crate::R<INT_ENA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `INT_ENA` writer"]
-pub type W = crate::W<INT_ENA_SPEC>;
-#[doc = "Field `PREP_DONE` reader - The interrupt enable bit for the huk_prep_done_int interrupt"]
-pub type PREP_DONE_R = crate::BitReader;
-#[doc = "Field `PREP_DONE` writer - The interrupt enable bit for the huk_prep_done_int interrupt"]
-pub type PREP_DONE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PROC_DONE` reader - The interrupt enable bit for the huk_proc_done_int interrupt"]
-pub type PROC_DONE_R = crate::BitReader;
-#[doc = "Field `PROC_DONE` writer - The interrupt enable bit for the huk_proc_done_int interrupt"]
-pub type PROC_DONE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `POST_DONE` reader - The interrupt enable bit for the huk_post_done_int interrupt"]
-pub type POST_DONE_R = crate::BitReader;
-#[doc = "Field `POST_DONE` writer - The interrupt enable bit for the huk_post_done_int interrupt"]
-pub type POST_DONE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - The interrupt enable bit for the huk_prep_done_int interrupt"]
     #[inline(always)]
-    pub fn prep_done(&self) -> PREP_DONE_R {
-        PREP_DONE_R::new((self.bits & 1) != 0)
+    pub fn prep_done(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - The interrupt enable bit for the huk_proc_done_int interrupt"]
     #[inline(always)]
-    pub fn proc_done(&self) -> PROC_DONE_R {
-        PROC_DONE_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn proc_done(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - The interrupt enable bit for the huk_post_done_int interrupt"]
     #[inline(always)]
-    pub fn post_done(&self) -> POST_DONE_R {
-        POST_DONE_R::new(((self.bits >> 2) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INT_ENA")
-            .field("prep_done", &self.prep_done())
-            .field("proc_done", &self.proc_done())
-            .field("post_done", &self.post_done())
-            .finish()
+    pub fn post_done(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - The interrupt enable bit for the huk_prep_done_int interrupt"]
     #[inline(always)]
-    pub fn prep_done(&mut self) -> PREP_DONE_W<'_, INT_ENA_SPEC> {
-        PREP_DONE_W::new(self, 0)
+    pub fn prep_done(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - The interrupt enable bit for the huk_proc_done_int interrupt"]
     #[inline(always)]
-    pub fn proc_done(&mut self) -> PROC_DONE_W<'_, INT_ENA_SPEC> {
-        PROC_DONE_W::new(self, 1)
+    pub fn proc_done(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - The interrupt enable bit for the huk_post_done_int interrupt"]
     #[inline(always)]
-    pub fn post_done(&mut self) -> POST_DONE_W<'_, INT_ENA_SPEC> {
-        POST_DONE_W::new(self, 2)
+    pub fn post_done(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 2)
     }
 }
-#[doc = "HUK Generator interrupt enable register.\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_ENA` register"]
 pub struct INT_ENA_SPEC;
-impl crate::RegisterSpec for INT_ENA_SPEC {
+unsafe impl crate::RegisterSpec for INT_ENA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`int_ena::R`](R) reader structure"]
-impl crate::Readable for INT_ENA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`int_ena::W`](W) writer structure"]
-impl crate::Writable for INT_ENA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_ENA to value 0"]
-impl crate::Resettable for INT_ENA_SPEC {}

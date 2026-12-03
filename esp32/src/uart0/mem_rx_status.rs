@@ -1,44 +1,35 @@
 #[doc = "Register `MEM_RX_STATUS` reader"]
-pub type R = crate::R<MEM_RX_STATUS_SPEC>;
-#[doc = "Field `MEM_RX_STATUS` reader - This register stores the current uart rx mem read address and rx mem write address"]
-pub type MEM_RX_STATUS_R = crate::FieldReader<u32>;
-#[doc = "Field `MEM_RX_RD_ADDR` reader - This register stores the rx mem read address"]
-pub type MEM_RX_RD_ADDR_R = crate::FieldReader<u16>;
-#[doc = "Field `MEM_RX_WR_ADDR` reader - This register stores the rx mem write address"]
-pub type MEM_RX_WR_ADDR_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:23 - This register stores the current uart rx mem read address and rx mem write address"]
     #[inline(always)]
-    pub fn mem_rx_status(&self) -> MEM_RX_STATUS_R {
-        MEM_RX_STATUS_R::new(self.bits & 0x00ff_ffff)
+    pub fn mem_rx_status(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x00ff_ffff)
     }
     #[doc = "Bits 2:12 - This register stores the rx mem read address"]
     #[inline(always)]
-    pub fn mem_rx_rd_addr(&self) -> MEM_RX_RD_ADDR_R {
-        MEM_RX_RD_ADDR_R::new(((self.bits >> 2) & 0x07ff) as u16)
+    pub fn mem_rx_rd_addr(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 2) & 0x07ff) as u16)
     }
     #[doc = "Bits 13:23 - This register stores the rx mem write address"]
     #[inline(always)]
-    pub fn mem_rx_wr_addr(&self) -> MEM_RX_WR_ADDR_R {
-        MEM_RX_WR_ADDR_R::new(((self.bits >> 13) & 0x07ff) as u16)
+    pub fn mem_rx_wr_addr(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 13) & 0x07ff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MEM_RX_STATUS")
-            .field("mem_rx_status", &self.mem_rx_status())
-            .field("mem_rx_rd_addr", &self.mem_rx_rd_addr())
-            .field("mem_rx_wr_addr", &self.mem_rx_wr_addr())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_rx_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MEM_RX_STATUS` register"]
 pub struct MEM_RX_STATUS_SPEC;
-impl crate::RegisterSpec for MEM_RX_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for MEM_RX_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`mem_rx_status::R`](R) reader structure"]
-impl crate::Readable for MEM_RX_STATUS_SPEC {}
-#[doc = "`reset()` method sets MEM_RX_STATUS to value 0"]
-impl crate::Resettable for MEM_RX_STATUS_SPEC {}

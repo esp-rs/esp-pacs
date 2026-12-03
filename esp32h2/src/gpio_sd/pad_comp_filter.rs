@@ -1,43 +1,43 @@
 #[doc = "Register `PAD_COMP_FILTER` reader"]
-pub type R = crate::R<PAD_COMP_FILTER_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PAD_COMP_FILTER` writer"]
-pub type W = crate::W<PAD_COMP_FILTER_SPEC>;
-#[doc = "Field `ZERO_DET_FILTER_CNT` reader - Zero Detect filter cycle length"]
-pub type ZERO_DET_FILTER_CNT_R = crate::FieldReader<u32>;
-#[doc = "Field `ZERO_DET_FILTER_CNT` writer - Zero Detect filter cycle length"]
-pub type ZERO_DET_FILTER_CNT_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Zero Detect filter cycle length"]
     #[inline(always)]
-    pub fn zero_det_filter_cnt(&self) -> ZERO_DET_FILTER_CNT_R {
-        ZERO_DET_FILTER_CNT_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PAD_COMP_FILTER")
-            .field("zero_det_filter_cnt", &self.zero_det_filter_cnt())
-            .finish()
+    pub fn zero_det_filter_cnt(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Zero Detect filter cycle length"]
     #[inline(always)]
-    pub fn zero_det_filter_cnt(&mut self) -> ZERO_DET_FILTER_CNT_W<'_, PAD_COMP_FILTER_SPEC> {
-        ZERO_DET_FILTER_CNT_W::new(self, 0)
+    pub fn zero_det_filter_cnt(&mut self) -> crate::FieldWriter<'_, PAD_COMP_FILTER_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, PAD_COMP_FILTER_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "Zero Detect filter Register\n\nYou can [`read`](crate::Reg::read) this register and get [`pad_comp_filter::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pad_comp_filter::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PAD_COMP_FILTER` register"]
 pub struct PAD_COMP_FILTER_SPEC;
-impl crate::RegisterSpec for PAD_COMP_FILTER_SPEC {
+unsafe impl crate::RegisterSpec for PAD_COMP_FILTER_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`pad_comp_filter::R`](R) reader structure"]
-impl crate::Readable for PAD_COMP_FILTER_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pad_comp_filter::W`](W) writer structure"]
-impl crate::Writable for PAD_COMP_FILTER_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PAD_COMP_FILTER to value 0"]
-impl crate::Resettable for PAD_COMP_FILTER_SPEC {}

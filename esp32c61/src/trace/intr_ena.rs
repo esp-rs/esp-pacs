@@ -1,58 +1,53 @@
 #[doc = "Register `INTR_ENA` reader"]
-pub type R = crate::R<INTR_ENA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `INTR_ENA` writer"]
-pub type W = crate::W<INTR_ENA_SPEC>;
-#[doc = "Field `FIFO_OVERFLOW_INTR_ENA` reader - Write 1 to enable TRACE_FIFO_OVERFLOW_INTR"]
-pub type FIFO_OVERFLOW_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `FIFO_OVERFLOW_INTR_ENA` writer - Write 1 to enable TRACE_FIFO_OVERFLOW_INTR"]
-pub type FIFO_OVERFLOW_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MEM_FULL_INTR_ENA` reader - Write 1 to enable TRACE_MEM_FULL_INTR"]
-pub type MEM_FULL_INTR_ENA_R = crate::BitReader;
-#[doc = "Field `MEM_FULL_INTR_ENA` writer - Write 1 to enable TRACE_MEM_FULL_INTR"]
-pub type MEM_FULL_INTR_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Write 1 to enable TRACE_FIFO_OVERFLOW_INTR"]
     #[inline(always)]
-    pub fn fifo_overflow_intr_ena(&self) -> FIFO_OVERFLOW_INTR_ENA_R {
-        FIFO_OVERFLOW_INTR_ENA_R::new((self.bits & 1) != 0)
+    pub fn fifo_overflow_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Write 1 to enable TRACE_MEM_FULL_INTR"]
     #[inline(always)]
-    pub fn mem_full_intr_ena(&self) -> MEM_FULL_INTR_ENA_R {
-        MEM_FULL_INTR_ENA_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INTR_ENA")
-            .field("fifo_overflow_intr_ena", &self.fifo_overflow_intr_ena())
-            .field("mem_full_intr_ena", &self.mem_full_intr_ena())
-            .finish()
+    pub fn mem_full_intr_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Write 1 to enable TRACE_FIFO_OVERFLOW_INTR"]
     #[inline(always)]
-    pub fn fifo_overflow_intr_ena(&mut self) -> FIFO_OVERFLOW_INTR_ENA_W<'_, INTR_ENA_SPEC> {
-        FIFO_OVERFLOW_INTR_ENA_W::new(self, 0)
+    pub fn fifo_overflow_intr_ena(&mut self) -> crate::BitWriter<'_, INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, INTR_ENA_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Write 1 to enable TRACE_MEM_FULL_INTR"]
     #[inline(always)]
-    pub fn mem_full_intr_ena(&mut self) -> MEM_FULL_INTR_ENA_W<'_, INTR_ENA_SPEC> {
-        MEM_FULL_INTR_ENA_W::new(self, 1)
+    pub fn mem_full_intr_ena(&mut self) -> crate::BitWriter<'_, INTR_ENA_SPEC> {
+        <crate::BitWriter<'_, INTR_ENA_SPEC>>::new(self, 1)
     }
 }
-#[doc = "Interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`intr_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`intr_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INTR_ENA` register"]
 pub struct INTR_ENA_SPEC;
-impl crate::RegisterSpec for INTR_ENA_SPEC {
+unsafe impl crate::RegisterSpec for INTR_ENA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`intr_ena::R`](R) reader structure"]
-impl crate::Readable for INTR_ENA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`intr_ena::W`](W) writer structure"]
-impl crate::Writable for INTR_ENA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INTR_ENA to value 0"]
-impl crate::Resettable for INTR_ENA_SPEC {}

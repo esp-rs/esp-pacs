@@ -1,58 +1,53 @@
 #[doc = "Register `TOUCH_MUX1` reader"]
-pub type R = crate::R<TOUCH_MUX1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TOUCH_MUX1` writer"]
-pub type W = crate::W<TOUCH_MUX1_SPEC>;
-#[doc = "Field `TOUCH_START` reader - need_des"]
-pub type TOUCH_START_R = crate::FieldReader<u16>;
-#[doc = "Field `TOUCH_START` writer - need_des"]
-pub type TOUCH_START_W<'a, REG> = crate::FieldWriter<'a, REG, 15, u16>;
-#[doc = "Field `TOUCH_XPD` reader - need_des"]
-pub type TOUCH_XPD_R = crate::FieldReader<u16>;
-#[doc = "Field `TOUCH_XPD` writer - need_des"]
-pub type TOUCH_XPD_W<'a, REG> = crate::FieldWriter<'a, REG, 15, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:14 - need_des"]
     #[inline(always)]
-    pub fn touch_start(&self) -> TOUCH_START_R {
-        TOUCH_START_R::new((self.bits & 0x7fff) as u16)
+    pub fn touch_start(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x7fff) as u16)
     }
     #[doc = "Bits 15:29 - need_des"]
     #[inline(always)]
-    pub fn touch_xpd(&self) -> TOUCH_XPD_R {
-        TOUCH_XPD_R::new(((self.bits >> 15) & 0x7fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TOUCH_MUX1")
-            .field("touch_start", &self.touch_start())
-            .field("touch_xpd", &self.touch_xpd())
-            .finish()
+    pub fn touch_xpd(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 15) & 0x7fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:14 - need_des"]
     #[inline(always)]
-    pub fn touch_start(&mut self) -> TOUCH_START_W<'_, TOUCH_MUX1_SPEC> {
-        TOUCH_START_W::new(self, 0)
+    pub fn touch_start(&mut self) -> crate::FieldWriter<'_, TOUCH_MUX1_SPEC, 15, u16> {
+        <crate::FieldWriter<'_, TOUCH_MUX1_SPEC, 15, u16>>::new(self, 0)
     }
     #[doc = "Bits 15:29 - need_des"]
     #[inline(always)]
-    pub fn touch_xpd(&mut self) -> TOUCH_XPD_W<'_, TOUCH_MUX1_SPEC> {
-        TOUCH_XPD_W::new(self, 15)
+    pub fn touch_xpd(&mut self) -> crate::FieldWriter<'_, TOUCH_MUX1_SPEC, 15, u16> {
+        <crate::FieldWriter<'_, TOUCH_MUX1_SPEC, 15, u16>>::new(self, 15)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`touch_mux1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`touch_mux1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TOUCH_MUX1` register"]
 pub struct TOUCH_MUX1_SPEC;
-impl crate::RegisterSpec for TOUCH_MUX1_SPEC {
+unsafe impl crate::RegisterSpec for TOUCH_MUX1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`touch_mux1::R`](R) reader structure"]
-impl crate::Readable for TOUCH_MUX1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`touch_mux1::W`](W) writer structure"]
-impl crate::Writable for TOUCH_MUX1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TOUCH_MUX1 to value 0"]
-impl crate::Resettable for TOUCH_MUX1_SPEC {}

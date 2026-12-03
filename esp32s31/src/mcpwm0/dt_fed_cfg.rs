@@ -1,43 +1,43 @@
 #[doc = "Register `DT%s_FED_CFG` reader"]
-pub type R = crate::R<DT_FED_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DT%s_FED_CFG` writer"]
-pub type W = crate::W<DT_FED_CFG_SPEC>;
-#[doc = "Field `DB_FED` reader - Configures shadow register for FED."]
-pub type DB_FED_R = crate::FieldReader<u16>;
-#[doc = "Field `DB_FED` writer - Configures shadow register for FED."]
-pub type DB_FED_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - Configures shadow register for FED."]
     #[inline(always)]
-    pub fn db_fed(&self) -> DB_FED_R {
-        DB_FED_R::new((self.bits & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DT_FED_CFG")
-            .field("db_fed", &self.db_fed())
-            .finish()
+    pub fn db_fed(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - Configures shadow register for FED."]
     #[inline(always)]
-    pub fn db_fed(&mut self) -> DB_FED_W<'_, DT_FED_CFG_SPEC> {
-        DB_FED_W::new(self, 0)
+    pub fn db_fed(&mut self) -> crate::FieldWriter<'_, DT_FED_CFG_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, DT_FED_CFG_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "Falling edge delay (FED) shadow register\n\nYou can [`read`](crate::Reg::read) this register and get [`dt_fed_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dt_fed_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DT%s_FED_CFG` register"]
 pub struct DT_FED_CFG_SPEC;
-impl crate::RegisterSpec for DT_FED_CFG_SPEC {
+unsafe impl crate::RegisterSpec for DT_FED_CFG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`dt_fed_cfg::R`](R) reader structure"]
-impl crate::Readable for DT_FED_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dt_fed_cfg::W`](W) writer structure"]
-impl crate::Writable for DT_FED_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DT%s_FED_CFG to value 0"]
-impl crate::Resettable for DT_FED_CFG_SPEC {}

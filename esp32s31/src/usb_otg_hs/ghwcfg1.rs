@@ -1,28 +1,25 @@
 #[doc = "Register `GHWCFG1` reader"]
-pub type R = crate::R<GHWCFG1_SPEC>;
-#[doc = "Field `EPDIR` reader - This 32-bit field uses two bits per endpoint to determine the endpoint direction. Endpoint - Bits \\[31:30\\]: Endpoint 15 direction - Bits \\[29:28\\]: Endpoint 14 direction ... - Bits \\[3:2\\]: Endpoint 1 direction - Bits\\[1:0\\]: Endpoint 0 direction (always BIDIR) Direction - 2'b00: BIDIR (IN and OUT) endpoint - 2'b01: IN endpoint - 2'b10: OUT endpoint - 2'b11: Reserved Note: This field is configured using the OTG_EP_DIR_1(n) parameter."]
-pub type EPDIR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - This 32-bit field uses two bits per endpoint to determine the endpoint direction. Endpoint - Bits \\[31:30\\]: Endpoint 15 direction - Bits \\[29:28\\]: Endpoint 14 direction ... - Bits \\[3:2\\]: Endpoint 1 direction - Bits\\[1:0\\]: Endpoint 0 direction (always BIDIR) Direction - 2'b00: BIDIR (IN and OUT) endpoint - 2'b01: IN endpoint - 2'b10: OUT endpoint - 2'b11: Reserved Note: This field is configured using the OTG_EP_DIR_1(n) parameter."]
     #[inline(always)]
-    pub fn epdir(&self) -> EPDIR_R {
-        EPDIR_R::new(self.bits)
+    pub fn epdir(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GHWCFG1")
-            .field("epdir", &self.epdir())
-            .finish()
-    }
-}
-#[doc = "This register contains the logical endpoint direction(s) selected using coreConsultant.\n\nYou can [`read`](crate::Reg::read) this register and get [`ghwcfg1::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`GHWCFG1` register"]
 pub struct GHWCFG1_SPEC;
-impl crate::RegisterSpec for GHWCFG1_SPEC {
+unsafe impl crate::RegisterSpec for GHWCFG1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`ghwcfg1::R`](R) reader structure"]
-impl crate::Readable for GHWCFG1_SPEC {}
-#[doc = "`reset()` method sets GHWCFG1 to value 0"]
-impl crate::Resettable for GHWCFG1_SPEC {}

@@ -1,43 +1,43 @@
 #[doc = "Register `UTIMECMP` reader"]
-pub type R = crate::R<UTIMECMP_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u64,
+}
 #[doc = "Register `UTIMECMP` writer"]
-pub type W = crate::W<UTIMECMP_SPEC>;
-#[doc = "Field `UTIMECMP` reader - Configures the 64-bit user timer compare value."]
-pub type UTIMECMP_R = crate::FieldReader<u64>;
-#[doc = "Field `UTIMECMP` writer - Configures the 64-bit user timer compare value."]
-pub type UTIMECMP_W<'a, REG> = crate::FieldWriter<'a, REG, 64, u64>;
+#[repr(transparent)]
+pub struct W {
+    bits: u64,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u64 {
+        self.bits
+    }
     #[doc = "Bits 0:63 - Configures the 64-bit user timer compare value."]
     #[inline(always)]
-    pub fn utimecmp(&self) -> UTIMECMP_R {
-        UTIMECMP_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("UTIMECMP")
-            .field("utimecmp", &self.utimecmp())
-            .finish()
+    pub fn utimecmp(&self) -> crate::FieldReader<u64> {
+        <crate::FieldReader<u64>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u64) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:63 - Configures the 64-bit user timer compare value."]
     #[inline(always)]
-    pub fn utimecmp(&mut self) -> UTIMECMP_W<'_, UTIMECMP_SPEC> {
-        UTIMECMP_W::new(self, 0)
+    pub fn utimecmp(&mut self) -> crate::FieldWriter<'_, UTIMECMP_SPEC, 64, u64> {
+        <crate::FieldWriter<'_, UTIMECMP_SPEC, 64, u64>>::new(self, 0)
     }
 }
-#[doc = "Core-local user timer compare value\n\nYou can [`read`](crate::Reg::read) this register and get [`utimecmp::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`utimecmp::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`UTIMECMP` register"]
 pub struct UTIMECMP_SPEC;
-impl crate::RegisterSpec for UTIMECMP_SPEC {
+unsafe impl crate::RegisterSpec for UTIMECMP_SPEC {
     type Ux = u64;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`utimecmp::R`](R) reader structure"]
-impl crate::Readable for UTIMECMP_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`utimecmp::W`](W) writer structure"]
-impl crate::Writable for UTIMECMP_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets UTIMECMP to value 0"]
-impl crate::Resettable for UTIMECMP_SPEC {}

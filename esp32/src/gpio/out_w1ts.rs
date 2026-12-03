@@ -1,43 +1,43 @@
 #[doc = "Register `OUT_W1TS` reader"]
-pub type R = crate::R<OUT_W1TS_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `OUT_W1TS` writer"]
-pub type W = crate::W<OUT_W1TS_SPEC>;
-#[doc = "Field `OUT_DATA_W1TS` reader - GPIO0~31 output value write 1 to set"]
-pub type OUT_DATA_W1TS_R = crate::FieldReader<u32>;
-#[doc = "Field `OUT_DATA_W1TS` writer - GPIO0~31 output value write 1 to set"]
-pub type OUT_DATA_W1TS_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - GPIO0~31 output value write 1 to set"]
     #[inline(always)]
-    pub fn out_data_w1ts(&self) -> OUT_DATA_W1TS_R {
-        OUT_DATA_W1TS_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("OUT_W1TS")
-            .field("out_data_w1ts", &self.out_data_w1ts())
-            .finish()
+    pub fn out_data_w1ts(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - GPIO0~31 output value write 1 to set"]
     #[inline(always)]
-    pub fn out_data_w1ts(&mut self) -> OUT_DATA_W1TS_W<'_, OUT_W1TS_SPEC> {
-        OUT_DATA_W1TS_W::new(self, 0)
+    pub fn out_data_w1ts(&mut self) -> crate::FieldWriter<'_, OUT_W1TS_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, OUT_W1TS_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`out_w1ts::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_w1ts::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`OUT_W1TS` register"]
 pub struct OUT_W1TS_SPEC;
-impl crate::RegisterSpec for OUT_W1TS_SPEC {
+unsafe impl crate::RegisterSpec for OUT_W1TS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`out_w1ts::R`](R) reader structure"]
-impl crate::Readable for OUT_W1TS_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`out_w1ts::W`](W) writer structure"]
-impl crate::Writable for OUT_W1TS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets OUT_W1TS to value 0"]
-impl crate::Resettable for OUT_W1TS_SPEC {}

@@ -1,62 +1,53 @@
 #[doc = "Register `CORE_PAD_WAKEUP_EVENT` reader"]
-pub type R = crate::R<CORE_PAD_WAKEUP_EVENT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE_PAD_WAKEUP_EVENT` writer"]
-pub type W = crate::W<CORE_PAD_WAKEUP_EVENT_SPEC>;
-#[doc = "Field `CORE0_PAD_WAKEUP_EVENT` reader - wakeup core0 register"]
-pub type CORE0_PAD_WAKEUP_EVENT_R = crate::BitReader;
-#[doc = "Field `CORE0_PAD_WAKEUP_EVENT` writer - wakeup core0 register"]
-pub type CORE0_PAD_WAKEUP_EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE1_PAD_WAKEUP_EVENT` reader - wakeup core1 register"]
-pub type CORE1_PAD_WAKEUP_EVENT_R = crate::BitReader;
-#[doc = "Field `CORE1_PAD_WAKEUP_EVENT` writer - wakeup core1 register"]
-pub type CORE1_PAD_WAKEUP_EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - wakeup core0 register"]
     #[inline(always)]
-    pub fn core0_pad_wakeup_event(&self) -> CORE0_PAD_WAKEUP_EVENT_R {
-        CORE0_PAD_WAKEUP_EVENT_R::new((self.bits & 1) != 0)
+    pub fn core0_pad_wakeup_event(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - wakeup core1 register"]
     #[inline(always)]
-    pub fn core1_pad_wakeup_event(&self) -> CORE1_PAD_WAKEUP_EVENT_R {
-        CORE1_PAD_WAKEUP_EVENT_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_PAD_WAKEUP_EVENT")
-            .field("core0_pad_wakeup_event", &self.core0_pad_wakeup_event())
-            .field("core1_pad_wakeup_event", &self.core1_pad_wakeup_event())
-            .finish()
+    pub fn core1_pad_wakeup_event(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - wakeup core0 register"]
     #[inline(always)]
-    pub fn core0_pad_wakeup_event(
-        &mut self,
-    ) -> CORE0_PAD_WAKEUP_EVENT_W<'_, CORE_PAD_WAKEUP_EVENT_SPEC> {
-        CORE0_PAD_WAKEUP_EVENT_W::new(self, 0)
+    pub fn core0_pad_wakeup_event(&mut self) -> crate::BitWriter<'_, CORE_PAD_WAKEUP_EVENT_SPEC> {
+        <crate::BitWriter<'_, CORE_PAD_WAKEUP_EVENT_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - wakeup core1 register"]
     #[inline(always)]
-    pub fn core1_pad_wakeup_event(
-        &mut self,
-    ) -> CORE1_PAD_WAKEUP_EVENT_W<'_, CORE_PAD_WAKEUP_EVENT_SPEC> {
-        CORE1_PAD_WAKEUP_EVENT_W::new(self, 1)
+    pub fn core1_pad_wakeup_event(&mut self) -> crate::BitWriter<'_, CORE_PAD_WAKEUP_EVENT_SPEC> {
+        <crate::BitWriter<'_, CORE_PAD_WAKEUP_EVENT_SPEC>>::new(self, 1)
     }
 }
-#[doc = "pad wakeup event register\n\nYou can [`read`](crate::Reg::read) this register and get [`core_pad_wakeup_event::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_pad_wakeup_event::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_PAD_WAKEUP_EVENT` register"]
 pub struct CORE_PAD_WAKEUP_EVENT_SPEC;
-impl crate::RegisterSpec for CORE_PAD_WAKEUP_EVENT_SPEC {
+unsafe impl crate::RegisterSpec for CORE_PAD_WAKEUP_EVENT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`core_pad_wakeup_event::R`](R) reader structure"]
-impl crate::Readable for CORE_PAD_WAKEUP_EVENT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core_pad_wakeup_event::W`](W) writer structure"]
-impl crate::Writable for CORE_PAD_WAKEUP_EVENT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE_PAD_WAKEUP_EVENT to value 0"]
-impl crate::Resettable for CORE_PAD_WAKEUP_EVENT_SPEC {}

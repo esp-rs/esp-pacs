@@ -1,57 +1,64 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    timer_load: TIMER_LOAD,
-    timer_count: TIMER_COUNT,
-    timer_ctrl: TIMER_CTRL,
-    timer_int: TIMER_INT,
-    timer_alarm: TIMER_ALARM,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn timer_load(&self) -> &TIMER_LOAD {
-        &self.timer_load
+    pub const fn timer_load(self) -> TIMER_LOAD {
+        unsafe { <TIMER_LOAD>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn timer_count(&self) -> &TIMER_COUNT {
-        &self.timer_count
+    pub const fn timer_count(self) -> TIMER_COUNT {
+        unsafe { <TIMER_COUNT>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - "]
     #[inline(always)]
-    pub const fn timer_ctrl(&self) -> &TIMER_CTRL {
-        &self.timer_ctrl
+    pub const fn timer_ctrl(self) -> TIMER_CTRL {
+        unsafe { <TIMER_CTRL>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - "]
     #[inline(always)]
-    pub const fn timer_int(&self) -> &TIMER_INT {
-        &self.timer_int
+    pub const fn timer_int(self) -> TIMER_INT {
+        unsafe { <TIMER_INT>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - "]
     #[inline(always)]
-    pub const fn timer_alarm(&self) -> &TIMER_ALARM {
-        &self.timer_alarm
+    pub const fn timer_alarm(self) -> TIMER_ALARM {
+        unsafe { <TIMER_ALARM>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
 }
-#[doc = "TIMER_LOAD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`timer_load::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_load::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_load`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](timer_load::R), [`W`](timer_load::W)."]
 pub type TIMER_LOAD = crate::Reg<timer_load::TIMER_LOAD_SPEC>;
 #[doc = ""]
 pub mod timer_load;
-#[doc = "TIMER_COUNT (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`timer_count::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_count::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_count`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](timer_count::R), [`W`](timer_count::W)."]
 pub type TIMER_COUNT = crate::Reg<timer_count::TIMER_COUNT_SPEC>;
 #[doc = ""]
 pub mod timer_count;
-#[doc = "TIMER_CTRL (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`timer_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_ctrl`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](timer_ctrl::R), [`W`](timer_ctrl::W)."]
 pub type TIMER_CTRL = crate::Reg<timer_ctrl::TIMER_CTRL_SPEC>;
 #[doc = ""]
 pub mod timer_ctrl;
-#[doc = "TIMER_INT (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`timer_int::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_int::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_int`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](timer_int::R), [`W`](timer_int::W)."]
 pub type TIMER_INT = crate::Reg<timer_int::TIMER_INT_SPEC>;
 #[doc = ""]
 pub mod timer_int;
-#[doc = "TIMER_ALARM (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`timer_alarm::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_alarm::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_alarm`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](timer_alarm::R), [`W`](timer_alarm::W)."]
 pub type TIMER_ALARM = crate::Reg<timer_alarm::TIMER_ALARM_SPEC>;
 #[doc = ""]
 pub mod timer_alarm;

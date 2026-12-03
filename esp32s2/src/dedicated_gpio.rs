@@ -1,127 +1,127 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    out_drt: OUT_DRT,
-    out_msk: OUT_MSK,
-    out_idv: OUT_IDV,
-    out_scan: OUT_SCAN,
-    out_cpu: OUT_CPU,
-    in_dly: IN_DLY,
-    in_scan: IN_SCAN,
-    intr_rcgn: INTR_RCGN,
-    intr_raw: INTR_RAW,
-    intr_rls: INTR_RLS,
-    intr_st: INTR_ST,
-    intr_clr: INTR_CLR,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Dedicated GPIO directive output register"]
     #[inline(always)]
-    pub const fn out_drt(&self) -> &OUT_DRT {
-        &self.out_drt
+    pub const fn out_drt(self) -> OUT_DRT {
+        unsafe { <OUT_DRT>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Dedicated GPIO mask output register"]
     #[inline(always)]
-    pub const fn out_msk(&self) -> &OUT_MSK {
-        &self.out_msk
+    pub const fn out_msk(self) -> OUT_MSK {
+        unsafe { <OUT_MSK>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - Dedicated GPIO individual output register"]
     #[inline(always)]
-    pub const fn out_idv(&self) -> &OUT_IDV {
-        &self.out_idv
+    pub const fn out_idv(self) -> OUT_IDV {
+        unsafe { <OUT_IDV>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - Dedicated GPIO output status register"]
     #[inline(always)]
-    pub const fn out_scan(&self) -> &OUT_SCAN {
-        &self.out_scan
+    pub const fn out_scan(self) -> OUT_SCAN {
+        unsafe { <OUT_SCAN>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Dedicated GPIO output mode selection register"]
     #[inline(always)]
-    pub const fn out_cpu(&self) -> &OUT_CPU {
-        &self.out_cpu
+    pub const fn out_cpu(self) -> OUT_CPU {
+        unsafe { <OUT_CPU>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - Dedicated GPIO input delay configuration register"]
     #[inline(always)]
-    pub const fn in_dly(&self) -> &IN_DLY {
-        &self.in_dly
+    pub const fn in_dly(self) -> IN_DLY {
+        unsafe { <IN_DLY>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - Dedicated GPIO input status register"]
     #[inline(always)]
-    pub const fn in_scan(&self) -> &IN_SCAN {
-        &self.in_scan
+    pub const fn in_scan(self) -> IN_SCAN {
+        unsafe { <IN_SCAN>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Dedicated GPIO interrupts generation mode register"]
     #[inline(always)]
-    pub const fn intr_rcgn(&self) -> &INTR_RCGN {
-        &self.intr_rcgn
+    pub const fn intr_rcgn(self) -> INTR_RCGN {
+        unsafe { <INTR_RCGN>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - Raw interrupt status"]
     #[inline(always)]
-    pub const fn intr_raw(&self) -> &INTR_RAW {
-        &self.intr_raw
+    pub const fn intr_raw(self) -> INTR_RAW {
+        unsafe { <INTR_RAW>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - Interrupt enable bits"]
     #[inline(always)]
-    pub const fn intr_rls(&self) -> &INTR_RLS {
-        &self.intr_rls
+    pub const fn intr_rls(self) -> INTR_RLS {
+        unsafe { <INTR_RLS>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - Masked interrupt status"]
     #[inline(always)]
-    pub const fn intr_st(&self) -> &INTR_ST {
-        &self.intr_st
+    pub const fn intr_st(self) -> INTR_ST {
+        unsafe { <INTR_ST>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - Interrupt clear bits"]
     #[inline(always)]
-    pub const fn intr_clr(&self) -> &INTR_CLR {
-        &self.intr_clr
+    pub const fn intr_clr(self) -> INTR_CLR {
+        unsafe { <INTR_CLR>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
 }
-#[doc = "OUT_DRT (w) register accessor: Dedicated GPIO directive output register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_drt::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_drt`] module"]
+#[doc = "Dedicated GPIO directive output register\n\nWrite-only, reset value `0`. Fields: [`W`](out_drt::W)."]
 pub type OUT_DRT = crate::Reg<out_drt::OUT_DRT_SPEC>;
 #[doc = "Dedicated GPIO directive output register"]
 pub mod out_drt;
-#[doc = "OUT_MSK (w) register accessor: Dedicated GPIO mask output register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_msk::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_msk`] module"]
+#[doc = "Dedicated GPIO mask output register\n\nWrite-only, reset value `0`. Fields: [`W`](out_msk::W)."]
 pub type OUT_MSK = crate::Reg<out_msk::OUT_MSK_SPEC>;
 #[doc = "Dedicated GPIO mask output register"]
 pub mod out_msk;
-#[doc = "OUT_IDV (w) register accessor: Dedicated GPIO individual output register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_idv::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_idv`] module"]
+#[doc = "Dedicated GPIO individual output register\n\nWrite-only, reset value `0`. Fields: [`W`](out_idv::W)."]
 pub type OUT_IDV = crate::Reg<out_idv::OUT_IDV_SPEC>;
 #[doc = "Dedicated GPIO individual output register"]
 pub mod out_idv;
-#[doc = "OUT_SCAN (r) register accessor: Dedicated GPIO output status register\n\nYou can [`read`](crate::Reg::read) this register and get [`out_scan::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_scan`] module"]
+#[doc = "Dedicated GPIO output status register\n\nRead-only, reset value `0`. Fields: [`R`](out_scan::R)."]
 pub type OUT_SCAN = crate::Reg<out_scan::OUT_SCAN_SPEC>;
 #[doc = "Dedicated GPIO output status register"]
 pub mod out_scan;
-#[doc = "OUT_CPU (rw) register accessor: Dedicated GPIO output mode selection register\n\nYou can [`read`](crate::Reg::read) this register and get [`out_cpu::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_cpu::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_cpu`] module"]
+#[doc = "Dedicated GPIO output mode selection register\n\nRead-write, reset value `0`. Fields: [`R`](out_cpu::R), [`W`](out_cpu::W)."]
 pub type OUT_CPU = crate::Reg<out_cpu::OUT_CPU_SPEC>;
 #[doc = "Dedicated GPIO output mode selection register"]
 pub mod out_cpu;
-#[doc = "IN_DLY (rw) register accessor: Dedicated GPIO input delay configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`in_dly::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_dly::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_dly`] module"]
+#[doc = "Dedicated GPIO input delay configuration register\n\nRead-write, reset value `0`. Fields: [`R`](in_dly::R), [`W`](in_dly::W)."]
 pub type IN_DLY = crate::Reg<in_dly::IN_DLY_SPEC>;
 #[doc = "Dedicated GPIO input delay configuration register"]
 pub mod in_dly;
-#[doc = "IN_SCAN (r) register accessor: Dedicated GPIO input status register\n\nYou can [`read`](crate::Reg::read) this register and get [`in_scan::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_scan`] module"]
+#[doc = "Dedicated GPIO input status register\n\nRead-only, reset value `0`. Fields: [`R`](in_scan::R)."]
 pub type IN_SCAN = crate::Reg<in_scan::IN_SCAN_SPEC>;
 #[doc = "Dedicated GPIO input status register"]
 pub mod in_scan;
-#[doc = "INTR_RCGN (rw) register accessor: Dedicated GPIO interrupts generation mode register\n\nYou can [`read`](crate::Reg::read) this register and get [`intr_rcgn::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`intr_rcgn::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@intr_rcgn`] module"]
+#[doc = "Dedicated GPIO interrupts generation mode register\n\nRead-write, reset value `0`. Fields: [`R`](intr_rcgn::R), [`W`](intr_rcgn::W)."]
 pub type INTR_RCGN = crate::Reg<intr_rcgn::INTR_RCGN_SPEC>;
 #[doc = "Dedicated GPIO interrupts generation mode register"]
 pub mod intr_rcgn;
-#[doc = "INTR_RAW (r) register accessor: Raw interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`intr_raw::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@intr_raw`] module"]
+#[doc = "Raw interrupt status\n\nRead-only, reset value `0`. Fields: [`R`](intr_raw::R)."]
 pub type INTR_RAW = crate::Reg<intr_raw::INTR_RAW_SPEC>;
 #[doc = "Raw interrupt status"]
 pub mod intr_raw;
-#[doc = "INTR_RLS (rw) register accessor: Interrupt enable bits\n\nYou can [`read`](crate::Reg::read) this register and get [`intr_rls::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`intr_rls::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@intr_rls`] module"]
+#[doc = "Interrupt enable bits\n\nRead-write, reset value `0`. Fields: [`R`](intr_rls::R), [`W`](intr_rls::W)."]
 pub type INTR_RLS = crate::Reg<intr_rls::INTR_RLS_SPEC>;
 #[doc = "Interrupt enable bits"]
 pub mod intr_rls;
-#[doc = "INTR_ST (r) register accessor: Masked interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`intr_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@intr_st`] module"]
+#[doc = "Masked interrupt status\n\nRead-only, reset value `0`. Fields: [`R`](intr_st::R)."]
 pub type INTR_ST = crate::Reg<intr_st::INTR_ST_SPEC>;
 #[doc = "Masked interrupt status"]
 pub mod intr_st;
-#[doc = "INTR_CLR (w) register accessor: Interrupt clear bits\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`intr_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@intr_clr`] module"]
+#[doc = "Interrupt clear bits\n\nWrite-only, reset value `0`. Fields: [`W`](intr_clr::W)."]
 pub type INTR_CLR = crate::Reg<intr_clr::INTR_CLR_SPEC>;
 #[doc = "Interrupt clear bits"]
 pub mod intr_clr;

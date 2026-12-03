@@ -1,283 +1,203 @@
 #[doc = "Register `INT_ENA` reader"]
-pub type R = crate::R<INT_ENA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `INT_ENA` writer"]
-pub type W = crate::W<INT_ENA_SPEC>;
-#[doc = "Field `RX_TAKE_DATA` reader - "]
-pub type RX_TAKE_DATA_R = crate::BitReader;
-#[doc = "Field `RX_TAKE_DATA` writer - "]
-pub type RX_TAKE_DATA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `TX_PUT_DATA` reader - "]
-pub type TX_PUT_DATA_R = crate::BitReader;
-#[doc = "Field `TX_PUT_DATA` writer - "]
-pub type TX_PUT_DATA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RX_WFULL` reader - "]
-pub type RX_WFULL_R = crate::BitReader;
-#[doc = "Field `RX_WFULL` writer - "]
-pub type RX_WFULL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RX_REMPTY` reader - "]
-pub type RX_REMPTY_R = crate::BitReader;
-#[doc = "Field `RX_REMPTY` writer - "]
-pub type RX_REMPTY_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `TX_WFULL` reader - "]
-pub type TX_WFULL_R = crate::BitReader;
-#[doc = "Field `TX_WFULL` writer - "]
-pub type TX_WFULL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `TX_REMPTY` reader - "]
-pub type TX_REMPTY_R = crate::BitReader;
-#[doc = "Field `TX_REMPTY` writer - "]
-pub type TX_REMPTY_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RX_HUNG` reader - "]
-pub type RX_HUNG_R = crate::BitReader;
-#[doc = "Field `RX_HUNG` writer - "]
-pub type RX_HUNG_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `TX_HUNG` reader - "]
-pub type TX_HUNG_R = crate::BitReader;
-#[doc = "Field `TX_HUNG` writer - "]
-pub type TX_HUNG_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `IN_DONE` reader - "]
-pub type IN_DONE_R = crate::BitReader;
-#[doc = "Field `IN_DONE` writer - "]
-pub type IN_DONE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `IN_SUC_EOF` reader - "]
-pub type IN_SUC_EOF_R = crate::BitReader;
-#[doc = "Field `IN_SUC_EOF` writer - "]
-pub type IN_SUC_EOF_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `IN_ERR_EOF` reader - "]
-pub type IN_ERR_EOF_R = crate::BitReader;
-#[doc = "Field `IN_ERR_EOF` writer - "]
-pub type IN_ERR_EOF_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUT_DONE` reader - "]
-pub type OUT_DONE_R = crate::BitReader;
-#[doc = "Field `OUT_DONE` writer - "]
-pub type OUT_DONE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUT_EOF` reader - "]
-pub type OUT_EOF_R = crate::BitReader;
-#[doc = "Field `OUT_EOF` writer - "]
-pub type OUT_EOF_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `IN_DSCR_ERR` reader - "]
-pub type IN_DSCR_ERR_R = crate::BitReader;
-#[doc = "Field `IN_DSCR_ERR` writer - "]
-pub type IN_DSCR_ERR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUT_DSCR_ERR` reader - "]
-pub type OUT_DSCR_ERR_R = crate::BitReader;
-#[doc = "Field `OUT_DSCR_ERR` writer - "]
-pub type OUT_DSCR_ERR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `IN_DSCR_EMPTY` reader - "]
-pub type IN_DSCR_EMPTY_R = crate::BitReader;
-#[doc = "Field `IN_DSCR_EMPTY` writer - "]
-pub type IN_DSCR_EMPTY_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `OUT_TOTAL_EOF` reader - "]
-pub type OUT_TOTAL_EOF_R = crate::BitReader;
-#[doc = "Field `OUT_TOTAL_EOF` writer - "]
-pub type OUT_TOTAL_EOF_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn rx_take_data(&self) -> RX_TAKE_DATA_R {
-        RX_TAKE_DATA_R::new((self.bits & 1) != 0)
+    pub fn rx_take_data(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn tx_put_data(&self) -> TX_PUT_DATA_R {
-        TX_PUT_DATA_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn tx_put_data(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn rx_wfull(&self) -> RX_WFULL_R {
-        RX_WFULL_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn rx_wfull(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn rx_rempty(&self) -> RX_REMPTY_R {
-        RX_REMPTY_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn rx_rempty(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn tx_wfull(&self) -> TX_WFULL_R {
-        TX_WFULL_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn tx_wfull(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn tx_rempty(&self) -> TX_REMPTY_R {
-        TX_REMPTY_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn tx_rempty(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
-    pub fn rx_hung(&self) -> RX_HUNG_R {
-        RX_HUNG_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn rx_hung(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7"]
     #[inline(always)]
-    pub fn tx_hung(&self) -> TX_HUNG_R {
-        TX_HUNG_R::new(((self.bits >> 7) & 1) != 0)
+    pub fn tx_hung(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn in_done(&self) -> IN_DONE_R {
-        IN_DONE_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn in_done(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn in_suc_eof(&self) -> IN_SUC_EOF_R {
-        IN_SUC_EOF_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn in_suc_eof(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10"]
     #[inline(always)]
-    pub fn in_err_eof(&self) -> IN_ERR_EOF_R {
-        IN_ERR_EOF_R::new(((self.bits >> 10) & 1) != 0)
+    pub fn in_err_eof(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn out_done(&self) -> OUT_DONE_R {
-        OUT_DONE_R::new(((self.bits >> 11) & 1) != 0)
+    pub fn out_done(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn out_eof(&self) -> OUT_EOF_R {
-        OUT_EOF_R::new(((self.bits >> 12) & 1) != 0)
+    pub fn out_eof(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
     #[doc = "Bit 13"]
     #[inline(always)]
-    pub fn in_dscr_err(&self) -> IN_DSCR_ERR_R {
-        IN_DSCR_ERR_R::new(((self.bits >> 13) & 1) != 0)
+    pub fn in_dscr_err(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 13) & 1) != 0)
     }
     #[doc = "Bit 14"]
     #[inline(always)]
-    pub fn out_dscr_err(&self) -> OUT_DSCR_ERR_R {
-        OUT_DSCR_ERR_R::new(((self.bits >> 14) & 1) != 0)
+    pub fn out_dscr_err(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 14) & 1) != 0)
     }
     #[doc = "Bit 15"]
     #[inline(always)]
-    pub fn in_dscr_empty(&self) -> IN_DSCR_EMPTY_R {
-        IN_DSCR_EMPTY_R::new(((self.bits >> 15) & 1) != 0)
+    pub fn in_dscr_empty(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 15) & 1) != 0)
     }
     #[doc = "Bit 16"]
     #[inline(always)]
-    pub fn out_total_eof(&self) -> OUT_TOTAL_EOF_R {
-        OUT_TOTAL_EOF_R::new(((self.bits >> 16) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("INT_ENA")
-            .field("rx_take_data", &self.rx_take_data())
-            .field("tx_put_data", &self.tx_put_data())
-            .field("rx_wfull", &self.rx_wfull())
-            .field("rx_rempty", &self.rx_rempty())
-            .field("tx_wfull", &self.tx_wfull())
-            .field("tx_rempty", &self.tx_rempty())
-            .field("rx_hung", &self.rx_hung())
-            .field("tx_hung", &self.tx_hung())
-            .field("in_done", &self.in_done())
-            .field("in_suc_eof", &self.in_suc_eof())
-            .field("in_err_eof", &self.in_err_eof())
-            .field("out_done", &self.out_done())
-            .field("out_eof", &self.out_eof())
-            .field("in_dscr_err", &self.in_dscr_err())
-            .field("out_dscr_err", &self.out_dscr_err())
-            .field("in_dscr_empty", &self.in_dscr_empty())
-            .field("out_total_eof", &self.out_total_eof())
-            .finish()
+    pub fn out_total_eof(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn rx_take_data(&mut self) -> RX_TAKE_DATA_W<'_, INT_ENA_SPEC> {
-        RX_TAKE_DATA_W::new(self, 0)
+    pub fn rx_take_data(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn tx_put_data(&mut self) -> TX_PUT_DATA_W<'_, INT_ENA_SPEC> {
-        TX_PUT_DATA_W::new(self, 1)
+    pub fn tx_put_data(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn rx_wfull(&mut self) -> RX_WFULL_W<'_, INT_ENA_SPEC> {
-        RX_WFULL_W::new(self, 2)
+    pub fn rx_wfull(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn rx_rempty(&mut self) -> RX_REMPTY_W<'_, INT_ENA_SPEC> {
-        RX_REMPTY_W::new(self, 3)
+    pub fn rx_rempty(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn tx_wfull(&mut self) -> TX_WFULL_W<'_, INT_ENA_SPEC> {
-        TX_WFULL_W::new(self, 4)
+    pub fn tx_wfull(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn tx_rempty(&mut self) -> TX_REMPTY_W<'_, INT_ENA_SPEC> {
-        TX_REMPTY_W::new(self, 5)
+    pub fn tx_rempty(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
-    pub fn rx_hung(&mut self) -> RX_HUNG_W<'_, INT_ENA_SPEC> {
-        RX_HUNG_W::new(self, 6)
+    pub fn rx_hung(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7"]
     #[inline(always)]
-    pub fn tx_hung(&mut self) -> TX_HUNG_W<'_, INT_ENA_SPEC> {
-        TX_HUNG_W::new(self, 7)
+    pub fn tx_hung(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 7)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn in_done(&mut self) -> IN_DONE_W<'_, INT_ENA_SPEC> {
-        IN_DONE_W::new(self, 8)
+    pub fn in_done(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9"]
     #[inline(always)]
-    pub fn in_suc_eof(&mut self) -> IN_SUC_EOF_W<'_, INT_ENA_SPEC> {
-        IN_SUC_EOF_W::new(self, 9)
+    pub fn in_suc_eof(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10"]
     #[inline(always)]
-    pub fn in_err_eof(&mut self) -> IN_ERR_EOF_W<'_, INT_ENA_SPEC> {
-        IN_ERR_EOF_W::new(self, 10)
+    pub fn in_err_eof(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 10)
     }
     #[doc = "Bit 11"]
     #[inline(always)]
-    pub fn out_done(&mut self) -> OUT_DONE_W<'_, INT_ENA_SPEC> {
-        OUT_DONE_W::new(self, 11)
+    pub fn out_done(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 11)
     }
     #[doc = "Bit 12"]
     #[inline(always)]
-    pub fn out_eof(&mut self) -> OUT_EOF_W<'_, INT_ENA_SPEC> {
-        OUT_EOF_W::new(self, 12)
+    pub fn out_eof(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 12)
     }
     #[doc = "Bit 13"]
     #[inline(always)]
-    pub fn in_dscr_err(&mut self) -> IN_DSCR_ERR_W<'_, INT_ENA_SPEC> {
-        IN_DSCR_ERR_W::new(self, 13)
+    pub fn in_dscr_err(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 13)
     }
     #[doc = "Bit 14"]
     #[inline(always)]
-    pub fn out_dscr_err(&mut self) -> OUT_DSCR_ERR_W<'_, INT_ENA_SPEC> {
-        OUT_DSCR_ERR_W::new(self, 14)
+    pub fn out_dscr_err(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 14)
     }
     #[doc = "Bit 15"]
     #[inline(always)]
-    pub fn in_dscr_empty(&mut self) -> IN_DSCR_EMPTY_W<'_, INT_ENA_SPEC> {
-        IN_DSCR_EMPTY_W::new(self, 15)
+    pub fn in_dscr_empty(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 15)
     }
     #[doc = "Bit 16"]
     #[inline(always)]
-    pub fn out_total_eof(&mut self) -> OUT_TOTAL_EOF_W<'_, INT_ENA_SPEC> {
-        OUT_TOTAL_EOF_W::new(self, 16)
+    pub fn out_total_eof(&mut self) -> crate::BitWriter<'_, INT_ENA_SPEC> {
+        <crate::BitWriter<'_, INT_ENA_SPEC>>::new(self, 16)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_ENA` register"]
 pub struct INT_ENA_SPEC;
-impl crate::RegisterSpec for INT_ENA_SPEC {
+unsafe impl crate::RegisterSpec for INT_ENA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`int_ena::R`](R) reader structure"]
-impl crate::Readable for INT_ENA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`int_ena::W`](W) writer structure"]
-impl crate::Writable for INT_ENA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets INT_ENA to value 0"]
-impl crate::Resettable for INT_ENA_SPEC {}

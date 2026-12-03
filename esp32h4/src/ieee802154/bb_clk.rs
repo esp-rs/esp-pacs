@@ -1,43 +1,43 @@
 #[doc = "Register `BB_CLK` reader"]
-pub type R = crate::R<BB_CLK_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BB_CLK` writer"]
-pub type W = crate::W<BB_CLK_SPEC>;
-#[doc = "Field `BB_CLK_FREQ_MINUS_1` reader - "]
-pub type BB_CLK_FREQ_MINUS_1_R = crate::FieldReader;
-#[doc = "Field `BB_CLK_FREQ_MINUS_1` writer - "]
-pub type BB_CLK_FREQ_MINUS_1_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:4"]
     #[inline(always)]
-    pub fn bb_clk_freq_minus_1(&self) -> BB_CLK_FREQ_MINUS_1_R {
-        BB_CLK_FREQ_MINUS_1_R::new((self.bits & 0x1f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BB_CLK")
-            .field("bb_clk_freq_minus_1", &self.bb_clk_freq_minus_1())
-            .finish()
+    pub fn bb_clk_freq_minus_1(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x1f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:4"]
     #[inline(always)]
-    pub fn bb_clk_freq_minus_1(&mut self) -> BB_CLK_FREQ_MINUS_1_W<'_, BB_CLK_SPEC> {
-        BB_CLK_FREQ_MINUS_1_W::new(self, 0)
+    pub fn bb_clk_freq_minus_1(&mut self) -> crate::FieldWriter<'_, BB_CLK_SPEC, 5> {
+        <crate::FieldWriter<'_, BB_CLK_SPEC, 5>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`bb_clk::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bb_clk::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BB_CLK` register"]
 pub struct BB_CLK_SPEC;
-impl crate::RegisterSpec for BB_CLK_SPEC {
+unsafe impl crate::RegisterSpec for BB_CLK_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`bb_clk::R`](R) reader structure"]
-impl crate::Readable for BB_CLK_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`bb_clk::W`](W) writer structure"]
-impl crate::Writable for BB_CLK_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BB_CLK to value 0"]
-impl crate::Resettable for BB_CLK_SPEC {}

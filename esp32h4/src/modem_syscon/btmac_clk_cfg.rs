@@ -1,43 +1,43 @@
 #[doc = "Register `BTMAC_CLK_CFG` reader"]
-pub type R = crate::R<BTMAC_CLK_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BTMAC_CLK_CFG` writer"]
-pub type W = crate::W<BTMAC_CLK_CFG_SPEC>;
-#[doc = "Field `CLK_BTMAC_LOW_RATE` reader - "]
-pub type CLK_BTMAC_LOW_RATE_R = crate::BitReader;
-#[doc = "Field `CLK_BTMAC_LOW_RATE` writer - "]
-pub type CLK_BTMAC_LOW_RATE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn clk_btmac_low_rate(&self) -> CLK_BTMAC_LOW_RATE_R {
-        CLK_BTMAC_LOW_RATE_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BTMAC_CLK_CFG")
-            .field("clk_btmac_low_rate", &self.clk_btmac_low_rate())
-            .finish()
+    pub fn clk_btmac_low_rate(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn clk_btmac_low_rate(&mut self) -> CLK_BTMAC_LOW_RATE_W<'_, BTMAC_CLK_CFG_SPEC> {
-        CLK_BTMAC_LOW_RATE_W::new(self, 0)
+    pub fn clk_btmac_low_rate(&mut self) -> crate::BitWriter<'_, BTMAC_CLK_CFG_SPEC> {
+        <crate::BitWriter<'_, BTMAC_CLK_CFG_SPEC>>::new(self, 0)
     }
 }
-#[doc = "BTMAC_CLK_CFG\n\nYou can [`read`](crate::Reg::read) this register and get [`btmac_clk_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`btmac_clk_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BTMAC_CLK_CFG` register"]
 pub struct BTMAC_CLK_CFG_SPEC;
-impl crate::RegisterSpec for BTMAC_CLK_CFG_SPEC {
+unsafe impl crate::RegisterSpec for BTMAC_CLK_CFG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`btmac_clk_cfg::R`](R) reader structure"]
-impl crate::Readable for BTMAC_CLK_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`btmac_clk_cfg::W`](W) writer structure"]
-impl crate::Writable for BTMAC_CLK_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BTMAC_CLK_CFG to value 0"]
-impl crate::Resettable for BTMAC_CLK_CFG_SPEC {}

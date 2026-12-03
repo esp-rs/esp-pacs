@@ -1,120 +1,94 @@
 #[doc = "Register `PLC_CONF0` reader"]
-pub type R = crate::R<PLC_CONF0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PLC_CONF0` writer"]
-pub type W = crate::W<PLC_CONF0_SPEC>;
-#[doc = "Field `GOOD_PACK_MAX` reader - "]
-pub type GOOD_PACK_MAX_R = crate::FieldReader;
-#[doc = "Field `GOOD_PACK_MAX` writer - "]
-pub type GOOD_PACK_MAX_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
-#[doc = "Field `N_ERR_SEG` reader - "]
-pub type N_ERR_SEG_R = crate::FieldReader;
-#[doc = "Field `N_ERR_SEG` writer - "]
-pub type N_ERR_SEG_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `SHIFT_RATE` reader - "]
-pub type SHIFT_RATE_R = crate::FieldReader;
-#[doc = "Field `SHIFT_RATE` writer - "]
-pub type SHIFT_RATE_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `MAX_SLIDE_SAMPLE` reader - "]
-pub type MAX_SLIDE_SAMPLE_R = crate::FieldReader;
-#[doc = "Field `MAX_SLIDE_SAMPLE` writer - "]
-pub type MAX_SLIDE_SAMPLE_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `PACK_LEN_8K` reader - "]
-pub type PACK_LEN_8K_R = crate::FieldReader;
-#[doc = "Field `PACK_LEN_8K` writer - "]
-pub type PACK_LEN_8K_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
-#[doc = "Field `N_MIN_ERR` reader - "]
-pub type N_MIN_ERR_R = crate::FieldReader;
-#[doc = "Field `N_MIN_ERR` writer - "]
-pub type N_MIN_ERR_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:5"]
     #[inline(always)]
-    pub fn good_pack_max(&self) -> GOOD_PACK_MAX_R {
-        GOOD_PACK_MAX_R::new((self.bits & 0x3f) as u8)
+    pub fn good_pack_max(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x3f) as u8)
     }
     #[doc = "Bits 6:8"]
     #[inline(always)]
-    pub fn n_err_seg(&self) -> N_ERR_SEG_R {
-        N_ERR_SEG_R::new(((self.bits >> 6) & 7) as u8)
+    pub fn n_err_seg(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 6) & 7) as u8)
     }
     #[doc = "Bits 9:11"]
     #[inline(always)]
-    pub fn shift_rate(&self) -> SHIFT_RATE_R {
-        SHIFT_RATE_R::new(((self.bits >> 9) & 7) as u8)
+    pub fn shift_rate(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 9) & 7) as u8)
     }
     #[doc = "Bits 12:19"]
     #[inline(always)]
-    pub fn max_slide_sample(&self) -> MAX_SLIDE_SAMPLE_R {
-        MAX_SLIDE_SAMPLE_R::new(((self.bits >> 12) & 0xff) as u8)
+    pub fn max_slide_sample(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 12) & 0xff) as u8)
     }
     #[doc = "Bits 20:24"]
     #[inline(always)]
-    pub fn pack_len_8k(&self) -> PACK_LEN_8K_R {
-        PACK_LEN_8K_R::new(((self.bits >> 20) & 0x1f) as u8)
+    pub fn pack_len_8k(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 20) & 0x1f) as u8)
     }
     #[doc = "Bits 25:27"]
     #[inline(always)]
-    pub fn n_min_err(&self) -> N_MIN_ERR_R {
-        N_MIN_ERR_R::new(((self.bits >> 25) & 7) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PLC_CONF0")
-            .field("good_pack_max", &self.good_pack_max())
-            .field("n_err_seg", &self.n_err_seg())
-            .field("shift_rate", &self.shift_rate())
-            .field("max_slide_sample", &self.max_slide_sample())
-            .field("pack_len_8k", &self.pack_len_8k())
-            .field("n_min_err", &self.n_min_err())
-            .finish()
+    pub fn n_min_err(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 25) & 7) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:5"]
     #[inline(always)]
-    pub fn good_pack_max(&mut self) -> GOOD_PACK_MAX_W<'_, PLC_CONF0_SPEC> {
-        GOOD_PACK_MAX_W::new(self, 0)
+    pub fn good_pack_max(&mut self) -> crate::FieldWriter<'_, PLC_CONF0_SPEC, 6> {
+        <crate::FieldWriter<'_, PLC_CONF0_SPEC, 6>>::new(self, 0)
     }
     #[doc = "Bits 6:8"]
     #[inline(always)]
-    pub fn n_err_seg(&mut self) -> N_ERR_SEG_W<'_, PLC_CONF0_SPEC> {
-        N_ERR_SEG_W::new(self, 6)
+    pub fn n_err_seg(&mut self) -> crate::FieldWriter<'_, PLC_CONF0_SPEC, 3> {
+        <crate::FieldWriter<'_, PLC_CONF0_SPEC, 3>>::new(self, 6)
     }
     #[doc = "Bits 9:11"]
     #[inline(always)]
-    pub fn shift_rate(&mut self) -> SHIFT_RATE_W<'_, PLC_CONF0_SPEC> {
-        SHIFT_RATE_W::new(self, 9)
+    pub fn shift_rate(&mut self) -> crate::FieldWriter<'_, PLC_CONF0_SPEC, 3> {
+        <crate::FieldWriter<'_, PLC_CONF0_SPEC, 3>>::new(self, 9)
     }
     #[doc = "Bits 12:19"]
     #[inline(always)]
-    pub fn max_slide_sample(&mut self) -> MAX_SLIDE_SAMPLE_W<'_, PLC_CONF0_SPEC> {
-        MAX_SLIDE_SAMPLE_W::new(self, 12)
+    pub fn max_slide_sample(&mut self) -> crate::FieldWriter<'_, PLC_CONF0_SPEC, 8> {
+        <crate::FieldWriter<'_, PLC_CONF0_SPEC, 8>>::new(self, 12)
     }
     #[doc = "Bits 20:24"]
     #[inline(always)]
-    pub fn pack_len_8k(&mut self) -> PACK_LEN_8K_W<'_, PLC_CONF0_SPEC> {
-        PACK_LEN_8K_W::new(self, 20)
+    pub fn pack_len_8k(&mut self) -> crate::FieldWriter<'_, PLC_CONF0_SPEC, 5> {
+        <crate::FieldWriter<'_, PLC_CONF0_SPEC, 5>>::new(self, 20)
     }
     #[doc = "Bits 25:27"]
     #[inline(always)]
-    pub fn n_min_err(&mut self) -> N_MIN_ERR_W<'_, PLC_CONF0_SPEC> {
-        N_MIN_ERR_W::new(self, 25)
+    pub fn n_min_err(&mut self) -> crate::FieldWriter<'_, PLC_CONF0_SPEC, 3> {
+        <crate::FieldWriter<'_, PLC_CONF0_SPEC, 3>>::new(self, 25)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`plc_conf0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`plc_conf0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PLC_CONF0` register"]
 pub struct PLC_CONF0_SPEC;
-impl crate::RegisterSpec for PLC_CONF0_SPEC {
+unsafe impl crate::RegisterSpec for PLC_CONF0_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`plc_conf0::R`](R) reader structure"]
-impl crate::Readable for PLC_CONF0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`plc_conf0::W`](W) writer structure"]
-impl crate::Writable for PLC_CONF0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PLC_CONF0 to value 0x08a8_0339"]
-impl crate::Resettable for PLC_CONF0_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x08a8_0339;
 }

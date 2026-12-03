@@ -1,28 +1,25 @@
 #[doc = "Register `QUERY_KEY_WRONG` reader"]
-pub type R = crate::R<QUERY_KEY_WRONG_SPEC>;
-#[doc = "Field `QUERY_KEY_WRONG` reader - digital signature key wrong counter"]
-pub type QUERY_KEY_WRONG_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - digital signature key wrong counter"]
     #[inline(always)]
-    pub fn query_key_wrong(&self) -> QUERY_KEY_WRONG_R {
-        QUERY_KEY_WRONG_R::new((self.bits & 0x0f) as u8)
+    pub fn query_key_wrong(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("QUERY_KEY_WRONG")
-            .field("query_key_wrong", &self.query_key_wrong())
-            .finish()
-    }
-}
-#[doc = "DS query key-wrong counter register\n\nYou can [`read`](crate::Reg::read) this register and get [`query_key_wrong::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`QUERY_KEY_WRONG` register"]
 pub struct QUERY_KEY_WRONG_SPEC;
-impl crate::RegisterSpec for QUERY_KEY_WRONG_SPEC {
+unsafe impl crate::RegisterSpec for QUERY_KEY_WRONG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`query_key_wrong::R`](R) reader structure"]
-impl crate::Readable for QUERY_KEY_WRONG_SPEC {}
-#[doc = "`reset()` method sets QUERY_KEY_WRONG to value 0"]
-impl crate::Resettable for QUERY_KEY_WRONG_SPEC {}

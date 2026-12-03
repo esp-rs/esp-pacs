@@ -1,118 +1,118 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    m2_mode_ctrl: M2_MODE_CTRL,
-    m16_mode_ctrl: M16_MODE_CTRL,
-    m17_mode_ctrl: M17_MODE_CTRL,
-    m18_mode_ctrl: M18_MODE_CTRL,
-    m19_mode_ctrl: M19_MODE_CTRL,
-    force_acc_hp: FORCE_ACC_HP,
-    lp_gpio_security: LP_GPIO_SECURITY,
-    hp_gpio_security_1: HP_GPIO_SECURITY_1,
-    hp_gpio_security_2: HP_GPIO_SECURITY_2,
-    _reserved9: [u8; 0x03d4],
-    clock_gate: CLOCK_GATE,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - TEE mode control register"]
     #[inline(always)]
-    pub const fn m2_mode_ctrl(&self) -> &M2_MODE_CTRL {
-        &self.m2_mode_ctrl
+    pub const fn m2_mode_ctrl(self) -> M2_MODE_CTRL {
+        unsafe { <M2_MODE_CTRL>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - TEE mode control register"]
     #[inline(always)]
-    pub const fn m16_mode_ctrl(&self) -> &M16_MODE_CTRL {
-        &self.m16_mode_ctrl
+    pub const fn m16_mode_ctrl(self) -> M16_MODE_CTRL {
+        unsafe { <M16_MODE_CTRL>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - TEE mode control register"]
     #[inline(always)]
-    pub const fn m17_mode_ctrl(&self) -> &M17_MODE_CTRL {
-        &self.m17_mode_ctrl
+    pub const fn m17_mode_ctrl(self) -> M17_MODE_CTRL {
+        unsafe { <M17_MODE_CTRL>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - TEE mode control register"]
     #[inline(always)]
-    pub const fn m18_mode_ctrl(&self) -> &M18_MODE_CTRL {
-        &self.m18_mode_ctrl
+    pub const fn m18_mode_ctrl(self) -> M18_MODE_CTRL {
+        unsafe { <M18_MODE_CTRL>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - TEE mode control register"]
     #[inline(always)]
-    pub const fn m19_mode_ctrl(&self) -> &M19_MODE_CTRL {
-        &self.m19_mode_ctrl
+    pub const fn m19_mode_ctrl(self) -> M19_MODE_CTRL {
+        unsafe { <M19_MODE_CTRL>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - Force access to hpmem configuration register"]
     #[inline(always)]
-    pub const fn force_acc_hp(&self) -> &FORCE_ACC_HP {
-        &self.force_acc_hp
+    pub const fn force_acc_hp(self) -> FORCE_ACC_HP {
+        unsafe { <FORCE_ACC_HP>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - need des"]
     #[inline(always)]
-    pub const fn lp_gpio_security(&self) -> &LP_GPIO_SECURITY {
-        &self.lp_gpio_security
+    pub const fn lp_gpio_security(self) -> LP_GPIO_SECURITY {
+        unsafe { <LP_GPIO_SECURITY>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - need des"]
     #[inline(always)]
-    pub const fn hp_gpio_security_1(&self) -> &HP_GPIO_SECURITY_1 {
-        &self.hp_gpio_security_1
+    pub const fn hp_gpio_security_1(self) -> HP_GPIO_SECURITY_1 {
+        unsafe { <HP_GPIO_SECURITY_1>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - need des"]
     #[inline(always)]
-    pub const fn hp_gpio_security_2(&self) -> &HP_GPIO_SECURITY_2 {
-        &self.hp_gpio_security_2
+    pub const fn hp_gpio_security_2(self) -> HP_GPIO_SECURITY_2 {
+        unsafe { <HP_GPIO_SECURITY_2>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x3f8 - Clock gating register"]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(1016).cast()) }
     }
     #[doc = "0x3fc - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "M2_MODE_CTRL (rw) register accessor: TEE mode control register\n\nYou can [`read`](crate::Reg::read) this register and get [`m2_mode_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m2_mode_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m2_mode_ctrl`] module"]
+#[doc = "TEE mode control register\n\nRead-write, reset value `0x03`. Fields: [`R`](m2_mode_ctrl::R), [`W`](m2_mode_ctrl::W)."]
 pub type M2_MODE_CTRL = crate::Reg<m2_mode_ctrl::M2_MODE_CTRL_SPEC>;
 #[doc = "TEE mode control register"]
 pub mod m2_mode_ctrl;
-#[doc = "M16_MODE_CTRL (rw) register accessor: TEE mode control register\n\nYou can [`read`](crate::Reg::read) this register and get [`m16_mode_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m16_mode_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m16_mode_ctrl`] module"]
+#[doc = "TEE mode control register\n\nRead-write, reset value `0x03`. Fields: [`R`](m16_mode_ctrl::R), [`W`](m16_mode_ctrl::W)."]
 pub type M16_MODE_CTRL = crate::Reg<m16_mode_ctrl::M16_MODE_CTRL_SPEC>;
 #[doc = "TEE mode control register"]
 pub mod m16_mode_ctrl;
-#[doc = "M17_MODE_CTRL (rw) register accessor: TEE mode control register\n\nYou can [`read`](crate::Reg::read) this register and get [`m17_mode_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m17_mode_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m17_mode_ctrl`] module"]
+#[doc = "TEE mode control register\n\nRead-write, reset value `0x03`. Fields: [`R`](m17_mode_ctrl::R), [`W`](m17_mode_ctrl::W)."]
 pub type M17_MODE_CTRL = crate::Reg<m17_mode_ctrl::M17_MODE_CTRL_SPEC>;
 #[doc = "TEE mode control register"]
 pub mod m17_mode_ctrl;
-#[doc = "M18_MODE_CTRL (rw) register accessor: TEE mode control register\n\nYou can [`read`](crate::Reg::read) this register and get [`m18_mode_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m18_mode_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m18_mode_ctrl`] module"]
+#[doc = "TEE mode control register\n\nRead-write, reset value `0x03`. Fields: [`R`](m18_mode_ctrl::R), [`W`](m18_mode_ctrl::W)."]
 pub type M18_MODE_CTRL = crate::Reg<m18_mode_ctrl::M18_MODE_CTRL_SPEC>;
 #[doc = "TEE mode control register"]
 pub mod m18_mode_ctrl;
-#[doc = "M19_MODE_CTRL (rw) register accessor: TEE mode control register\n\nYou can [`read`](crate::Reg::read) this register and get [`m19_mode_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m19_mode_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m19_mode_ctrl`] module"]
+#[doc = "TEE mode control register\n\nRead-write, reset value `0x03`. Fields: [`R`](m19_mode_ctrl::R), [`W`](m19_mode_ctrl::W)."]
 pub type M19_MODE_CTRL = crate::Reg<m19_mode_ctrl::M19_MODE_CTRL_SPEC>;
 #[doc = "TEE mode control register"]
 pub mod m19_mode_ctrl;
-#[doc = "FORCE_ACC_HP (rw) register accessor: Force access to hpmem configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`force_acc_hp::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`force_acc_hp::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@force_acc_hp`] module"]
+#[doc = "Force access to hpmem configuration register\n\nRead-write, reset value `0`. Fields: [`R`](force_acc_hp::R), [`W`](force_acc_hp::W)."]
 pub type FORCE_ACC_HP = crate::Reg<force_acc_hp::FORCE_ACC_HP_SPEC>;
 #[doc = "Force access to hpmem configuration register"]
 pub mod force_acc_hp;
-#[doc = "LP_GPIO_SECURITY (rw) register accessor: need des\n\nYou can [`read`](crate::Reg::read) this register and get [`lp_gpio_security::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lp_gpio_security::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lp_gpio_security`] module"]
+#[doc = "need des\n\nRead-write, reset value `0`. Fields: [`R`](lp_gpio_security::R), [`W`](lp_gpio_security::W)."]
 pub type LP_GPIO_SECURITY = crate::Reg<lp_gpio_security::LP_GPIO_SECURITY_SPEC>;
 #[doc = "need des"]
 pub mod lp_gpio_security;
-#[doc = "HP_GPIO_SECURITY_1 (rw) register accessor: need des\n\nYou can [`read`](crate::Reg::read) this register and get [`hp_gpio_security_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hp_gpio_security_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hp_gpio_security_1`] module"]
+#[doc = "need des\n\nRead-write, reset value `0`. Fields: [`R`](hp_gpio_security_1::R), [`W`](hp_gpio_security_1::W)."]
 pub type HP_GPIO_SECURITY_1 = crate::Reg<hp_gpio_security_1::HP_GPIO_SECURITY_1_SPEC>;
 #[doc = "need des"]
 pub mod hp_gpio_security_1;
-#[doc = "HP_GPIO_SECURITY_2 (rw) register accessor: need des\n\nYou can [`read`](crate::Reg::read) this register and get [`hp_gpio_security_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hp_gpio_security_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hp_gpio_security_2`] module"]
+#[doc = "need des\n\nRead-write, reset value `0`. Fields: [`R`](hp_gpio_security_2::R), [`W`](hp_gpio_security_2::W)."]
 pub type HP_GPIO_SECURITY_2 = crate::Reg<hp_gpio_security_2::HP_GPIO_SECURITY_2_SPEC>;
 #[doc = "need des"]
 pub mod hp_gpio_security_2;
-#[doc = "CLOCK_GATE (rw) register accessor: Clock gating register\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "Clock gating register\n\nRead-write, reset value `0x01`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "Clock gating register"]
 pub mod clock_gate;
-#[doc = "DATE (rw) register accessor: Version control register\n\nYou can [`read`](crate::Reg::read) this register and get [`date::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`date::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@date`] module"]
+#[doc = "Version control register\n\nRead-write, reset value `0x0250_6240`. Fields: [`R`](date::R), [`W`](date::W)."]
 pub type DATE = crate::Reg<date::DATE_SPEC>;
 #[doc = "Version control register"]
 pub mod date;

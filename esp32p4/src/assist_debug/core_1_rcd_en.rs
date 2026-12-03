@@ -1,58 +1,53 @@
 #[doc = "Register `CORE_1_RCD_EN` reader"]
-pub type R = crate::R<CORE_1_RCD_EN_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE_1_RCD_EN` writer"]
-pub type W = crate::W<CORE_1_RCD_EN_SPEC>;
-#[doc = "Field `CORE_1_RCD_RECORDEN` reader - Set 1 to enable record PC"]
-pub type CORE_1_RCD_RECORDEN_R = crate::BitReader;
-#[doc = "Field `CORE_1_RCD_RECORDEN` writer - Set 1 to enable record PC"]
-pub type CORE_1_RCD_RECORDEN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CORE_1_RCD_PDEBUGEN` reader - Set 1 to enable cpu pdebug function, must set this bit can get cpu PC"]
-pub type CORE_1_RCD_PDEBUGEN_R = crate::BitReader;
-#[doc = "Field `CORE_1_RCD_PDEBUGEN` writer - Set 1 to enable cpu pdebug function, must set this bit can get cpu PC"]
-pub type CORE_1_RCD_PDEBUGEN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set 1 to enable record PC"]
     #[inline(always)]
-    pub fn core_1_rcd_recorden(&self) -> CORE_1_RCD_RECORDEN_R {
-        CORE_1_RCD_RECORDEN_R::new((self.bits & 1) != 0)
+    pub fn core_1_rcd_recorden(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Set 1 to enable cpu pdebug function, must set this bit can get cpu PC"]
     #[inline(always)]
-    pub fn core_1_rcd_pdebugen(&self) -> CORE_1_RCD_PDEBUGEN_R {
-        CORE_1_RCD_PDEBUGEN_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_1_RCD_EN")
-            .field("core_1_rcd_recorden", &self.core_1_rcd_recorden())
-            .field("core_1_rcd_pdebugen", &self.core_1_rcd_pdebugen())
-            .finish()
+    pub fn core_1_rcd_pdebugen(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set 1 to enable record PC"]
     #[inline(always)]
-    pub fn core_1_rcd_recorden(&mut self) -> CORE_1_RCD_RECORDEN_W<'_, CORE_1_RCD_EN_SPEC> {
-        CORE_1_RCD_RECORDEN_W::new(self, 0)
+    pub fn core_1_rcd_recorden(&mut self) -> crate::BitWriter<'_, CORE_1_RCD_EN_SPEC> {
+        <crate::BitWriter<'_, CORE_1_RCD_EN_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Set 1 to enable cpu pdebug function, must set this bit can get cpu PC"]
     #[inline(always)]
-    pub fn core_1_rcd_pdebugen(&mut self) -> CORE_1_RCD_PDEBUGEN_W<'_, CORE_1_RCD_EN_SPEC> {
-        CORE_1_RCD_PDEBUGEN_W::new(self, 1)
+    pub fn core_1_rcd_pdebugen(&mut self) -> crate::BitWriter<'_, CORE_1_RCD_EN_SPEC> {
+        <crate::BitWriter<'_, CORE_1_RCD_EN_SPEC>>::new(self, 1)
     }
 }
-#[doc = "record enable configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_rcd_en::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_rcd_en::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_1_RCD_EN` register"]
 pub struct CORE_1_RCD_EN_SPEC;
-impl crate::RegisterSpec for CORE_1_RCD_EN_SPEC {
+unsafe impl crate::RegisterSpec for CORE_1_RCD_EN_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`core_1_rcd_en::R`](R) reader structure"]
-impl crate::Readable for CORE_1_RCD_EN_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core_1_rcd_en::W`](W) writer structure"]
-impl crate::Writable for CORE_1_RCD_EN_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE_1_RCD_EN to value 0"]
-impl crate::Resettable for CORE_1_RCD_EN_SPEC {}

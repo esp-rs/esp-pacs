@@ -1,58 +1,53 @@
 #[doc = "Register `MEM_POWER_DOWN` reader"]
-pub type R = crate::R<MEM_POWER_DOWN_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MEM_POWER_DOWN` writer"]
-pub type W = crate::W<MEM_POWER_DOWN_SPEC>;
-#[doc = "Field `ROM_POWER_DOWN` reader - ******* Description ***********"]
-pub type ROM_POWER_DOWN_R = crate::FieldReader;
-#[doc = "Field `ROM_POWER_DOWN` writer - ******* Description ***********"]
-pub type ROM_POWER_DOWN_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `SRAM_POWER_DOWN` reader - ******* Description ***********"]
-pub type SRAM_POWER_DOWN_R = crate::FieldReader<u16>;
-#[doc = "Field `SRAM_POWER_DOWN` writer - ******* Description ***********"]
-pub type SRAM_POWER_DOWN_W<'a, REG> = crate::FieldWriter<'a, REG, 11, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:2 - ******* Description ***********"]
     #[inline(always)]
-    pub fn rom_power_down(&self) -> ROM_POWER_DOWN_R {
-        ROM_POWER_DOWN_R::new((self.bits & 7) as u8)
+    pub fn rom_power_down(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 7) as u8)
     }
     #[doc = "Bits 3:13 - ******* Description ***********"]
     #[inline(always)]
-    pub fn sram_power_down(&self) -> SRAM_POWER_DOWN_R {
-        SRAM_POWER_DOWN_R::new(((self.bits >> 3) & 0x07ff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MEM_POWER_DOWN")
-            .field("rom_power_down", &self.rom_power_down())
-            .field("sram_power_down", &self.sram_power_down())
-            .finish()
+    pub fn sram_power_down(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 3) & 0x07ff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:2 - ******* Description ***********"]
     #[inline(always)]
-    pub fn rom_power_down(&mut self) -> ROM_POWER_DOWN_W<'_, MEM_POWER_DOWN_SPEC> {
-        ROM_POWER_DOWN_W::new(self, 0)
+    pub fn rom_power_down(&mut self) -> crate::FieldWriter<'_, MEM_POWER_DOWN_SPEC, 3> {
+        <crate::FieldWriter<'_, MEM_POWER_DOWN_SPEC, 3>>::new(self, 0)
     }
     #[doc = "Bits 3:13 - ******* Description ***********"]
     #[inline(always)]
-    pub fn sram_power_down(&mut self) -> SRAM_POWER_DOWN_W<'_, MEM_POWER_DOWN_SPEC> {
-        SRAM_POWER_DOWN_W::new(self, 3)
+    pub fn sram_power_down(&mut self) -> crate::FieldWriter<'_, MEM_POWER_DOWN_SPEC, 11, u16> {
+        <crate::FieldWriter<'_, MEM_POWER_DOWN_SPEC, 11, u16>>::new(self, 3)
     }
 }
-#[doc = "******* Description ***********\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_power_down::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_power_down::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MEM_POWER_DOWN` register"]
 pub struct MEM_POWER_DOWN_SPEC;
-impl crate::RegisterSpec for MEM_POWER_DOWN_SPEC {
+unsafe impl crate::RegisterSpec for MEM_POWER_DOWN_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`mem_power_down::R`](R) reader structure"]
-impl crate::Readable for MEM_POWER_DOWN_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`mem_power_down::W`](W) writer structure"]
-impl crate::Writable for MEM_POWER_DOWN_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MEM_POWER_DOWN to value 0"]
-impl crate::Resettable for MEM_POWER_DOWN_SPEC {}

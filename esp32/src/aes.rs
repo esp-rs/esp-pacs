@@ -1,80 +1,89 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    start: START,
-    idle: IDLE,
-    mode: MODE,
-    _reserved3: [u8; 0x04],
-    key: [KEY; 8],
-    text: [TEXT; 4],
-    endian: ENDIAN,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn start(&self) -> &START {
-        &self.start
+    pub const fn start(self) -> START {
+        unsafe { <START>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn idle(&self) -> &IDLE {
-        &self.idle
+    pub const fn idle(self) -> IDLE {
+        unsafe { <IDLE>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - "]
     #[inline(always)]
-    pub const fn mode(&self) -> &MODE {
-        &self.mode
+    pub const fn mode(self) -> MODE {
+        unsafe { <MODE>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x10..0x30 - "]
     #[inline(always)]
-    pub const fn key(&self, n: usize) -> &KEY {
-        &self.key[n]
+    pub const fn key(self, n: usize) -> KEY {
+        #[allow(clippy::no_effect)]
+        [(); 8][n];
+        unsafe { <KEY>::from_ptr(self.ptr.wrapping_add(16 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x10..0x30 - "]
     #[inline(always)]
-    pub fn key_iter(&self) -> impl Iterator<Item = &KEY> {
-        self.key.iter()
+    pub fn key_iter(self) -> crate::ArrayIter<KEY> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(16), 4, 8) }
     }
     #[doc = "0x30..0x40 - "]
     #[inline(always)]
-    pub const fn text(&self, n: usize) -> &TEXT {
-        &self.text[n]
+    pub const fn text(self, n: usize) -> TEXT {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <TEXT>::from_ptr(self.ptr.wrapping_add(48 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x30..0x40 - "]
     #[inline(always)]
-    pub fn text_iter(&self) -> impl Iterator<Item = &TEXT> {
-        self.text.iter()
+    pub fn text_iter(self) -> crate::ArrayIter<TEXT> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(48), 4, 4) }
     }
     #[doc = "0x40 - "]
     #[inline(always)]
-    pub const fn endian(&self) -> &ENDIAN {
-        &self.endian
+    pub const fn endian(self) -> ENDIAN {
+        unsafe { <ENDIAN>::from_ptr(self.ptr.wrapping_add(64).cast()) }
     }
 }
-#[doc = "START (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`start::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@start`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](start::W)."]
 pub type START = crate::Reg<start::START_SPEC>;
 #[doc = ""]
 pub mod start;
-#[doc = "IDLE (r) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`idle::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@idle`] module"]
+#[doc = "Read-only, reset value `0`. Fields: [`R`](idle::R)."]
 pub type IDLE = crate::Reg<idle::IDLE_SPEC>;
 #[doc = ""]
 pub mod idle;
-#[doc = "MODE (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mode`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](mode::R), [`W`](mode::W)."]
 pub type MODE = crate::Reg<mode::MODE_SPEC>;
 #[doc = ""]
 pub mod mode;
-#[doc = "KEY (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`key::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`key::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@key`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](key::R), [`W`](key::W)."]
 pub type KEY = crate::Reg<key::KEY_SPEC>;
 #[doc = ""]
 pub mod key;
-#[doc = "TEXT (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`text::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`text::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@text`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](text::R), [`W`](text::W)."]
 pub type TEXT = crate::Reg<text::TEXT_SPEC>;
 #[doc = ""]
 pub mod text;
-#[doc = "ENDIAN (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`endian::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`endian::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@endian`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](endian::R), [`W`](endian::W)."]
 pub type ENDIAN = crate::Reg<endian::ENDIAN_SPEC>;
 #[doc = ""]
 pub mod endian;

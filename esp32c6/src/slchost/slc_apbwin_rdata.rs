@@ -1,28 +1,25 @@
 #[doc = "Register `SLC_APBWIN_RDATA` reader"]
-pub type R = crate::R<SLC_APBWIN_RDATA_SPEC>;
-#[doc = "Field `SLC_APBWIN_RDATA` reader - *******Description***********"]
-pub type SLC_APBWIN_RDATA_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - *******Description***********"]
     #[inline(always)]
-    pub fn slc_apbwin_rdata(&self) -> SLC_APBWIN_RDATA_R {
-        SLC_APBWIN_RDATA_R::new(self.bits)
+    pub fn slc_apbwin_rdata(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SLC_APBWIN_RDATA")
-            .field("slc_apbwin_rdata", &self.slc_apbwin_rdata())
-            .finish()
-    }
-}
-#[doc = "*******Description***********\n\nYou can [`read`](crate::Reg::read) this register and get [`slc_apbwin_rdata::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SLC_APBWIN_RDATA` register"]
 pub struct SLC_APBWIN_RDATA_SPEC;
-impl crate::RegisterSpec for SLC_APBWIN_RDATA_SPEC {
+unsafe impl crate::RegisterSpec for SLC_APBWIN_RDATA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`slc_apbwin_rdata::R`](R) reader structure"]
-impl crate::Readable for SLC_APBWIN_RDATA_SPEC {}
-#[doc = "`reset()` method sets SLC_APBWIN_RDATA to value 0"]
-impl crate::Resettable for SLC_APBWIN_RDATA_SPEC {}

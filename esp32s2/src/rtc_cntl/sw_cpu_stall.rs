@@ -1,58 +1,53 @@
 #[doc = "Register `SW_CPU_STALL` reader"]
-pub type R = crate::R<SW_CPU_STALL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SW_CPU_STALL` writer"]
-pub type W = crate::W<SW_CPU_STALL_SPEC>;
-#[doc = "Field `SW_STALL_APPCPU_C1` reader - {reg_sw_stall_appcpu_c1\\[5:0\\] reg_sw_stall_appcpu_c0\\[1:0\\]} == 0x86 will stall APP CPU"]
-pub type SW_STALL_APPCPU_C1_R = crate::FieldReader;
-#[doc = "Field `SW_STALL_APPCPU_C1` writer - {reg_sw_stall_appcpu_c1\\[5:0\\] reg_sw_stall_appcpu_c0\\[1:0\\]} == 0x86 will stall APP CPU"]
-pub type SW_STALL_APPCPU_C1_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
-#[doc = "Field `SW_STALL_PROCPU_C1` reader - Set this bit to allow the SW to be able to send the CPU into stalling."]
-pub type SW_STALL_PROCPU_C1_R = crate::FieldReader;
-#[doc = "Field `SW_STALL_PROCPU_C1` writer - Set this bit to allow the SW to be able to send the CPU into stalling."]
-pub type SW_STALL_PROCPU_C1_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 20:25 - {reg_sw_stall_appcpu_c1\\[5:0\\] reg_sw_stall_appcpu_c0\\[1:0\\]} == 0x86 will stall APP CPU"]
     #[inline(always)]
-    pub fn sw_stall_appcpu_c1(&self) -> SW_STALL_APPCPU_C1_R {
-        SW_STALL_APPCPU_C1_R::new(((self.bits >> 20) & 0x3f) as u8)
+    pub fn sw_stall_appcpu_c1(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 20) & 0x3f) as u8)
     }
     #[doc = "Bits 26:31 - Set this bit to allow the SW to be able to send the CPU into stalling."]
     #[inline(always)]
-    pub fn sw_stall_procpu_c1(&self) -> SW_STALL_PROCPU_C1_R {
-        SW_STALL_PROCPU_C1_R::new(((self.bits >> 26) & 0x3f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SW_CPU_STALL")
-            .field("sw_stall_appcpu_c1", &self.sw_stall_appcpu_c1())
-            .field("sw_stall_procpu_c1", &self.sw_stall_procpu_c1())
-            .finish()
+    pub fn sw_stall_procpu_c1(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 26) & 0x3f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 20:25 - {reg_sw_stall_appcpu_c1\\[5:0\\] reg_sw_stall_appcpu_c0\\[1:0\\]} == 0x86 will stall APP CPU"]
     #[inline(always)]
-    pub fn sw_stall_appcpu_c1(&mut self) -> SW_STALL_APPCPU_C1_W<'_, SW_CPU_STALL_SPEC> {
-        SW_STALL_APPCPU_C1_W::new(self, 20)
+    pub fn sw_stall_appcpu_c1(&mut self) -> crate::FieldWriter<'_, SW_CPU_STALL_SPEC, 6> {
+        <crate::FieldWriter<'_, SW_CPU_STALL_SPEC, 6>>::new(self, 20)
     }
     #[doc = "Bits 26:31 - Set this bit to allow the SW to be able to send the CPU into stalling."]
     #[inline(always)]
-    pub fn sw_stall_procpu_c1(&mut self) -> SW_STALL_PROCPU_C1_W<'_, SW_CPU_STALL_SPEC> {
-        SW_STALL_PROCPU_C1_W::new(self, 26)
+    pub fn sw_stall_procpu_c1(&mut self) -> crate::FieldWriter<'_, SW_CPU_STALL_SPEC, 6> {
+        <crate::FieldWriter<'_, SW_CPU_STALL_SPEC, 6>>::new(self, 26)
     }
 }
-#[doc = "CPU stall configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`sw_cpu_stall::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sw_cpu_stall::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SW_CPU_STALL` register"]
 pub struct SW_CPU_STALL_SPEC;
-impl crate::RegisterSpec for SW_CPU_STALL_SPEC {
+unsafe impl crate::RegisterSpec for SW_CPU_STALL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sw_cpu_stall::R`](R) reader structure"]
-impl crate::Readable for SW_CPU_STALL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sw_cpu_stall::W`](W) writer structure"]
-impl crate::Writable for SW_CPU_STALL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SW_CPU_STALL to value 0"]
-impl crate::Resettable for SW_CPU_STALL_SPEC {}

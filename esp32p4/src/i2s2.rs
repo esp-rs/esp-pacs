@@ -1,17 +1,28 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    dummy: DUMMY,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn dummy(&self) -> &DUMMY {
-        &self.dummy
+    pub const fn dummy(self) -> DUMMY {
+        unsafe { <DUMMY>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
 }
-#[doc = "DUMMY (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`dummy::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dummy::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dummy`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](dummy::R), [`W`](dummy::W)."]
 pub type DUMMY = crate::Reg<dummy::DUMMY_SPEC>;
 #[doc = ""]
 pub mod dummy;

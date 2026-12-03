@@ -1,5 +1,8 @@
 #[doc = "Register `CAP_STATUS` reader"]
-pub type R = crate::R<CAP_STATUS_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Describes the last captured edge on channel%s.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -15,9 +18,7 @@ impl From<CAP0_EDGE> for bool {
         variant as u8 != 0
     }
 }
-#[doc = "Field `CAP_EDGE(0-2)` reader - Describes the last captured edge on channel%s."]
-pub type CAP_EDGE_R = crate::BitReader<CAP0_EDGE>;
-impl CAP_EDGE_R {
+impl crate::BitReader<CAP0_EDGE> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> CAP0_EDGE {
@@ -38,53 +39,32 @@ impl CAP_EDGE_R {
     }
 }
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Describes the last captured edge on channel(0-2)."]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `CAP0_EDGE` field.</div>"]
     #[inline(always)]
-    pub fn cap_edge(&self, n: u8) -> CAP_EDGE_R {
+    pub fn cap_edge(&self, n: u8) -> crate::BitReader<CAP0_EDGE> {
         #[allow(clippy::no_effect)]
         [(); 3][n as usize];
-        CAP_EDGE_R::new(((self.bits >> n) & 1) != 0)
+        <crate::BitReader<CAP0_EDGE>>::new(((self.bits >> n) & 1) != 0)
     }
     #[doc = "Iterator for array of:"]
     #[doc = "Describes the last captured edge on channel(0-2)."]
     #[inline(always)]
-    pub fn cap_edge_iter(&self) -> impl Iterator<Item = CAP_EDGE_R> + '_ {
-        (0..3).map(move |n| CAP_EDGE_R::new(((self.bits >> n) & 1) != 0))
-    }
-    #[doc = "Bit 0 - Describes the last captured edge on channel0."]
-    #[inline(always)]
-    pub fn cap0_edge(&self) -> CAP_EDGE_R {
-        CAP_EDGE_R::new((self.bits & 1) != 0)
-    }
-    #[doc = "Bit 1 - Describes the last captured edge on channel1."]
-    #[inline(always)]
-    pub fn cap1_edge(&self) -> CAP_EDGE_R {
-        CAP_EDGE_R::new(((self.bits >> 1) & 1) != 0)
-    }
-    #[doc = "Bit 2 - Describes the last captured edge on channel2."]
-    #[inline(always)]
-    pub fn cap2_edge(&self) -> CAP_EDGE_R {
-        CAP_EDGE_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn cap_edge_iter(&self) -> crate::FieldArrayIter<u32, crate::BitReader<CAP0_EDGE>> {
+        crate::FieldArrayIter::new(self.bits, 0, 1, 1, 3)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAP_STATUS")
-            .field("cap0_edge", &self.cap0_edge())
-            .field("cap1_edge", &self.cap1_edge())
-            .field("cap2_edge", &self.cap2_edge())
-            .finish()
-    }
-}
-#[doc = "Edge of last capture trigger\n\nYou can [`read`](crate::Reg::read) this register and get [`cap_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CAP_STATUS` register"]
 pub struct CAP_STATUS_SPEC;
-impl crate::RegisterSpec for CAP_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for CAP_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`cap_status::R`](R) reader structure"]
-impl crate::Readable for CAP_STATUS_SPEC {}
-#[doc = "`reset()` method sets CAP_STATUS to value 0"]
-impl crate::Resettable for CAP_STATUS_SPEC {}

@@ -1,28 +1,25 @@
 #[doc = "Register `LP_CPU_PWR5` reader"]
-pub type R = crate::R<LP_CPU_PWR5_SPEC>;
-#[doc = "Field `LP_CPU_REJECT_CAUSE` reader - need_des"]
-pub type LP_CPU_REJECT_CAUSE_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:30 - need_des"]
     #[inline(always)]
-    pub fn lp_cpu_reject_cause(&self) -> LP_CPU_REJECT_CAUSE_R {
-        LP_CPU_REJECT_CAUSE_R::new(self.bits & 0x7fff_ffff)
+    pub fn lp_cpu_reject_cause(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x7fff_ffff)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LP_CPU_PWR5")
-            .field("lp_cpu_reject_cause", &self.lp_cpu_reject_cause())
-            .finish()
-    }
-}
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`lp_cpu_pwr5::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LP_CPU_PWR5` register"]
 pub struct LP_CPU_PWR5_SPEC;
-impl crate::RegisterSpec for LP_CPU_PWR5_SPEC {
+unsafe impl crate::RegisterSpec for LP_CPU_PWR5_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`lp_cpu_pwr5::R`](R) reader structure"]
-impl crate::Readable for LP_CPU_PWR5_SPEC {}
-#[doc = "`reset()` method sets LP_CPU_PWR5 to value 0"]
-impl crate::Resettable for LP_CPU_PWR5_SPEC {}

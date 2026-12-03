@@ -1,31 +1,25 @@
 #[doc = "Register `_0_SUB_START_DES` reader"]
-pub type R = crate::R<_0_SUB_START_DES_SPEC>;
-#[doc = "Field `SLC0_SUB_PAC_START_DSCR_ADDR` reader - "]
-pub type SLC0_SUB_PAC_START_DSCR_ADDR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn slc0_sub_pac_start_dscr_addr(&self) -> SLC0_SUB_PAC_START_DSCR_ADDR_R {
-        SLC0_SUB_PAC_START_DSCR_ADDR_R::new(self.bits)
+    pub fn slc0_sub_pac_start_dscr_addr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("_0_SUB_START_DES")
-            .field(
-                "slc0_sub_pac_start_dscr_addr",
-                &self.slc0_sub_pac_start_dscr_addr(),
-            )
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`_0_sub_start_des::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`_0_SUB_START_DES` register"]
 pub struct _0_SUB_START_DES_SPEC;
-impl crate::RegisterSpec for _0_SUB_START_DES_SPEC {
+unsafe impl crate::RegisterSpec for _0_SUB_START_DES_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`_0_sub_start_des::R`](R) reader structure"]
-impl crate::Readable for _0_SUB_START_DES_SPEC {}
-#[doc = "`reset()` method sets _0_SUB_START_DES to value 0"]
-impl crate::Resettable for _0_SUB_START_DES_SPEC {}

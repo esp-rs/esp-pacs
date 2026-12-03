@@ -1,28 +1,25 @@
 #[doc = "Register `APB2OTP_BLK10_W10` reader"]
-pub type R = crate::R<APB2OTP_BLK10_W10_SPEC>;
-#[doc = "Field `APB2OTP_BLOCK19_W10` reader - Otp block10 word10 data."]
-pub type APB2OTP_BLOCK19_W10_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Otp block10 word10 data."]
     #[inline(always)]
-    pub fn apb2otp_block19_w10(&self) -> APB2OTP_BLOCK19_W10_R {
-        APB2OTP_BLOCK19_W10_R::new(self.bits)
+    pub fn apb2otp_block19_w10(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("APB2OTP_BLK10_W10")
-            .field("apb2otp_block19_w10", &self.apb2otp_block19_w10())
-            .finish()
-    }
-}
-#[doc = "eFuse apb2otp block10 data register10.\n\nYou can [`read`](crate::Reg::read) this register and get [`apb2otp_blk10_w10::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`APB2OTP_BLK10_W10` register"]
 pub struct APB2OTP_BLK10_W10_SPEC;
-impl crate::RegisterSpec for APB2OTP_BLK10_W10_SPEC {
+unsafe impl crate::RegisterSpec for APB2OTP_BLK10_W10_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`apb2otp_blk10_w10::R`](R) reader structure"]
-impl crate::Readable for APB2OTP_BLK10_W10_SPEC {}
-#[doc = "`reset()` method sets APB2OTP_BLK10_W10 to value 0"]
-impl crate::Resettable for APB2OTP_BLK10_W10_SPEC {}
