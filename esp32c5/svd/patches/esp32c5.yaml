@@ -685,6 +685,9 @@ LP_APM0:
       M?_APM_INT_EN:
         name: M%s_APM
 
+LP_ANA:
+  _include: ../../../common_patches/lp_ana_fib_pwr_glitch.yaml
+
 LP_TIMER:
   _include: ../../../common_patches/lptim_int_strip.yaml
 

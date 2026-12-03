@@ -1,0 +1,13 @@
+FIB_ENABLE:
+  _delete: ANA_FIB_ENA
+  _add:
+    BOD_RST:
+      description: "Clear this bit to control the brownout mode1 reset with BOD_MODE1_CNTL. While it is set, the reset keeps its analog default."
+      bitOffset: 1
+      bitWidth: 1
+      access: read-write
+    PWR_GLITCH_ENA:
+      description: "Clear a bit to control its voltage glitch detector with the power glitch reset enable. While a bit is set, the hardware keeps the detector enabled."
+      bitOffset: 2
+      bitWidth: 4
+      access: read-write

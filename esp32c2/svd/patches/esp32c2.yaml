@@ -49,7 +49,9 @@ I2C0:
     - ../../../common_patches/i2c_st_timeouts.yaml
 
 RTC_CNTL:
-  _include: ../../../common_patches/rtc_cntl_int_strip.yaml
+  _include:
+    - ../../../common_patches/rtc_cntl_int_strip.yaml
+    - ../../../common_patches/rtc_cntl_fib_sel.yaml
 
 "EFUSE,I2C0,UART0":
   _include: ../../../common_patches/int_strip.yaml

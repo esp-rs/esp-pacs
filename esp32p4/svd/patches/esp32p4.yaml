@@ -249,6 +249,14 @@ LP_ANA:
   "*":
     _strip: LP_ANA_
   _include: ../../../common_patches/lpana_int_strip.yaml
+  FIB_ENABLE:
+    _delete: ANA_FIB_ENA
+    _add:
+      BOD_RST:
+        description: "Clear this bit to control the brownout mode1 reset with BOD_MODE1_CNTL. While it is set, the reset keeps its analog default."
+        bitOffset: 1
+        bitWidth: 1
+        access: read-write
 
 I2C0:
   _modify:
