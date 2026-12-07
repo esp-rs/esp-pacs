@@ -1,43 +1,43 @@
 #[doc = "Register `PHYSICAL_ADDRESS` reader"]
-pub type R = crate::R<PHYSICAL_ADDRESS_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PHYSICAL_ADDRESS` writer"]
-pub type W = crate::W<PHYSICAL_ADDRESS_SPEC>;
-#[doc = "Field `PHYSICAL_ADDRESS` reader - Physical address."]
-pub type PHYSICAL_ADDRESS_R = crate::FieldReader<u32>;
-#[doc = "Field `PHYSICAL_ADDRESS` writer - Physical address."]
-pub type PHYSICAL_ADDRESS_W<'a, REG> = crate::FieldWriter<'a, REG, 30, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:29 - Physical address."]
     #[inline(always)]
-    pub fn physical_address(&self) -> PHYSICAL_ADDRESS_R {
-        PHYSICAL_ADDRESS_R::new(self.bits & 0x3fff_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PHYSICAL_ADDRESS")
-            .field("physical_address", &self.physical_address())
-            .finish()
+    pub fn physical_address(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x3fff_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:29 - Physical address."]
     #[inline(always)]
-    pub fn physical_address(&mut self) -> PHYSICAL_ADDRESS_W<'_, PHYSICAL_ADDRESS_SPEC> {
-        PHYSICAL_ADDRESS_W::new(self, 0)
+    pub fn physical_address(&mut self) -> crate::FieldWriter<'_, PHYSICAL_ADDRESS_SPEC, 30, u32> {
+        <crate::FieldWriter<'_, PHYSICAL_ADDRESS_SPEC, 30, u32>>::new(self, 0)
     }
 }
-#[doc = "Physical address\n\nYou can [`read`](crate::Reg::read) this register and get [`physical_address::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`physical_address::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PHYSICAL_ADDRESS` register"]
 pub struct PHYSICAL_ADDRESS_SPEC;
-impl crate::RegisterSpec for PHYSICAL_ADDRESS_SPEC {
+unsafe impl crate::RegisterSpec for PHYSICAL_ADDRESS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`physical_address::R`](R) reader structure"]
-impl crate::Readable for PHYSICAL_ADDRESS_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`physical_address::W`](W) writer structure"]
-impl crate::Writable for PHYSICAL_ADDRESS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PHYSICAL_ADDRESS to value 0"]
-impl crate::Resettable for PHYSICAL_ADDRESS_SPEC {}

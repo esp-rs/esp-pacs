@@ -1,51 +1,48 @@
 #[doc = "Register `RDN_RESULT` reader"]
-pub type R = crate::R<RDN_RESULT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RDN_RESULT` writer"]
-pub type W = crate::W<RDN_RESULT_SPEC>;
-#[doc = "Field `RDN_ENA` reader - reserved"]
-pub type RDN_ENA_R = crate::BitReader;
-#[doc = "Field `RDN_ENA` writer - reserved"]
-pub type RDN_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RDN_RESULT` reader - reserved"]
-pub type RDN_RESULT_R = crate::BitReader;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - reserved"]
     #[inline(always)]
-    pub fn rdn_ena(&self) -> RDN_ENA_R {
-        RDN_ENA_R::new((self.bits & 1) != 0)
+    pub fn rdn_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - reserved"]
     #[inline(always)]
-    pub fn rdn_result(&self) -> RDN_RESULT_R {
-        RDN_RESULT_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RDN_RESULT")
-            .field("rdn_ena", &self.rdn_ena())
-            .field("rdn_result", &self.rdn_result())
-            .finish()
+    pub fn rdn_result(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - reserved"]
     #[inline(always)]
-    pub fn rdn_ena(&mut self) -> RDN_ENA_W<'_, RDN_RESULT_SPEC> {
-        RDN_ENA_W::new(self, 0)
+    pub fn rdn_ena(&mut self) -> crate::BitWriter<'_, RDN_RESULT_SPEC> {
+        <crate::BitWriter<'_, RDN_RESULT_SPEC>>::new(self, 0)
     }
 }
-#[doc = "reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`rdn_result::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rdn_result::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RDN_RESULT` register"]
 pub struct RDN_RESULT_SPEC;
-impl crate::RegisterSpec for RDN_RESULT_SPEC {
+unsafe impl crate::RegisterSpec for RDN_RESULT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`rdn_result::R`](R) reader structure"]
-impl crate::Readable for RDN_RESULT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`rdn_result::W`](W) writer structure"]
-impl crate::Writable for RDN_RESULT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RDN_RESULT to value 0"]
-impl crate::Resettable for RDN_RESULT_SPEC {}

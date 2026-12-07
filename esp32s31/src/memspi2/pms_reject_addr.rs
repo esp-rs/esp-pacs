@@ -1,43 +1,43 @@
 #[doc = "Register `PMS_REJECT_ADDR` reader"]
-pub type R = crate::R<PMS_REJECT_ADDR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PMS_REJECT_ADDR` writer"]
-pub type W = crate::W<PMS_REJECT_ADDR_SPEC>;
-#[doc = "Field `REJECT_ADDR` reader - "]
-pub type REJECT_ADDR_R = crate::FieldReader<u32>;
-#[doc = "Field `REJECT_ADDR` writer - "]
-pub type REJECT_ADDR_W<'a, REG> = crate::FieldWriter<'a, REG, 29, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:28"]
     #[inline(always)]
-    pub fn reject_addr(&self) -> REJECT_ADDR_R {
-        REJECT_ADDR_R::new(self.bits & 0x1fff_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PMS_REJECT_ADDR")
-            .field("reject_addr", &self.reject_addr())
-            .finish()
+    pub fn reject_addr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x1fff_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:28"]
     #[inline(always)]
-    pub fn reject_addr(&mut self) -> REJECT_ADDR_W<'_, PMS_REJECT_ADDR_SPEC> {
-        REJECT_ADDR_W::new(self, 0)
+    pub fn reject_addr(&mut self) -> crate::FieldWriter<'_, PMS_REJECT_ADDR_SPEC, 29, u32> {
+        <crate::FieldWriter<'_, PMS_REJECT_ADDR_SPEC, 29, u32>>::new(self, 0)
     }
 }
-#[doc = "SPI1 access reject addr register\n\nYou can [`read`](crate::Reg::read) this register and get [`pms_reject_addr::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pms_reject_addr::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PMS_REJECT_ADDR` register"]
 pub struct PMS_REJECT_ADDR_SPEC;
-impl crate::RegisterSpec for PMS_REJECT_ADDR_SPEC {
+unsafe impl crate::RegisterSpec for PMS_REJECT_ADDR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`pms_reject_addr::R`](R) reader structure"]
-impl crate::Readable for PMS_REJECT_ADDR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pms_reject_addr::W`](W) writer structure"]
-impl crate::Writable for PMS_REJECT_ADDR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PMS_REJECT_ADDR to value 0"]
-impl crate::Resettable for PMS_REJECT_ADDR_SPEC {}

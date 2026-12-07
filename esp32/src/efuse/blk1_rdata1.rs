@@ -1,28 +1,25 @@
 #[doc = "Register `BLK1_RDATA1` reader"]
-pub type R = crate::R<BLK1_RDATA1_SPEC>;
-#[doc = "Field `RD_BLOCK1_1` reader - "]
-pub type RD_BLOCK1_1_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn rd_block1_1(&self) -> RD_BLOCK1_1_R {
-        RD_BLOCK1_1_R::new(self.bits)
+    pub fn rd_block1_1(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BLK1_RDATA1")
-            .field("rd_block1_1", &self.rd_block1_1())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`blk1_rdata1::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BLK1_RDATA1` register"]
 pub struct BLK1_RDATA1_SPEC;
-impl crate::RegisterSpec for BLK1_RDATA1_SPEC {
+unsafe impl crate::RegisterSpec for BLK1_RDATA1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`blk1_rdata1::R`](R) reader structure"]
-impl crate::Readable for BLK1_RDATA1_SPEC {}
-#[doc = "`reset()` method sets BLK1_RDATA1 to value 0"]
-impl crate::Resettable for BLK1_RDATA1_SPEC {}

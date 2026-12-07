@@ -1,104 +1,83 @@
 #[doc = "Register `SAR_MEAS2_CTRL2` reader"]
-pub type R = crate::R<SAR_MEAS2_CTRL2_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SAR_MEAS2_CTRL2` writer"]
-pub type W = crate::W<SAR_MEAS2_CTRL2_SPEC>;
-#[doc = "Field `MEAS2_DATA_SAR` reader - SAR ADC2 data."]
-pub type MEAS2_DATA_SAR_R = crate::FieldReader<u16>;
-#[doc = "Field `MEAS2_DONE_SAR` reader - Indicate SAR ADC2 conversion is done."]
-pub type MEAS2_DONE_SAR_R = crate::BitReader;
-#[doc = "Field `MEAS2_START_SAR` reader - SAR ADC2 controller (in RTC) starts conversion, active only when SENS_MEAS2_START_FORCE = 1."]
-pub type MEAS2_START_SAR_R = crate::BitReader;
-#[doc = "Field `MEAS2_START_SAR` writer - SAR ADC2 controller (in RTC) starts conversion, active only when SENS_MEAS2_START_FORCE = 1."]
-pub type MEAS2_START_SAR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MEAS2_START_FORCE` reader - 1: SAR ADC2 controller (in RTC) is started by software. 0: SAR ADC2 controller is started by ULP coprocessor."]
-pub type MEAS2_START_FORCE_R = crate::BitReader;
-#[doc = "Field `MEAS2_START_FORCE` writer - 1: SAR ADC2 controller (in RTC) is started by software. 0: SAR ADC2 controller is started by ULP coprocessor."]
-pub type MEAS2_START_FORCE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SAR2_EN_PAD` reader - SAR ADC2 pad enable bitmap, active only whenSENS_SAR2_EN_PAD_FORCE = 1."]
-pub type SAR2_EN_PAD_R = crate::FieldReader<u16>;
-#[doc = "Field `SAR2_EN_PAD` writer - SAR ADC2 pad enable bitmap, active only whenSENS_SAR2_EN_PAD_FORCE = 1."]
-pub type SAR2_EN_PAD_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `SAR2_EN_PAD_FORCE` reader - 1: SAR ADC2 pad enable bitmap is controlled by software. 0: SAR ADC2 pad enable bitmap is controlled by ULP coprocessor."]
-pub type SAR2_EN_PAD_FORCE_R = crate::BitReader;
-#[doc = "Field `SAR2_EN_PAD_FORCE` writer - 1: SAR ADC2 pad enable bitmap is controlled by software. 0: SAR ADC2 pad enable bitmap is controlled by ULP coprocessor."]
-pub type SAR2_EN_PAD_FORCE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - SAR ADC2 data."]
     #[inline(always)]
-    pub fn meas2_data_sar(&self) -> MEAS2_DATA_SAR_R {
-        MEAS2_DATA_SAR_R::new((self.bits & 0xffff) as u16)
+    pub fn meas2_data_sar(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bit 16 - Indicate SAR ADC2 conversion is done."]
     #[inline(always)]
-    pub fn meas2_done_sar(&self) -> MEAS2_DONE_SAR_R {
-        MEAS2_DONE_SAR_R::new(((self.bits >> 16) & 1) != 0)
+    pub fn meas2_done_sar(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
     #[doc = "Bit 17 - SAR ADC2 controller (in RTC) starts conversion, active only when SENS_MEAS2_START_FORCE = 1."]
     #[inline(always)]
-    pub fn meas2_start_sar(&self) -> MEAS2_START_SAR_R {
-        MEAS2_START_SAR_R::new(((self.bits >> 17) & 1) != 0)
+    pub fn meas2_start_sar(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 17) & 1) != 0)
     }
     #[doc = "Bit 18 - 1: SAR ADC2 controller (in RTC) is started by software. 0: SAR ADC2 controller is started by ULP coprocessor."]
     #[inline(always)]
-    pub fn meas2_start_force(&self) -> MEAS2_START_FORCE_R {
-        MEAS2_START_FORCE_R::new(((self.bits >> 18) & 1) != 0)
+    pub fn meas2_start_force(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bits 19:30 - SAR ADC2 pad enable bitmap, active only whenSENS_SAR2_EN_PAD_FORCE = 1."]
     #[inline(always)]
-    pub fn sar2_en_pad(&self) -> SAR2_EN_PAD_R {
-        SAR2_EN_PAD_R::new(((self.bits >> 19) & 0x0fff) as u16)
+    pub fn sar2_en_pad(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 19) & 0x0fff) as u16)
     }
     #[doc = "Bit 31 - 1: SAR ADC2 pad enable bitmap is controlled by software. 0: SAR ADC2 pad enable bitmap is controlled by ULP coprocessor."]
     #[inline(always)]
-    pub fn sar2_en_pad_force(&self) -> SAR2_EN_PAD_FORCE_R {
-        SAR2_EN_PAD_FORCE_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SAR_MEAS2_CTRL2")
-            .field("meas2_data_sar", &self.meas2_data_sar())
-            .field("meas2_done_sar", &self.meas2_done_sar())
-            .field("meas2_start_sar", &self.meas2_start_sar())
-            .field("meas2_start_force", &self.meas2_start_force())
-            .field("sar2_en_pad", &self.sar2_en_pad())
-            .field("sar2_en_pad_force", &self.sar2_en_pad_force())
-            .finish()
+    pub fn sar2_en_pad_force(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 17 - SAR ADC2 controller (in RTC) starts conversion, active only when SENS_MEAS2_START_FORCE = 1."]
     #[inline(always)]
-    pub fn meas2_start_sar(&mut self) -> MEAS2_START_SAR_W<'_, SAR_MEAS2_CTRL2_SPEC> {
-        MEAS2_START_SAR_W::new(self, 17)
+    pub fn meas2_start_sar(&mut self) -> crate::BitWriter<'_, SAR_MEAS2_CTRL2_SPEC> {
+        <crate::BitWriter<'_, SAR_MEAS2_CTRL2_SPEC>>::new(self, 17)
     }
     #[doc = "Bit 18 - 1: SAR ADC2 controller (in RTC) is started by software. 0: SAR ADC2 controller is started by ULP coprocessor."]
     #[inline(always)]
-    pub fn meas2_start_force(&mut self) -> MEAS2_START_FORCE_W<'_, SAR_MEAS2_CTRL2_SPEC> {
-        MEAS2_START_FORCE_W::new(self, 18)
+    pub fn meas2_start_force(&mut self) -> crate::BitWriter<'_, SAR_MEAS2_CTRL2_SPEC> {
+        <crate::BitWriter<'_, SAR_MEAS2_CTRL2_SPEC>>::new(self, 18)
     }
     #[doc = "Bits 19:30 - SAR ADC2 pad enable bitmap, active only whenSENS_SAR2_EN_PAD_FORCE = 1."]
     #[inline(always)]
-    pub fn sar2_en_pad(&mut self) -> SAR2_EN_PAD_W<'_, SAR_MEAS2_CTRL2_SPEC> {
-        SAR2_EN_PAD_W::new(self, 19)
+    pub fn sar2_en_pad(&mut self) -> crate::FieldWriter<'_, SAR_MEAS2_CTRL2_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, SAR_MEAS2_CTRL2_SPEC, 12, u16>>::new(self, 19)
     }
     #[doc = "Bit 31 - 1: SAR ADC2 pad enable bitmap is controlled by software. 0: SAR ADC2 pad enable bitmap is controlled by ULP coprocessor."]
     #[inline(always)]
-    pub fn sar2_en_pad_force(&mut self) -> SAR2_EN_PAD_FORCE_W<'_, SAR_MEAS2_CTRL2_SPEC> {
-        SAR2_EN_PAD_FORCE_W::new(self, 31)
+    pub fn sar2_en_pad_force(&mut self) -> crate::BitWriter<'_, SAR_MEAS2_CTRL2_SPEC> {
+        <crate::BitWriter<'_, SAR_MEAS2_CTRL2_SPEC>>::new(self, 31)
     }
 }
-#[doc = "Control RTC ADC2 conversion and status\n\nYou can [`read`](crate::Reg::read) this register and get [`sar_meas2_ctrl2::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sar_meas2_ctrl2::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SAR_MEAS2_CTRL2` register"]
 pub struct SAR_MEAS2_CTRL2_SPEC;
-impl crate::RegisterSpec for SAR_MEAS2_CTRL2_SPEC {
+unsafe impl crate::RegisterSpec for SAR_MEAS2_CTRL2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sar_meas2_ctrl2::R`](R) reader structure"]
-impl crate::Readable for SAR_MEAS2_CTRL2_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sar_meas2_ctrl2::W`](W) writer structure"]
-impl crate::Writable for SAR_MEAS2_CTRL2_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SAR_MEAS2_CTRL2 to value 0"]
-impl crate::Resettable for SAR_MEAS2_CTRL2_SPEC {}

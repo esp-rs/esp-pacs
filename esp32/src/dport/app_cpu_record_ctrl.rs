@@ -1,81 +1,64 @@
 #[doc = "Register `APP_CPU_RECORD_CTRL` reader"]
-pub type R = crate::R<APP_CPU_RECORD_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `APP_CPU_RECORD_CTRL` writer"]
-pub type W = crate::W<APP_CPU_RECORD_CTRL_SPEC>;
-#[doc = "Field `APP_CPU_RECORD_ENABLE` reader - "]
-pub type APP_CPU_RECORD_ENABLE_R = crate::BitReader;
-#[doc = "Field `APP_CPU_RECORD_ENABLE` writer - "]
-pub type APP_CPU_RECORD_ENABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `APP_CPU_RECORD_DISABLE` reader - "]
-pub type APP_CPU_RECORD_DISABLE_R = crate::BitReader;
-#[doc = "Field `APP_CPU_RECORD_DISABLE` writer - "]
-pub type APP_CPU_RECORD_DISABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `APP_CPU_PDEBUG_ENABLE` reader - "]
-pub type APP_CPU_PDEBUG_ENABLE_R = crate::BitReader;
-#[doc = "Field `APP_CPU_PDEBUG_ENABLE` writer - "]
-pub type APP_CPU_PDEBUG_ENABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn app_cpu_record_enable(&self) -> APP_CPU_RECORD_ENABLE_R {
-        APP_CPU_RECORD_ENABLE_R::new((self.bits & 1) != 0)
+    pub fn app_cpu_record_enable(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn app_cpu_record_disable(&self) -> APP_CPU_RECORD_DISABLE_R {
-        APP_CPU_RECORD_DISABLE_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn app_cpu_record_disable(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn app_cpu_pdebug_enable(&self) -> APP_CPU_PDEBUG_ENABLE_R {
-        APP_CPU_PDEBUG_ENABLE_R::new(((self.bits >> 8) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("APP_CPU_RECORD_CTRL")
-            .field("app_cpu_record_enable", &self.app_cpu_record_enable())
-            .field("app_cpu_record_disable", &self.app_cpu_record_disable())
-            .field("app_cpu_pdebug_enable", &self.app_cpu_pdebug_enable())
-            .finish()
+    pub fn app_cpu_pdebug_enable(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn app_cpu_record_enable(
-        &mut self,
-    ) -> APP_CPU_RECORD_ENABLE_W<'_, APP_CPU_RECORD_CTRL_SPEC> {
-        APP_CPU_RECORD_ENABLE_W::new(self, 0)
+    pub fn app_cpu_record_enable(&mut self) -> crate::BitWriter<'_, APP_CPU_RECORD_CTRL_SPEC> {
+        <crate::BitWriter<'_, APP_CPU_RECORD_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
-    pub fn app_cpu_record_disable(
-        &mut self,
-    ) -> APP_CPU_RECORD_DISABLE_W<'_, APP_CPU_RECORD_CTRL_SPEC> {
-        APP_CPU_RECORD_DISABLE_W::new(self, 4)
+    pub fn app_cpu_record_disable(&mut self) -> crate::BitWriter<'_, APP_CPU_RECORD_CTRL_SPEC> {
+        <crate::BitWriter<'_, APP_CPU_RECORD_CTRL_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn app_cpu_pdebug_enable(
-        &mut self,
-    ) -> APP_CPU_PDEBUG_ENABLE_W<'_, APP_CPU_RECORD_CTRL_SPEC> {
-        APP_CPU_PDEBUG_ENABLE_W::new(self, 8)
+    pub fn app_cpu_pdebug_enable(&mut self) -> crate::BitWriter<'_, APP_CPU_RECORD_CTRL_SPEC> {
+        <crate::BitWriter<'_, APP_CPU_RECORD_CTRL_SPEC>>::new(self, 8)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`app_cpu_record_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`app_cpu_record_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`APP_CPU_RECORD_CTRL` register"]
 pub struct APP_CPU_RECORD_CTRL_SPEC;
-impl crate::RegisterSpec for APP_CPU_RECORD_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for APP_CPU_RECORD_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`app_cpu_record_ctrl::R`](R) reader structure"]
-impl crate::Readable for APP_CPU_RECORD_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`app_cpu_record_ctrl::W`](W) writer structure"]
-impl crate::Writable for APP_CPU_RECORD_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets APP_CPU_RECORD_CTRL to value 0x0100"]
-impl crate::Resettable for APP_CPU_RECORD_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0100;
 }

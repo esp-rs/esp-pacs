@@ -1,28 +1,25 @@
 #[doc = "Register `STATUS_INT` reader"]
-pub type R = crate::R<STATUS_INT_SPEC>;
-#[doc = "Field `NEXT` reader - need des"]
-pub type NEXT_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - need des"]
     #[inline(always)]
-    pub fn next(&self) -> NEXT_R {
-        NEXT_R::new((self.bits & 0xff) as u8)
+    pub fn next(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("STATUS_INT")
-            .field("next", &self.next())
-            .finish()
-    }
-}
-#[doc = "need des\n\nYou can [`read`](crate::Reg::read) this register and get [`status_int::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`STATUS_INT` register"]
 pub struct STATUS_INT_SPEC;
-impl crate::RegisterSpec for STATUS_INT_SPEC {
+unsafe impl crate::RegisterSpec for STATUS_INT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`status_int::R`](R) reader structure"]
-impl crate::Readable for STATUS_INT_SPEC {}
-#[doc = "`reset()` method sets STATUS_INT to value 0"]
-impl crate::Resettable for STATUS_INT_SPEC {}

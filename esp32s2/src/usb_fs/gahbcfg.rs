@@ -1,163 +1,123 @@
 #[doc = "Register `GAHBCFG` reader"]
-pub type R = crate::R<GAHBCFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `GAHBCFG` writer"]
-pub type W = crate::W<GAHBCFG_SPEC>;
-#[doc = "Field `GLBLLNTRMSK` reader - "]
-pub type GLBLLNTRMSK_R = crate::BitReader;
-#[doc = "Field `GLBLLNTRMSK` writer - "]
-pub type GLBLLNTRMSK_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HBSTLEN` reader - "]
-pub type HBSTLEN_R = crate::FieldReader;
-#[doc = "Field `HBSTLEN` writer - "]
-pub type HBSTLEN_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `DMAEN` reader - "]
-pub type DMAEN_R = crate::BitReader;
-#[doc = "Field `DMAEN` writer - "]
-pub type DMAEN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `NPTXFEMPLVL` reader - "]
-pub type NPTXFEMPLVL_R = crate::BitReader;
-#[doc = "Field `NPTXFEMPLVL` writer - "]
-pub type NPTXFEMPLVL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PTXFEMPLVL` reader - "]
-pub type PTXFEMPLVL_R = crate::BitReader;
-#[doc = "Field `PTXFEMPLVL` writer - "]
-pub type PTXFEMPLVL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `REMMEMSUPP` reader - "]
-pub type REMMEMSUPP_R = crate::BitReader;
-#[doc = "Field `REMMEMSUPP` writer - "]
-pub type REMMEMSUPP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `NOTIALLDMAWRIT` reader - "]
-pub type NOTIALLDMAWRIT_R = crate::BitReader;
-#[doc = "Field `NOTIALLDMAWRIT` writer - "]
-pub type NOTIALLDMAWRIT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AHBSINGLE` reader - "]
-pub type AHBSINGLE_R = crate::BitReader;
-#[doc = "Field `AHBSINGLE` writer - "]
-pub type AHBSINGLE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `INVDESCENDIANESS` reader - "]
-pub type INVDESCENDIANESS_R = crate::BitReader;
-#[doc = "Field `INVDESCENDIANESS` writer - "]
-pub type INVDESCENDIANESS_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn glbllntrmsk(&self) -> GLBLLNTRMSK_R {
-        GLBLLNTRMSK_R::new((self.bits & 1) != 0)
+    pub fn glbllntrmsk(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:4"]
     #[inline(always)]
-    pub fn hbstlen(&self) -> HBSTLEN_R {
-        HBSTLEN_R::new(((self.bits >> 1) & 0x0f) as u8)
+    pub fn hbstlen(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 1) & 0x0f) as u8)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn dmaen(&self) -> DMAEN_R {
-        DMAEN_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn dmaen(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 7"]
     #[inline(always)]
-    pub fn nptxfemplvl(&self) -> NPTXFEMPLVL_R {
-        NPTXFEMPLVL_R::new(((self.bits >> 7) & 1) != 0)
+    pub fn nptxfemplvl(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn ptxfemplvl(&self) -> PTXFEMPLVL_R {
-        PTXFEMPLVL_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn ptxfemplvl(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 21"]
     #[inline(always)]
-    pub fn remmemsupp(&self) -> REMMEMSUPP_R {
-        REMMEMSUPP_R::new(((self.bits >> 21) & 1) != 0)
+    pub fn remmemsupp(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 21) & 1) != 0)
     }
     #[doc = "Bit 22"]
     #[inline(always)]
-    pub fn notialldmawrit(&self) -> NOTIALLDMAWRIT_R {
-        NOTIALLDMAWRIT_R::new(((self.bits >> 22) & 1) != 0)
+    pub fn notialldmawrit(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 22) & 1) != 0)
     }
     #[doc = "Bit 23"]
     #[inline(always)]
-    pub fn ahbsingle(&self) -> AHBSINGLE_R {
-        AHBSINGLE_R::new(((self.bits >> 23) & 1) != 0)
+    pub fn ahbsingle(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 23) & 1) != 0)
     }
     #[doc = "Bit 24"]
     #[inline(always)]
-    pub fn invdescendianess(&self) -> INVDESCENDIANESS_R {
-        INVDESCENDIANESS_R::new(((self.bits >> 24) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GAHBCFG")
-            .field("glbllntrmsk", &self.glbllntrmsk())
-            .field("hbstlen", &self.hbstlen())
-            .field("dmaen", &self.dmaen())
-            .field("nptxfemplvl", &self.nptxfemplvl())
-            .field("ptxfemplvl", &self.ptxfemplvl())
-            .field("remmemsupp", &self.remmemsupp())
-            .field("notialldmawrit", &self.notialldmawrit())
-            .field("ahbsingle", &self.ahbsingle())
-            .field("invdescendianess", &self.invdescendianess())
-            .finish()
+    pub fn invdescendianess(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 24) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn glbllntrmsk(&mut self) -> GLBLLNTRMSK_W<'_, GAHBCFG_SPEC> {
-        GLBLLNTRMSK_W::new(self, 0)
+    pub fn glbllntrmsk(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:4"]
     #[inline(always)]
-    pub fn hbstlen(&mut self) -> HBSTLEN_W<'_, GAHBCFG_SPEC> {
-        HBSTLEN_W::new(self, 1)
+    pub fn hbstlen(&mut self) -> crate::FieldWriter<'_, GAHBCFG_SPEC, 4> {
+        <crate::FieldWriter<'_, GAHBCFG_SPEC, 4>>::new(self, 1)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
-    pub fn dmaen(&mut self) -> DMAEN_W<'_, GAHBCFG_SPEC> {
-        DMAEN_W::new(self, 5)
+    pub fn dmaen(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 7"]
     #[inline(always)]
-    pub fn nptxfemplvl(&mut self) -> NPTXFEMPLVL_W<'_, GAHBCFG_SPEC> {
-        NPTXFEMPLVL_W::new(self, 7)
+    pub fn nptxfemplvl(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 7)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn ptxfemplvl(&mut self) -> PTXFEMPLVL_W<'_, GAHBCFG_SPEC> {
-        PTXFEMPLVL_W::new(self, 8)
+    pub fn ptxfemplvl(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 21"]
     #[inline(always)]
-    pub fn remmemsupp(&mut self) -> REMMEMSUPP_W<'_, GAHBCFG_SPEC> {
-        REMMEMSUPP_W::new(self, 21)
+    pub fn remmemsupp(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 21)
     }
     #[doc = "Bit 22"]
     #[inline(always)]
-    pub fn notialldmawrit(&mut self) -> NOTIALLDMAWRIT_W<'_, GAHBCFG_SPEC> {
-        NOTIALLDMAWRIT_W::new(self, 22)
+    pub fn notialldmawrit(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 22)
     }
     #[doc = "Bit 23"]
     #[inline(always)]
-    pub fn ahbsingle(&mut self) -> AHBSINGLE_W<'_, GAHBCFG_SPEC> {
-        AHBSINGLE_W::new(self, 23)
+    pub fn ahbsingle(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 23)
     }
     #[doc = "Bit 24"]
     #[inline(always)]
-    pub fn invdescendianess(&mut self) -> INVDESCENDIANESS_W<'_, GAHBCFG_SPEC> {
-        INVDESCENDIANESS_W::new(self, 24)
+    pub fn invdescendianess(&mut self) -> crate::BitWriter<'_, GAHBCFG_SPEC> {
+        <crate::BitWriter<'_, GAHBCFG_SPEC>>::new(self, 24)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`gahbcfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gahbcfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`GAHBCFG` register"]
 pub struct GAHBCFG_SPEC;
-impl crate::RegisterSpec for GAHBCFG_SPEC {
+unsafe impl crate::RegisterSpec for GAHBCFG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`gahbcfg::R`](R) reader structure"]
-impl crate::Readable for GAHBCFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`gahbcfg::W`](W) writer structure"]
-impl crate::Writable for GAHBCFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets GAHBCFG to value 0"]
-impl crate::Resettable for GAHBCFG_SPEC {}

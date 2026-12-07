@@ -1,58 +1,53 @@
 #[doc = "Register `CPU_STALL_SW` reader"]
-pub type R = crate::R<CPU_STALL_SW_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CPU_STALL_SW` writer"]
-pub type W = crate::W<CPU_STALL_SW_SPEC>;
-#[doc = "Field `HPCORE1_SW_STALL_CODE` reader - need_des"]
-pub type HPCORE1_SW_STALL_CODE_R = crate::FieldReader;
-#[doc = "Field `HPCORE1_SW_STALL_CODE` writer - need_des"]
-pub type HPCORE1_SW_STALL_CODE_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `HPCORE0_SW_STALL_CODE` reader - need_des"]
-pub type HPCORE0_SW_STALL_CODE_R = crate::FieldReader;
-#[doc = "Field `HPCORE0_SW_STALL_CODE` writer - need_des"]
-pub type HPCORE0_SW_STALL_CODE_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 16:23 - need_des"]
     #[inline(always)]
-    pub fn hpcore1_sw_stall_code(&self) -> HPCORE1_SW_STALL_CODE_R {
-        HPCORE1_SW_STALL_CODE_R::new(((self.bits >> 16) & 0xff) as u8)
+    pub fn hpcore1_sw_stall_code(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 0xff) as u8)
     }
     #[doc = "Bits 24:31 - need_des"]
     #[inline(always)]
-    pub fn hpcore0_sw_stall_code(&self) -> HPCORE0_SW_STALL_CODE_R {
-        HPCORE0_SW_STALL_CODE_R::new(((self.bits >> 24) & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CPU_STALL_SW")
-            .field("hpcore1_sw_stall_code", &self.hpcore1_sw_stall_code())
-            .field("hpcore0_sw_stall_code", &self.hpcore0_sw_stall_code())
-            .finish()
+    pub fn hpcore0_sw_stall_code(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 24) & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 16:23 - need_des"]
     #[inline(always)]
-    pub fn hpcore1_sw_stall_code(&mut self) -> HPCORE1_SW_STALL_CODE_W<'_, CPU_STALL_SW_SPEC> {
-        HPCORE1_SW_STALL_CODE_W::new(self, 16)
+    pub fn hpcore1_sw_stall_code(&mut self) -> crate::FieldWriter<'_, CPU_STALL_SW_SPEC, 8> {
+        <crate::FieldWriter<'_, CPU_STALL_SW_SPEC, 8>>::new(self, 16)
     }
     #[doc = "Bits 24:31 - need_des"]
     #[inline(always)]
-    pub fn hpcore0_sw_stall_code(&mut self) -> HPCORE0_SW_STALL_CODE_W<'_, CPU_STALL_SW_SPEC> {
-        HPCORE0_SW_STALL_CODE_W::new(self, 24)
+    pub fn hpcore0_sw_stall_code(&mut self) -> crate::FieldWriter<'_, CPU_STALL_SW_SPEC, 8> {
+        <crate::FieldWriter<'_, CPU_STALL_SW_SPEC, 8>>::new(self, 24)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_stall_sw::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu_stall_sw::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CPU_STALL_SW` register"]
 pub struct CPU_STALL_SW_SPEC;
-impl crate::RegisterSpec for CPU_STALL_SW_SPEC {
+unsafe impl crate::RegisterSpec for CPU_STALL_SW_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cpu_stall_sw::R`](R) reader structure"]
-impl crate::Readable for CPU_STALL_SW_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cpu_stall_sw::W`](W) writer structure"]
-impl crate::Writable for CPU_STALL_SW_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CPU_STALL_SW to value 0"]
-impl crate::Resettable for CPU_STALL_SW_SPEC {}

@@ -1,94 +1,78 @@
 #[doc = "Register `SWHSDST0` reader"]
-pub type R = crate::R<SWHSDST0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SWHSDST0` writer"]
-pub type W = crate::W<SWHSDST0_SPEC>;
-#[doc = "Field `CH1_SWHS_REQ_DST` reader - NA"]
-pub type CH1_SWHS_REQ_DST_R = crate::BitReader;
-#[doc = "Field `CH1_SWHS_REQ_DST` writer - NA"]
-pub type CH1_SWHS_REQ_DST_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_SWHS_REQ_DST_WE` writer - NA"]
-pub type CH1_SWHS_REQ_DST_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_SWHS_SGLREQ_DST` reader - NA"]
-pub type CH1_SWHS_SGLREQ_DST_R = crate::BitReader;
-#[doc = "Field `CH1_SWHS_SGLREQ_DST` writer - NA"]
-pub type CH1_SWHS_SGLREQ_DST_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_SWHS_SGLREQ_DST_WE` writer - NA"]
-pub type CH1_SWHS_SGLREQ_DST_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_SWHS_LST_DST` reader - NA"]
-pub type CH1_SWHS_LST_DST_R = crate::BitReader;
-#[doc = "Field `CH1_SWHS_LST_DST` writer - NA"]
-pub type CH1_SWHS_LST_DST_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CH1_SWHS_LST_DST_WE` writer - NA"]
-pub type CH1_SWHS_LST_DST_WE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_req_dst(&self) -> CH1_SWHS_REQ_DST_R {
-        CH1_SWHS_REQ_DST_R::new((self.bits & 1) != 0)
+    pub fn ch1_swhs_req_dst(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_sglreq_dst(&self) -> CH1_SWHS_SGLREQ_DST_R {
-        CH1_SWHS_SGLREQ_DST_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn ch1_swhs_sglreq_dst(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 4 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_lst_dst(&self) -> CH1_SWHS_LST_DST_R {
-        CH1_SWHS_LST_DST_R::new(((self.bits >> 4) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SWHSDST0")
-            .field("ch1_swhs_req_dst", &self.ch1_swhs_req_dst())
-            .field("ch1_swhs_sglreq_dst", &self.ch1_swhs_sglreq_dst())
-            .field("ch1_swhs_lst_dst", &self.ch1_swhs_lst_dst())
-            .finish()
+    pub fn ch1_swhs_lst_dst(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_req_dst(&mut self) -> CH1_SWHS_REQ_DST_W<'_, SWHSDST0_SPEC> {
-        CH1_SWHS_REQ_DST_W::new(self, 0)
+    pub fn ch1_swhs_req_dst(&mut self) -> crate::BitWriter<'_, SWHSDST0_SPEC> {
+        <crate::BitWriter<'_, SWHSDST0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_req_dst_we(&mut self) -> CH1_SWHS_REQ_DST_WE_W<'_, SWHSDST0_SPEC> {
-        CH1_SWHS_REQ_DST_WE_W::new(self, 1)
+    pub fn ch1_swhs_req_dst_we(&mut self) -> crate::BitWriter<'_, SWHSDST0_SPEC> {
+        <crate::BitWriter<'_, SWHSDST0_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_sglreq_dst(&mut self) -> CH1_SWHS_SGLREQ_DST_W<'_, SWHSDST0_SPEC> {
-        CH1_SWHS_SGLREQ_DST_W::new(self, 2)
+    pub fn ch1_swhs_sglreq_dst(&mut self) -> crate::BitWriter<'_, SWHSDST0_SPEC> {
+        <crate::BitWriter<'_, SWHSDST0_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_sglreq_dst_we(&mut self) -> CH1_SWHS_SGLREQ_DST_WE_W<'_, SWHSDST0_SPEC> {
-        CH1_SWHS_SGLREQ_DST_WE_W::new(self, 3)
+    pub fn ch1_swhs_sglreq_dst_we(&mut self) -> crate::BitWriter<'_, SWHSDST0_SPEC> {
+        <crate::BitWriter<'_, SWHSDST0_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_lst_dst(&mut self) -> CH1_SWHS_LST_DST_W<'_, SWHSDST0_SPEC> {
-        CH1_SWHS_LST_DST_W::new(self, 4)
+    pub fn ch1_swhs_lst_dst(&mut self) -> crate::BitWriter<'_, SWHSDST0_SPEC> {
+        <crate::BitWriter<'_, SWHSDST0_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - NA"]
     #[inline(always)]
-    pub fn ch1_swhs_lst_dst_we(&mut self) -> CH1_SWHS_LST_DST_WE_W<'_, SWHSDST0_SPEC> {
-        CH1_SWHS_LST_DST_WE_W::new(self, 5)
+    pub fn ch1_swhs_lst_dst_we(&mut self) -> crate::BitWriter<'_, SWHSDST0_SPEC> {
+        <crate::BitWriter<'_, SWHSDST0_SPEC>>::new(self, 5)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`swhsdst0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`swhsdst0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SWHSDST0` register"]
 pub struct SWHSDST0_SPEC;
-impl crate::RegisterSpec for SWHSDST0_SPEC {
+unsafe impl crate::RegisterSpec for SWHSDST0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`swhsdst0::R`](R) reader structure"]
-impl crate::Readable for SWHSDST0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`swhsdst0::W`](W) writer structure"]
-impl crate::Writable for SWHSDST0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SWHSDST0 to value 0"]
-impl crate::Resettable for SWHSDST0_SPEC {}

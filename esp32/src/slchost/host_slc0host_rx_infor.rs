@@ -1,45 +1,45 @@
 #[doc = "Register `HOST_SLC0HOST_RX_INFOR` reader"]
-pub type R = crate::R<HOST_SLC0HOST_RX_INFOR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `HOST_SLC0HOST_RX_INFOR` writer"]
-pub type W = crate::W<HOST_SLC0HOST_RX_INFOR_SPEC>;
-#[doc = "Field `HOST_SLC0HOST_RX_INFOR` reader - "]
-pub type HOST_SLC0HOST_RX_INFOR_R = crate::FieldReader<u32>;
-#[doc = "Field `HOST_SLC0HOST_RX_INFOR` writer - "]
-pub type HOST_SLC0HOST_RX_INFOR_W<'a, REG> = crate::FieldWriter<'a, REG, 20, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:19"]
     #[inline(always)]
-    pub fn host_slc0host_rx_infor(&self) -> HOST_SLC0HOST_RX_INFOR_R {
-        HOST_SLC0HOST_RX_INFOR_R::new(self.bits & 0x000f_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HOST_SLC0HOST_RX_INFOR")
-            .field("host_slc0host_rx_infor", &self.host_slc0host_rx_infor())
-            .finish()
+    pub fn host_slc0host_rx_infor(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x000f_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:19"]
     #[inline(always)]
     pub fn host_slc0host_rx_infor(
         &mut self,
-    ) -> HOST_SLC0HOST_RX_INFOR_W<'_, HOST_SLC0HOST_RX_INFOR_SPEC> {
-        HOST_SLC0HOST_RX_INFOR_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, HOST_SLC0HOST_RX_INFOR_SPEC, 20, u32> {
+        <crate::FieldWriter<'_, HOST_SLC0HOST_RX_INFOR_SPEC, 20, u32>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`host_slc0host_rx_infor::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`host_slc0host_rx_infor::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HOST_SLC0HOST_RX_INFOR` register"]
 pub struct HOST_SLC0HOST_RX_INFOR_SPEC;
-impl crate::RegisterSpec for HOST_SLC0HOST_RX_INFOR_SPEC {
+unsafe impl crate::RegisterSpec for HOST_SLC0HOST_RX_INFOR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`host_slc0host_rx_infor::R`](R) reader structure"]
-impl crate::Readable for HOST_SLC0HOST_RX_INFOR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`host_slc0host_rx_infor::W`](W) writer structure"]
-impl crate::Writable for HOST_SLC0HOST_RX_INFOR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HOST_SLC0HOST_RX_INFOR to value 0"]
-impl crate::Resettable for HOST_SLC0HOST_RX_INFOR_SPEC {}

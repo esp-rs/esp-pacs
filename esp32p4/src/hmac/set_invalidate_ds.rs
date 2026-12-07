@@ -1,28 +1,26 @@
 #[doc = "Register `SET_INVALIDATE_DS` writer"]
-pub type W = crate::W<SET_INVALIDATE_DS_SPEC>;
-#[doc = "Field `SET_INVALIDATE_DS` writer - Configures whether or not to clear calculation results of the DS module in downstream mode. \\\\0: Not clear \\\\1: Clear calculation results"]
-pub type SET_INVALIDATE_DS_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<SET_INVALIDATE_DS_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configures whether or not to clear calculation results of the DS module in downstream mode. \\\\0: Not clear \\\\1: Clear calculation results"]
     #[inline(always)]
-    pub fn set_invalidate_ds(&mut self) -> SET_INVALIDATE_DS_W<'_, SET_INVALIDATE_DS_SPEC> {
-        SET_INVALIDATE_DS_W::new(self, 0)
+    pub fn set_invalidate_ds(&mut self) -> crate::BitWriter<'_, SET_INVALIDATE_DS_SPEC> {
+        <crate::BitWriter<'_, SET_INVALIDATE_DS_SPEC>>::new(self, 0)
     }
 }
-#[doc = "Invalidate digital signature result register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`set_invalidate_ds::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SET_INVALIDATE_DS` register"]
 pub struct SET_INVALIDATE_DS_SPEC;
-impl crate::RegisterSpec for SET_INVALIDATE_DS_SPEC {
+unsafe impl crate::RegisterSpec for SET_INVALIDATE_DS_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`set_invalidate_ds::W`](W) writer structure"]
-impl crate::Writable for SET_INVALIDATE_DS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SET_INVALIDATE_DS to value 0"]
-impl crate::Resettable for SET_INVALIDATE_DS_SPEC {}

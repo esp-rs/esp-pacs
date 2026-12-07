@@ -1,88 +1,73 @@
 #[doc = "Register `CMPR_CFG` reader"]
-pub type R = crate::R<CMPR_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CMPR_CFG` writer"]
-pub type W = crate::W<CMPR_CFG_SPEC>;
-#[doc = "Field `A_UPMETHOD` reader - Update method for PWM generator 0 time stamp A's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
-pub type A_UPMETHOD_R = crate::FieldReader;
-#[doc = "Field `A_UPMETHOD` writer - Update method for PWM generator 0 time stamp A's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
-pub type A_UPMETHOD_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `B_UPMETHOD` reader - Update method for PWM generator 0 time stamp B's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
-pub type B_UPMETHOD_R = crate::FieldReader;
-#[doc = "Field `B_UPMETHOD` writer - Update method for PWM generator 0 time stamp B's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
-pub type B_UPMETHOD_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `A_SHDW_FULL` reader - Set and reset by hardware. If set, PWM generator 0 time stamp A's shadow reg is filled and waiting to be transferred to A's active reg. If cleared, A's active reg has been updated with shadow register latest value"]
-pub type A_SHDW_FULL_R = crate::BitReader;
-#[doc = "Field `A_SHDW_FULL` writer - Set and reset by hardware. If set, PWM generator 0 time stamp A's shadow reg is filled and waiting to be transferred to A's active reg. If cleared, A's active reg has been updated with shadow register latest value"]
-pub type A_SHDW_FULL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `B_SHDW_FULL` reader - Set and reset by hardware. If set, PWM generator 0 time stamp B's shadow reg is filled and waiting to be transferred to B's active reg. If cleared, B's active reg has been updated with shadow register latest value"]
-pub type B_SHDW_FULL_R = crate::BitReader;
-#[doc = "Field `B_SHDW_FULL` writer - Set and reset by hardware. If set, PWM generator 0 time stamp B's shadow reg is filled and waiting to be transferred to B's active reg. If cleared, B's active reg has been updated with shadow register latest value"]
-pub type B_SHDW_FULL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - Update method for PWM generator 0 time stamp A's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
     #[inline(always)]
-    pub fn a_upmethod(&self) -> A_UPMETHOD_R {
-        A_UPMETHOD_R::new((self.bits & 0x0f) as u8)
+    pub fn a_upmethod(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
     #[doc = "Bits 4:7 - Update method for PWM generator 0 time stamp B's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
     #[inline(always)]
-    pub fn b_upmethod(&self) -> B_UPMETHOD_R {
-        B_UPMETHOD_R::new(((self.bits >> 4) & 0x0f) as u8)
+    pub fn b_upmethod(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 0x0f) as u8)
     }
     #[doc = "Bit 8 - Set and reset by hardware. If set, PWM generator 0 time stamp A's shadow reg is filled and waiting to be transferred to A's active reg. If cleared, A's active reg has been updated with shadow register latest value"]
     #[inline(always)]
-    pub fn a_shdw_full(&self) -> A_SHDW_FULL_R {
-        A_SHDW_FULL_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn a_shdw_full(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - Set and reset by hardware. If set, PWM generator 0 time stamp B's shadow reg is filled and waiting to be transferred to B's active reg. If cleared, B's active reg has been updated with shadow register latest value"]
     #[inline(always)]
-    pub fn b_shdw_full(&self) -> B_SHDW_FULL_R {
-        B_SHDW_FULL_R::new(((self.bits >> 9) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CMPR_CFG")
-            .field("a_upmethod", &self.a_upmethod())
-            .field("b_upmethod", &self.b_upmethod())
-            .field("a_shdw_full", &self.a_shdw_full())
-            .field("b_shdw_full", &self.b_shdw_full())
-            .finish()
+    pub fn b_shdw_full(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - Update method for PWM generator 0 time stamp A's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
     #[inline(always)]
-    pub fn a_upmethod(&mut self) -> A_UPMETHOD_W<'_, CMPR_CFG_SPEC> {
-        A_UPMETHOD_W::new(self, 0)
+    pub fn a_upmethod(&mut self) -> crate::FieldWriter<'_, CMPR_CFG_SPEC, 4> {
+        <crate::FieldWriter<'_, CMPR_CFG_SPEC, 4>>::new(self, 0)
     }
     #[doc = "Bits 4:7 - Update method for PWM generator 0 time stamp B's active register. When all bits are set to 0: immediately, when bit0 is set to 1: TEZ, when bit1 is set to 1: TEP,when bit2 is set to 1: sync, when bit3 is set to 1: disable the update."]
     #[inline(always)]
-    pub fn b_upmethod(&mut self) -> B_UPMETHOD_W<'_, CMPR_CFG_SPEC> {
-        B_UPMETHOD_W::new(self, 4)
+    pub fn b_upmethod(&mut self) -> crate::FieldWriter<'_, CMPR_CFG_SPEC, 4> {
+        <crate::FieldWriter<'_, CMPR_CFG_SPEC, 4>>::new(self, 4)
     }
     #[doc = "Bit 8 - Set and reset by hardware. If set, PWM generator 0 time stamp A's shadow reg is filled and waiting to be transferred to A's active reg. If cleared, A's active reg has been updated with shadow register latest value"]
     #[inline(always)]
-    pub fn a_shdw_full(&mut self) -> A_SHDW_FULL_W<'_, CMPR_CFG_SPEC> {
-        A_SHDW_FULL_W::new(self, 8)
+    pub fn a_shdw_full(&mut self) -> crate::BitWriter<'_, CMPR_CFG_SPEC> {
+        <crate::BitWriter<'_, CMPR_CFG_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9 - Set and reset by hardware. If set, PWM generator 0 time stamp B's shadow reg is filled and waiting to be transferred to B's active reg. If cleared, B's active reg has been updated with shadow register latest value"]
     #[inline(always)]
-    pub fn b_shdw_full(&mut self) -> B_SHDW_FULL_W<'_, CMPR_CFG_SPEC> {
-        B_SHDW_FULL_W::new(self, 9)
+    pub fn b_shdw_full(&mut self) -> crate::BitWriter<'_, CMPR_CFG_SPEC> {
+        <crate::BitWriter<'_, CMPR_CFG_SPEC>>::new(self, 9)
     }
 }
-#[doc = "Transfer status and update method for time stamp registers A and B\n\nYou can [`read`](crate::Reg::read) this register and get [`cmpr_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cmpr_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CMPR_CFG` register"]
 pub struct CMPR_CFG_SPEC;
-impl crate::RegisterSpec for CMPR_CFG_SPEC {
+unsafe impl crate::RegisterSpec for CMPR_CFG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cmpr_cfg::R`](R) reader structure"]
-impl crate::Readable for CMPR_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cmpr_cfg::W`](W) writer structure"]
-impl crate::Writable for CMPR_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CMPR_CFG to value 0"]
-impl crate::Resettable for CMPR_CFG_SPEC {}

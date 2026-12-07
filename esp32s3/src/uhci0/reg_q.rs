@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster REG_Q%s, containing REG_Q?_WORD0, REG_Q?_WORD1"]
 pub struct REG_Q {
-    word0: WORD0,
-    word1: WORD1,
+    ptr: *mut u8,
+}
+unsafe impl Send for REG_Q {}
+unsafe impl crate::FromPtr for REG_Q {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl REG_Q {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Q0_WORD0 quick_sent register"]
     #[inline(always)]
-    pub const fn word0(&self) -> &WORD0 {
-        &self.word0
+    pub const fn word0(self) -> WORD0 {
+        unsafe { <WORD0>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Q0_WORD1 quick_sent register"]
     #[inline(always)]
-    pub const fn word1(&self) -> &WORD1 {
-        &self.word1
+    pub const fn word1(self) -> WORD1 {
+        unsafe { <WORD1>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "WORD0 (rw) register accessor: Q0_WORD0 quick_sent register\n\nYou can [`read`](crate::Reg::read) this register and get [`word0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`word0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@word0`] module"]
+#[doc = "Q0_WORD0 quick_sent register\n\nRead-write, reset value `0`. Fields: [`R`](word0::R), [`W`](word0::W)."]
 pub type WORD0 = crate::Reg<word0::WORD0_SPEC>;
 #[doc = "Q0_WORD0 quick_sent register"]
 pub mod word0;
-#[doc = "WORD1 (rw) register accessor: Q0_WORD1 quick_sent register\n\nYou can [`read`](crate::Reg::read) this register and get [`word1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`word1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@word1`] module"]
+#[doc = "Q0_WORD1 quick_sent register\n\nRead-write, reset value `0`. Fields: [`R`](word1::R), [`W`](word1::W)."]
 pub type WORD1 = crate::Reg<word1::WORD1_SPEC>;
 #[doc = "Q0_WORD1 quick_sent register"]
 pub mod word1;

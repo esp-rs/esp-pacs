@@ -1,28 +1,25 @@
 #[doc = "Register `RC_STATUS2` reader"]
-pub type R = crate::R<RC_STATUS2_SPEC>;
-#[doc = "Field `FRAME_QP_SUM` reader - Represents all MB actual luma QP sum value of one frame."]
-pub type FRAME_QP_SUM_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:18 - Represents all MB actual luma QP sum value of one frame."]
     #[inline(always)]
-    pub fn frame_qp_sum(&self) -> FRAME_QP_SUM_R {
-        FRAME_QP_SUM_R::new(self.bits & 0x0007_ffff)
+    pub fn frame_qp_sum(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x0007_ffff)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RC_STATUS2")
-            .field("frame_qp_sum", &self.frame_qp_sum())
-            .finish()
-    }
-}
-#[doc = "Rate control status register2.\n\nYou can [`read`](crate::Reg::read) this register and get [`rc_status2::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RC_STATUS2` register"]
 pub struct RC_STATUS2_SPEC;
-impl crate::RegisterSpec for RC_STATUS2_SPEC {
+unsafe impl crate::RegisterSpec for RC_STATUS2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`rc_status2::R`](R) reader structure"]
-impl crate::Readable for RC_STATUS2_SPEC {}
-#[doc = "`reset()` method sets RC_STATUS2 to value 0"]
-impl crate::Resettable for RC_STATUS2_SPEC {}

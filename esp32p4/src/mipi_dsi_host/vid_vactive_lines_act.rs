@@ -1,28 +1,25 @@
 #[doc = "Register `VID_VACTIVE_LINES_ACT` reader"]
-pub type R = crate::R<VID_VACTIVE_LINES_ACT_SPEC>;
-#[doc = "Field `V_ACTIVE_LINES_ACT` reader - NA"]
-pub type V_ACTIVE_LINES_ACT_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:13 - NA"]
     #[inline(always)]
-    pub fn v_active_lines_act(&self) -> V_ACTIVE_LINES_ACT_R {
-        V_ACTIVE_LINES_ACT_R::new((self.bits & 0x3fff) as u16)
+    pub fn v_active_lines_act(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x3fff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("VID_VACTIVE_LINES_ACT")
-            .field("v_active_lines_act", &self.v_active_lines_act())
-            .finish()
-    }
-}
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`vid_vactive_lines_act::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`VID_VACTIVE_LINES_ACT` register"]
 pub struct VID_VACTIVE_LINES_ACT_SPEC;
-impl crate::RegisterSpec for VID_VACTIVE_LINES_ACT_SPEC {
+unsafe impl crate::RegisterSpec for VID_VACTIVE_LINES_ACT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`vid_vactive_lines_act::R`](R) reader structure"]
-impl crate::Readable for VID_VACTIVE_LINES_ACT_SPEC {}
-#[doc = "`reset()` method sets VID_VACTIVE_LINES_ACT to value 0"]
-impl crate::Resettable for VID_VACTIVE_LINES_ACT_SPEC {}

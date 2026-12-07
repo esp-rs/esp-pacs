@@ -1,28 +1,25 @@
 #[doc = "Register `_0_RXLINK_DSCR` reader"]
-pub type R = crate::R<_0_RXLINK_DSCR_SPEC>;
-#[doc = "Field `SLC0_RXLINK_DSCR` reader - "]
-pub type SLC0_RXLINK_DSCR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn slc0_rxlink_dscr(&self) -> SLC0_RXLINK_DSCR_R {
-        SLC0_RXLINK_DSCR_R::new(self.bits)
+    pub fn slc0_rxlink_dscr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("_0_RXLINK_DSCR")
-            .field("slc0_rxlink_dscr", &self.slc0_rxlink_dscr())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`_0_rxlink_dscr::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`_0_RXLINK_DSCR` register"]
 pub struct _0_RXLINK_DSCR_SPEC;
-impl crate::RegisterSpec for _0_RXLINK_DSCR_SPEC {
+unsafe impl crate::RegisterSpec for _0_RXLINK_DSCR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`_0_rxlink_dscr::R`](R) reader structure"]
-impl crate::Readable for _0_RXLINK_DSCR_SPEC {}
-#[doc = "`reset()` method sets _0_RXLINK_DSCR to value 0"]
-impl crate::Resettable for _0_RXLINK_DSCR_SPEC {}

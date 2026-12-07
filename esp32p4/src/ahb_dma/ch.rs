@@ -1,269 +1,259 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster CH%s, containing IN_CONF0_CH?, IN_CONF1_CH?, INFIFO_STATUS_CH?, IN_POP_CH?, IN_LINK_CH?, IN_STATE_CH?, IN_SUC_EOF_DES_ADDR_CH?, IN_ERR_EOF_DES_ADDR_CH?, IN_DSCR_CH?, IN_DSCR_BF0_CH?, IN_DSCR_BF1_CH?, IN_PERI_CH?, IN_PERI_SEL_CH?, OUT_CONF0_CH?, OUT_CONF1_CH?, OUTFIFO_STATUS_CH?, OUT_PUSH_CH?, OUT_LINK_CH?, OUT_STATE_CH?, OUT_EOF_DES_ADDR_CH?, OUT_EOF_BFR_DES_ADDR_CH?, OUT_DSCR_CH?, OUT_DSCR_BF0_CH?, OUT_DSCR_BF1_CH?, OUT_PERI_CH?, OUT_PERI_SEL_CH?"]
 pub struct CH {
-    in_conf0: IN_CONF0,
-    in_conf1: IN_CONF1,
-    infifo_status: INFIFO_STATUS,
-    in_pop: IN_POP,
-    in_link: IN_LINK,
-    in_state: IN_STATE,
-    in_suc_eof_des_addr: IN_SUC_EOF_DES_ADDR,
-    in_err_eof_des_addr: IN_ERR_EOF_DES_ADDR,
-    in_dscr: IN_DSCR,
-    in_dscr_bf0: IN_DSCR_BF0,
-    in_dscr_bf1: IN_DSCR_BF1,
-    in_pri: IN_PRI,
-    in_peri_sel: IN_PERI_SEL,
-    _reserved13: [u8; 0x2c],
-    out_conf0: OUT_CONF0,
-    out_conf1: OUT_CONF1,
-    outfifo_status: OUTFIFO_STATUS,
-    out_push: OUT_PUSH,
-    out_link: OUT_LINK,
-    out_state: OUT_STATE,
-    out_eof_des_addr: OUT_EOF_DES_ADDR,
-    out_eof_bfr_des_addr: OUT_EOF_BFR_DES_ADDR,
-    out_dscr: OUT_DSCR,
-    out_dscr_bf0: OUT_DSCR_BF0,
-    out_dscr_bf1: OUT_DSCR_BF1,
-    out_pri: OUT_PRI,
-    out_peri_sel: OUT_PERI_SEL,
-    _reserved_end: [u8; 0x2c],
+    ptr: *mut u8,
+}
+unsafe impl Send for CH {}
+unsafe impl crate::FromPtr for CH {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl CH {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Configuration register 0 of RX channel 0"]
     #[inline(always)]
-    pub const fn in_conf0(&self) -> &IN_CONF0 {
-        &self.in_conf0
+    pub const fn in_conf0(self) -> IN_CONF0 {
+        unsafe { <IN_CONF0>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Configuration register 1 of RX channel 0"]
     #[inline(always)]
-    pub const fn in_conf1(&self) -> &IN_CONF1 {
-        &self.in_conf1
+    pub const fn in_conf1(self) -> IN_CONF1 {
+        unsafe { <IN_CONF1>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - Receive FIFO status of RX channel 0"]
     #[inline(always)]
-    pub const fn infifo_status(&self) -> &INFIFO_STATUS {
-        &self.infifo_status
+    pub const fn infifo_status(self) -> INFIFO_STATUS {
+        unsafe { <INFIFO_STATUS>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - Receive FIFO status of RX channel 0"]
     #[inline(always)]
-    pub const fn in_pop(&self) -> &IN_POP {
-        &self.in_pop
+    pub const fn in_pop(self) -> IN_POP {
+        unsafe { <IN_POP>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Receive FIFO status of RX channel 0"]
     #[inline(always)]
-    pub const fn in_link(&self) -> &IN_LINK {
-        &self.in_link
+    pub const fn in_link(self) -> IN_LINK {
+        unsafe { <IN_LINK>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - Receive status of RX channel 0"]
     #[inline(always)]
-    pub const fn in_state(&self) -> &IN_STATE {
-        &self.in_state
+    pub const fn in_state(self) -> IN_STATE {
+        unsafe { <IN_STATE>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - Receive descriptor address when EOF occurs on RX channel 0"]
     #[inline(always)]
-    pub const fn in_suc_eof_des_addr(&self) -> &IN_SUC_EOF_DES_ADDR {
-        &self.in_suc_eof_des_addr
+    pub const fn in_suc_eof_des_addr(self) -> IN_SUC_EOF_DES_ADDR {
+        unsafe { <IN_SUC_EOF_DES_ADDR>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Receive descriptor address when errors occur of RX channel 0"]
     #[inline(always)]
-    pub const fn in_err_eof_des_addr(&self) -> &IN_ERR_EOF_DES_ADDR {
-        &self.in_err_eof_des_addr
+    pub const fn in_err_eof_des_addr(self) -> IN_ERR_EOF_DES_ADDR {
+        unsafe { <IN_ERR_EOF_DES_ADDR>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - Current receive descriptor address of RX channel 0"]
     #[inline(always)]
-    pub const fn in_dscr(&self) -> &IN_DSCR {
-        &self.in_dscr
+    pub const fn in_dscr(self) -> IN_DSCR {
+        unsafe { <IN_DSCR>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - The last receive descriptor address of RX channel 0"]
     #[inline(always)]
-    pub const fn in_dscr_bf0(&self) -> &IN_DSCR_BF0 {
-        &self.in_dscr_bf0
+    pub const fn in_dscr_bf0(self) -> IN_DSCR_BF0 {
+        unsafe { <IN_DSCR_BF0>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - The second-to-last receive descriptor address of RX channel 0"]
     #[inline(always)]
-    pub const fn in_dscr_bf1(&self) -> &IN_DSCR_BF1 {
-        &self.in_dscr_bf1
+    pub const fn in_dscr_bf1(self) -> IN_DSCR_BF1 {
+        unsafe { <IN_DSCR_BF1>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - Priority register of RX channel 0"]
     #[inline(always)]
-    pub const fn in_pri(&self) -> &IN_PRI {
-        &self.in_pri
+    pub const fn in_pri(self) -> IN_PRI {
+        unsafe { <IN_PRI>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - Peripheral selection register of RX channel 0"]
     #[inline(always)]
-    pub const fn in_peri_sel(&self) -> &IN_PERI_SEL {
-        &self.in_peri_sel
+    pub const fn in_peri_sel(self) -> IN_PERI_SEL {
+        unsafe { <IN_PERI_SEL>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x60 - Configuration register 0 of TX channel 0"]
     #[inline(always)]
-    pub const fn out_conf0(&self) -> &OUT_CONF0 {
-        &self.out_conf0
+    pub const fn out_conf0(self) -> OUT_CONF0 {
+        unsafe { <OUT_CONF0>::from_ptr(self.ptr.wrapping_add(96).cast()) }
     }
     #[doc = "0x64 - Configuration register 1 of TX channel 0"]
     #[inline(always)]
-    pub const fn out_conf1(&self) -> &OUT_CONF1 {
-        &self.out_conf1
+    pub const fn out_conf1(self) -> OUT_CONF1 {
+        unsafe { <OUT_CONF1>::from_ptr(self.ptr.wrapping_add(100).cast()) }
     }
     #[doc = "0x68 - Receive FIFO status of RX channel 0"]
     #[inline(always)]
-    pub const fn outfifo_status(&self) -> &OUTFIFO_STATUS {
-        &self.outfifo_status
+    pub const fn outfifo_status(self) -> OUTFIFO_STATUS {
+        unsafe { <OUTFIFO_STATUS>::from_ptr(self.ptr.wrapping_add(104).cast()) }
     }
     #[doc = "0x6c - Push control register of TX channel 0"]
     #[inline(always)]
-    pub const fn out_push(&self) -> &OUT_PUSH {
-        &self.out_push
+    pub const fn out_push(self) -> OUT_PUSH {
+        unsafe { <OUT_PUSH>::from_ptr(self.ptr.wrapping_add(108).cast()) }
     }
     #[doc = "0x70 - Push control register of TX channel 0"]
     #[inline(always)]
-    pub const fn out_link(&self) -> &OUT_LINK {
-        &self.out_link
+    pub const fn out_link(self) -> OUT_LINK {
+        unsafe { <OUT_LINK>::from_ptr(self.ptr.wrapping_add(112).cast()) }
     }
     #[doc = "0x74 - Transmit status of TX channel 0"]
     #[inline(always)]
-    pub const fn out_state(&self) -> &OUT_STATE {
-        &self.out_state
+    pub const fn out_state(self) -> OUT_STATE {
+        unsafe { <OUT_STATE>::from_ptr(self.ptr.wrapping_add(116).cast()) }
     }
     #[doc = "0x78 - Transmit descriptor address when EOF occurs on TX channel 0"]
     #[inline(always)]
-    pub const fn out_eof_des_addr(&self) -> &OUT_EOF_DES_ADDR {
-        &self.out_eof_des_addr
+    pub const fn out_eof_des_addr(self) -> OUT_EOF_DES_ADDR {
+        unsafe { <OUT_EOF_DES_ADDR>::from_ptr(self.ptr.wrapping_add(120).cast()) }
     }
     #[doc = "0x7c - The last transmit descriptor address when EOF occurs on TX channel 0"]
     #[inline(always)]
-    pub const fn out_eof_bfr_des_addr(&self) -> &OUT_EOF_BFR_DES_ADDR {
-        &self.out_eof_bfr_des_addr
+    pub const fn out_eof_bfr_des_addr(self) -> OUT_EOF_BFR_DES_ADDR {
+        unsafe { <OUT_EOF_BFR_DES_ADDR>::from_ptr(self.ptr.wrapping_add(124).cast()) }
     }
     #[doc = "0x80 - Current transmit descriptor address of TX channel 0"]
     #[inline(always)]
-    pub const fn out_dscr(&self) -> &OUT_DSCR {
-        &self.out_dscr
+    pub const fn out_dscr(self) -> OUT_DSCR {
+        unsafe { <OUT_DSCR>::from_ptr(self.ptr.wrapping_add(128).cast()) }
     }
     #[doc = "0x84 - The last transmit descriptor address of TX channel 0"]
     #[inline(always)]
-    pub const fn out_dscr_bf0(&self) -> &OUT_DSCR_BF0 {
-        &self.out_dscr_bf0
+    pub const fn out_dscr_bf0(self) -> OUT_DSCR_BF0 {
+        unsafe { <OUT_DSCR_BF0>::from_ptr(self.ptr.wrapping_add(132).cast()) }
     }
     #[doc = "0x88 - The second-to-last transmit descriptor address of TX channel 0"]
     #[inline(always)]
-    pub const fn out_dscr_bf1(&self) -> &OUT_DSCR_BF1 {
-        &self.out_dscr_bf1
+    pub const fn out_dscr_bf1(self) -> OUT_DSCR_BF1 {
+        unsafe { <OUT_DSCR_BF1>::from_ptr(self.ptr.wrapping_add(136).cast()) }
     }
     #[doc = "0x8c - Priority register of TX channel 0"]
     #[inline(always)]
-    pub const fn out_pri(&self) -> &OUT_PRI {
-        &self.out_pri
+    pub const fn out_pri(self) -> OUT_PRI {
+        unsafe { <OUT_PRI>::from_ptr(self.ptr.wrapping_add(140).cast()) }
     }
     #[doc = "0x90 - Peripheral selection register of TX channel 0"]
     #[inline(always)]
-    pub const fn out_peri_sel(&self) -> &OUT_PERI_SEL {
-        &self.out_peri_sel
+    pub const fn out_peri_sel(self) -> OUT_PERI_SEL {
+        unsafe { <OUT_PERI_SEL>::from_ptr(self.ptr.wrapping_add(144).cast()) }
     }
 }
-#[doc = "IN_CONF0 (rw) register accessor: Configuration register 0 of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_conf0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_conf0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_conf0`] module"]
+#[doc = "Configuration register 0 of RX channel 0\n\nRead-write, reset value `0x40`. Fields: [`R`](in_conf0::R), [`W`](in_conf0::W)."]
 pub type IN_CONF0 = crate::Reg<in_conf0::IN_CONF0_SPEC>;
 #[doc = "Configuration register 0 of RX channel 0"]
 pub mod in_conf0;
-#[doc = "IN_CONF1 (rw) register accessor: Configuration register 1 of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_conf1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_conf1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_conf1`] module"]
+#[doc = "Configuration register 1 of RX channel 0\n\nRead-write, reset value `0`. Fields: [`R`](in_conf1::R), [`W`](in_conf1::W)."]
 pub type IN_CONF1 = crate::Reg<in_conf1::IN_CONF1_SPEC>;
 #[doc = "Configuration register 1 of RX channel 0"]
 pub mod in_conf1;
-#[doc = "INFIFO_STATUS (r) register accessor: Receive FIFO status of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`infifo_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@infifo_status`] module"]
+#[doc = "Receive FIFO status of RX channel 0\n\nRead-only, reset value `0x0780_0003`. Fields: [`R`](infifo_status::R)."]
 pub type INFIFO_STATUS = crate::Reg<infifo_status::INFIFO_STATUS_SPEC>;
 #[doc = "Receive FIFO status of RX channel 0"]
 pub mod infifo_status;
-#[doc = "IN_POP (rw) register accessor: Receive FIFO status of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_pop::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_pop::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_pop`] module"]
+#[doc = "Receive FIFO status of RX channel 0\n\nRead-write, reset value `0x0800`. Fields: [`R`](in_pop::R), [`W`](in_pop::W)."]
 pub type IN_POP = crate::Reg<in_pop::IN_POP_SPEC>;
 #[doc = "Receive FIFO status of RX channel 0"]
 pub mod in_pop;
-#[doc = "IN_LINK (rw) register accessor: Receive FIFO status of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_link::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_link::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_link`] module"]
+#[doc = "Receive FIFO status of RX channel 0\n\nRead-write, reset value `0x11`. Fields: [`R`](in_link::R), [`W`](in_link::W)."]
 pub type IN_LINK = crate::Reg<in_link::IN_LINK_SPEC>;
 #[doc = "Receive FIFO status of RX channel 0"]
 pub mod in_link;
-#[doc = "IN_STATE (r) register accessor: Receive status of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_state::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_state`] module"]
+#[doc = "Receive status of RX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](in_state::R)."]
 pub type IN_STATE = crate::Reg<in_state::IN_STATE_SPEC>;
 #[doc = "Receive status of RX channel 0"]
 pub mod in_state;
-#[doc = "IN_SUC_EOF_DES_ADDR (r) register accessor: Receive descriptor address when EOF occurs on RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_suc_eof_des_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_suc_eof_des_addr`] module"]
+#[doc = "Receive descriptor address when EOF occurs on RX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](in_suc_eof_des_addr::R)."]
 pub type IN_SUC_EOF_DES_ADDR = crate::Reg<in_suc_eof_des_addr::IN_SUC_EOF_DES_ADDR_SPEC>;
 #[doc = "Receive descriptor address when EOF occurs on RX channel 0"]
 pub mod in_suc_eof_des_addr;
-#[doc = "IN_ERR_EOF_DES_ADDR (r) register accessor: Receive descriptor address when errors occur of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_err_eof_des_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_err_eof_des_addr`] module"]
+#[doc = "Receive descriptor address when errors occur of RX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](in_err_eof_des_addr::R)."]
 pub type IN_ERR_EOF_DES_ADDR = crate::Reg<in_err_eof_des_addr::IN_ERR_EOF_DES_ADDR_SPEC>;
 #[doc = "Receive descriptor address when errors occur of RX channel 0"]
 pub mod in_err_eof_des_addr;
-#[doc = "IN_DSCR (r) register accessor: Current receive descriptor address of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_dscr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_dscr`] module"]
+#[doc = "Current receive descriptor address of RX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](in_dscr::R)."]
 pub type IN_DSCR = crate::Reg<in_dscr::IN_DSCR_SPEC>;
 #[doc = "Current receive descriptor address of RX channel 0"]
 pub mod in_dscr;
-#[doc = "IN_DSCR_BF0 (r) register accessor: The last receive descriptor address of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_dscr_bf0::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_dscr_bf0`] module"]
+#[doc = "The last receive descriptor address of RX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](in_dscr_bf0::R)."]
 pub type IN_DSCR_BF0 = crate::Reg<in_dscr_bf0::IN_DSCR_BF0_SPEC>;
 #[doc = "The last receive descriptor address of RX channel 0"]
 pub mod in_dscr_bf0;
-#[doc = "IN_DSCR_BF1 (r) register accessor: The second-to-last receive descriptor address of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_dscr_bf1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_dscr_bf1`] module"]
+#[doc = "The second-to-last receive descriptor address of RX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](in_dscr_bf1::R)."]
 pub type IN_DSCR_BF1 = crate::Reg<in_dscr_bf1::IN_DSCR_BF1_SPEC>;
 #[doc = "The second-to-last receive descriptor address of RX channel 0"]
 pub mod in_dscr_bf1;
-#[doc = "IN_PRI (rw) register accessor: Priority register of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_pri::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_pri::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_pri`] module"]
+#[doc = "Priority register of RX channel 0\n\nRead-write, reset value `0`. Fields: [`R`](in_pri::R), [`W`](in_pri::W)."]
 pub type IN_PRI = crate::Reg<in_pri::IN_PRI_SPEC>;
 #[doc = "Priority register of RX channel 0"]
 pub mod in_pri;
-#[doc = "IN_PERI_SEL (rw) register accessor: Peripheral selection register of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_peri_sel::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_peri_sel::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_peri_sel`] module"]
+#[doc = "Peripheral selection register of RX channel 0\n\nRead-write, reset value `0x3f`. Fields: [`R`](in_peri_sel::R), [`W`](in_peri_sel::W)."]
 pub type IN_PERI_SEL = crate::Reg<in_peri_sel::IN_PERI_SEL_SPEC>;
 #[doc = "Peripheral selection register of RX channel 0"]
 pub mod in_peri_sel;
-#[doc = "OUT_CONF0 (rw) register accessor: Configuration register 0 of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_conf0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_conf0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_conf0`] module"]
+#[doc = "Configuration register 0 of TX channel 0\n\nRead-write, reset value `0x0108`. Fields: [`R`](out_conf0::R), [`W`](out_conf0::W)."]
 pub type OUT_CONF0 = crate::Reg<out_conf0::OUT_CONF0_SPEC>;
 #[doc = "Configuration register 0 of TX channel 0"]
 pub mod out_conf0;
-#[doc = "OUT_CONF1 (rw) register accessor: Configuration register 1 of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_conf1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_conf1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_conf1`] module"]
+#[doc = "Configuration register 1 of TX channel 0\n\nRead-write, reset value `0`. Fields: [`R`](out_conf1::R), [`W`](out_conf1::W)."]
 pub type OUT_CONF1 = crate::Reg<out_conf1::OUT_CONF1_SPEC>;
 #[doc = "Configuration register 1 of TX channel 0"]
 pub mod out_conf1;
-#[doc = "OUTFIFO_STATUS (r) register accessor: Receive FIFO status of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`outfifo_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@outfifo_status`] module"]
+#[doc = "Receive FIFO status of RX channel 0\n\nRead-only, reset value `0x0780_0002`. Fields: [`R`](outfifo_status::R)."]
 pub type OUTFIFO_STATUS = crate::Reg<outfifo_status::OUTFIFO_STATUS_SPEC>;
 #[doc = "Receive FIFO status of RX channel 0"]
 pub mod outfifo_status;
-#[doc = "OUT_PUSH (rw) register accessor: Push control register of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_push::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_push::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_push`] module"]
+#[doc = "Push control register of TX channel 0\n\nRead-write, reset value `0`. Fields: [`R`](out_push::R), [`W`](out_push::W)."]
 pub type OUT_PUSH = crate::Reg<out_push::OUT_PUSH_SPEC>;
 #[doc = "Push control register of TX channel 0"]
 pub mod out_push;
-#[doc = "OUT_LINK (rw) register accessor: Push control register of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_link::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_link::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_link`] module"]
+#[doc = "Push control register of TX channel 0\n\nRead-write, reset value `0x08`. Fields: [`R`](out_link::R), [`W`](out_link::W)."]
 pub type OUT_LINK = crate::Reg<out_link::OUT_LINK_SPEC>;
 #[doc = "Push control register of TX channel 0"]
 pub mod out_link;
-#[doc = "OUT_STATE (r) register accessor: Transmit status of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_state::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_state`] module"]
+#[doc = "Transmit status of TX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](out_state::R)."]
 pub type OUT_STATE = crate::Reg<out_state::OUT_STATE_SPEC>;
 #[doc = "Transmit status of TX channel 0"]
 pub mod out_state;
-#[doc = "OUT_EOF_DES_ADDR (r) register accessor: Transmit descriptor address when EOF occurs on TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_eof_des_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_eof_des_addr`] module"]
+#[doc = "Transmit descriptor address when EOF occurs on TX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](out_eof_des_addr::R)."]
 pub type OUT_EOF_DES_ADDR = crate::Reg<out_eof_des_addr::OUT_EOF_DES_ADDR_SPEC>;
 #[doc = "Transmit descriptor address when EOF occurs on TX channel 0"]
 pub mod out_eof_des_addr;
-#[doc = "OUT_EOF_BFR_DES_ADDR (r) register accessor: The last transmit descriptor address when EOF occurs on TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_eof_bfr_des_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_eof_bfr_des_addr`] module"]
+#[doc = "The last transmit descriptor address when EOF occurs on TX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](out_eof_bfr_des_addr::R)."]
 pub type OUT_EOF_BFR_DES_ADDR = crate::Reg<out_eof_bfr_des_addr::OUT_EOF_BFR_DES_ADDR_SPEC>;
 #[doc = "The last transmit descriptor address when EOF occurs on TX channel 0"]
 pub mod out_eof_bfr_des_addr;
-#[doc = "OUT_DSCR (r) register accessor: Current transmit descriptor address of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_dscr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_dscr`] module"]
+#[doc = "Current transmit descriptor address of TX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](out_dscr::R)."]
 pub type OUT_DSCR = crate::Reg<out_dscr::OUT_DSCR_SPEC>;
 #[doc = "Current transmit descriptor address of TX channel 0"]
 pub mod out_dscr;
-#[doc = "OUT_DSCR_BF0 (r) register accessor: The last transmit descriptor address of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_dscr_bf0::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_dscr_bf0`] module"]
+#[doc = "The last transmit descriptor address of TX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](out_dscr_bf0::R)."]
 pub type OUT_DSCR_BF0 = crate::Reg<out_dscr_bf0::OUT_DSCR_BF0_SPEC>;
 #[doc = "The last transmit descriptor address of TX channel 0"]
 pub mod out_dscr_bf0;
-#[doc = "OUT_DSCR_BF1 (r) register accessor: The second-to-last transmit descriptor address of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_dscr_bf1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_dscr_bf1`] module"]
+#[doc = "The second-to-last transmit descriptor address of TX channel 0\n\nRead-only, reset value `0`. Fields: [`R`](out_dscr_bf1::R)."]
 pub type OUT_DSCR_BF1 = crate::Reg<out_dscr_bf1::OUT_DSCR_BF1_SPEC>;
 #[doc = "The second-to-last transmit descriptor address of TX channel 0"]
 pub mod out_dscr_bf1;
-#[doc = "OUT_PRI (rw) register accessor: Priority register of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_pri::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_pri::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_pri`] module"]
+#[doc = "Priority register of TX channel 0\n\nRead-write, reset value `0`. Fields: [`R`](out_pri::R), [`W`](out_pri::W)."]
 pub type OUT_PRI = crate::Reg<out_pri::OUT_PRI_SPEC>;
 #[doc = "Priority register of TX channel 0"]
 pub mod out_pri;
-#[doc = "OUT_PERI_SEL (rw) register accessor: Peripheral selection register of TX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`out_peri_sel::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_peri_sel::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_peri_sel`] module"]
+#[doc = "Peripheral selection register of TX channel 0\n\nRead-write, reset value `0x3f`. Fields: [`R`](out_peri_sel::R), [`W`](out_peri_sel::W)."]
 pub type OUT_PERI_SEL = crate::Reg<out_peri_sel::OUT_PERI_SEL_SPEC>;
 #[doc = "Peripheral selection register of TX channel 0"]
 pub mod out_peri_sel;

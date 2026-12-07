@@ -1,56 +1,59 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    m_mode_ctrl: [M_MODE_CTRL; 1],
-    clock_gate: CLOCK_GATE,
-    _reserved2: [u8; 0x88],
-    force_acc_hp: FORCE_ACC_HP,
-    _reserved3: [u8; 0x68],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - TEE mode control register"]
     #[inline(always)]
-    pub const fn m_mode_ctrl(&self, n: usize) -> &M_MODE_CTRL {
-        &self.m_mode_ctrl[n]
+    pub const fn m_mode_ctrl(self, n: usize) -> M_MODE_CTRL {
+        #[allow(clippy::no_effect)]
+        [(); 1][n];
+        unsafe { <M_MODE_CTRL>::from_ptr(self.ptr.wrapping_add(0 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00 - TEE mode control register"]
     #[inline(always)]
-    pub fn m_mode_ctrl_iter(&self) -> impl Iterator<Item = &M_MODE_CTRL> {
-        self.m_mode_ctrl.iter()
-    }
-    #[doc = "0x00 - TEE mode control register"]
-    #[inline(always)]
-    pub const fn m0_mode_ctrl(&self) -> &M_MODE_CTRL {
-        self.m_mode_ctrl(0)
+    pub fn m_mode_ctrl_iter(self) -> crate::ArrayIter<M_MODE_CTRL> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 4, 1) }
     }
     #[doc = "0x04 - Clock gating register"]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x90 - Force access to hpmem configuration register"]
     #[inline(always)]
-    pub const fn force_acc_hp(&self) -> &FORCE_ACC_HP {
-        &self.force_acc_hp
+    pub const fn force_acc_hp(self) -> FORCE_ACC_HP {
+        unsafe { <FORCE_ACC_HP>::from_ptr(self.ptr.wrapping_add(144).cast()) }
     }
     #[doc = "0xfc - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(252).cast()) }
     }
 }
-#[doc = "M_MODE_CTRL (rw) register accessor: TEE mode control register\n\nYou can [`read`](crate::Reg::read) this register and get [`m_mode_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m_mode_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m_mode_ctrl`] module"]
+#[doc = "TEE mode control register\n\nRead-write, reset value `0x03`. Fields: [`R`](m_mode_ctrl::R), [`W`](m_mode_ctrl::W)."]
 pub type M_MODE_CTRL = crate::Reg<m_mode_ctrl::M_MODE_CTRL_SPEC>;
 #[doc = "TEE mode control register"]
 pub mod m_mode_ctrl;
-#[doc = "CLOCK_GATE (rw) register accessor: Clock gating register\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "Clock gating register\n\nRead-write, reset value `0x01`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "Clock gating register"]
 pub mod clock_gate;
-#[doc = "FORCE_ACC_HP (rw) register accessor: Force access to hpmem configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`force_acc_hp::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`force_acc_hp::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@force_acc_hp`] module"]
+#[doc = "Force access to hpmem configuration register\n\nRead-write, reset value `0`. Fields: [`R`](force_acc_hp::R), [`W`](force_acc_hp::W)."]
 pub type FORCE_ACC_HP = crate::Reg<force_acc_hp::FORCE_ACC_HP_SPEC>;
 #[doc = "Force access to hpmem configuration register"]
 pub mod force_acc_hp;

@@ -1,43 +1,43 @@
 #[doc = "Register `GINTMSK2` reader"]
-pub type R = crate::R<GINTMSK2_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `GINTMSK2` writer"]
-pub type W = crate::W<GINTMSK2_SPEC>;
-#[doc = "Field `GINTMSK2` reader - Resvered"]
-pub type GINTMSK2_R = crate::FieldReader<u32>;
-#[doc = "Field `GINTMSK2` writer - Resvered"]
-pub type GINTMSK2_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Resvered"]
     #[inline(always)]
-    pub fn gintmsk2(&self) -> GINTMSK2_R {
-        GINTMSK2_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GINTMSK2")
-            .field("gintmsk2", &self.gintmsk2())
-            .finish()
+    pub fn gintmsk2(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Resvered"]
     #[inline(always)]
-    pub fn gintmsk2(&mut self) -> GINTMSK2_W<'_, GINTMSK2_SPEC> {
-        GINTMSK2_W::new(self, 0)
+    pub fn gintmsk2(&mut self) -> crate::FieldWriter<'_, GINTMSK2_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, GINTMSK2_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "This register works with the Interrupt Register (GINTSTS2) to interrupt the application. When an interrupt bit is masked, the interrupt associated with that bit is not generated. However, the GINTSTS2 register bit corresponding to that interrupt is still set. Note: The fields of this register change depending on host or device mode.\n\nYou can [`read`](crate::Reg::read) this register and get [`gintmsk2::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gintmsk2::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`GINTMSK2` register"]
 pub struct GINTMSK2_SPEC;
-impl crate::RegisterSpec for GINTMSK2_SPEC {
+unsafe impl crate::RegisterSpec for GINTMSK2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`gintmsk2::R`](R) reader structure"]
-impl crate::Readable for GINTMSK2_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`gintmsk2::W`](W) writer structure"]
-impl crate::Writable for GINTMSK2_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets GINTMSK2 to value 0"]
-impl crate::Resettable for GINTMSK2_SPEC {}

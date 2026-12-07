@@ -1,43 +1,43 @@
 #[doc = "Register `SAR2_PATT_TAB4` reader"]
-pub type R = crate::R<SAR2_PATT_TAB4_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SAR2_PATT_TAB4` writer"]
-pub type W = crate::W<SAR2_PATT_TAB4_SPEC>;
-#[doc = "Field `SAR2_PATT_TAB4` reader - Item 12 ~ 15 for pattern table 2 (each item 6bit)"]
-pub type SAR2_PATT_TAB4_R = crate::FieldReader<u32>;
-#[doc = "Field `SAR2_PATT_TAB4` writer - Item 12 ~ 15 for pattern table 2 (each item 6bit)"]
-pub type SAR2_PATT_TAB4_W<'a, REG> = crate::FieldWriter<'a, REG, 24, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:23 - Item 12 ~ 15 for pattern table 2 (each item 6bit)"]
     #[inline(always)]
-    pub fn sar2_patt_tab4(&self) -> SAR2_PATT_TAB4_R {
-        SAR2_PATT_TAB4_R::new(self.bits & 0x00ff_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SAR2_PATT_TAB4")
-            .field("sar2_patt_tab4", &self.sar2_patt_tab4())
-            .finish()
+    pub fn sar2_patt_tab4(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x00ff_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:23 - Item 12 ~ 15 for pattern table 2 (each item 6bit)"]
     #[inline(always)]
-    pub fn sar2_patt_tab4(&mut self) -> SAR2_PATT_TAB4_W<'_, SAR2_PATT_TAB4_SPEC> {
-        SAR2_PATT_TAB4_W::new(self, 0)
+    pub fn sar2_patt_tab4(&mut self) -> crate::FieldWriter<'_, SAR2_PATT_TAB4_SPEC, 24, u32> {
+        <crate::FieldWriter<'_, SAR2_PATT_TAB4_SPEC, 24, u32>>::new(self, 0)
     }
 }
-#[doc = "configure apb saradc pattern table\n\nYou can [`read`](crate::Reg::read) this register and get [`sar2_patt_tab4::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sar2_patt_tab4::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SAR2_PATT_TAB4` register"]
 pub struct SAR2_PATT_TAB4_SPEC;
-impl crate::RegisterSpec for SAR2_PATT_TAB4_SPEC {
+unsafe impl crate::RegisterSpec for SAR2_PATT_TAB4_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`sar2_patt_tab4::R`](R) reader structure"]
-impl crate::Readable for SAR2_PATT_TAB4_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`sar2_patt_tab4::W`](W) writer structure"]
-impl crate::Writable for SAR2_PATT_TAB4_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SAR2_PATT_TAB4 to value 0"]
-impl crate::Resettable for SAR2_PATT_TAB4_SPEC {}

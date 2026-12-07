@@ -1,43 +1,43 @@
 #[doc = "Register `LOG_MIN` reader"]
-pub type R = crate::R<LOG_MIN_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LOG_MIN` writer"]
-pub type W = crate::W<LOG_MIN_SPEC>;
-#[doc = "Field `LOG_MIN` reader - check region min addr"]
-pub type LOG_MIN_R = crate::FieldReader<u32>;
-#[doc = "Field `LOG_MIN` writer - check region min addr"]
-pub type LOG_MIN_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - check region min addr"]
     #[inline(always)]
-    pub fn log_min(&self) -> LOG_MIN_R {
-        LOG_MIN_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LOG_MIN")
-            .field("log_min", &self.log_min())
-            .finish()
+    pub fn log_min(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - check region min addr"]
     #[inline(always)]
-    pub fn log_min(&mut self) -> LOG_MIN_W<'_, LOG_MIN_SPEC> {
-        LOG_MIN_W::new(self, 0)
+    pub fn log_min(&mut self) -> crate::FieldWriter<'_, LOG_MIN_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, LOG_MIN_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "log check region configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`log_min::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`log_min::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LOG_MIN` register"]
 pub struct LOG_MIN_SPEC;
-impl crate::RegisterSpec for LOG_MIN_SPEC {
+unsafe impl crate::RegisterSpec for LOG_MIN_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`log_min::R`](R) reader structure"]
-impl crate::Readable for LOG_MIN_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`log_min::W`](W) writer structure"]
-impl crate::Writable for LOG_MIN_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LOG_MIN to value 0"]
-impl crate::Resettable for LOG_MIN_SPEC {}

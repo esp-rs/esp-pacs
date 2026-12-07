@@ -1,73 +1,63 @@
 #[doc = "Register `CORE_1_INTR_MAP%s` reader"]
-pub type R = crate::R<CORE_1_INTR_MAP_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE_1_INTR_MAP%s` writer"]
-pub type W = crate::W<CORE_1_INTR_MAP_SPEC>;
-#[doc = "Field `MAP` reader - "]
-pub type MAP_R = crate::FieldReader;
-#[doc = "Field `MAP` writer - "]
-pub type MAP_W<'a, REG> = crate::FieldWriter<'a, REG, 6>;
-#[doc = "Field `SRC_PASS_IN_SEC` reader - "]
-pub type SRC_PASS_IN_SEC_R = crate::BitReader;
-#[doc = "Field `SRC_PASS_IN_SEC` writer - "]
-pub type SRC_PASS_IN_SEC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SRC_IN_SEC_FLAG` reader - "]
-pub type SRC_IN_SEC_FLAG_R = crate::BitReader;
-#[doc = "Field `SRC_IN_SEC_FLAG` writer - "]
-pub type SRC_IN_SEC_FLAG_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:5"]
     #[inline(always)]
-    pub fn map(&self) -> MAP_R {
-        MAP_R::new((self.bits & 0x3f) as u8)
+    pub fn map(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x3f) as u8)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
-    pub fn src_pass_in_sec(&self) -> SRC_PASS_IN_SEC_R {
-        SRC_PASS_IN_SEC_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn src_pass_in_sec(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7"]
     #[inline(always)]
-    pub fn src_in_sec_flag(&self) -> SRC_IN_SEC_FLAG_R {
-        SRC_IN_SEC_FLAG_R::new(((self.bits >> 7) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_1_INTR_MAP")
-            .field("map", &self.map())
-            .field("src_pass_in_sec", &self.src_pass_in_sec())
-            .field("src_in_sec_flag", &self.src_in_sec_flag())
-            .finish()
+    pub fn src_in_sec_flag(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:5"]
     #[inline(always)]
-    pub fn map(&mut self) -> MAP_W<'_, CORE_1_INTR_MAP_SPEC> {
-        MAP_W::new(self, 0)
+    pub fn map(&mut self) -> crate::FieldWriter<'_, CORE_1_INTR_MAP_SPEC, 6> {
+        <crate::FieldWriter<'_, CORE_1_INTR_MAP_SPEC, 6>>::new(self, 0)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
-    pub fn src_pass_in_sec(&mut self) -> SRC_PASS_IN_SEC_W<'_, CORE_1_INTR_MAP_SPEC> {
-        SRC_PASS_IN_SEC_W::new(self, 6)
+    pub fn src_pass_in_sec(&mut self) -> crate::BitWriter<'_, CORE_1_INTR_MAP_SPEC> {
+        <crate::BitWriter<'_, CORE_1_INTR_MAP_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7"]
     #[inline(always)]
-    pub fn src_in_sec_flag(&mut self) -> SRC_IN_SEC_FLAG_W<'_, CORE_1_INTR_MAP_SPEC> {
-        SRC_IN_SEC_FLAG_W::new(self, 7)
+    pub fn src_in_sec_flag(&mut self) -> crate::BitWriter<'_, CORE_1_INTR_MAP_SPEC> {
+        <crate::BitWriter<'_, CORE_1_INTR_MAP_SPEC>>::new(self, 7)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_intr_map::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_intr_map::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_1_INTR_MAP%s` register"]
 pub struct CORE_1_INTR_MAP_SPEC;
-impl crate::RegisterSpec for CORE_1_INTR_MAP_SPEC {
+unsafe impl crate::RegisterSpec for CORE_1_INTR_MAP_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`core_1_intr_map::R`](R) reader structure"]
-impl crate::Readable for CORE_1_INTR_MAP_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core_1_intr_map::W`](W) writer structure"]
-impl crate::Writable for CORE_1_INTR_MAP_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE_1_INTR_MAP%s to value 0"]
-impl crate::Resettable for CORE_1_INTR_MAP_SPEC {}

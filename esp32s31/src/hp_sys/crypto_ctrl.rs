@@ -1,108 +1,73 @@
 #[doc = "Register `CRYPTO_CTRL` reader"]
-pub type R = crate::R<CRYPTO_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CRYPTO_CTRL` writer"]
-pub type W = crate::W<CRYPTO_CTRL_SPEC>;
-#[doc = "Field `REG_ENABLE_SPI_MANUAL_ENCRYPT` reader - NA"]
-pub type REG_ENABLE_SPI_MANUAL_ENCRYPT_R = crate::BitReader;
-#[doc = "Field `REG_ENABLE_SPI_MANUAL_ENCRYPT` writer - NA"]
-pub type REG_ENABLE_SPI_MANUAL_ENCRYPT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `REG_ENABLE_DOWNLOAD_DB_ENCRYPT` reader - NA"]
-pub type REG_ENABLE_DOWNLOAD_DB_ENCRYPT_R = crate::BitReader;
-#[doc = "Field `REG_ENABLE_DOWNLOAD_DB_ENCRYPT` writer - NA"]
-pub type REG_ENABLE_DOWNLOAD_DB_ENCRYPT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `REG_ENABLE_DOWNLOAD_G0CB_DECRYPT` reader - NA"]
-pub type REG_ENABLE_DOWNLOAD_G0CB_DECRYPT_R = crate::BitReader;
-#[doc = "Field `REG_ENABLE_DOWNLOAD_G0CB_DECRYPT` writer - NA"]
-pub type REG_ENABLE_DOWNLOAD_G0CB_DECRYPT_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT` reader - NA"]
-pub type REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT_R = crate::BitReader;
-#[doc = "Field `REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT` writer - NA"]
-pub type REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn reg_enable_spi_manual_encrypt(&self) -> REG_ENABLE_SPI_MANUAL_ENCRYPT_R {
-        REG_ENABLE_SPI_MANUAL_ENCRYPT_R::new((self.bits & 1) != 0)
+    pub fn reg_enable_spi_manual_encrypt(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
-    pub fn reg_enable_download_db_encrypt(&self) -> REG_ENABLE_DOWNLOAD_DB_ENCRYPT_R {
-        REG_ENABLE_DOWNLOAD_DB_ENCRYPT_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn reg_enable_download_db_encrypt(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn reg_enable_download_g0cb_decrypt(&self) -> REG_ENABLE_DOWNLOAD_G0CB_DECRYPT_R {
-        REG_ENABLE_DOWNLOAD_G0CB_DECRYPT_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn reg_enable_download_g0cb_decrypt(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
-    pub fn reg_enable_download_manual_encrypt(&self) -> REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT_R {
-        REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT_R::new(((self.bits >> 3) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CRYPTO_CTRL")
-            .field(
-                "reg_enable_spi_manual_encrypt",
-                &self.reg_enable_spi_manual_encrypt(),
-            )
-            .field(
-                "reg_enable_download_db_encrypt",
-                &self.reg_enable_download_db_encrypt(),
-            )
-            .field(
-                "reg_enable_download_g0cb_decrypt",
-                &self.reg_enable_download_g0cb_decrypt(),
-            )
-            .field(
-                "reg_enable_download_manual_encrypt",
-                &self.reg_enable_download_manual_encrypt(),
-            )
-            .finish()
+    pub fn reg_enable_download_manual_encrypt(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn reg_enable_spi_manual_encrypt(
-        &mut self,
-    ) -> REG_ENABLE_SPI_MANUAL_ENCRYPT_W<'_, CRYPTO_CTRL_SPEC> {
-        REG_ENABLE_SPI_MANUAL_ENCRYPT_W::new(self, 0)
+    pub fn reg_enable_spi_manual_encrypt(&mut self) -> crate::BitWriter<'_, CRYPTO_CTRL_SPEC> {
+        <crate::BitWriter<'_, CRYPTO_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - NA"]
     #[inline(always)]
-    pub fn reg_enable_download_db_encrypt(
-        &mut self,
-    ) -> REG_ENABLE_DOWNLOAD_DB_ENCRYPT_W<'_, CRYPTO_CTRL_SPEC> {
-        REG_ENABLE_DOWNLOAD_DB_ENCRYPT_W::new(self, 1)
+    pub fn reg_enable_download_db_encrypt(&mut self) -> crate::BitWriter<'_, CRYPTO_CTRL_SPEC> {
+        <crate::BitWriter<'_, CRYPTO_CTRL_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - NA"]
     #[inline(always)]
-    pub fn reg_enable_download_g0cb_decrypt(
-        &mut self,
-    ) -> REG_ENABLE_DOWNLOAD_G0CB_DECRYPT_W<'_, CRYPTO_CTRL_SPEC> {
-        REG_ENABLE_DOWNLOAD_G0CB_DECRYPT_W::new(self, 2)
+    pub fn reg_enable_download_g0cb_decrypt(&mut self) -> crate::BitWriter<'_, CRYPTO_CTRL_SPEC> {
+        <crate::BitWriter<'_, CRYPTO_CTRL_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - NA"]
     #[inline(always)]
-    pub fn reg_enable_download_manual_encrypt(
-        &mut self,
-    ) -> REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT_W<'_, CRYPTO_CTRL_SPEC> {
-        REG_ENABLE_DOWNLOAD_MANUAL_ENCRYPT_W::new(self, 3)
+    pub fn reg_enable_download_manual_encrypt(&mut self) -> crate::BitWriter<'_, CRYPTO_CTRL_SPEC> {
+        <crate::BitWriter<'_, CRYPTO_CTRL_SPEC>>::new(self, 3)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`crypto_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`crypto_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CRYPTO_CTRL` register"]
 pub struct CRYPTO_CTRL_SPEC;
-impl crate::RegisterSpec for CRYPTO_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for CRYPTO_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`crypto_ctrl::R`](R) reader structure"]
-impl crate::Readable for CRYPTO_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`crypto_ctrl::W`](W) writer structure"]
-impl crate::Writable for CRYPTO_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CRYPTO_CTRL to value 0"]
-impl crate::Resettable for CRYPTO_CTRL_SPEC {}

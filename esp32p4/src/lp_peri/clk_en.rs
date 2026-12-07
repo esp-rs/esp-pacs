@@ -1,270 +1,194 @@
 #[doc = "Register `CLK_EN` reader"]
-pub type R = crate::R<CLK_EN_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CLK_EN` writer"]
-pub type W = crate::W<CLK_EN_SPEC>;
-#[doc = "Field `CK_EN_RNG` reader - need_des"]
-pub type CK_EN_RNG_R = crate::BitReader;
-#[doc = "Field `CK_EN_RNG` writer - need_des"]
-pub type CK_EN_RNG_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_TSENS` reader - need_des"]
-pub type CK_EN_LP_TSENS_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_TSENS` writer - need_des"]
-pub type CK_EN_LP_TSENS_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_PMS` reader - need_des"]
-pub type CK_EN_LP_PMS_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_PMS` writer - need_des"]
-pub type CK_EN_LP_PMS_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_EFUSE` reader - need_des"]
-pub type CK_EN_LP_EFUSE_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_EFUSE` writer - need_des"]
-pub type CK_EN_LP_EFUSE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_IOMUX` reader - need_des"]
-pub type CK_EN_LP_IOMUX_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_IOMUX` writer - need_des"]
-pub type CK_EN_LP_IOMUX_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_TOUCH` reader - need_des"]
-pub type CK_EN_LP_TOUCH_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_TOUCH` writer - need_des"]
-pub type CK_EN_LP_TOUCH_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_SPI` reader - need_des"]
-pub type CK_EN_LP_SPI_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_SPI` writer - need_des"]
-pub type CK_EN_LP_SPI_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_ADC` reader - need_des"]
-pub type CK_EN_LP_ADC_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_ADC` writer - need_des"]
-pub type CK_EN_LP_ADC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_I2S_TX` reader - need_des"]
-pub type CK_EN_LP_I2S_TX_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_I2S_TX` writer - need_des"]
-pub type CK_EN_LP_I2S_TX_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_I2S_RX` reader - need_des"]
-pub type CK_EN_LP_I2S_RX_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_I2S_RX` writer - need_des"]
-pub type CK_EN_LP_I2S_RX_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_I2S` reader - need_des"]
-pub type CK_EN_LP_I2S_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_I2S` writer - need_des"]
-pub type CK_EN_LP_I2S_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_I2CMST` reader - need_des"]
-pub type CK_EN_LP_I2CMST_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_I2CMST` writer - need_des"]
-pub type CK_EN_LP_I2CMST_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_I2C` reader - need_des"]
-pub type CK_EN_LP_I2C_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_I2C` writer - need_des"]
-pub type CK_EN_LP_I2C_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_UART` reader - need_des"]
-pub type CK_EN_LP_UART_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_UART` writer - need_des"]
-pub type CK_EN_LP_UART_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_INTR` reader - need_des"]
-pub type CK_EN_LP_INTR_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_INTR` writer - need_des"]
-pub type CK_EN_LP_INTR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CK_EN_LP_CORE` reader - write 1 to force on lp_core clk"]
-pub type CK_EN_LP_CORE_R = crate::BitReader;
-#[doc = "Field `CK_EN_LP_CORE` writer - write 1 to force on lp_core clk"]
-pub type CK_EN_LP_CORE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 16 - need_des"]
     #[inline(always)]
-    pub fn ck_en_rng(&self) -> CK_EN_RNG_R {
-        CK_EN_RNG_R::new(((self.bits >> 16) & 1) != 0)
+    pub fn ck_en_rng(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
     #[doc = "Bit 17 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_tsens(&self) -> CK_EN_LP_TSENS_R {
-        CK_EN_LP_TSENS_R::new(((self.bits >> 17) & 1) != 0)
+    pub fn ck_en_lp_tsens(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 17) & 1) != 0)
     }
     #[doc = "Bit 18 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_pms(&self) -> CK_EN_LP_PMS_R {
-        CK_EN_LP_PMS_R::new(((self.bits >> 18) & 1) != 0)
+    pub fn ck_en_lp_pms(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_efuse(&self) -> CK_EN_LP_EFUSE_R {
-        CK_EN_LP_EFUSE_R::new(((self.bits >> 19) & 1) != 0)
+    pub fn ck_en_lp_efuse(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 19) & 1) != 0)
     }
     #[doc = "Bit 20 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_iomux(&self) -> CK_EN_LP_IOMUX_R {
-        CK_EN_LP_IOMUX_R::new(((self.bits >> 20) & 1) != 0)
+    pub fn ck_en_lp_iomux(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 21 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_touch(&self) -> CK_EN_LP_TOUCH_R {
-        CK_EN_LP_TOUCH_R::new(((self.bits >> 21) & 1) != 0)
+    pub fn ck_en_lp_touch(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 21) & 1) != 0)
     }
     #[doc = "Bit 22 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_spi(&self) -> CK_EN_LP_SPI_R {
-        CK_EN_LP_SPI_R::new(((self.bits >> 22) & 1) != 0)
+    pub fn ck_en_lp_spi(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 22) & 1) != 0)
     }
     #[doc = "Bit 23 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_adc(&self) -> CK_EN_LP_ADC_R {
-        CK_EN_LP_ADC_R::new(((self.bits >> 23) & 1) != 0)
+    pub fn ck_en_lp_adc(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 23) & 1) != 0)
     }
     #[doc = "Bit 24 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2s_tx(&self) -> CK_EN_LP_I2S_TX_R {
-        CK_EN_LP_I2S_TX_R::new(((self.bits >> 24) & 1) != 0)
+    pub fn ck_en_lp_i2s_tx(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 24) & 1) != 0)
     }
     #[doc = "Bit 25 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2s_rx(&self) -> CK_EN_LP_I2S_RX_R {
-        CK_EN_LP_I2S_RX_R::new(((self.bits >> 25) & 1) != 0)
+    pub fn ck_en_lp_i2s_rx(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 25) & 1) != 0)
     }
     #[doc = "Bit 26 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2s(&self) -> CK_EN_LP_I2S_R {
-        CK_EN_LP_I2S_R::new(((self.bits >> 26) & 1) != 0)
+    pub fn ck_en_lp_i2s(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2cmst(&self) -> CK_EN_LP_I2CMST_R {
-        CK_EN_LP_I2CMST_R::new(((self.bits >> 27) & 1) != 0)
+    pub fn ck_en_lp_i2cmst(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bit 28 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2c(&self) -> CK_EN_LP_I2C_R {
-        CK_EN_LP_I2C_R::new(((self.bits >> 28) & 1) != 0)
+    pub fn ck_en_lp_i2c(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bit 29 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_uart(&self) -> CK_EN_LP_UART_R {
-        CK_EN_LP_UART_R::new(((self.bits >> 29) & 1) != 0)
+    pub fn ck_en_lp_uart(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_intr(&self) -> CK_EN_LP_INTR_R {
-        CK_EN_LP_INTR_R::new(((self.bits >> 30) & 1) != 0)
+    pub fn ck_en_lp_intr(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - write 1 to force on lp_core clk"]
     #[inline(always)]
-    pub fn ck_en_lp_core(&self) -> CK_EN_LP_CORE_R {
-        CK_EN_LP_CORE_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CLK_EN")
-            .field("ck_en_rng", &self.ck_en_rng())
-            .field("ck_en_lp_tsens", &self.ck_en_lp_tsens())
-            .field("ck_en_lp_pms", &self.ck_en_lp_pms())
-            .field("ck_en_lp_efuse", &self.ck_en_lp_efuse())
-            .field("ck_en_lp_iomux", &self.ck_en_lp_iomux())
-            .field("ck_en_lp_touch", &self.ck_en_lp_touch())
-            .field("ck_en_lp_spi", &self.ck_en_lp_spi())
-            .field("ck_en_lp_adc", &self.ck_en_lp_adc())
-            .field("ck_en_lp_i2s_tx", &self.ck_en_lp_i2s_tx())
-            .field("ck_en_lp_i2s_rx", &self.ck_en_lp_i2s_rx())
-            .field("ck_en_lp_i2s", &self.ck_en_lp_i2s())
-            .field("ck_en_lp_i2cmst", &self.ck_en_lp_i2cmst())
-            .field("ck_en_lp_i2c", &self.ck_en_lp_i2c())
-            .field("ck_en_lp_uart", &self.ck_en_lp_uart())
-            .field("ck_en_lp_intr", &self.ck_en_lp_intr())
-            .field("ck_en_lp_core", &self.ck_en_lp_core())
-            .finish()
+    pub fn ck_en_lp_core(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 16 - need_des"]
     #[inline(always)]
-    pub fn ck_en_rng(&mut self) -> CK_EN_RNG_W<'_, CLK_EN_SPEC> {
-        CK_EN_RNG_W::new(self, 16)
+    pub fn ck_en_rng(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 16)
     }
     #[doc = "Bit 17 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_tsens(&mut self) -> CK_EN_LP_TSENS_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_TSENS_W::new(self, 17)
+    pub fn ck_en_lp_tsens(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 17)
     }
     #[doc = "Bit 18 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_pms(&mut self) -> CK_EN_LP_PMS_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_PMS_W::new(self, 18)
+    pub fn ck_en_lp_pms(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 18)
     }
     #[doc = "Bit 19 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_efuse(&mut self) -> CK_EN_LP_EFUSE_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_EFUSE_W::new(self, 19)
+    pub fn ck_en_lp_efuse(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 19)
     }
     #[doc = "Bit 20 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_iomux(&mut self) -> CK_EN_LP_IOMUX_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_IOMUX_W::new(self, 20)
+    pub fn ck_en_lp_iomux(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 20)
     }
     #[doc = "Bit 21 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_touch(&mut self) -> CK_EN_LP_TOUCH_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_TOUCH_W::new(self, 21)
+    pub fn ck_en_lp_touch(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 21)
     }
     #[doc = "Bit 22 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_spi(&mut self) -> CK_EN_LP_SPI_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_SPI_W::new(self, 22)
+    pub fn ck_en_lp_spi(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 22)
     }
     #[doc = "Bit 23 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_adc(&mut self) -> CK_EN_LP_ADC_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_ADC_W::new(self, 23)
+    pub fn ck_en_lp_adc(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 23)
     }
     #[doc = "Bit 24 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2s_tx(&mut self) -> CK_EN_LP_I2S_TX_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_I2S_TX_W::new(self, 24)
+    pub fn ck_en_lp_i2s_tx(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 24)
     }
     #[doc = "Bit 25 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2s_rx(&mut self) -> CK_EN_LP_I2S_RX_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_I2S_RX_W::new(self, 25)
+    pub fn ck_en_lp_i2s_rx(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 25)
     }
     #[doc = "Bit 26 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2s(&mut self) -> CK_EN_LP_I2S_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_I2S_W::new(self, 26)
+    pub fn ck_en_lp_i2s(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 26)
     }
     #[doc = "Bit 27 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2cmst(&mut self) -> CK_EN_LP_I2CMST_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_I2CMST_W::new(self, 27)
+    pub fn ck_en_lp_i2cmst(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 27)
     }
     #[doc = "Bit 28 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_i2c(&mut self) -> CK_EN_LP_I2C_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_I2C_W::new(self, 28)
+    pub fn ck_en_lp_i2c(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 28)
     }
     #[doc = "Bit 29 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_uart(&mut self) -> CK_EN_LP_UART_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_UART_W::new(self, 29)
+    pub fn ck_en_lp_uart(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 29)
     }
     #[doc = "Bit 30 - need_des"]
     #[inline(always)]
-    pub fn ck_en_lp_intr(&mut self) -> CK_EN_LP_INTR_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_INTR_W::new(self, 30)
+    pub fn ck_en_lp_intr(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - write 1 to force on lp_core clk"]
     #[inline(always)]
-    pub fn ck_en_lp_core(&mut self) -> CK_EN_LP_CORE_W<'_, CLK_EN_SPEC> {
-        CK_EN_LP_CORE_W::new(self, 31)
+    pub fn ck_en_lp_core(&mut self) -> crate::BitWriter<'_, CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CLK_EN_SPEC>>::new(self, 31)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_en::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_en::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLK_EN` register"]
 pub struct CLK_EN_SPEC;
-impl crate::RegisterSpec for CLK_EN_SPEC {
+unsafe impl crate::RegisterSpec for CLK_EN_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`clk_en::R`](R) reader structure"]
-impl crate::Readable for CLK_EN_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`clk_en::W`](W) writer structure"]
-impl crate::Writable for CLK_EN_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CLK_EN to value 0x7fff_0000"]
-impl crate::Resettable for CLK_EN_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x7fff_0000;
 }

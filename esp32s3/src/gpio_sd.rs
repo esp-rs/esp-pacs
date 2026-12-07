@@ -1,49 +1,59 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    sigmadelta: [SIGMADELTA; 8],
-    clock_gate: CLOCK_GATE,
-    sigmadelta_misc: SIGMADELTA_MISC,
-    version: VERSION,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x20 - Duty Cycle Configure Register of SDM%s"]
     #[inline(always)]
-    pub const fn sigmadelta(&self, n: usize) -> &SIGMADELTA {
-        &self.sigmadelta[n]
+    pub const fn sigmadelta(self, n: usize) -> SIGMADELTA {
+        #[allow(clippy::no_effect)]
+        [(); 8][n];
+        unsafe { <SIGMADELTA>::from_ptr(self.ptr.wrapping_add(0 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x20 - Duty Cycle Configure Register of SDM%s"]
     #[inline(always)]
-    pub fn sigmadelta_iter(&self) -> impl Iterator<Item = &SIGMADELTA> {
-        self.sigmadelta.iter()
+    pub fn sigmadelta_iter(self) -> crate::ArrayIter<SIGMADELTA> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 4, 8) }
     }
     #[doc = "0x20 - Clock Gating Configure Register"]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - MISC Register"]
     #[inline(always)]
-    pub const fn sigmadelta_misc(&self) -> &SIGMADELTA_MISC {
-        &self.sigmadelta_misc
+    pub const fn sigmadelta_misc(self) -> SIGMADELTA_MISC {
+        unsafe { <SIGMADELTA_MISC>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - Version Control Register"]
     #[inline(always)]
-    pub const fn version(&self) -> &VERSION {
-        &self.version
+    pub const fn version(self) -> VERSION {
+        unsafe { <VERSION>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
 }
-#[doc = "SIGMADELTA (rw) register accessor: Duty Cycle Configure Register of SDM%s\n\nYou can [`read`](crate::Reg::read) this register and get [`sigmadelta::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sigmadelta::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sigmadelta`] module"]
+#[doc = "Duty Cycle Configure Register of SDM%s\n\nRead-write, reset value `0xff00`. Fields: [`R`](sigmadelta::R), [`W`](sigmadelta::W)."]
 pub type SIGMADELTA = crate::Reg<sigmadelta::SIGMADELTA_SPEC>;
 #[doc = "Duty Cycle Configure Register of SDM%s"]
 pub mod sigmadelta;
-#[doc = "CLOCK_GATE (rw) register accessor: Clock Gating Configure Register\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "Clock Gating Configure Register\n\nRead-write, reset value `0`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "Clock Gating Configure Register"]
 pub mod clock_gate;
-#[doc = "SIGMADELTA_MISC (rw) register accessor: MISC Register\n\nYou can [`read`](crate::Reg::read) this register and get [`sigmadelta_misc::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sigmadelta_misc::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sigmadelta_misc`] module"]
+#[doc = "MISC Register\n\nRead-write, reset value `0`. Fields: [`R`](sigmadelta_misc::R), [`W`](sigmadelta_misc::W)."]
 pub type SIGMADELTA_MISC = crate::Reg<sigmadelta_misc::SIGMADELTA_MISC_SPEC>;
 #[doc = "MISC Register"]
 pub mod sigmadelta_misc;

@@ -1,102 +1,74 @@
 #[doc = "Register `HOST_SLCHOST_TOKEN_CON` writer"]
-pub type W = crate::W<HOST_SLCHOST_TOKEN_CON_SPEC>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN0_DEC` writer - "]
-pub type HOST_SLC0HOST_TOKEN0_DEC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN1_DEC` writer - "]
-pub type HOST_SLC0HOST_TOKEN1_DEC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN0_WR` writer - "]
-pub type HOST_SLC0HOST_TOKEN0_WR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN1_WR` writer - "]
-pub type HOST_SLC0HOST_TOKEN1_WR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC1HOST_TOKEN0_DEC` writer - "]
-pub type HOST_SLC1HOST_TOKEN0_DEC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC1HOST_TOKEN1_DEC` writer - "]
-pub type HOST_SLC1HOST_TOKEN1_DEC_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC1HOST_TOKEN0_WR` writer - "]
-pub type HOST_SLC1HOST_TOKEN0_WR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC1HOST_TOKEN1_WR` writer - "]
-pub type HOST_SLC1HOST_TOKEN1_WR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `HOST_SLC0HOST_LEN_WR` writer - "]
-pub type HOST_SLC0HOST_LEN_WR_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<HOST_SLCHOST_TOKEN_CON_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
     pub fn host_slc0host_token0_dec(
         &mut self,
-    ) -> HOST_SLC0HOST_TOKEN0_DEC_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC0HOST_TOKEN0_DEC_W::new(self, 0)
+    ) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
     pub fn host_slc0host_token1_dec(
         &mut self,
-    ) -> HOST_SLC0HOST_TOKEN1_DEC_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC0HOST_TOKEN1_DEC_W::new(self, 1)
+    ) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn host_slc0host_token0_wr(
-        &mut self,
-    ) -> HOST_SLC0HOST_TOKEN0_WR_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC0HOST_TOKEN0_WR_W::new(self, 2)
+    pub fn host_slc0host_token0_wr(&mut self) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3"]
     #[inline(always)]
-    pub fn host_slc0host_token1_wr(
-        &mut self,
-    ) -> HOST_SLC0HOST_TOKEN1_WR_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC0HOST_TOKEN1_WR_W::new(self, 3)
+    pub fn host_slc0host_token1_wr(&mut self) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4"]
     #[inline(always)]
     pub fn host_slc1host_token0_dec(
         &mut self,
-    ) -> HOST_SLC1HOST_TOKEN0_DEC_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC1HOST_TOKEN0_DEC_W::new(self, 4)
+    ) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5"]
     #[inline(always)]
     pub fn host_slc1host_token1_dec(
         &mut self,
-    ) -> HOST_SLC1HOST_TOKEN1_DEC_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC1HOST_TOKEN1_DEC_W::new(self, 5)
+    ) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
-    pub fn host_slc1host_token0_wr(
-        &mut self,
-    ) -> HOST_SLC1HOST_TOKEN0_WR_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC1HOST_TOKEN0_WR_W::new(self, 6)
+    pub fn host_slc1host_token0_wr(&mut self) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7"]
     #[inline(always)]
-    pub fn host_slc1host_token1_wr(
-        &mut self,
-    ) -> HOST_SLC1HOST_TOKEN1_WR_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC1HOST_TOKEN1_WR_W::new(self, 7)
+    pub fn host_slc1host_token1_wr(&mut self) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 7)
     }
     #[doc = "Bit 8"]
     #[inline(always)]
-    pub fn host_slc0host_len_wr(
-        &mut self,
-    ) -> HOST_SLC0HOST_LEN_WR_W<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
-        HOST_SLC0HOST_LEN_WR_W::new(self, 8)
+    pub fn host_slc0host_len_wr(&mut self) -> crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC> {
+        <crate::BitWriter<'_, HOST_SLCHOST_TOKEN_CON_SPEC>>::new(self, 8)
     }
 }
-#[doc = "\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`host_slchost_token_con::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HOST_SLCHOST_TOKEN_CON` register"]
 pub struct HOST_SLCHOST_TOKEN_CON_SPEC;
-impl crate::RegisterSpec for HOST_SLCHOST_TOKEN_CON_SPEC {
+unsafe impl crate::RegisterSpec for HOST_SLCHOST_TOKEN_CON_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`host_slchost_token_con::W`](W) writer structure"]
-impl crate::Writable for HOST_SLCHOST_TOKEN_CON_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HOST_SLCHOST_TOKEN_CON to value 0"]
-impl crate::Resettable for HOST_SLCHOST_TOKEN_CON_SPEC {}

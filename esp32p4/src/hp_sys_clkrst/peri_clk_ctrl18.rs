@@ -1,118 +1,93 @@
 #[doc = "Register `PERI_CLK_CTRL18` reader"]
-pub type R = crate::R<PERI_CLK_CTRL18_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PERI_CLK_CTRL18` writer"]
-pub type W = crate::W<PERI_CLK_CTRL18_SPEC>;
-#[doc = "Field `I2S2_RX_DIV_Y` reader - Reserved"]
-pub type I2S2_RX_DIV_Y_R = crate::FieldReader<u16>;
-#[doc = "Field `I2S2_RX_DIV_Y` writer - Reserved"]
-pub type I2S2_RX_DIV_Y_W<'a, REG> = crate::FieldWriter<'a, REG, 9, u16>;
-#[doc = "Field `I2S2_RX_DIV_Z` reader - Reserved"]
-pub type I2S2_RX_DIV_Z_R = crate::FieldReader<u16>;
-#[doc = "Field `I2S2_RX_DIV_Z` writer - Reserved"]
-pub type I2S2_RX_DIV_Z_W<'a, REG> = crate::FieldWriter<'a, REG, 9, u16>;
-#[doc = "Field `I2S2_RX_DIV_YN1` reader - Reserved"]
-pub type I2S2_RX_DIV_YN1_R = crate::BitReader;
-#[doc = "Field `I2S2_RX_DIV_YN1` writer - Reserved"]
-pub type I2S2_RX_DIV_YN1_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `I2S2_TX_CLK_EN` reader - Reserved"]
-pub type I2S2_TX_CLK_EN_R = crate::BitReader;
-#[doc = "Field `I2S2_TX_CLK_EN` writer - Reserved"]
-pub type I2S2_TX_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `I2S2_TX_CLK_SRC_SEL` reader - Reserved"]
-pub type I2S2_TX_CLK_SRC_SEL_R = crate::FieldReader;
-#[doc = "Field `I2S2_TX_CLK_SRC_SEL` writer - Reserved"]
-pub type I2S2_TX_CLK_SRC_SEL_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `I2S2_TX_DIV_N` reader - Reserved"]
-pub type I2S2_TX_DIV_N_R = crate::FieldReader;
-#[doc = "Field `I2S2_TX_DIV_N` writer - Reserved"]
-pub type I2S2_TX_DIV_N_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:8 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_rx_div_y(&self) -> I2S2_RX_DIV_Y_R {
-        I2S2_RX_DIV_Y_R::new((self.bits & 0x01ff) as u16)
+    pub fn i2s2_rx_div_y(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x01ff) as u16)
     }
     #[doc = "Bits 9:17 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_rx_div_z(&self) -> I2S2_RX_DIV_Z_R {
-        I2S2_RX_DIV_Z_R::new(((self.bits >> 9) & 0x01ff) as u16)
+    pub fn i2s2_rx_div_z(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 9) & 0x01ff) as u16)
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_rx_div_yn1(&self) -> I2S2_RX_DIV_YN1_R {
-        I2S2_RX_DIV_YN1_R::new(((self.bits >> 18) & 1) != 0)
+    pub fn i2s2_rx_div_yn1(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_tx_clk_en(&self) -> I2S2_TX_CLK_EN_R {
-        I2S2_TX_CLK_EN_R::new(((self.bits >> 19) & 1) != 0)
+    pub fn i2s2_tx_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 19) & 1) != 0)
     }
     #[doc = "Bits 20:21 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_tx_clk_src_sel(&self) -> I2S2_TX_CLK_SRC_SEL_R {
-        I2S2_TX_CLK_SRC_SEL_R::new(((self.bits >> 20) & 3) as u8)
+    pub fn i2s2_tx_clk_src_sel(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bits 22:29 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_tx_div_n(&self) -> I2S2_TX_DIV_N_R {
-        I2S2_TX_DIV_N_R::new(((self.bits >> 22) & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PERI_CLK_CTRL18")
-            .field("i2s2_rx_div_y", &self.i2s2_rx_div_y())
-            .field("i2s2_rx_div_z", &self.i2s2_rx_div_z())
-            .field("i2s2_rx_div_yn1", &self.i2s2_rx_div_yn1())
-            .field("i2s2_tx_clk_en", &self.i2s2_tx_clk_en())
-            .field("i2s2_tx_clk_src_sel", &self.i2s2_tx_clk_src_sel())
-            .field("i2s2_tx_div_n", &self.i2s2_tx_div_n())
-            .finish()
+    pub fn i2s2_tx_div_n(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 22) & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:8 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_rx_div_y(&mut self) -> I2S2_RX_DIV_Y_W<'_, PERI_CLK_CTRL18_SPEC> {
-        I2S2_RX_DIV_Y_W::new(self, 0)
+    pub fn i2s2_rx_div_y(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 9, u16> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 9, u16>>::new(self, 0)
     }
     #[doc = "Bits 9:17 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_rx_div_z(&mut self) -> I2S2_RX_DIV_Z_W<'_, PERI_CLK_CTRL18_SPEC> {
-        I2S2_RX_DIV_Z_W::new(self, 9)
+    pub fn i2s2_rx_div_z(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 9, u16> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 9, u16>>::new(self, 9)
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_rx_div_yn1(&mut self) -> I2S2_RX_DIV_YN1_W<'_, PERI_CLK_CTRL18_SPEC> {
-        I2S2_RX_DIV_YN1_W::new(self, 18)
+    pub fn i2s2_rx_div_yn1(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL18_SPEC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL18_SPEC>>::new(self, 18)
     }
     #[doc = "Bit 19 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_tx_clk_en(&mut self) -> I2S2_TX_CLK_EN_W<'_, PERI_CLK_CTRL18_SPEC> {
-        I2S2_TX_CLK_EN_W::new(self, 19)
+    pub fn i2s2_tx_clk_en(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL18_SPEC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL18_SPEC>>::new(self, 19)
     }
     #[doc = "Bits 20:21 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_tx_clk_src_sel(&mut self) -> I2S2_TX_CLK_SRC_SEL_W<'_, PERI_CLK_CTRL18_SPEC> {
-        I2S2_TX_CLK_SRC_SEL_W::new(self, 20)
+    pub fn i2s2_tx_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 2> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 2>>::new(self, 20)
     }
     #[doc = "Bits 22:29 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_tx_div_n(&mut self) -> I2S2_TX_DIV_N_W<'_, PERI_CLK_CTRL18_SPEC> {
-        I2S2_TX_DIV_N_W::new(self, 22)
+    pub fn i2s2_tx_div_n(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 8> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL18_SPEC, 8>>::new(self, 22)
     }
 }
-#[doc = "Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`peri_clk_ctrl18::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`peri_clk_ctrl18::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PERI_CLK_CTRL18` register"]
 pub struct PERI_CLK_CTRL18_SPEC;
-impl crate::RegisterSpec for PERI_CLK_CTRL18_SPEC {
+unsafe impl crate::RegisterSpec for PERI_CLK_CTRL18_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`peri_clk_ctrl18::R`](R) reader structure"]
-impl crate::Readable for PERI_CLK_CTRL18_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`peri_clk_ctrl18::W`](W) writer structure"]
-impl crate::Writable for PERI_CLK_CTRL18_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PERI_CLK_CTRL18 to value 0"]
-impl crate::Resettable for PERI_CLK_CTRL18_SPEC {}

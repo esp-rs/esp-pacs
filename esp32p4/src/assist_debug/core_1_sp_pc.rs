@@ -1,28 +1,25 @@
 #[doc = "Register `CORE_1_SP_PC` reader"]
-pub type R = crate::R<CORE_1_SP_PC_SPEC>;
-#[doc = "Field `CORE_1_SP_PC` reader - This regsiter stores the PC when trigger stack monitor."]
-pub type CORE_1_SP_PC_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - This regsiter stores the PC when trigger stack monitor."]
     #[inline(always)]
-    pub fn core_1_sp_pc(&self) -> CORE_1_SP_PC_R {
-        CORE_1_SP_PC_R::new(self.bits)
+    pub fn core_1_sp_pc(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_1_SP_PC")
-            .field("core_1_sp_pc", &self.core_1_sp_pc())
-            .finish()
-    }
-}
-#[doc = "stack monitor pc status register\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_sp_pc::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_1_SP_PC` register"]
 pub struct CORE_1_SP_PC_SPEC;
-impl crate::RegisterSpec for CORE_1_SP_PC_SPEC {
+unsafe impl crate::RegisterSpec for CORE_1_SP_PC_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`core_1_sp_pc::R`](R) reader structure"]
-impl crate::Readable for CORE_1_SP_PC_SPEC {}
-#[doc = "`reset()` method sets CORE_1_SP_PC to value 0"]
-impl crate::Resettable for CORE_1_SP_PC_SPEC {}

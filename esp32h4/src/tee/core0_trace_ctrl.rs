@@ -1,156 +1,114 @@
 #[doc = "Register `CORE0_TRACE_CTRL` reader"]
-pub type R = crate::R<CORE0_TRACE_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE0_TRACE_CTRL` writer"]
-pub type W = crate::W<CORE0_TRACE_CTRL_SPEC>;
-#[doc = "Field `READ_TEE_CORE0_TRACE` reader - Configures core0_trace registers read permission in tee mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_TEE_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `READ_TEE_CORE0_TRACE` writer - Configures core0_trace registers read permission in tee mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_TEE_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `READ_REE0_CORE0_TRACE` reader - Configures core0_trace registers read permission in ree0 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_REE0_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `READ_REE0_CORE0_TRACE` writer - Configures core0_trace registers read permission in ree0 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_REE0_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `READ_REE1_CORE0_TRACE` reader - Configures core0_trace registers read permission in ree1 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_REE1_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `READ_REE1_CORE0_TRACE` writer - Configures core0_trace registers read permission in ree1 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_REE1_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `READ_REE2_CORE0_TRACE` reader - Configures core0_trace registers read permission in ree2 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_REE2_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `READ_REE2_CORE0_TRACE` writer - Configures core0_trace registers read permission in ree2 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
-pub type READ_REE2_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `WRITE_TEE_CORE0_TRACE` reader - Configures core0_trace registers write permission in tee mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_TEE_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `WRITE_TEE_CORE0_TRACE` writer - Configures core0_trace registers write permission in tee mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_TEE_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `WRITE_REE0_CORE0_TRACE` reader - Configures core0_trace registers write permission in ree0 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_REE0_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `WRITE_REE0_CORE0_TRACE` writer - Configures core0_trace registers write permission in ree0 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_REE0_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `WRITE_REE1_CORE0_TRACE` reader - Configures core0_trace registers write permission in ree1 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_REE1_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `WRITE_REE1_CORE0_TRACE` writer - Configures core0_trace registers write permission in ree1 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_REE1_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `WRITE_REE2_CORE0_TRACE` reader - Configures core0_trace registers write permission in ree2 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_REE2_CORE0_TRACE_R = crate::BitReader;
-#[doc = "Field `WRITE_REE2_CORE0_TRACE` writer - Configures core0_trace registers write permission in ree2 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
-pub type WRITE_REE2_CORE0_TRACE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Configures core0_trace registers read permission in tee mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_tee_core0_trace(&self) -> READ_TEE_CORE0_TRACE_R {
-        READ_TEE_CORE0_TRACE_R::new((self.bits & 1) != 0)
+    pub fn read_tee_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Configures core0_trace registers read permission in ree0 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_ree0_core0_trace(&self) -> READ_REE0_CORE0_TRACE_R {
-        READ_REE0_CORE0_TRACE_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn read_ree0_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - Configures core0_trace registers read permission in ree1 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_ree1_core0_trace(&self) -> READ_REE1_CORE0_TRACE_R {
-        READ_REE1_CORE0_TRACE_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn read_ree1_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - Configures core0_trace registers read permission in ree2 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_ree2_core0_trace(&self) -> READ_REE2_CORE0_TRACE_R {
-        READ_REE2_CORE0_TRACE_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn read_ree2_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - Configures core0_trace registers write permission in tee mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_tee_core0_trace(&self) -> WRITE_TEE_CORE0_TRACE_R {
-        WRITE_TEE_CORE0_TRACE_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn write_tee_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - Configures core0_trace registers write permission in ree0 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_ree0_core0_trace(&self) -> WRITE_REE0_CORE0_TRACE_R {
-        WRITE_REE0_CORE0_TRACE_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn write_ree0_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - Configures core0_trace registers write permission in ree1 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_ree1_core0_trace(&self) -> WRITE_REE1_CORE0_TRACE_R {
-        WRITE_REE1_CORE0_TRACE_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn write_ree1_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - Configures core0_trace registers write permission in ree2 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_ree2_core0_trace(&self) -> WRITE_REE2_CORE0_TRACE_R {
-        WRITE_REE2_CORE0_TRACE_R::new(((self.bits >> 7) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE0_TRACE_CTRL")
-            .field("read_tee_core0_trace", &self.read_tee_core0_trace())
-            .field("read_ree0_core0_trace", &self.read_ree0_core0_trace())
-            .field("read_ree1_core0_trace", &self.read_ree1_core0_trace())
-            .field("read_ree2_core0_trace", &self.read_ree2_core0_trace())
-            .field("write_tee_core0_trace", &self.write_tee_core0_trace())
-            .field("write_ree0_core0_trace", &self.write_ree0_core0_trace())
-            .field("write_ree1_core0_trace", &self.write_ree1_core0_trace())
-            .field("write_ree2_core0_trace", &self.write_ree2_core0_trace())
-            .finish()
+    pub fn write_ree2_core0_trace(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configures core0_trace registers read permission in tee mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_tee_core0_trace(&mut self) -> READ_TEE_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        READ_TEE_CORE0_TRACE_W::new(self, 0)
+    pub fn read_tee_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Configures core0_trace registers read permission in ree0 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_ree0_core0_trace(&mut self) -> READ_REE0_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        READ_REE0_CORE0_TRACE_W::new(self, 1)
+    pub fn read_ree0_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - Configures core0_trace registers read permission in ree1 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_ree1_core0_trace(&mut self) -> READ_REE1_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        READ_REE1_CORE0_TRACE_W::new(self, 2)
+    pub fn read_ree1_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - Configures core0_trace registers read permission in ree2 mode.\\\\ 0: can not be read \\\\ 1: can be read \\\\"]
     #[inline(always)]
-    pub fn read_ree2_core0_trace(&mut self) -> READ_REE2_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        READ_REE2_CORE0_TRACE_W::new(self, 3)
+    pub fn read_ree2_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - Configures core0_trace registers write permission in tee mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_tee_core0_trace(&mut self) -> WRITE_TEE_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        WRITE_TEE_CORE0_TRACE_W::new(self, 4)
+    pub fn write_tee_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - Configures core0_trace registers write permission in ree0 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_ree0_core0_trace(
-        &mut self,
-    ) -> WRITE_REE0_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        WRITE_REE0_CORE0_TRACE_W::new(self, 5)
+    pub fn write_ree0_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - Configures core0_trace registers write permission in ree1 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_ree1_core0_trace(
-        &mut self,
-    ) -> WRITE_REE1_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        WRITE_REE1_CORE0_TRACE_W::new(self, 6)
+    pub fn write_ree1_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7 - Configures core0_trace registers write permission in ree2 mode.\\\\ 0: can not be write \\\\ 1: can be write \\\\"]
     #[inline(always)]
-    pub fn write_ree2_core0_trace(
-        &mut self,
-    ) -> WRITE_REE2_CORE0_TRACE_W<'_, CORE0_TRACE_CTRL_SPEC> {
-        WRITE_REE2_CORE0_TRACE_W::new(self, 7)
+    pub fn write_ree2_core0_trace(&mut self) -> crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC> {
+        <crate::BitWriter<'_, CORE0_TRACE_CTRL_SPEC>>::new(self, 7)
     }
 }
-#[doc = "core0_trace read/write control register\n\nYou can [`read`](crate::Reg::read) this register and get [`core0_trace_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core0_trace_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE0_TRACE_CTRL` register"]
 pub struct CORE0_TRACE_CTRL_SPEC;
-impl crate::RegisterSpec for CORE0_TRACE_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for CORE0_TRACE_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`core0_trace_ctrl::R`](R) reader structure"]
-impl crate::Readable for CORE0_TRACE_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core0_trace_ctrl::W`](W) writer structure"]
-impl crate::Writable for CORE0_TRACE_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE0_TRACE_CTRL to value 0x11"]
-impl crate::Resettable for CORE0_TRACE_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x11;
 }

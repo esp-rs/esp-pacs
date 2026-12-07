@@ -1,28 +1,26 @@
 #[doc = "Register `OUT_DRT` writer"]
-pub type W = crate::W<OUT_DRT_SPEC>;
-#[doc = "Field `VALUE` writer - This register is used to configure directive output value of 8-channel dedicated GPIO."]
-pub type VALUE_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<OUT_DRT_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - This register is used to configure directive output value of 8-channel dedicated GPIO."]
     #[inline(always)]
-    pub fn value(&mut self) -> VALUE_W<'_, OUT_DRT_SPEC> {
-        VALUE_W::new(self, 0)
+    pub fn value(&mut self) -> crate::FieldWriter<'_, OUT_DRT_SPEC, 8> {
+        <crate::FieldWriter<'_, OUT_DRT_SPEC, 8>>::new(self, 0)
     }
 }
-#[doc = "Dedicated GPIO directive output register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_drt::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`OUT_DRT` register"]
 pub struct OUT_DRT_SPEC;
-impl crate::RegisterSpec for OUT_DRT_SPEC {
+unsafe impl crate::RegisterSpec for OUT_DRT_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`out_drt::W`](W) writer structure"]
-impl crate::Writable for OUT_DRT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets OUT_DRT to value 0"]
-impl crate::Resettable for OUT_DRT_SPEC {}

@@ -1149,7 +1149,7 @@ dependencies = [
 [[package]]
 name = "svd2rust"
 version = "0.37.1"
-source = "git+https://github.com/MabezDev/svd2rust?branch=skip-peripherals-struct-0.37.1#11769126b4284f77d87bda9000d450fb73721912"
+source = "git+https://github.com/bugadani/svd2rust?branch=chiptool-style#28dd4806cebb3fac3b0fd1f5c8bac40930e56be5"
 dependencies = [
  "anyhow",
  "inflections",

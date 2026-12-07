@@ -1,58 +1,53 @@
 #[doc = "Register `CPU_PERI_CLK_EN` reader"]
-pub type R = crate::R<CPU_PERI_CLK_EN_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CPU_PERI_CLK_EN` writer"]
-pub type W = crate::W<CPU_PERI_CLK_EN_SPEC>;
-#[doc = "Field `CLK_EN_ASSIST_DEBUG` reader - Set 1 to open assist_debug module clock"]
-pub type CLK_EN_ASSIST_DEBUG_R = crate::BitReader;
-#[doc = "Field `CLK_EN_ASSIST_DEBUG` writer - Set 1 to open assist_debug module clock"]
-pub type CLK_EN_ASSIST_DEBUG_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `CLK_EN_DEDICATED_GPIO` reader - Set 1 to open dedicated_gpio module clk"]
-pub type CLK_EN_DEDICATED_GPIO_R = crate::BitReader;
-#[doc = "Field `CLK_EN_DEDICATED_GPIO` writer - Set 1 to open dedicated_gpio module clk"]
-pub type CLK_EN_DEDICATED_GPIO_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 6 - Set 1 to open assist_debug module clock"]
     #[inline(always)]
-    pub fn clk_en_assist_debug(&self) -> CLK_EN_ASSIST_DEBUG_R {
-        CLK_EN_ASSIST_DEBUG_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn clk_en_assist_debug(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - Set 1 to open dedicated_gpio module clk"]
     #[inline(always)]
-    pub fn clk_en_dedicated_gpio(&self) -> CLK_EN_DEDICATED_GPIO_R {
-        CLK_EN_DEDICATED_GPIO_R::new(((self.bits >> 7) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CPU_PERI_CLK_EN")
-            .field("clk_en_assist_debug", &self.clk_en_assist_debug())
-            .field("clk_en_dedicated_gpio", &self.clk_en_dedicated_gpio())
-            .finish()
+    pub fn clk_en_dedicated_gpio(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 6 - Set 1 to open assist_debug module clock"]
     #[inline(always)]
-    pub fn clk_en_assist_debug(&mut self) -> CLK_EN_ASSIST_DEBUG_W<'_, CPU_PERI_CLK_EN_SPEC> {
-        CLK_EN_ASSIST_DEBUG_W::new(self, 6)
+    pub fn clk_en_assist_debug(&mut self) -> crate::BitWriter<'_, CPU_PERI_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CPU_PERI_CLK_EN_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7 - Set 1 to open dedicated_gpio module clk"]
     #[inline(always)]
-    pub fn clk_en_dedicated_gpio(&mut self) -> CLK_EN_DEDICATED_GPIO_W<'_, CPU_PERI_CLK_EN_SPEC> {
-        CLK_EN_DEDICATED_GPIO_W::new(self, 7)
+    pub fn clk_en_dedicated_gpio(&mut self) -> crate::BitWriter<'_, CPU_PERI_CLK_EN_SPEC> {
+        <crate::BitWriter<'_, CPU_PERI_CLK_EN_SPEC>>::new(self, 7)
     }
 }
-#[doc = "cpu_peripheral clock gating register\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_peri_clk_en::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu_peri_clk_en::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CPU_PERI_CLK_EN` register"]
 pub struct CPU_PERI_CLK_EN_SPEC;
-impl crate::RegisterSpec for CPU_PERI_CLK_EN_SPEC {
+unsafe impl crate::RegisterSpec for CPU_PERI_CLK_EN_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cpu_peri_clk_en::R`](R) reader structure"]
-impl crate::Readable for CPU_PERI_CLK_EN_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cpu_peri_clk_en::W`](W) writer structure"]
-impl crate::Writable for CPU_PERI_CLK_EN_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CPU_PERI_CLK_EN to value 0"]
-impl crate::Resettable for CPU_PERI_CLK_EN_SPEC {}

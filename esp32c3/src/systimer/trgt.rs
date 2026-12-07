@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster TRGT%s, containing TARGET?_HI, TARGET?_LO"]
 pub struct TRGT {
-    hi: HI,
-    lo: LO,
+    ptr: *mut u8,
+}
+unsafe impl Send for TRGT {}
+unsafe impl crate::FromPtr for TRGT {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl TRGT {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - SYSTIMER_TARGET0_HI."]
     #[inline(always)]
-    pub const fn hi(&self) -> &HI {
-        &self.hi
+    pub const fn hi(self) -> HI {
+        unsafe { <HI>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - SYSTIMER_TARGET0_LO."]
     #[inline(always)]
-    pub const fn lo(&self) -> &LO {
-        &self.lo
+    pub const fn lo(self) -> LO {
+        unsafe { <LO>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "HI (rw) register accessor: SYSTIMER_TARGET0_HI.\n\nYou can [`read`](crate::Reg::read) this register and get [`hi::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hi::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hi`] module"]
+#[doc = "SYSTIMER_TARGET0_HI.\n\nRead-write, reset value `0`. Fields: [`R`](hi::R), [`W`](hi::W)."]
 pub type HI = crate::Reg<hi::HI_SPEC>;
 #[doc = "SYSTIMER_TARGET0_HI."]
 pub mod hi;
-#[doc = "LO (rw) register accessor: SYSTIMER_TARGET0_LO.\n\nYou can [`read`](crate::Reg::read) this register and get [`lo::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lo::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@lo`] module"]
+#[doc = "SYSTIMER_TARGET0_LO.\n\nRead-write, reset value `0`. Fields: [`R`](lo::R), [`W`](lo::W)."]
 pub type LO = crate::Reg<lo::LO_SPEC>;
 #[doc = "SYSTIMER_TARGET0_LO."]
 pub mod lo;

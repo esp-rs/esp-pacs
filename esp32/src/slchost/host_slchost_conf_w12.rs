@@ -1,88 +1,73 @@
 #[doc = "Register `HOST_SLCHOST_CONF_W12` reader"]
-pub type R = crate::R<HOST_SLCHOST_CONF_W12_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `HOST_SLCHOST_CONF_W12` writer"]
-pub type W = crate::W<HOST_SLCHOST_CONF_W12_SPEC>;
-#[doc = "Field `HOST_SLCHOST_CONF48` reader - "]
-pub type HOST_SLCHOST_CONF48_R = crate::FieldReader;
-#[doc = "Field `HOST_SLCHOST_CONF48` writer - "]
-pub type HOST_SLCHOST_CONF48_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `HOST_SLCHOST_CONF49` reader - "]
-pub type HOST_SLCHOST_CONF49_R = crate::FieldReader;
-#[doc = "Field `HOST_SLCHOST_CONF49` writer - "]
-pub type HOST_SLCHOST_CONF49_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `HOST_SLCHOST_CONF50` reader - "]
-pub type HOST_SLCHOST_CONF50_R = crate::FieldReader;
-#[doc = "Field `HOST_SLCHOST_CONF50` writer - "]
-pub type HOST_SLCHOST_CONF50_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `HOST_SLCHOST_CONF51` reader - "]
-pub type HOST_SLCHOST_CONF51_R = crate::FieldReader;
-#[doc = "Field `HOST_SLCHOST_CONF51` writer - "]
-pub type HOST_SLCHOST_CONF51_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7"]
     #[inline(always)]
-    pub fn host_slchost_conf48(&self) -> HOST_SLCHOST_CONF48_R {
-        HOST_SLCHOST_CONF48_R::new((self.bits & 0xff) as u8)
+    pub fn host_slchost_conf48(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
     #[doc = "Bits 8:15"]
     #[inline(always)]
-    pub fn host_slchost_conf49(&self) -> HOST_SLCHOST_CONF49_R {
-        HOST_SLCHOST_CONF49_R::new(((self.bits >> 8) & 0xff) as u8)
+    pub fn host_slchost_conf49(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 8) & 0xff) as u8)
     }
     #[doc = "Bits 16:23"]
     #[inline(always)]
-    pub fn host_slchost_conf50(&self) -> HOST_SLCHOST_CONF50_R {
-        HOST_SLCHOST_CONF50_R::new(((self.bits >> 16) & 0xff) as u8)
+    pub fn host_slchost_conf50(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 0xff) as u8)
     }
     #[doc = "Bits 24:31"]
     #[inline(always)]
-    pub fn host_slchost_conf51(&self) -> HOST_SLCHOST_CONF51_R {
-        HOST_SLCHOST_CONF51_R::new(((self.bits >> 24) & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HOST_SLCHOST_CONF_W12")
-            .field("host_slchost_conf48", &self.host_slchost_conf48())
-            .field("host_slchost_conf49", &self.host_slchost_conf49())
-            .field("host_slchost_conf50", &self.host_slchost_conf50())
-            .field("host_slchost_conf51", &self.host_slchost_conf51())
-            .finish()
+    pub fn host_slchost_conf51(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 24) & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7"]
     #[inline(always)]
-    pub fn host_slchost_conf48(&mut self) -> HOST_SLCHOST_CONF48_W<'_, HOST_SLCHOST_CONF_W12_SPEC> {
-        HOST_SLCHOST_CONF48_W::new(self, 0)
+    pub fn host_slchost_conf48(&mut self) -> crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8> {
+        <crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8>>::new(self, 0)
     }
     #[doc = "Bits 8:15"]
     #[inline(always)]
-    pub fn host_slchost_conf49(&mut self) -> HOST_SLCHOST_CONF49_W<'_, HOST_SLCHOST_CONF_W12_SPEC> {
-        HOST_SLCHOST_CONF49_W::new(self, 8)
+    pub fn host_slchost_conf49(&mut self) -> crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8> {
+        <crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8>>::new(self, 8)
     }
     #[doc = "Bits 16:23"]
     #[inline(always)]
-    pub fn host_slchost_conf50(&mut self) -> HOST_SLCHOST_CONF50_W<'_, HOST_SLCHOST_CONF_W12_SPEC> {
-        HOST_SLCHOST_CONF50_W::new(self, 16)
+    pub fn host_slchost_conf50(&mut self) -> crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8> {
+        <crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8>>::new(self, 16)
     }
     #[doc = "Bits 24:31"]
     #[inline(always)]
-    pub fn host_slchost_conf51(&mut self) -> HOST_SLCHOST_CONF51_W<'_, HOST_SLCHOST_CONF_W12_SPEC> {
-        HOST_SLCHOST_CONF51_W::new(self, 24)
+    pub fn host_slchost_conf51(&mut self) -> crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8> {
+        <crate::FieldWriter<'_, HOST_SLCHOST_CONF_W12_SPEC, 8>>::new(self, 24)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`host_slchost_conf_w12::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`host_slchost_conf_w12::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HOST_SLCHOST_CONF_W12` register"]
 pub struct HOST_SLCHOST_CONF_W12_SPEC;
-impl crate::RegisterSpec for HOST_SLCHOST_CONF_W12_SPEC {
+unsafe impl crate::RegisterSpec for HOST_SLCHOST_CONF_W12_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`host_slchost_conf_w12::R`](R) reader structure"]
-impl crate::Readable for HOST_SLCHOST_CONF_W12_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`host_slchost_conf_w12::W`](W) writer structure"]
-impl crate::Writable for HOST_SLCHOST_CONF_W12_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HOST_SLCHOST_CONF_W12 to value 0"]
-impl crate::Resettable for HOST_SLCHOST_CONF_W12_SPEC {}

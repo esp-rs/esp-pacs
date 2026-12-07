@@ -1,28 +1,25 @@
 #[doc = "Register `AHBINF_RESP_ERR_STATUS0` reader"]
-pub type R = crate::R<AHBINF_RESP_ERR_STATUS0_SPEC>;
-#[doc = "Field `ADDR` reader - Represents the address of the AHB response error."]
-pub type ADDR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Represents the address of the AHB response error."]
     #[inline(always)]
-    pub fn addr(&self) -> ADDR_R {
-        ADDR_R::new(self.bits)
+    pub fn addr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("AHBINF_RESP_ERR_STATUS0")
-            .field("addr", &self.addr())
-            .finish()
-    }
-}
-#[doc = "Represents the address of the AHB response error.\n\nYou can [`read`](crate::Reg::read) this register and get [`ahbinf_resp_err_status0::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`AHBINF_RESP_ERR_STATUS0` register"]
 pub struct AHBINF_RESP_ERR_STATUS0_SPEC;
-impl crate::RegisterSpec for AHBINF_RESP_ERR_STATUS0_SPEC {
+unsafe impl crate::RegisterSpec for AHBINF_RESP_ERR_STATUS0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`ahbinf_resp_err_status0::R`](R) reader structure"]
-impl crate::Readable for AHBINF_RESP_ERR_STATUS0_SPEC {}
-#[doc = "`reset()` method sets AHBINF_RESP_ERR_STATUS0 to value 0"]
-impl crate::Resettable for AHBINF_RESP_ERR_STATUS0_SPEC {}

@@ -1,89 +1,71 @@
 #[doc = "Register `L1_CACHE_PRELOAD_CTRL` reader"]
-pub type R = crate::R<L1_CACHE_PRELOAD_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `L1_CACHE_PRELOAD_CTRL` writer"]
-pub type W = crate::W<L1_CACHE_PRELOAD_CTRL_SPEC>;
-#[doc = "Field `L1_CACHE_PRELOAD_ENA` reader - Configures whether to enable the preloading operation in the L1 cache. It will be cleared by hardware automatically after the preloading operation is done.\\\\ 0: Disable\\\\ 1: Enable\\\\"]
-pub type L1_CACHE_PRELOAD_ENA_R = crate::BitReader;
-#[doc = "Field `L1_CACHE_PRELOAD_ENA` writer - Configures whether to enable the preloading operation in the L1 cache. It will be cleared by hardware automatically after the preloading operation is done.\\\\ 0: Disable\\\\ 1: Enable\\\\"]
-pub type L1_CACHE_PRELOAD_ENA_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `L1_CACHE_PRELOAD_DONE` reader - Represents whether the preloading operation is finished.\\\\ 0: Not finished\\\\ 1: Finished\\\\"]
-pub type L1_CACHE_PRELOAD_DONE_R = crate::BitReader;
-#[doc = "Field `L1_CACHE_PRELOAD_ORDER` reader - Configures the direction of the preloading operation.\\\\ 0: Ascending\\\\ 1: Descending\\\\"]
-pub type L1_CACHE_PRELOAD_ORDER_R = crate::BitReader;
-#[doc = "Field `L1_CACHE_PRELOAD_ORDER` writer - Configures the direction of the preloading operation.\\\\ 0: Ascending\\\\ 1: Descending\\\\"]
-pub type L1_CACHE_PRELOAD_ORDER_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `L1_CACHE_PRELOAD_RGID` reader - The bit is used to set the gid of l1 Cache preload."]
-pub type L1_CACHE_PRELOAD_RGID_R = crate::FieldReader;
-#[doc = "Field `L1_CACHE_PRELOAD_RGID` writer - The bit is used to set the gid of l1 Cache preload."]
-pub type L1_CACHE_PRELOAD_RGID_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Configures whether to enable the preloading operation in the L1 cache. It will be cleared by hardware automatically after the preloading operation is done.\\\\ 0: Disable\\\\ 1: Enable\\\\"]
     #[inline(always)]
-    pub fn l1_cache_preload_ena(&self) -> L1_CACHE_PRELOAD_ENA_R {
-        L1_CACHE_PRELOAD_ENA_R::new((self.bits & 1) != 0)
+    pub fn l1_cache_preload_ena(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Represents whether the preloading operation is finished.\\\\ 0: Not finished\\\\ 1: Finished\\\\"]
     #[inline(always)]
-    pub fn l1_cache_preload_done(&self) -> L1_CACHE_PRELOAD_DONE_R {
-        L1_CACHE_PRELOAD_DONE_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn l1_cache_preload_done(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - Configures the direction of the preloading operation.\\\\ 0: Ascending\\\\ 1: Descending\\\\"]
     #[inline(always)]
-    pub fn l1_cache_preload_order(&self) -> L1_CACHE_PRELOAD_ORDER_R {
-        L1_CACHE_PRELOAD_ORDER_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn l1_cache_preload_order(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bits 3:6 - The bit is used to set the gid of l1 Cache preload."]
     #[inline(always)]
-    pub fn l1_cache_preload_rgid(&self) -> L1_CACHE_PRELOAD_RGID_R {
-        L1_CACHE_PRELOAD_RGID_R::new(((self.bits >> 3) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L1_CACHE_PRELOAD_CTRL")
-            .field("l1_cache_preload_ena", &self.l1_cache_preload_ena())
-            .field("l1_cache_preload_done", &self.l1_cache_preload_done())
-            .field("l1_cache_preload_order", &self.l1_cache_preload_order())
-            .field("l1_cache_preload_rgid", &self.l1_cache_preload_rgid())
-            .finish()
+    pub fn l1_cache_preload_rgid(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 3) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configures whether to enable the preloading operation in the L1 cache. It will be cleared by hardware automatically after the preloading operation is done.\\\\ 0: Disable\\\\ 1: Enable\\\\"]
     #[inline(always)]
-    pub fn l1_cache_preload_ena(
-        &mut self,
-    ) -> L1_CACHE_PRELOAD_ENA_W<'_, L1_CACHE_PRELOAD_CTRL_SPEC> {
-        L1_CACHE_PRELOAD_ENA_W::new(self, 0)
+    pub fn l1_cache_preload_ena(&mut self) -> crate::BitWriter<'_, L1_CACHE_PRELOAD_CTRL_SPEC> {
+        <crate::BitWriter<'_, L1_CACHE_PRELOAD_CTRL_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 2 - Configures the direction of the preloading operation.\\\\ 0: Ascending\\\\ 1: Descending\\\\"]
     #[inline(always)]
-    pub fn l1_cache_preload_order(
-        &mut self,
-    ) -> L1_CACHE_PRELOAD_ORDER_W<'_, L1_CACHE_PRELOAD_CTRL_SPEC> {
-        L1_CACHE_PRELOAD_ORDER_W::new(self, 2)
+    pub fn l1_cache_preload_order(&mut self) -> crate::BitWriter<'_, L1_CACHE_PRELOAD_CTRL_SPEC> {
+        <crate::BitWriter<'_, L1_CACHE_PRELOAD_CTRL_SPEC>>::new(self, 2)
     }
     #[doc = "Bits 3:6 - The bit is used to set the gid of l1 Cache preload."]
     #[inline(always)]
     pub fn l1_cache_preload_rgid(
         &mut self,
-    ) -> L1_CACHE_PRELOAD_RGID_W<'_, L1_CACHE_PRELOAD_CTRL_SPEC> {
-        L1_CACHE_PRELOAD_RGID_W::new(self, 3)
+    ) -> crate::FieldWriter<'_, L1_CACHE_PRELOAD_CTRL_SPEC, 4> {
+        <crate::FieldWriter<'_, L1_CACHE_PRELOAD_CTRL_SPEC, 4>>::new(self, 3)
     }
 }
-#[doc = "L1 cache preloading operation control register\n\nYou can [`read`](crate::Reg::read) this register and get [`l1_cache_preload_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`l1_cache_preload_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L1_CACHE_PRELOAD_CTRL` register"]
 pub struct L1_CACHE_PRELOAD_CTRL_SPEC;
-impl crate::RegisterSpec for L1_CACHE_PRELOAD_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for L1_CACHE_PRELOAD_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`l1_cache_preload_ctrl::R`](R) reader structure"]
-impl crate::Readable for L1_CACHE_PRELOAD_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`l1_cache_preload_ctrl::W`](W) writer structure"]
-impl crate::Writable for L1_CACHE_PRELOAD_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets L1_CACHE_PRELOAD_CTRL to value 0x02"]
-impl crate::Resettable for L1_CACHE_PRELOAD_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x02;
 }

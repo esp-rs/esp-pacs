@@ -1,28 +1,25 @@
 #[doc = "Register `DRAM0_EXCEPTION_MONITOR_3` reader"]
-pub type R = crate::R<DRAM0_EXCEPTION_MONITOR_3_SPEC>;
-#[doc = "Field `DRAM0_RECORDING_PC_1` reader - reg_core_0_dram0_recording_pc_1"]
-pub type DRAM0_RECORDING_PC_1_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - reg_core_0_dram0_recording_pc_1"]
     #[inline(always)]
-    pub fn dram0_recording_pc_1(&self) -> DRAM0_RECORDING_PC_1_R {
-        DRAM0_RECORDING_PC_1_R::new(self.bits)
+    pub fn dram0_recording_pc_1(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DRAM0_EXCEPTION_MONITOR_3")
-            .field("dram0_recording_pc_1", &self.dram0_recording_pc_1())
-            .finish()
-    }
-}
-#[doc = "exception monitor status register5\n\nYou can [`read`](crate::Reg::read) this register and get [`dram0_exception_monitor_3::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DRAM0_EXCEPTION_MONITOR_3` register"]
 pub struct DRAM0_EXCEPTION_MONITOR_3_SPEC;
-impl crate::RegisterSpec for DRAM0_EXCEPTION_MONITOR_3_SPEC {
+unsafe impl crate::RegisterSpec for DRAM0_EXCEPTION_MONITOR_3_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`dram0_exception_monitor_3::R`](R) reader structure"]
-impl crate::Readable for DRAM0_EXCEPTION_MONITOR_3_SPEC {}
-#[doc = "`reset()` method sets DRAM0_EXCEPTION_MONITOR_3 to value 0"]
-impl crate::Resettable for DRAM0_EXCEPTION_MONITOR_3_SPEC {}

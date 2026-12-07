@@ -1,135 +1,132 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    clk_en: CLK_EN,
-    reset_en: RESET_EN,
-    rng_cfg: RNG_CFG,
-    _reserved3: [u8; 0x04],
-    cpu: CPU,
-    bus_timeout: BUS_TIMEOUT,
-    bus_timeout_addr: BUS_TIMEOUT_ADDR,
-    bus_timeout_uid: BUS_TIMEOUT_UID,
-    mem_ctrl: MEM_CTRL,
-    interrupt_source: INTERRUPT_SOURCE,
-    debug_sel0: DEBUG_SEL0,
-    debug_sel1: DEBUG_SEL1,
-    rng_data: RNG_DATA,
-    _reserved12: [u8; 0x03c8],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - need_des"]
     #[inline(always)]
-    pub const fn clk_en(&self) -> &CLK_EN {
-        &self.clk_en
+    pub const fn clk_en(self) -> CLK_EN {
+        unsafe { <CLK_EN>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - need_des"]
     #[inline(always)]
-    pub const fn reset_en(&self) -> &RESET_EN {
-        &self.reset_en
+    pub const fn reset_en(self) -> RESET_EN {
+        unsafe { <RESET_EN>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - need_des"]
     #[inline(always)]
-    pub const fn rng_cfg(&self) -> &RNG_CFG {
-        &self.rng_cfg
+    pub const fn rng_cfg(self) -> RNG_CFG {
+        unsafe { <RNG_CFG>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x10 - need_des"]
     #[inline(always)]
-    pub const fn cpu(&self) -> &CPU {
-        &self.cpu
+    pub const fn cpu(self) -> CPU {
+        unsafe { <CPU>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - need_des"]
     #[inline(always)]
-    pub const fn bus_timeout(&self) -> &BUS_TIMEOUT {
-        &self.bus_timeout
+    pub const fn bus_timeout(self) -> BUS_TIMEOUT {
+        unsafe { <BUS_TIMEOUT>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - need_des"]
     #[inline(always)]
-    pub const fn bus_timeout_addr(&self) -> &BUS_TIMEOUT_ADDR {
-        &self.bus_timeout_addr
+    pub const fn bus_timeout_addr(self) -> BUS_TIMEOUT_ADDR {
+        unsafe { <BUS_TIMEOUT_ADDR>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - need_des"]
     #[inline(always)]
-    pub const fn bus_timeout_uid(&self) -> &BUS_TIMEOUT_UID {
-        &self.bus_timeout_uid
+    pub const fn bus_timeout_uid(self) -> BUS_TIMEOUT_UID {
+        unsafe { <BUS_TIMEOUT_UID>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - need_des"]
     #[inline(always)]
-    pub const fn mem_ctrl(&self) -> &MEM_CTRL {
-        &self.mem_ctrl
+    pub const fn mem_ctrl(self) -> MEM_CTRL {
+        unsafe { <MEM_CTRL>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - need_des"]
     #[inline(always)]
-    pub const fn interrupt_source(&self) -> &INTERRUPT_SOURCE {
-        &self.interrupt_source
+    pub const fn interrupt_source(self) -> INTERRUPT_SOURCE {
+        unsafe { <INTERRUPT_SOURCE>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - need des"]
     #[inline(always)]
-    pub const fn debug_sel0(&self) -> &DEBUG_SEL0 {
-        &self.debug_sel0
+    pub const fn debug_sel0(self) -> DEBUG_SEL0 {
+        unsafe { <DEBUG_SEL0>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - need des"]
     #[inline(always)]
-    pub const fn debug_sel1(&self) -> &DEBUG_SEL1 {
-        &self.debug_sel1
+    pub const fn debug_sel1(self) -> DEBUG_SEL1 {
+        unsafe { <DEBUG_SEL1>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - rng result sync register"]
     #[inline(always)]
-    pub const fn rng_data(&self) -> &RNG_DATA {
-        &self.rng_data
+    pub const fn rng_data(self) -> RNG_DATA {
+        unsafe { <RNG_DATA>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x3fc - need_des"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "CLK_EN (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk_en`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x7f00_0000`. Fields: [`R`](clk_en::R), [`W`](clk_en::W)."]
 pub type CLK_EN = crate::Reg<clk_en::CLK_EN_SPEC>;
 #[doc = "need_des"]
 pub mod clk_en;
-#[doc = "RESET_EN (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`reset_en::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`reset_en::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@reset_en`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0`. Fields: [`R`](reset_en::R), [`W`](reset_en::W)."]
 pub type RESET_EN = crate::Reg<reset_en::RESET_EN_SPEC>;
 #[doc = "need_des"]
 pub mod reset_en;
-#[doc = "RNG_CFG (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`rng_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rng_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rng_cfg`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x0ffe`. Fields: [`R`](rng_cfg::R), [`W`](rng_cfg::W)."]
 pub type RNG_CFG = crate::Reg<rng_cfg::RNG_CFG_SPEC>;
 #[doc = "need_des"]
 pub mod rng_cfg;
-#[doc = "CPU (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cpu`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x8000_0000`. Fields: [`R`](cpu::R), [`W`](cpu::W)."]
 pub type CPU = crate::Reg<cpu::CPU_SPEC>;
 #[doc = "need_des"]
 pub mod cpu;
-#[doc = "BUS_TIMEOUT (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`bus_timeout::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bus_timeout::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bus_timeout`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0xbfff_c000`. Fields: [`R`](bus_timeout::R), [`W`](bus_timeout::W)."]
 pub type BUS_TIMEOUT = crate::Reg<bus_timeout::BUS_TIMEOUT_SPEC>;
 #[doc = "need_des"]
 pub mod bus_timeout;
-#[doc = "BUS_TIMEOUT_ADDR (r) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`bus_timeout_addr::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bus_timeout_addr`] module"]
+#[doc = "need_des\n\nRead-only, reset value `0`. Fields: [`R`](bus_timeout_addr::R)."]
 pub type BUS_TIMEOUT_ADDR = crate::Reg<bus_timeout_addr::BUS_TIMEOUT_ADDR_SPEC>;
 #[doc = "need_des"]
 pub mod bus_timeout_addr;
-#[doc = "BUS_TIMEOUT_UID (r) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`bus_timeout_uid::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bus_timeout_uid`] module"]
+#[doc = "need_des\n\nRead-only, reset value `0`. Fields: [`R`](bus_timeout_uid::R)."]
 pub type BUS_TIMEOUT_UID = crate::Reg<bus_timeout_uid::BUS_TIMEOUT_UID_SPEC>;
 #[doc = "need_des"]
 pub mod bus_timeout_uid;
-#[doc = "MEM_CTRL (rw) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mem_ctrl`] module"]
+#[doc = "need_des\n\nRead-write, reset value `0x8000_0000`. Fields: [`R`](mem_ctrl::R), [`W`](mem_ctrl::W)."]
 pub type MEM_CTRL = crate::Reg<mem_ctrl::MEM_CTRL_SPEC>;
 #[doc = "need_des"]
 pub mod mem_ctrl;
-#[doc = "INTERRUPT_SOURCE (r) register accessor: need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`interrupt_source::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@interrupt_source`] module"]
+#[doc = "need_des\n\nRead-only, reset value `0`. Fields: [`R`](interrupt_source::R)."]
 pub type INTERRUPT_SOURCE = crate::Reg<interrupt_source::INTERRUPT_SOURCE_SPEC>;
 #[doc = "need_des"]
 pub mod interrupt_source;
-#[doc = "DEBUG_SEL0 (rw) register accessor: need des\n\nYou can [`read`](crate::Reg::read) this register and get [`debug_sel0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`debug_sel0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@debug_sel0`] module"]
+#[doc = "need des\n\nRead-write, reset value `0`. Fields: [`R`](debug_sel0::R), [`W`](debug_sel0::W)."]
 pub type DEBUG_SEL0 = crate::Reg<debug_sel0::DEBUG_SEL0_SPEC>;
 #[doc = "need des"]
 pub mod debug_sel0;
-#[doc = "DEBUG_SEL1 (rw) register accessor: need des\n\nYou can [`read`](crate::Reg::read) this register and get [`debug_sel1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`debug_sel1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@debug_sel1`] module"]
+#[doc = "need des\n\nRead-write, reset value `0`. Fields: [`R`](debug_sel1::R), [`W`](debug_sel1::W)."]
 pub type DEBUG_SEL1 = crate::Reg<debug_sel1::DEBUG_SEL1_SPEC>;
 #[doc = "need des"]
 pub mod debug_sel1;
-#[doc = "RNG_DATA (r) register accessor: rng result sync register\n\nYou can [`read`](crate::Reg::read) this register and get [`rng_data::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rng_data`] module"]
+#[doc = "rng result sync register\n\nRead-only, reset value `0`. Fields: [`R`](rng_data::R)."]
 pub type RNG_DATA = crate::Reg<rng_data::RNG_DATA_SPEC>;
 #[doc = "rng result sync register"]
 pub mod rng_data;

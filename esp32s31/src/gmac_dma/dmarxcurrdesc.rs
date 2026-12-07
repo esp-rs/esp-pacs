@@ -1,28 +1,25 @@
 #[doc = "Register `DMARXCURRDESC` reader"]
-pub type R = crate::R<DMARXCURRDESC_SPEC>;
-#[doc = "Field `CURRDESAPTR` reader - Host Receive Descriptor Address Pointer"]
-pub type CURRDESAPTR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Host Receive Descriptor Address Pointer"]
     #[inline(always)]
-    pub fn currdesaptr(&self) -> CURRDESAPTR_R {
-        CURRDESAPTR_R::new(self.bits)
+    pub fn currdesaptr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DMARXCURRDESC")
-            .field("currdesaptr", &self.currdesaptr())
-            .finish()
-    }
-}
-#[doc = "Points to the start of current Receive Descriptor read by the DMA\n\nYou can [`read`](crate::Reg::read) this register and get [`dmarxcurrdesc::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DMARXCURRDESC` register"]
 pub struct DMARXCURRDESC_SPEC;
-impl crate::RegisterSpec for DMARXCURRDESC_SPEC {
+unsafe impl crate::RegisterSpec for DMARXCURRDESC_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`dmarxcurrdesc::R`](R) reader structure"]
-impl crate::Readable for DMARXCURRDESC_SPEC {}
-#[doc = "`reset()` method sets DMARXCURRDESC to value 0"]
-impl crate::Resettable for DMARXCURRDESC_SPEC {}

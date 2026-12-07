@@ -1,28 +1,26 @@
 #[doc = "Register `STATUS_W1TC` writer"]
-pub type W = crate::W<STATUS_W1TC_SPEC>;
-#[doc = "Field `GPIO_STATUS_INT_W1TC` writer - RTC GPIO 0 ~ 21 interrupt status write 1 to clear"]
-pub type GPIO_STATUS_INT_W1TC_W<'a, REG> = crate::FieldWriter<'a, REG, 22, u32>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<STATUS_W1TC_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 10:31 - RTC GPIO 0 ~ 21 interrupt status write 1 to clear"]
     #[inline(always)]
-    pub fn gpio_status_int_w1tc(&mut self) -> GPIO_STATUS_INT_W1TC_W<'_, STATUS_W1TC_SPEC> {
-        GPIO_STATUS_INT_W1TC_W::new(self, 10)
+    pub fn gpio_status_int_w1tc(&mut self) -> crate::FieldWriter<'_, STATUS_W1TC_SPEC, 22, u32> {
+        <crate::FieldWriter<'_, STATUS_W1TC_SPEC, 22, u32>>::new(self, 10)
     }
 }
-#[doc = "One clear RTC GPIO 0 ~ 21 interrupt status\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status_w1tc::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`STATUS_W1TC` register"]
 pub struct STATUS_W1TC_SPEC;
-impl crate::RegisterSpec for STATUS_W1TC_SPEC {
+unsafe impl crate::RegisterSpec for STATUS_W1TC_SPEC {
     type Ux = u32;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
 }
-#[doc = "`write(|w| ..)` method takes [`status_w1tc::W`](W) writer structure"]
-impl crate::Writable for STATUS_W1TC_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets STATUS_W1TC to value 0"]
-impl crate::Resettable for STATUS_W1TC_SPEC {}

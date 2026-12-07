@@ -1,47 +1,61 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster INT_CH%s, containing INT_RAW_CH?, INT_ST_CH?, INT_ENA_CH?, INT_CLR_CH?"]
 pub struct INT_CH {
-    raw: RAW,
-    st: ST,
-    ena: ENA,
-    clr: CLR,
+    ptr: *mut u8,
+}
+unsafe impl Send for INT_CH {}
+unsafe impl crate::FromPtr for INT_CH {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl INT_CH {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - DMA_INT_RAW_CH0_REG."]
     #[inline(always)]
-    pub const fn raw(&self) -> &RAW {
-        &self.raw
+    pub const fn raw(self) -> RAW {
+        unsafe { <RAW>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - DMA_INT_ST_CH0_REG."]
     #[inline(always)]
-    pub const fn st(&self) -> &ST {
-        &self.st
+    pub const fn st(self) -> ST {
+        unsafe { <ST>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - DMA_INT_ENA_CH0_REG."]
     #[inline(always)]
-    pub const fn ena(&self) -> &ENA {
-        &self.ena
+    pub const fn ena(self) -> ENA {
+        unsafe { <ENA>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - DMA_INT_CLR_CH0_REG."]
     #[inline(always)]
-    pub const fn clr(&self) -> &CLR {
-        &self.clr
+    pub const fn clr(self) -> CLR {
+        unsafe { <CLR>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
 }
-#[doc = "RAW (rw) register accessor: DMA_INT_RAW_CH0_REG.\n\nYou can [`read`](crate::Reg::read) this register and get [`raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@raw`] module"]
+#[doc = "DMA_INT_RAW_CH0_REG.\n\nRead-write, reset value `0`. Fields: [`R`](raw::R), [`W`](raw::W)."]
 pub type RAW = crate::Reg<raw::RAW_SPEC>;
 #[doc = "DMA_INT_RAW_CH0_REG."]
 pub mod raw;
-#[doc = "ST (r) register accessor: DMA_INT_ST_CH0_REG.\n\nYou can [`read`](crate::Reg::read) this register and get [`st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@st`] module"]
+#[doc = "DMA_INT_ST_CH0_REG.\n\nRead-only, reset value `0`. Fields: [`R`](st::R)."]
 pub type ST = crate::Reg<st::ST_SPEC>;
 #[doc = "DMA_INT_ST_CH0_REG."]
 pub mod st;
-#[doc = "ENA (rw) register accessor: DMA_INT_ENA_CH0_REG.\n\nYou can [`read`](crate::Reg::read) this register and get [`ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ena`] module"]
+#[doc = "DMA_INT_ENA_CH0_REG.\n\nRead-write, reset value `0`. Fields: [`R`](ena::R), [`W`](ena::W)."]
 pub type ENA = crate::Reg<ena::ENA_SPEC>;
 #[doc = "DMA_INT_ENA_CH0_REG."]
 pub mod ena;
-#[doc = "CLR (w) register accessor: DMA_INT_CLR_CH0_REG.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clr`] module"]
+#[doc = "DMA_INT_CLR_CH0_REG.\n\nWrite-only, reset value `0`. Fields: [`W`](clr::W)."]
 pub type CLR = crate::Reg<clr::CLR_SPEC>;
 #[doc = "DMA_INT_CLR_CH0_REG."]
 pub mod clr;

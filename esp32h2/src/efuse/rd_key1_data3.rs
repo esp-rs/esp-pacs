@@ -1,28 +1,25 @@
 #[doc = "Register `RD_KEY1_DATA3` reader"]
-pub type R = crate::R<RD_KEY1_DATA3_SPEC>;
-#[doc = "Field `KEY1_DATA3` reader - Stores the third 32 bits of KEY1."]
-pub type KEY1_DATA3_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Stores the third 32 bits of KEY1."]
     #[inline(always)]
-    pub fn key1_data3(&self) -> KEY1_DATA3_R {
-        KEY1_DATA3_R::new(self.bits)
+    pub fn key1_data3(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RD_KEY1_DATA3")
-            .field("key1_data3", &self.key1_data3())
-            .finish()
-    }
-}
-#[doc = "Register $n of BLOCK5 (KEY1).\n\nYou can [`read`](crate::Reg::read) this register and get [`rd_key1_data3::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RD_KEY1_DATA3` register"]
 pub struct RD_KEY1_DATA3_SPEC;
-impl crate::RegisterSpec for RD_KEY1_DATA3_SPEC {
+unsafe impl crate::RegisterSpec for RD_KEY1_DATA3_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`rd_key1_data3::R`](R) reader structure"]
-impl crate::Readable for RD_KEY1_DATA3_SPEC {}
-#[doc = "`reset()` method sets RD_KEY1_DATA3 to value 0"]
-impl crate::Resettable for RD_KEY1_DATA3_SPEC {}

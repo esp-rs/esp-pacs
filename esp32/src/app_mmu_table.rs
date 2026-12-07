@@ -1,23 +1,36 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    entry: [ENTRY; 64],
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x100 - Flash MMU table entry"]
     #[inline(always)]
-    pub const fn entry(&self, n: usize) -> &ENTRY {
-        &self.entry[n]
+    pub const fn entry(self, n: usize) -> ENTRY {
+        #[allow(clippy::no_effect)]
+        [(); 64][n];
+        unsafe { <ENTRY>::from_ptr(self.ptr.wrapping_add(0 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x100 - Flash MMU table entry"]
     #[inline(always)]
-    pub fn entry_iter(&self) -> impl Iterator<Item = &ENTRY> {
-        self.entry.iter()
+    pub fn entry_iter(self) -> crate::ArrayIter<ENTRY> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 4, 64) }
     }
 }
-#[doc = "ENTRY (rw) register accessor: Flash MMU table entry\n\nYou can [`read`](crate::Reg::read) this register and get [`entry::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`entry::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@entry`] module"]
+#[doc = "Flash MMU table entry\n\nRead-write, reset value `0`. Fields: [`R`](entry::R), [`W`](entry::W)."]
 pub type ENTRY = crate::Reg<entry::ENTRY_SPEC>;
 #[doc = "Flash MMU table entry"]
 pub mod entry;

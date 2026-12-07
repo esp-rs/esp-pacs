@@ -1,43 +1,43 @@
 #[doc = "Register `HP_GPIO_SECURITY_2` reader"]
-pub type R = crate::R<HP_GPIO_SECURITY_2_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `HP_GPIO_SECURITY_2` writer"]
-pub type W = crate::W<HP_GPIO_SECURITY_2_SPEC>;
-#[doc = "Field `HP_GPIO_LOCK_P2` reader - This field decides whether hp_gpio_config of PIN32~39 can be locked, or not. 0 (default): unlocked. 1: locked."]
-pub type HP_GPIO_LOCK_P2_R = crate::FieldReader;
-#[doc = "Field `HP_GPIO_LOCK_P2` writer - This field decides whether hp_gpio_config of PIN32~39 can be locked, or not. 0 (default): unlocked. 1: locked."]
-pub type HP_GPIO_LOCK_P2_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - This field decides whether hp_gpio_config of PIN32~39 can be locked, or not. 0 (default): unlocked. 1: locked."]
     #[inline(always)]
-    pub fn hp_gpio_lock_p2(&self) -> HP_GPIO_LOCK_P2_R {
-        HP_GPIO_LOCK_P2_R::new((self.bits & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HP_GPIO_SECURITY_2")
-            .field("hp_gpio_lock_p2", &self.hp_gpio_lock_p2())
-            .finish()
+    pub fn hp_gpio_lock_p2(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - This field decides whether hp_gpio_config of PIN32~39 can be locked, or not. 0 (default): unlocked. 1: locked."]
     #[inline(always)]
-    pub fn hp_gpio_lock_p2(&mut self) -> HP_GPIO_LOCK_P2_W<'_, HP_GPIO_SECURITY_2_SPEC> {
-        HP_GPIO_LOCK_P2_W::new(self, 0)
+    pub fn hp_gpio_lock_p2(&mut self) -> crate::FieldWriter<'_, HP_GPIO_SECURITY_2_SPEC, 8> {
+        <crate::FieldWriter<'_, HP_GPIO_SECURITY_2_SPEC, 8>>::new(self, 0)
     }
 }
-#[doc = "need des\n\nYou can [`read`](crate::Reg::read) this register and get [`hp_gpio_security_2::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hp_gpio_security_2::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HP_GPIO_SECURITY_2` register"]
 pub struct HP_GPIO_SECURITY_2_SPEC;
-impl crate::RegisterSpec for HP_GPIO_SECURITY_2_SPEC {
+unsafe impl crate::RegisterSpec for HP_GPIO_SECURITY_2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`hp_gpio_security_2::R`](R) reader structure"]
-impl crate::Readable for HP_GPIO_SECURITY_2_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`hp_gpio_security_2::W`](W) writer structure"]
-impl crate::Writable for HP_GPIO_SECURITY_2_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HP_GPIO_SECURITY_2 to value 0"]
-impl crate::Resettable for HP_GPIO_SECURITY_2_SPEC {}

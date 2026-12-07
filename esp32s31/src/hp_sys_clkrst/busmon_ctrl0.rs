@@ -1,162 +1,113 @@
 #[doc = "Register `BUSMON_CTRL0` reader"]
-pub type R = crate::R<BUSMON_CTRL0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BUSMON_CTRL0` writer"]
-pub type W = crate::W<BUSMON_CTRL0_SPEC>;
-#[doc = "Field `BUSMON_CORE0_CLK_EN` reader - need_des"]
-pub type BUSMON_CORE0_CLK_EN_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE0_CLK_EN` writer - need_des"]
-pub type BUSMON_CORE0_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BUSMON_CORE0_CLK_FORCE_ON` reader - need_des"]
-pub type BUSMON_CORE0_CLK_FORCE_ON_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE0_CLK_FORCE_ON` writer - need_des"]
-pub type BUSMON_CORE0_CLK_FORCE_ON_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BUSMON_CORE0_RST_EN` reader - need_des"]
-pub type BUSMON_CORE0_RST_EN_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE0_RST_EN` writer - need_des"]
-pub type BUSMON_CORE0_RST_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BUSMON_CORE0_FORCE_NORST` reader - need_des"]
-pub type BUSMON_CORE0_FORCE_NORST_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE0_FORCE_NORST` writer - need_des"]
-pub type BUSMON_CORE0_FORCE_NORST_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BUSMON_CORE1_CLK_EN` reader - need_des"]
-pub type BUSMON_CORE1_CLK_EN_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE1_CLK_EN` writer - need_des"]
-pub type BUSMON_CORE1_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BUSMON_CORE1_CLK_FORCE_ON` reader - need_des"]
-pub type BUSMON_CORE1_CLK_FORCE_ON_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE1_CLK_FORCE_ON` writer - need_des"]
-pub type BUSMON_CORE1_CLK_FORCE_ON_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BUSMON_CORE1_RST_EN` reader - need_des"]
-pub type BUSMON_CORE1_RST_EN_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE1_RST_EN` writer - need_des"]
-pub type BUSMON_CORE1_RST_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `BUSMON_CORE1_FORCE_NORST` reader - need_des"]
-pub type BUSMON_CORE1_FORCE_NORST_R = crate::BitReader;
-#[doc = "Field `BUSMON_CORE1_FORCE_NORST` writer - need_des"]
-pub type BUSMON_CORE1_FORCE_NORST_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_clk_en(&self) -> BUSMON_CORE0_CLK_EN_R {
-        BUSMON_CORE0_CLK_EN_R::new((self.bits & 1) != 0)
+    pub fn busmon_core0_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_clk_force_on(&self) -> BUSMON_CORE0_CLK_FORCE_ON_R {
-        BUSMON_CORE0_CLK_FORCE_ON_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn busmon_core0_clk_force_on(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_rst_en(&self) -> BUSMON_CORE0_RST_EN_R {
-        BUSMON_CORE0_RST_EN_R::new(((self.bits >> 2) & 1) != 0)
+    pub fn busmon_core0_rst_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_force_norst(&self) -> BUSMON_CORE0_FORCE_NORST_R {
-        BUSMON_CORE0_FORCE_NORST_R::new(((self.bits >> 3) & 1) != 0)
+    pub fn busmon_core0_force_norst(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_clk_en(&self) -> BUSMON_CORE1_CLK_EN_R {
-        BUSMON_CORE1_CLK_EN_R::new(((self.bits >> 4) & 1) != 0)
+    pub fn busmon_core1_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_clk_force_on(&self) -> BUSMON_CORE1_CLK_FORCE_ON_R {
-        BUSMON_CORE1_CLK_FORCE_ON_R::new(((self.bits >> 5) & 1) != 0)
+    pub fn busmon_core1_clk_force_on(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_rst_en(&self) -> BUSMON_CORE1_RST_EN_R {
-        BUSMON_CORE1_RST_EN_R::new(((self.bits >> 6) & 1) != 0)
+    pub fn busmon_core1_rst_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_force_norst(&self) -> BUSMON_CORE1_FORCE_NORST_R {
-        BUSMON_CORE1_FORCE_NORST_R::new(((self.bits >> 7) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BUSMON_CTRL0")
-            .field("busmon_core0_clk_en", &self.busmon_core0_clk_en())
-            .field(
-                "busmon_core0_clk_force_on",
-                &self.busmon_core0_clk_force_on(),
-            )
-            .field("busmon_core0_rst_en", &self.busmon_core0_rst_en())
-            .field("busmon_core0_force_norst", &self.busmon_core0_force_norst())
-            .field("busmon_core1_clk_en", &self.busmon_core1_clk_en())
-            .field(
-                "busmon_core1_clk_force_on",
-                &self.busmon_core1_clk_force_on(),
-            )
-            .field("busmon_core1_rst_en", &self.busmon_core1_rst_en())
-            .field("busmon_core1_force_norst", &self.busmon_core1_force_norst())
-            .finish()
+    pub fn busmon_core1_force_norst(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_clk_en(&mut self) -> BUSMON_CORE0_CLK_EN_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE0_CLK_EN_W::new(self, 0)
+    pub fn busmon_core0_clk_en(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_clk_force_on(
-        &mut self,
-    ) -> BUSMON_CORE0_CLK_FORCE_ON_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE0_CLK_FORCE_ON_W::new(self, 1)
+    pub fn busmon_core0_clk_force_on(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_rst_en(&mut self) -> BUSMON_CORE0_RST_EN_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE0_RST_EN_W::new(self, 2)
+    pub fn busmon_core0_rst_en(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - need_des"]
     #[inline(always)]
-    pub fn busmon_core0_force_norst(
-        &mut self,
-    ) -> BUSMON_CORE0_FORCE_NORST_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE0_FORCE_NORST_W::new(self, 3)
+    pub fn busmon_core0_force_norst(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_clk_en(&mut self) -> BUSMON_CORE1_CLK_EN_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE1_CLK_EN_W::new(self, 4)
+    pub fn busmon_core1_clk_en(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_clk_force_on(
-        &mut self,
-    ) -> BUSMON_CORE1_CLK_FORCE_ON_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE1_CLK_FORCE_ON_W::new(self, 5)
+    pub fn busmon_core1_clk_force_on(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_rst_en(&mut self) -> BUSMON_CORE1_RST_EN_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE1_RST_EN_W::new(self, 6)
+    pub fn busmon_core1_rst_en(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7 - need_des"]
     #[inline(always)]
-    pub fn busmon_core1_force_norst(
-        &mut self,
-    ) -> BUSMON_CORE1_FORCE_NORST_W<'_, BUSMON_CTRL0_SPEC> {
-        BUSMON_CORE1_FORCE_NORST_W::new(self, 7)
+    pub fn busmon_core1_force_norst(&mut self) -> crate::BitWriter<'_, BUSMON_CTRL0_SPEC> {
+        <crate::BitWriter<'_, BUSMON_CTRL0_SPEC>>::new(self, 7)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`busmon_ctrl0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`busmon_ctrl0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BUSMON_CTRL0` register"]
 pub struct BUSMON_CTRL0_SPEC;
-impl crate::RegisterSpec for BUSMON_CTRL0_SPEC {
+unsafe impl crate::RegisterSpec for BUSMON_CTRL0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`busmon_ctrl0::R`](R) reader structure"]
-impl crate::Readable for BUSMON_CTRL0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`busmon_ctrl0::W`](W) writer structure"]
-impl crate::Writable for BUSMON_CTRL0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BUSMON_CTRL0 to value 0"]
-impl crate::Resettable for BUSMON_CTRL0_SPEC {}

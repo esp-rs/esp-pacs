@@ -1,80 +1,68 @@
 #[doc = "Register `AF_CTRL0` reader"]
-pub type R = crate::R<AF_CTRL0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `AF_CTRL0` writer"]
-pub type W = crate::W<AF_CTRL0_SPEC>;
-#[doc = "Field `AF_AUTO_UPDATE` reader - this bit configures auto_update enable. when set to 1, will update sum and lum each frame"]
-pub type AF_AUTO_UPDATE_R = crate::BitReader;
-#[doc = "Field `AF_AUTO_UPDATE` writer - this bit configures auto_update enable. when set to 1, will update sum and lum each frame"]
-pub type AF_AUTO_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AF_MANUAL_UPDATE` writer - write 1 to this bit will update the sum and lum once"]
-pub type AF_MANUAL_UPDATE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `AF_ENV_THRESHOLD` reader - this field configures env threshold. when both sum and lum changes larger than this value, consider environment changes and need to trigger a new autofocus. 4Bit fractional"]
-pub type AF_ENV_THRESHOLD_R = crate::FieldReader;
-#[doc = "Field `AF_ENV_THRESHOLD` writer - this field configures env threshold. when both sum and lum changes larger than this value, consider environment changes and need to trigger a new autofocus. 4Bit fractional"]
-pub type AF_ENV_THRESHOLD_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `AF_ENV_PERIOD` reader - this field configures environment changes detection period (frame). When set to 0, disable this function"]
-pub type AF_ENV_PERIOD_R = crate::FieldReader;
-#[doc = "Field `AF_ENV_PERIOD` writer - this field configures environment changes detection period (frame). When set to 0, disable this function"]
-pub type AF_ENV_PERIOD_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - this bit configures auto_update enable. when set to 1, will update sum and lum each frame"]
     #[inline(always)]
-    pub fn af_auto_update(&self) -> AF_AUTO_UPDATE_R {
-        AF_AUTO_UPDATE_R::new((self.bits & 1) != 0)
+    pub fn af_auto_update(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 8:11 - this field configures env threshold. when both sum and lum changes larger than this value, consider environment changes and need to trigger a new autofocus. 4Bit fractional"]
     #[inline(always)]
-    pub fn af_env_threshold(&self) -> AF_ENV_THRESHOLD_R {
-        AF_ENV_THRESHOLD_R::new(((self.bits >> 8) & 0x0f) as u8)
+    pub fn af_env_threshold(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 8) & 0x0f) as u8)
     }
     #[doc = "Bits 16:23 - this field configures environment changes detection period (frame). When set to 0, disable this function"]
     #[inline(always)]
-    pub fn af_env_period(&self) -> AF_ENV_PERIOD_R {
-        AF_ENV_PERIOD_R::new(((self.bits >> 16) & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("AF_CTRL0")
-            .field("af_auto_update", &self.af_auto_update())
-            .field("af_env_threshold", &self.af_env_threshold())
-            .field("af_env_period", &self.af_env_period())
-            .finish()
+    pub fn af_env_period(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - this bit configures auto_update enable. when set to 1, will update sum and lum each frame"]
     #[inline(always)]
-    pub fn af_auto_update(&mut self) -> AF_AUTO_UPDATE_W<'_, AF_CTRL0_SPEC> {
-        AF_AUTO_UPDATE_W::new(self, 0)
+    pub fn af_auto_update(&mut self) -> crate::BitWriter<'_, AF_CTRL0_SPEC> {
+        <crate::BitWriter<'_, AF_CTRL0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 4 - write 1 to this bit will update the sum and lum once"]
     #[inline(always)]
-    pub fn af_manual_update(&mut self) -> AF_MANUAL_UPDATE_W<'_, AF_CTRL0_SPEC> {
-        AF_MANUAL_UPDATE_W::new(self, 4)
+    pub fn af_manual_update(&mut self) -> crate::BitWriter<'_, AF_CTRL0_SPEC> {
+        <crate::BitWriter<'_, AF_CTRL0_SPEC>>::new(self, 4)
     }
     #[doc = "Bits 8:11 - this field configures env threshold. when both sum and lum changes larger than this value, consider environment changes and need to trigger a new autofocus. 4Bit fractional"]
     #[inline(always)]
-    pub fn af_env_threshold(&mut self) -> AF_ENV_THRESHOLD_W<'_, AF_CTRL0_SPEC> {
-        AF_ENV_THRESHOLD_W::new(self, 8)
+    pub fn af_env_threshold(&mut self) -> crate::FieldWriter<'_, AF_CTRL0_SPEC, 4> {
+        <crate::FieldWriter<'_, AF_CTRL0_SPEC, 4>>::new(self, 8)
     }
     #[doc = "Bits 16:23 - this field configures environment changes detection period (frame). When set to 0, disable this function"]
     #[inline(always)]
-    pub fn af_env_period(&mut self) -> AF_ENV_PERIOD_W<'_, AF_CTRL0_SPEC> {
-        AF_ENV_PERIOD_W::new(self, 16)
+    pub fn af_env_period(&mut self) -> crate::FieldWriter<'_, AF_CTRL0_SPEC, 8> {
+        <crate::FieldWriter<'_, AF_CTRL0_SPEC, 8>>::new(self, 16)
     }
 }
-#[doc = "af control register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`af_ctrl0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`af_ctrl0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`AF_CTRL0` register"]
 pub struct AF_CTRL0_SPEC;
-impl crate::RegisterSpec for AF_CTRL0_SPEC {
+unsafe impl crate::RegisterSpec for AF_CTRL0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`af_ctrl0::R`](R) reader structure"]
-impl crate::Readable for AF_CTRL0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`af_ctrl0::W`](W) writer structure"]
-impl crate::Writable for AF_CTRL0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets AF_CTRL0 to value 0"]
-impl crate::Resettable for AF_CTRL0_SPEC {}

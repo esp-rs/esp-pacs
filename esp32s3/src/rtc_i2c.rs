@@ -1,170 +1,167 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    scl_low: SCL_LOW,
-    ctrl: CTRL,
-    status: STATUS,
-    to: TO,
-    slave_addr: SLAVE_ADDR,
-    scl_high: SCL_HIGH,
-    sda_duty: SDA_DUTY,
-    scl_start_period: SCL_START_PERIOD,
-    scl_stop_period: SCL_STOP_PERIOD,
-    int_clr: INT_CLR,
-    int_raw: INT_RAW,
-    int_st: INT_ST,
-    int_ena: INT_ENA,
-    data: DATA,
-    cmd: [CMD; 16],
-    _reserved15: [u8; 0x84],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - configure low scl period"]
     #[inline(always)]
-    pub const fn scl_low(&self) -> &SCL_LOW {
-        &self.scl_low
+    pub const fn scl_low(self) -> SCL_LOW {
+        unsafe { <SCL_LOW>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - configure i2c ctrl"]
     #[inline(always)]
-    pub const fn ctrl(&self) -> &CTRL {
-        &self.ctrl
+    pub const fn ctrl(self) -> CTRL {
+        unsafe { <CTRL>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - get i2c status"]
     #[inline(always)]
-    pub const fn status(&self) -> &STATUS {
-        &self.status
+    pub const fn status(self) -> STATUS {
+        unsafe { <STATUS>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - configure time out"]
     #[inline(always)]
-    pub const fn to(&self) -> &TO {
-        &self.to
+    pub const fn to(self) -> TO {
+        unsafe { <TO>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - configure slave id"]
     #[inline(always)]
-    pub const fn slave_addr(&self) -> &SLAVE_ADDR {
-        &self.slave_addr
+    pub const fn slave_addr(self) -> SLAVE_ADDR {
+        unsafe { <SLAVE_ADDR>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - configure high scl period"]
     #[inline(always)]
-    pub const fn scl_high(&self) -> &SCL_HIGH {
-        &self.scl_high
+    pub const fn scl_high(self) -> SCL_HIGH {
+        unsafe { <SCL_HIGH>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - configure sda duty"]
     #[inline(always)]
-    pub const fn sda_duty(&self) -> &SDA_DUTY {
-        &self.sda_duty
+    pub const fn sda_duty(self) -> SDA_DUTY {
+        unsafe { <SDA_DUTY>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - configure scl start period"]
     #[inline(always)]
-    pub const fn scl_start_period(&self) -> &SCL_START_PERIOD {
-        &self.scl_start_period
+    pub const fn scl_start_period(self) -> SCL_START_PERIOD {
+        unsafe { <SCL_START_PERIOD>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - configure scl stop period"]
     #[inline(always)]
-    pub const fn scl_stop_period(&self) -> &SCL_STOP_PERIOD {
-        &self.scl_stop_period
+    pub const fn scl_stop_period(self) -> SCL_STOP_PERIOD {
+        unsafe { <SCL_STOP_PERIOD>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - interrupt clear register"]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - interrupt raw register"]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - interrupt state register"]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - interrupt enable register"]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x34 - get i2c data status"]
     #[inline(always)]
-    pub const fn data(&self) -> &DATA {
-        &self.data
+    pub const fn data(self) -> DATA {
+        unsafe { <DATA>::from_ptr(self.ptr.wrapping_add(52).cast()) }
     }
     #[doc = "0x38..0x78 - I2C command%s register"]
     #[inline(always)]
-    pub const fn cmd(&self, n: usize) -> &CMD {
-        &self.cmd[n]
+    pub const fn cmd(self, n: usize) -> CMD {
+        #[allow(clippy::no_effect)]
+        [(); 16][n];
+        unsafe { <CMD>::from_ptr(self.ptr.wrapping_add(56 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x38..0x78 - I2C command%s register"]
     #[inline(always)]
-    pub fn cmd_iter(&self) -> impl Iterator<Item = &CMD> {
-        self.cmd.iter()
+    pub fn cmd_iter(self) -> crate::ArrayIter<CMD> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(56), 4, 16) }
     }
     #[doc = "0xfc - version register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(252).cast()) }
     }
 }
-#[doc = "SCL_LOW (rw) register accessor: configure low scl period\n\nYou can [`read`](crate::Reg::read) this register and get [`scl_low::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_low::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_low`] module"]
+#[doc = "configure low scl period\n\nRead-write, reset value `0x0100`. Fields: [`R`](scl_low::R), [`W`](scl_low::W)."]
 pub type SCL_LOW = crate::Reg<scl_low::SCL_LOW_SPEC>;
 #[doc = "configure low scl period"]
 pub mod scl_low;
-#[doc = "CTRL (rw) register accessor: configure i2c ctrl\n\nYou can [`read`](crate::Reg::read) this register and get [`ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl`] module"]
+#[doc = "configure i2c ctrl\n\nRead-write, reset value `0`. Fields: [`R`](ctrl::R), [`W`](ctrl::W)."]
 pub type CTRL = crate::Reg<ctrl::CTRL_SPEC>;
 #[doc = "configure i2c ctrl"]
 pub mod ctrl;
-#[doc = "STATUS (r) register accessor: get i2c status\n\nYou can [`read`](crate::Reg::read) this register and get [`status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status`] module"]
+#[doc = "get i2c status\n\nRead-only, reset value `0`. Fields: [`R`](status::R)."]
 pub type STATUS = crate::Reg<status::STATUS_SPEC>;
 #[doc = "get i2c status"]
 pub mod status;
-#[doc = "TO (rw) register accessor: configure time out\n\nYou can [`read`](crate::Reg::read) this register and get [`to::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`to::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@to`] module"]
+#[doc = "configure time out\n\nRead-write, reset value `0x0001_0000`. Fields: [`R`](to::R), [`W`](to::W)."]
 pub type TO = crate::Reg<to::TO_SPEC>;
 #[doc = "configure time out"]
 pub mod to;
-#[doc = "SLAVE_ADDR (rw) register accessor: configure slave id\n\nYou can [`read`](crate::Reg::read) this register and get [`slave_addr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`slave_addr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@slave_addr`] module"]
+#[doc = "configure slave id\n\nRead-write, reset value `0`. Fields: [`R`](slave_addr::R), [`W`](slave_addr::W)."]
 pub type SLAVE_ADDR = crate::Reg<slave_addr::SLAVE_ADDR_SPEC>;
 #[doc = "configure slave id"]
 pub mod slave_addr;
-#[doc = "SCL_HIGH (rw) register accessor: configure high scl period\n\nYou can [`read`](crate::Reg::read) this register and get [`scl_high::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_high::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_high`] module"]
+#[doc = "configure high scl period\n\nRead-write, reset value `0x0100`. Fields: [`R`](scl_high::R), [`W`](scl_high::W)."]
 pub type SCL_HIGH = crate::Reg<scl_high::SCL_HIGH_SPEC>;
 #[doc = "configure high scl period"]
 pub mod scl_high;
-#[doc = "SDA_DUTY (rw) register accessor: configure sda duty\n\nYou can [`read`](crate::Reg::read) this register and get [`sda_duty::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sda_duty::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sda_duty`] module"]
+#[doc = "configure sda duty\n\nRead-write, reset value `0x10`. Fields: [`R`](sda_duty::R), [`W`](sda_duty::W)."]
 pub type SDA_DUTY = crate::Reg<sda_duty::SDA_DUTY_SPEC>;
 #[doc = "configure sda duty"]
 pub mod sda_duty;
-#[doc = "SCL_START_PERIOD (rw) register accessor: configure scl start period\n\nYou can [`read`](crate::Reg::read) this register and get [`scl_start_period::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_start_period::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_start_period`] module"]
+#[doc = "configure scl start period\n\nRead-write, reset value `0x08`. Fields: [`R`](scl_start_period::R), [`W`](scl_start_period::W)."]
 pub type SCL_START_PERIOD = crate::Reg<scl_start_period::SCL_START_PERIOD_SPEC>;
 #[doc = "configure scl start period"]
 pub mod scl_start_period;
-#[doc = "SCL_STOP_PERIOD (rw) register accessor: configure scl stop period\n\nYou can [`read`](crate::Reg::read) this register and get [`scl_stop_period::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scl_stop_period::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scl_stop_period`] module"]
+#[doc = "configure scl stop period\n\nRead-write, reset value `0x08`. Fields: [`R`](scl_stop_period::R), [`W`](scl_stop_period::W)."]
 pub type SCL_STOP_PERIOD = crate::Reg<scl_stop_period::SCL_STOP_PERIOD_SPEC>;
 #[doc = "configure scl stop period"]
 pub mod scl_stop_period;
-#[doc = "INT_CLR (w) register accessor: interrupt clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "interrupt clear register\n\nWrite-only, reset value `0`. Fields: [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "interrupt clear register"]
 pub mod int_clr;
-#[doc = "INT_RAW (r) register accessor: interrupt raw register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "interrupt raw register\n\nRead-only, reset value `0`. Fields: [`R`](int_raw::R)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "interrupt raw register"]
 pub mod int_raw;
-#[doc = "INT_ST (r) register accessor: interrupt state register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "interrupt state register\n\nRead-only, reset value `0`. Fields: [`R`](int_st::R)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = "interrupt state register"]
 pub mod int_st;
-#[doc = "INT_ENA (rw) register accessor: interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "interrupt enable register\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "interrupt enable register"]
 pub mod int_ena;
-#[doc = "DATA (rw) register accessor: get i2c data status\n\nYou can [`read`](crate::Reg::read) this register and get [`data::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`data::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@data`] module"]
+#[doc = "get i2c data status\n\nRead-write, reset value `0`. Fields: [`R`](data::R), [`W`](data::W)."]
 pub type DATA = crate::Reg<data::DATA_SPEC>;
 #[doc = "get i2c data status"]
 pub mod data;
-#[doc = "CMD (rw) register accessor: I2C command%s register\n\nYou can [`read`](crate::Reg::read) this register and get [`cmd::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cmd::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cmd`] module"]
+#[doc = "I2C command%s register\n\nRead-write, reset value `0x0903`. Fields: [`R`](cmd::R), [`W`](cmd::W)."]
 pub type CMD = crate::Reg<cmd::CMD_SPEC>;
 #[doc = "I2C command%s register"]
 pub mod cmd;

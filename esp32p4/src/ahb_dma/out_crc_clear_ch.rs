@@ -1,43 +1,43 @@
 #[doc = "Register `OUT_CRC_CLEAR_CH%s` reader"]
-pub type R = crate::R<OUT_CRC_CLEAR_CH_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `OUT_CRC_CLEAR_CH%s` writer"]
-pub type W = crate::W<OUT_CRC_CLEAR_CH_SPEC>;
-#[doc = "Field `OUT_CRC_CLEAR_CH` reader - This register is used to clear ch0 of tx crc result"]
-pub type OUT_CRC_CLEAR_CH_R = crate::BitReader;
-#[doc = "Field `OUT_CRC_CLEAR_CH` writer - This register is used to clear ch0 of tx crc result"]
-pub type OUT_CRC_CLEAR_CH_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - This register is used to clear ch0 of tx crc result"]
     #[inline(always)]
-    pub fn out_crc_clear_ch(&self) -> OUT_CRC_CLEAR_CH_R {
-        OUT_CRC_CLEAR_CH_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("OUT_CRC_CLEAR_CH")
-            .field("out_crc_clear_ch", &self.out_crc_clear_ch())
-            .finish()
+    pub fn out_crc_clear_ch(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - This register is used to clear ch0 of tx crc result"]
     #[inline(always)]
-    pub fn out_crc_clear_ch(&mut self) -> OUT_CRC_CLEAR_CH_W<'_, OUT_CRC_CLEAR_CH_SPEC> {
-        OUT_CRC_CLEAR_CH_W::new(self, 0)
+    pub fn out_crc_clear_ch(&mut self) -> crate::BitWriter<'_, OUT_CRC_CLEAR_CH_SPEC> {
+        <crate::BitWriter<'_, OUT_CRC_CLEAR_CH_SPEC>>::new(self, 0)
     }
 }
-#[doc = "This register is used to clear ch%s crc result\n\nYou can [`read`](crate::Reg::read) this register and get [`out_crc_clear_ch::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_crc_clear_ch::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`OUT_CRC_CLEAR_CH%s` register"]
 pub struct OUT_CRC_CLEAR_CH_SPEC;
-impl crate::RegisterSpec for OUT_CRC_CLEAR_CH_SPEC {
+unsafe impl crate::RegisterSpec for OUT_CRC_CLEAR_CH_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`out_crc_clear_ch::R`](R) reader structure"]
-impl crate::Readable for OUT_CRC_CLEAR_CH_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`out_crc_clear_ch::W`](W) writer structure"]
-impl crate::Writable for OUT_CRC_CLEAR_CH_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets OUT_CRC_CLEAR_CH%s to value 0"]
-impl crate::Resettable for OUT_CRC_CLEAR_CH_SPEC {}

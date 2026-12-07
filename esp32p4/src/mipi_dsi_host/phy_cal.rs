@@ -1,43 +1,43 @@
 #[doc = "Register `PHY_CAL` reader"]
-pub type R = crate::R<PHY_CAL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PHY_CAL` writer"]
-pub type W = crate::W<PHY_CAL_SPEC>;
-#[doc = "Field `TXSKEWCALHS` reader - NA"]
-pub type TXSKEWCALHS_R = crate::BitReader;
-#[doc = "Field `TXSKEWCALHS` writer - NA"]
-pub type TXSKEWCALHS_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn txskewcalhs(&self) -> TXSKEWCALHS_R {
-        TXSKEWCALHS_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PHY_CAL")
-            .field("txskewcalhs", &self.txskewcalhs())
-            .finish()
+    pub fn txskewcalhs(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - NA"]
     #[inline(always)]
-    pub fn txskewcalhs(&mut self) -> TXSKEWCALHS_W<'_, PHY_CAL_SPEC> {
-        TXSKEWCALHS_W::new(self, 0)
+    pub fn txskewcalhs(&mut self) -> crate::BitWriter<'_, PHY_CAL_SPEC> {
+        <crate::BitWriter<'_, PHY_CAL_SPEC>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`phy_cal::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`phy_cal::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PHY_CAL` register"]
 pub struct PHY_CAL_SPEC;
-impl crate::RegisterSpec for PHY_CAL_SPEC {
+unsafe impl crate::RegisterSpec for PHY_CAL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`phy_cal::R`](R) reader structure"]
-impl crate::Readable for PHY_CAL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`phy_cal::W`](W) writer structure"]
-impl crate::Writable for PHY_CAL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PHY_CAL to value 0"]
-impl crate::Resettable for PHY_CAL_SPEC {}

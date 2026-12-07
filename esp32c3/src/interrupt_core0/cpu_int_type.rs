@@ -1,43 +1,43 @@
 #[doc = "Register `CPU_INT_TYPE` reader"]
-pub type R = crate::R<CPU_INT_TYPE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CPU_INT_TYPE` writer"]
-pub type W = crate::W<CPU_INT_TYPE_SPEC>;
-#[doc = "Field `CPU_INT_TYPE` reader - reg_core0_cpu_int_type"]
-pub type CPU_INT_TYPE_R = crate::FieldReader<u32>;
-#[doc = "Field `CPU_INT_TYPE` writer - reg_core0_cpu_int_type"]
-pub type CPU_INT_TYPE_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - reg_core0_cpu_int_type"]
     #[inline(always)]
-    pub fn cpu_int_type(&self) -> CPU_INT_TYPE_R {
-        CPU_INT_TYPE_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CPU_INT_TYPE")
-            .field("cpu_int_type", &self.cpu_int_type())
-            .finish()
+    pub fn cpu_int_type(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - reg_core0_cpu_int_type"]
     #[inline(always)]
-    pub fn cpu_int_type(&mut self) -> CPU_INT_TYPE_W<'_, CPU_INT_TYPE_SPEC> {
-        CPU_INT_TYPE_W::new(self, 0)
+    pub fn cpu_int_type(&mut self) -> crate::FieldWriter<'_, CPU_INT_TYPE_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, CPU_INT_TYPE_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "mac intr map register\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_int_type::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu_int_type::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CPU_INT_TYPE` register"]
 pub struct CPU_INT_TYPE_SPEC;
-impl crate::RegisterSpec for CPU_INT_TYPE_SPEC {
+unsafe impl crate::RegisterSpec for CPU_INT_TYPE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cpu_int_type::R`](R) reader structure"]
-impl crate::Readable for CPU_INT_TYPE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cpu_int_type::W`](W) writer structure"]
-impl crate::Writable for CPU_INT_TYPE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CPU_INT_TYPE to value 0"]
-impl crate::Resettable for CPU_INT_TYPE_SPEC {}

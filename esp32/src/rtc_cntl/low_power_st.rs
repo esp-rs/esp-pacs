@@ -1,36 +1,30 @@
 #[doc = "Register `LOW_POWER_ST` reader"]
-pub type R = crate::R<LOW_POWER_ST_SPEC>;
-#[doc = "Field `LOW_POWER_DIAG0` reader - "]
-pub type LOW_POWER_DIAG0_R = crate::FieldReader<u32>;
-#[doc = "Field `RDY_FOR_WAKEUP` reader - 1 if RTC controller is ready to execute WAKE instruction, 0 otherwise"]
-pub type RDY_FOR_WAKEUP_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn low_power_diag0(&self) -> LOW_POWER_DIAG0_R {
-        LOW_POWER_DIAG0_R::new(self.bits)
+    pub fn low_power_diag0(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
     #[doc = "Bit 19 - 1 if RTC controller is ready to execute WAKE instruction, 0 otherwise"]
     #[inline(always)]
-    pub fn rdy_for_wakeup(&self) -> RDY_FOR_WAKEUP_R {
-        RDY_FOR_WAKEUP_R::new(((self.bits >> 19) & 1) != 0)
+    pub fn rdy_for_wakeup(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 19) & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LOW_POWER_ST")
-            .field("low_power_diag0", &self.low_power_diag0())
-            .field("rdy_for_wakeup", &self.rdy_for_wakeup())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`low_power_st::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LOW_POWER_ST` register"]
 pub struct LOW_POWER_ST_SPEC;
-impl crate::RegisterSpec for LOW_POWER_ST_SPEC {
+unsafe impl crate::RegisterSpec for LOW_POWER_ST_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`low_power_st::R`](R) reader structure"]
-impl crate::Readable for LOW_POWER_ST_SPEC {}
-#[doc = "`reset()` method sets LOW_POWER_ST to value 0"]
-impl crate::Resettable for LOW_POWER_ST_SPEC {}

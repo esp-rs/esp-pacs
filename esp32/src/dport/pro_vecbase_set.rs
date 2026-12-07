@@ -1,43 +1,43 @@
 #[doc = "Register `PRO_VECBASE_SET` reader"]
-pub type R = crate::R<PRO_VECBASE_SET_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PRO_VECBASE_SET` writer"]
-pub type W = crate::W<PRO_VECBASE_SET_SPEC>;
-#[doc = "Field `PRO_OUT_VECBASE` reader - "]
-pub type PRO_OUT_VECBASE_R = crate::FieldReader<u32>;
-#[doc = "Field `PRO_OUT_VECBASE` writer - "]
-pub type PRO_OUT_VECBASE_W<'a, REG> = crate::FieldWriter<'a, REG, 22, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:21"]
     #[inline(always)]
-    pub fn pro_out_vecbase(&self) -> PRO_OUT_VECBASE_R {
-        PRO_OUT_VECBASE_R::new(self.bits & 0x003f_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PRO_VECBASE_SET")
-            .field("pro_out_vecbase", &self.pro_out_vecbase())
-            .finish()
+    pub fn pro_out_vecbase(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x003f_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:21"]
     #[inline(always)]
-    pub fn pro_out_vecbase(&mut self) -> PRO_OUT_VECBASE_W<'_, PRO_VECBASE_SET_SPEC> {
-        PRO_OUT_VECBASE_W::new(self, 0)
+    pub fn pro_out_vecbase(&mut self) -> crate::FieldWriter<'_, PRO_VECBASE_SET_SPEC, 22, u32> {
+        <crate::FieldWriter<'_, PRO_VECBASE_SET_SPEC, 22, u32>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`pro_vecbase_set::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pro_vecbase_set::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PRO_VECBASE_SET` register"]
 pub struct PRO_VECBASE_SET_SPEC;
-impl crate::RegisterSpec for PRO_VECBASE_SET_SPEC {
+unsafe impl crate::RegisterSpec for PRO_VECBASE_SET_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`pro_vecbase_set::R`](R) reader structure"]
-impl crate::Readable for PRO_VECBASE_SET_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pro_vecbase_set::W`](W) writer structure"]
-impl crate::Writable for PRO_VECBASE_SET_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PRO_VECBASE_SET to value 0"]
-impl crate::Resettable for PRO_VECBASE_SET_SPEC {}

@@ -1,31 +1,25 @@
 #[doc = "Register `CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT` reader"]
-pub type R = crate::R<CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT_SPEC>;
-#[doc = "Field `CACHE_L2_IBUS2_NXTLVL_RD_CNT` reader - The register records the number of times that L2-Cache accesses external memory due to L1-ICache2 accessing L2-Cache due to bus2 accessing L1-ICache2."]
-pub type CACHE_L2_IBUS2_NXTLVL_RD_CNT_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The register records the number of times that L2-Cache accesses external memory due to L1-ICache2 accessing L2-Cache due to bus2 accessing L1-ICache2."]
     #[inline(always)]
-    pub fn cache_l2_ibus2_nxtlvl_rd_cnt(&self) -> CACHE_L2_IBUS2_NXTLVL_RD_CNT_R {
-        CACHE_L2_IBUS2_NXTLVL_RD_CNT_R::new(self.bits)
+    pub fn cache_l2_ibus2_nxtlvl_rd_cnt(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT")
-            .field(
-                "cache_l2_ibus2_nxtlvl_rd_cnt",
-                &self.cache_l2_ibus2_nxtlvl_rd_cnt(),
-            )
-            .finish()
-    }
-}
-#[doc = "L2-Cache bus2 Next-Level-Access Counter register\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_l2_ibus2_acs_nxtlvl_rd_cnt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT` register"]
 pub struct CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT_SPEC;
-impl crate::RegisterSpec for CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT_SPEC {
+unsafe impl crate::RegisterSpec for CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`cache_l2_ibus2_acs_nxtlvl_rd_cnt::R`](R) reader structure"]
-impl crate::Readable for CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT_SPEC {}
-#[doc = "`reset()` method sets CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT to value 0"]
-impl crate::Resettable for CACHE_L2_IBUS2_ACS_NXTLVL_RD_CNT_SPEC {}

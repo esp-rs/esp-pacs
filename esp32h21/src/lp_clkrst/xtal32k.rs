@@ -1,105 +1,84 @@
 #[doc = "Register `XTAL32K` reader"]
-pub type R = crate::R<XTAL32K_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `XTAL32K` writer"]
-pub type W = crate::W<XTAL32K_SPEC>;
-#[doc = "Field `RTC_SEL_POWER_XTAL32K` reader - need_des"]
-pub type RTC_SEL_POWER_XTAL32K_R = crate::BitReader;
-#[doc = "Field `RTC_SEL_POWER_XTAL32K` writer - need_des"]
-pub type RTC_SEL_POWER_XTAL32K_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DRES_XTAL32K` reader - need_des"]
-pub type DRES_XTAL32K_R = crate::FieldReader;
-#[doc = "Field `DRES_XTAL32K` writer - need_des"]
-pub type DRES_XTAL32K_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `DGM_XTAL32K` reader - need_des"]
-pub type DGM_XTAL32K_R = crate::FieldReader;
-#[doc = "Field `DGM_XTAL32K` writer - need_des"]
-pub type DGM_XTAL32K_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
-#[doc = "Field `DBUF_XTAL32K` reader - need_des"]
-pub type DBUF_XTAL32K_R = crate::BitReader;
-#[doc = "Field `DBUF_XTAL32K` writer - need_des"]
-pub type DBUF_XTAL32K_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DAC_XTAL32K` reader - need_des"]
-pub type DAC_XTAL32K_R = crate::FieldReader;
-#[doc = "Field `DAC_XTAL32K` writer - need_des"]
-pub type DAC_XTAL32K_W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 21 - need_des"]
     #[inline(always)]
-    pub fn rtc_sel_power_xtal32k(&self) -> RTC_SEL_POWER_XTAL32K_R {
-        RTC_SEL_POWER_XTAL32K_R::new(((self.bits >> 21) & 1) != 0)
+    pub fn rtc_sel_power_xtal32k(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 21) & 1) != 0)
     }
     #[doc = "Bits 22:24 - need_des"]
     #[inline(always)]
-    pub fn dres_xtal32k(&self) -> DRES_XTAL32K_R {
-        DRES_XTAL32K_R::new(((self.bits >> 22) & 7) as u8)
+    pub fn dres_xtal32k(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 22) & 7) as u8)
     }
     #[doc = "Bits 25:27 - need_des"]
     #[inline(always)]
-    pub fn dgm_xtal32k(&self) -> DGM_XTAL32K_R {
-        DGM_XTAL32K_R::new(((self.bits >> 25) & 7) as u8)
+    pub fn dgm_xtal32k(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 25) & 7) as u8)
     }
     #[doc = "Bit 28 - need_des"]
     #[inline(always)]
-    pub fn dbuf_xtal32k(&self) -> DBUF_XTAL32K_R {
-        DBUF_XTAL32K_R::new(((self.bits >> 28) & 1) != 0)
+    pub fn dbuf_xtal32k(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bits 29:31 - need_des"]
     #[inline(always)]
-    pub fn dac_xtal32k(&self) -> DAC_XTAL32K_R {
-        DAC_XTAL32K_R::new(((self.bits >> 29) & 7) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("XTAL32K")
-            .field("rtc_sel_power_xtal32k", &self.rtc_sel_power_xtal32k())
-            .field("dres_xtal32k", &self.dres_xtal32k())
-            .field("dgm_xtal32k", &self.dgm_xtal32k())
-            .field("dbuf_xtal32k", &self.dbuf_xtal32k())
-            .field("dac_xtal32k", &self.dac_xtal32k())
-            .finish()
+    pub fn dac_xtal32k(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 29) & 7) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 21 - need_des"]
     #[inline(always)]
-    pub fn rtc_sel_power_xtal32k(&mut self) -> RTC_SEL_POWER_XTAL32K_W<'_, XTAL32K_SPEC> {
-        RTC_SEL_POWER_XTAL32K_W::new(self, 21)
+    pub fn rtc_sel_power_xtal32k(&mut self) -> crate::BitWriter<'_, XTAL32K_SPEC> {
+        <crate::BitWriter<'_, XTAL32K_SPEC>>::new(self, 21)
     }
     #[doc = "Bits 22:24 - need_des"]
     #[inline(always)]
-    pub fn dres_xtal32k(&mut self) -> DRES_XTAL32K_W<'_, XTAL32K_SPEC> {
-        DRES_XTAL32K_W::new(self, 22)
+    pub fn dres_xtal32k(&mut self) -> crate::FieldWriter<'_, XTAL32K_SPEC, 3> {
+        <crate::FieldWriter<'_, XTAL32K_SPEC, 3>>::new(self, 22)
     }
     #[doc = "Bits 25:27 - need_des"]
     #[inline(always)]
-    pub fn dgm_xtal32k(&mut self) -> DGM_XTAL32K_W<'_, XTAL32K_SPEC> {
-        DGM_XTAL32K_W::new(self, 25)
+    pub fn dgm_xtal32k(&mut self) -> crate::FieldWriter<'_, XTAL32K_SPEC, 3> {
+        <crate::FieldWriter<'_, XTAL32K_SPEC, 3>>::new(self, 25)
     }
     #[doc = "Bit 28 - need_des"]
     #[inline(always)]
-    pub fn dbuf_xtal32k(&mut self) -> DBUF_XTAL32K_W<'_, XTAL32K_SPEC> {
-        DBUF_XTAL32K_W::new(self, 28)
+    pub fn dbuf_xtal32k(&mut self) -> crate::BitWriter<'_, XTAL32K_SPEC> {
+        <crate::BitWriter<'_, XTAL32K_SPEC>>::new(self, 28)
     }
     #[doc = "Bits 29:31 - need_des"]
     #[inline(always)]
-    pub fn dac_xtal32k(&mut self) -> DAC_XTAL32K_W<'_, XTAL32K_SPEC> {
-        DAC_XTAL32K_W::new(self, 29)
+    pub fn dac_xtal32k(&mut self) -> crate::FieldWriter<'_, XTAL32K_SPEC, 3> {
+        <crate::FieldWriter<'_, XTAL32K_SPEC, 3>>::new(self, 29)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`xtal32k::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`xtal32k::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`XTAL32K` register"]
 pub struct XTAL32K_SPEC;
-impl crate::RegisterSpec for XTAL32K_SPEC {
+unsafe impl crate::RegisterSpec for XTAL32K_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`xtal32k::R`](R) reader structure"]
-impl crate::Readable for XTAL32K_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`xtal32k::W`](W) writer structure"]
-impl crate::Writable for XTAL32K_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets XTAL32K to value 0x66c0_0000"]
-impl crate::Resettable for XTAL32K_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x66c0_0000;
 }

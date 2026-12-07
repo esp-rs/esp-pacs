@@ -1,28 +1,25 @@
 #[doc = "Register `L1_ICACHE0_PRELOAD_SIZE` reader"]
-pub type R = crate::R<L1_ICACHE0_PRELOAD_SIZE_SPEC>;
-#[doc = "Field `L1_ICACHE0_PRELOAD_SIZE` reader - Those bits are used to configure the size of the first section of prelock on L1-ICache0, which should be used together with L1_ICACHE0_PRELOAD_ADDR_REG"]
-pub type L1_ICACHE0_PRELOAD_SIZE_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:13 - Those bits are used to configure the size of the first section of prelock on L1-ICache0, which should be used together with L1_ICACHE0_PRELOAD_ADDR_REG"]
     #[inline(always)]
-    pub fn l1_icache0_preload_size(&self) -> L1_ICACHE0_PRELOAD_SIZE_R {
-        L1_ICACHE0_PRELOAD_SIZE_R::new((self.bits & 0x3fff) as u16)
+    pub fn l1_icache0_preload_size(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x3fff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L1_ICACHE0_PRELOAD_SIZE")
-            .field("l1_icache0_preload_size", &self.l1_icache0_preload_size())
-            .finish()
-    }
-}
-#[doc = "L1 instruction Cache 0 preload size configure register\n\nYou can [`read`](crate::Reg::read) this register and get [`l1_icache0_preload_size::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L1_ICACHE0_PRELOAD_SIZE` register"]
 pub struct L1_ICACHE0_PRELOAD_SIZE_SPEC;
-impl crate::RegisterSpec for L1_ICACHE0_PRELOAD_SIZE_SPEC {
+unsafe impl crate::RegisterSpec for L1_ICACHE0_PRELOAD_SIZE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`l1_icache0_preload_size::R`](R) reader structure"]
-impl crate::Readable for L1_ICACHE0_PRELOAD_SIZE_SPEC {}
-#[doc = "`reset()` method sets L1_ICACHE0_PRELOAD_SIZE to value 0"]
-impl crate::Resettable for L1_ICACHE0_PRELOAD_SIZE_SPEC {}

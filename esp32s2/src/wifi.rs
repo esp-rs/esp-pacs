@@ -1,290 +1,203 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    filter_bank: [FILTER_BANK; 2],
-    _reserved1: [u8; 0x08],
-    rx_ctrl: RX_CTRL,
-    _reserved2: [u8; 0x04],
-    rx_dma_list: RX_DMA_LIST,
-    _reserved3: [u8; 0x44],
-    filter_control: [FILTER_CONTROL; 4],
-    _reserved4: [u8; 0x18],
-    rx_ctrl_filter: [RX_CTRL_FILTER; 4],
-    _reserved5: [u8; 0x06e8],
-    crypto_control: CRYPTO_CONTROL,
-    _reserved6: [u8; 0x0424],
-    mac_interrupt: MAC_INTERRUPT,
-    _reserved7: [u8; 0x58],
-    txq_state: TXQ_STATE,
-    _reserved8: [u8; 0x0c],
-    ctrl: CTRL,
-    _reserved9: [u8; 0x20],
-    tx_slot_config: [TX_SLOT_CONFIG; 5],
-    _reserved10: [u8; 0x0464],
-    plcp1: (),
-    _reserved11: [u8; 0x04],
-    plcp2: (),
-    _reserved12: [u8; 0x04],
-    ht_sig: (),
-    _reserved13: [u8; 0x04],
-    ht_unknown: (),
-    _reserved14: [u8; 0x04],
-    duration: (),
-    _reserved15: [u8; 0x08],
-    pmd: (),
-    _reserved16: [u8; 0x0280],
-    crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
-    _reserved17: [u8; 0x0818],
-    mac_time: MAC_TIME,
-    _reserved18: [u8; 0x019c],
-    pwr_interrupt: PWR_INTERRUPT,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x80 - Filter banks for frame reception. Bank zero is for the BSSID and bank one for the RA. Each filter bank has registers for four interfaces."]
     #[inline(always)]
-    pub const fn filter_bank(&self, n: usize) -> &FILTER_BANK {
-        &self.filter_bank[n]
+    pub const fn filter_bank(self, n: usize) -> FILTER_BANK {
+        #[allow(clippy::no_effect)]
+        [(); 2][n];
+        unsafe { <FILTER_BANK>::from_ptr(self.ptr.wrapping_add(0 + n * 64).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x80 - Filter banks for frame reception. Bank zero is for the BSSID and bank one for the RA. Each filter bank has registers for four interfaces."]
     #[inline(always)]
-    pub fn filter_bank_iter(&self) -> impl Iterator<Item = &FILTER_BANK> {
-        self.filter_bank.iter()
+    pub fn filter_bank_iter(self) -> crate::ArrayIter<FILTER_BANK> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 64, 2) }
     }
     #[doc = "0x88 - Controls the reception of frames"]
     #[inline(always)]
-    pub const fn rx_ctrl(&self) -> &RX_CTRL {
-        &self.rx_ctrl
+    pub const fn rx_ctrl(self) -> RX_CTRL {
+        unsafe { <RX_CTRL>::from_ptr(self.ptr.wrapping_add(136).cast()) }
     }
     #[doc = "0x90..0x9c - RX_DMA_LIST"]
     #[inline(always)]
-    pub const fn rx_dma_list(&self) -> &RX_DMA_LIST {
-        &self.rx_dma_list
+    pub const fn rx_dma_list(self) -> RX_DMA_LIST {
+        unsafe { <RX_DMA_LIST>::from_ptr(self.ptr.wrapping_add(144).cast()) }
     }
     #[doc = "0xe0..0xf0 - Controls the RX filter for an interface"]
     #[inline(always)]
-    pub const fn filter_control(&self, n: usize) -> &FILTER_CONTROL {
-        &self.filter_control[n]
+    pub const fn filter_control(self, n: usize) -> FILTER_CONTROL {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <FILTER_CONTROL>::from_ptr(self.ptr.wrapping_add(224 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0xe0..0xf0 - Controls the RX filter for an interface"]
     #[inline(always)]
-    pub fn filter_control_iter(&self) -> impl Iterator<Item = &FILTER_CONTROL> {
-        self.filter_control.iter()
+    pub fn filter_control_iter(self) -> crate::ArrayIter<FILTER_CONTROL> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(224), 4, 4) }
     }
     #[doc = "0x108..0x118 - Configures which control frames pass the RX filter. Setting a bit lets that frame type pass the filter."]
     #[inline(always)]
-    pub const fn rx_ctrl_filter(&self, n: usize) -> &RX_CTRL_FILTER {
-        &self.rx_ctrl_filter[n]
+    pub const fn rx_ctrl_filter(self, n: usize) -> RX_CTRL_FILTER {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <RX_CTRL_FILTER>::from_ptr(self.ptr.wrapping_add(264 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x108..0x118 - Configures which control frames pass the RX filter. Setting a bit lets that frame type pass the filter."]
     #[inline(always)]
-    pub fn rx_ctrl_filter_iter(&self) -> impl Iterator<Item = &RX_CTRL_FILTER> {
-        self.rx_ctrl_filter.iter()
+    pub fn rx_ctrl_filter_iter(self) -> crate::ArrayIter<RX_CTRL_FILTER> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(264), 4, 4) }
     }
     #[doc = "0x800..0x818 - Control registers for hardware crypto"]
     #[inline(always)]
-    pub const fn crypto_control(&self) -> &CRYPTO_CONTROL {
-        &self.crypto_control
+    pub const fn crypto_control(self) -> CRYPTO_CONTROL {
+        unsafe { <CRYPTO_CONTROL>::from_ptr(self.ptr.wrapping_add(2048).cast()) }
     }
     #[doc = "0xc3c..0xc44 - Status and clear for the WIFI_MAC interrupt"]
     #[inline(always)]
-    pub const fn mac_interrupt(&self) -> &MAC_INTERRUPT {
-        &self.mac_interrupt
+    pub const fn mac_interrupt(self) -> MAC_INTERRUPT {
+        unsafe { <MAC_INTERRUPT>::from_ptr(self.ptr.wrapping_add(3132).cast()) }
     }
     #[doc = "0xc9c..0xcac - State of transmission queues"]
     #[inline(always)]
-    pub const fn txq_state(&self) -> &TXQ_STATE {
-        &self.txq_state
+    pub const fn txq_state(self) -> TXQ_STATE {
+        unsafe { <TXQ_STATE>::from_ptr(self.ptr.wrapping_add(3228).cast()) }
     }
     #[doc = "0xcb8 - Exact name and meaning unknown, used for initializing the MAC"]
     #[inline(always)]
-    pub const fn ctrl(&self) -> &CTRL {
-        &self.ctrl
+    pub const fn ctrl(self) -> CTRL {
+        unsafe { <CTRL>::from_ptr(self.ptr.wrapping_add(3256).cast()) }
     }
     #[doc = "0xcdc..0xd04 - Used to configure the TX slot."]
     #[inline(always)]
-    pub const fn tx_slot_config(&self, n: usize) -> &TX_SLOT_CONFIG {
-        &self.tx_slot_config[n]
+    pub const fn tx_slot_config(self, n: usize) -> TX_SLOT_CONFIG {
+        #[allow(clippy::no_effect)]
+        [(); 5][n];
+        unsafe { <TX_SLOT_CONFIG>::from_ptr(self.ptr.wrapping_add(3292 + n * 8).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0xcdc..0xd04 - Used to configure the TX slot."]
     #[inline(always)]
-    pub fn tx_slot_config_iter(&self) -> impl Iterator<Item = &TX_SLOT_CONFIG> {
-        self.tx_slot_config.iter()
+    pub fn tx_slot_config_iter(self) -> crate::ArrayIter<TX_SLOT_CONFIG> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(3292), 8, 5) }
     }
     #[doc = "0x1168..0x117c - PLCP1"]
     #[inline(always)]
-    pub const fn plcp1(&self, n: usize) -> &PLCP1 {
+    pub const fn plcp1(self, n: usize) -> PLCP1 {
         #[allow(clippy::no_effect)]
         [(); 5][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4456)
-                .add(60 * n)
-                .cast()
-        }
+        unsafe { <PLCP1>::from_ptr(self.ptr.wrapping_add(4456 + n * 60).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x1168..0x117c - PLCP1"]
     #[inline(always)]
-    pub fn plcp1_iter(&self) -> impl Iterator<Item = &PLCP1> {
-        (0..5).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4456)
-                .add(60 * n)
-                .cast()
-        })
+    pub fn plcp1_iter(self) -> crate::ArrayIter<PLCP1> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4456), 60, 5) }
     }
     #[doc = "0x116c..0x1180 - PLCP2"]
     #[inline(always)]
-    pub const fn plcp2(&self, n: usize) -> &PLCP2 {
+    pub const fn plcp2(self, n: usize) -> PLCP2 {
         #[allow(clippy::no_effect)]
         [(); 5][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4460)
-                .add(60 * n)
-                .cast()
-        }
+        unsafe { <PLCP2>::from_ptr(self.ptr.wrapping_add(4460 + n * 60).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x116c..0x1180 - PLCP2"]
     #[inline(always)]
-    pub fn plcp2_iter(&self) -> impl Iterator<Item = &PLCP2> {
-        (0..5).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4460)
-                .add(60 * n)
-                .cast()
-        })
+    pub fn plcp2_iter(self) -> crate::ArrayIter<PLCP2> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4460), 60, 5) }
     }
     #[doc = "0x1170..0x1184 - HT-SIG field in HT preamble"]
     #[inline(always)]
-    pub const fn ht_sig(&self, n: usize) -> &HT_SIG {
+    pub const fn ht_sig(self, n: usize) -> HT_SIG {
         #[allow(clippy::no_effect)]
         [(); 5][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4464)
-                .add(60 * n)
-                .cast()
-        }
+        unsafe { <HT_SIG>::from_ptr(self.ptr.wrapping_add(4464 + n * 60).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x1170..0x1184 - HT-SIG field in HT preamble"]
     #[inline(always)]
-    pub fn ht_sig_iter(&self) -> impl Iterator<Item = &HT_SIG> {
-        (0..5).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4464)
-                .add(60 * n)
-                .cast()
-        })
+    pub fn ht_sig_iter(self) -> crate::ArrayIter<HT_SIG> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4464), 60, 5) }
     }
     #[doc = "0x1174..0x1188 - exact meaning and name unknown, related to HT"]
     #[inline(always)]
-    pub const fn ht_unknown(&self, n: usize) -> &HT_UNKNOWN {
+    pub const fn ht_unknown(self, n: usize) -> HT_UNKNOWN {
         #[allow(clippy::no_effect)]
         [(); 5][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4468)
-                .add(60 * n)
-                .cast()
-        }
+        unsafe { <HT_UNKNOWN>::from_ptr(self.ptr.wrapping_add(4468 + n * 60).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x1174..0x1188 - exact meaning and name unknown, related to HT"]
     #[inline(always)]
-    pub fn ht_unknown_iter(&self) -> impl Iterator<Item = &HT_UNKNOWN> {
-        (0..5).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4468)
-                .add(60 * n)
-                .cast()
-        })
+    pub fn ht_unknown_iter(self) -> crate::ArrayIter<HT_UNKNOWN> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4468), 60, 5) }
     }
     #[doc = "0x1178..0x118c - duration of the frame exchange"]
     #[inline(always)]
-    pub const fn duration(&self, n: usize) -> &DURATION {
+    pub const fn duration(self, n: usize) -> DURATION {
         #[allow(clippy::no_effect)]
         [(); 5][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4472)
-                .add(60 * n)
-                .cast()
-        }
+        unsafe { <DURATION>::from_ptr(self.ptr.wrapping_add(4472 + n * 60).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x1178..0x118c - duration of the frame exchange"]
     #[inline(always)]
-    pub fn duration_iter(&self) -> impl Iterator<Item = &DURATION> {
-        (0..5).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4472)
-                .add(60 * n)
-                .cast()
-        })
+    pub fn duration_iter(self) -> crate::ArrayIter<DURATION> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4472), 60, 5) }
     }
     #[doc = "0x1180..0x1194 - "]
     #[inline(always)]
-    pub const fn pmd(&self, n: usize) -> &PMD {
+    pub const fn pmd(self, n: usize) -> PMD {
         #[allow(clippy::no_effect)]
         [(); 5][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4480)
-                .add(60 * n)
-                .cast()
-        }
+        unsafe { <PMD>::from_ptr(self.ptr.wrapping_add(4480 + n * 60).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x1180..0x1194 - "]
     #[inline(always)]
-    pub fn pmd_iter(&self) -> impl Iterator<Item = &PMD> {
-        (0..5).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(4480)
-                .add(60 * n)
-                .cast()
-        })
+    pub fn pmd_iter(self) -> crate::ArrayIter<PMD> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(4480), 60, 5) }
     }
     #[doc = "0x1400..0x17e8 - Cryptographic keys for MPDU encapsulation and decapsulation"]
     #[inline(always)]
-    pub const fn crypto_key_slot(&self, n: usize) -> &CRYPTO_KEY_SLOT {
-        &self.crypto_key_slot[n]
+    pub const fn crypto_key_slot(self, n: usize) -> CRYPTO_KEY_SLOT {
+        #[allow(clippy::no_effect)]
+        [(); 25][n];
+        unsafe { <CRYPTO_KEY_SLOT>::from_ptr(self.ptr.wrapping_add(5120 + n * 40).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x1400..0x17e8 - Cryptographic keys for MPDU encapsulation and decapsulation"]
     #[inline(always)]
-    pub fn crypto_key_slot_iter(&self) -> impl Iterator<Item = &CRYPTO_KEY_SLOT> {
-        self.crypto_key_slot.iter()
+    pub fn crypto_key_slot_iter(self) -> crate::ArrayIter<CRYPTO_KEY_SLOT> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(5120), 40, 25) }
     }
     #[doc = "0x2000 - Current value of the MAC timer"]
     #[inline(always)]
-    pub const fn mac_time(&self) -> &MAC_TIME {
-        &self.mac_time
+    pub const fn mac_time(self) -> MAC_TIME {
+        unsafe { <MAC_TIME>::from_ptr(self.ptr.wrapping_add(8192).cast()) }
     }
     #[doc = "0x21a0..0x21a8 - Status and clear for the WIFI_PWR interrupt"]
     #[inline(always)]
-    pub const fn pwr_interrupt(&self) -> &PWR_INTERRUPT {
-        &self.pwr_interrupt
+    pub const fn pwr_interrupt(self) -> PWR_INTERRUPT {
+        unsafe { <PWR_INTERRUPT>::from_ptr(self.ptr.wrapping_add(8608).cast()) }
     }
 }
 #[doc = "Filter banks for frame reception. Bank zero is for the BSSID and bank one for the RA. Each filter bank has registers for four interfaces."]
@@ -292,7 +205,7 @@ pub use self::filter_bank::FILTER_BANK;
 #[doc = r"Cluster"]
 #[doc = "Filter banks for frame reception. Bank zero is for the BSSID and bank one for the RA. Each filter bank has registers for four interfaces."]
 pub mod filter_bank;
-#[doc = "RX_CTRL (rw) register accessor: Controls the reception of frames\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_ctrl`] module"]
+#[doc = "Controls the reception of frames\n\nRead-write, reset value `0`. Fields: [`R`](rx_ctrl::R), [`W`](rx_ctrl::W)."]
 pub type RX_CTRL = crate::Reg<rx_ctrl::RX_CTRL_SPEC>;
 #[doc = "Controls the reception of frames"]
 pub mod rx_ctrl;
@@ -301,11 +214,11 @@ pub use self::rx_dma_list::RX_DMA_LIST;
 #[doc = r"Cluster"]
 #[doc = "RX_DMA_LIST"]
 pub mod rx_dma_list;
-#[doc = "FILTER_CONTROL (rw) register accessor: Controls the RX filter for an interface\n\nYou can [`read`](crate::Reg::read) this register and get [`filter_control::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`filter_control::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@filter_control`] module"]
+#[doc = "Controls the RX filter for an interface\n\nRead-write, reset value `0`. Fields: [`R`](filter_control::R), [`W`](filter_control::W)."]
 pub type FILTER_CONTROL = crate::Reg<filter_control::FILTER_CONTROL_SPEC>;
 #[doc = "Controls the RX filter for an interface"]
 pub mod filter_control;
-#[doc = "RX_CTRL_FILTER (rw) register accessor: Configures which control frames pass the RX filter. Setting a bit lets that frame type pass the filter.\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_ctrl_filter::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_ctrl_filter::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_ctrl_filter`] module"]
+#[doc = "Configures which control frames pass the RX filter. Setting a bit lets that frame type pass the filter.\n\nRead-write, reset value `0`. Fields: [`R`](rx_ctrl_filter::R), [`W`](rx_ctrl_filter::W)."]
 pub type RX_CTRL_FILTER = crate::Reg<rx_ctrl_filter::RX_CTRL_FILTER_SPEC>;
 #[doc = "Configures which control frames pass the RX filter. Setting a bit lets that frame type pass the filter."]
 pub mod rx_ctrl_filter;
@@ -324,7 +237,7 @@ pub use self::txq_state::TXQ_STATE;
 #[doc = r"Cluster"]
 #[doc = "State of transmission queues"]
 pub mod txq_state;
-#[doc = "CTRL (rw) register accessor: Exact name and meaning unknown, used for initializing the MAC\n\nYou can [`read`](crate::Reg::read) this register and get [`ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl`] module"]
+#[doc = "Exact name and meaning unknown, used for initializing the MAC\n\nRead-write, reset value `0`. Fields: [`R`](ctrl::R), [`W`](ctrl::W)."]
 pub type CTRL = crate::Reg<ctrl::CTRL_SPEC>;
 #[doc = "Exact name and meaning unknown, used for initializing the MAC"]
 pub mod ctrl;
@@ -333,27 +246,27 @@ pub use self::tx_slot_config::TX_SLOT_CONFIG;
 #[doc = r"Cluster"]
 #[doc = "Used to configure the TX slot."]
 pub mod tx_slot_config;
-#[doc = "PLCP1 (rw) register accessor: PLCP1\n\nYou can [`read`](crate::Reg::read) this register and get [`plcp1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`plcp1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@plcp1`] module"]
+#[doc = "PLCP1\n\nRead-write, reset value `0`. Fields: [`R`](plcp1::R), [`W`](plcp1::W)."]
 pub type PLCP1 = crate::Reg<plcp1::PLCP1_SPEC>;
 #[doc = "PLCP1"]
 pub mod plcp1;
-#[doc = "PLCP2 (rw) register accessor: PLCP2\n\nYou can [`read`](crate::Reg::read) this register and get [`plcp2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`plcp2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@plcp2`] module"]
+#[doc = "PLCP2\n\nRead-write, reset value `0`. Fields: [`R`](plcp2::R), [`W`](plcp2::W)."]
 pub type PLCP2 = crate::Reg<plcp2::PLCP2_SPEC>;
 #[doc = "PLCP2"]
 pub mod plcp2;
-#[doc = "HT_SIG (rw) register accessor: HT-SIG field in HT preamble\n\nYou can [`read`](crate::Reg::read) this register and get [`ht_sig::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ht_sig::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ht_sig`] module"]
+#[doc = "HT-SIG field in HT preamble\n\nRead-write, reset value `0`. Fields: [`R`](ht_sig::R), [`W`](ht_sig::W)."]
 pub type HT_SIG = crate::Reg<ht_sig::HT_SIG_SPEC>;
 #[doc = "HT-SIG field in HT preamble"]
 pub mod ht_sig;
-#[doc = "HT_UNKNOWN (rw) register accessor: exact meaning and name unknown, related to HT\n\nYou can [`read`](crate::Reg::read) this register and get [`ht_unknown::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ht_unknown::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ht_unknown`] module"]
+#[doc = "exact meaning and name unknown, related to HT\n\nRead-write, reset value `0`. Fields: [`R`](ht_unknown::R), [`W`](ht_unknown::W)."]
 pub type HT_UNKNOWN = crate::Reg<ht_unknown::HT_UNKNOWN_SPEC>;
 #[doc = "exact meaning and name unknown, related to HT"]
 pub mod ht_unknown;
-#[doc = "DURATION (rw) register accessor: duration of the frame exchange\n\nYou can [`read`](crate::Reg::read) this register and get [`duration::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`duration::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@duration`] module"]
+#[doc = "duration of the frame exchange\n\nRead-write, reset value `0`. Fields: [`R`](duration::R), [`W`](duration::W)."]
 pub type DURATION = crate::Reg<duration::DURATION_SPEC>;
 #[doc = "duration of the frame exchange"]
 pub mod duration;
-#[doc = "PMD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`pmd::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pmd::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pmd`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](pmd::R), [`W`](pmd::W)."]
 pub type PMD = crate::Reg<pmd::PMD_SPEC>;
 #[doc = ""]
 pub mod pmd;
@@ -362,7 +275,7 @@ pub use self::crypto_key_slot::CRYPTO_KEY_SLOT;
 #[doc = r"Cluster"]
 #[doc = "Cryptographic keys for MPDU encapsulation and decapsulation"]
 pub mod crypto_key_slot;
-#[doc = "MAC_TIME (rw) register accessor: Current value of the MAC timer\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_time::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_time::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_time`] module"]
+#[doc = "Current value of the MAC timer\n\nRead-write, reset value `0`. Fields: [`R`](mac_time::R), [`W`](mac_time::W)."]
 pub type MAC_TIME = crate::Reg<mac_time::MAC_TIME_SPEC>;
 #[doc = "Current value of the MAC timer"]
 pub mod mac_time;

@@ -1,62 +1,57 @@
 #[doc = "Register `HOST_SLC0HOST_TOKEN_WDATA` reader"]
-pub type R = crate::R<HOST_SLC0HOST_TOKEN_WDATA_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `HOST_SLC0HOST_TOKEN_WDATA` writer"]
-pub type W = crate::W<HOST_SLC0HOST_TOKEN_WDATA_SPEC>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN0_WD` reader - "]
-pub type HOST_SLC0HOST_TOKEN0_WD_R = crate::FieldReader<u16>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN0_WD` writer - "]
-pub type HOST_SLC0HOST_TOKEN0_WD_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN1_WD` reader - "]
-pub type HOST_SLC0HOST_TOKEN1_WD_R = crate::FieldReader<u16>;
-#[doc = "Field `HOST_SLC0HOST_TOKEN1_WD` writer - "]
-pub type HOST_SLC0HOST_TOKEN1_WD_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:11"]
     #[inline(always)]
-    pub fn host_slc0host_token0_wd(&self) -> HOST_SLC0HOST_TOKEN0_WD_R {
-        HOST_SLC0HOST_TOKEN0_WD_R::new((self.bits & 0x0fff) as u16)
+    pub fn host_slc0host_token0_wd(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
     #[doc = "Bits 16:27"]
     #[inline(always)]
-    pub fn host_slc0host_token1_wd(&self) -> HOST_SLC0HOST_TOKEN1_WD_R {
-        HOST_SLC0HOST_TOKEN1_WD_R::new(((self.bits >> 16) & 0x0fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HOST_SLC0HOST_TOKEN_WDATA")
-            .field("host_slc0host_token0_wd", &self.host_slc0host_token0_wd())
-            .field("host_slc0host_token1_wd", &self.host_slc0host_token1_wd())
-            .finish()
+    pub fn host_slc0host_token1_wd(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 16) & 0x0fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:11"]
     #[inline(always)]
     pub fn host_slc0host_token0_wd(
         &mut self,
-    ) -> HOST_SLC0HOST_TOKEN0_WD_W<'_, HOST_SLC0HOST_TOKEN_WDATA_SPEC> {
-        HOST_SLC0HOST_TOKEN0_WD_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, HOST_SLC0HOST_TOKEN_WDATA_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, HOST_SLC0HOST_TOKEN_WDATA_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bits 16:27"]
     #[inline(always)]
     pub fn host_slc0host_token1_wd(
         &mut self,
-    ) -> HOST_SLC0HOST_TOKEN1_WD_W<'_, HOST_SLC0HOST_TOKEN_WDATA_SPEC> {
-        HOST_SLC0HOST_TOKEN1_WD_W::new(self, 16)
+    ) -> crate::FieldWriter<'_, HOST_SLC0HOST_TOKEN_WDATA_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, HOST_SLC0HOST_TOKEN_WDATA_SPEC, 12, u16>>::new(self, 16)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`host_slc0host_token_wdata::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`host_slc0host_token_wdata::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HOST_SLC0HOST_TOKEN_WDATA` register"]
 pub struct HOST_SLC0HOST_TOKEN_WDATA_SPEC;
-impl crate::RegisterSpec for HOST_SLC0HOST_TOKEN_WDATA_SPEC {
+unsafe impl crate::RegisterSpec for HOST_SLC0HOST_TOKEN_WDATA_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`host_slc0host_token_wdata::R`](R) reader structure"]
-impl crate::Readable for HOST_SLC0HOST_TOKEN_WDATA_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`host_slc0host_token_wdata::W`](W) writer structure"]
-impl crate::Writable for HOST_SLC0HOST_TOKEN_WDATA_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets HOST_SLC0HOST_TOKEN_WDATA to value 0"]
-impl crate::Resettable for HOST_SLC0HOST_TOKEN_WDATA_SPEC {}

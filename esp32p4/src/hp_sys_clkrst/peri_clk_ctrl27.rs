@@ -1,88 +1,73 @@
 #[doc = "Register `PERI_CLK_CTRL27` reader"]
-pub type R = crate::R<PERI_CLK_CTRL27_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PERI_CLK_CTRL27` writer"]
-pub type W = crate::W<PERI_CLK_CTRL27_SPEC>;
-#[doc = "Field `PADBIST_RX_CLK_DIV_NUM` reader - Reserved"]
-pub type PADBIST_RX_CLK_DIV_NUM_R = crate::FieldReader;
-#[doc = "Field `PADBIST_RX_CLK_DIV_NUM` writer - Reserved"]
-pub type PADBIST_RX_CLK_DIV_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `PADBIST_TX_CLK_SRC_SEL` reader - Reserved"]
-pub type PADBIST_TX_CLK_SRC_SEL_R = crate::BitReader;
-#[doc = "Field `PADBIST_TX_CLK_SRC_SEL` writer - Reserved"]
-pub type PADBIST_TX_CLK_SRC_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PADBIST_TX_CLK_EN` reader - Reserved"]
-pub type PADBIST_TX_CLK_EN_R = crate::BitReader;
-#[doc = "Field `PADBIST_TX_CLK_EN` writer - Reserved"]
-pub type PADBIST_TX_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PADBIST_TX_CLK_DIV_NUM` reader - Reserved"]
-pub type PADBIST_TX_CLK_DIV_NUM_R = crate::FieldReader;
-#[doc = "Field `PADBIST_TX_CLK_DIV_NUM` writer - Reserved"]
-pub type PADBIST_TX_CLK_DIV_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - Reserved"]
     #[inline(always)]
-    pub fn padbist_rx_clk_div_num(&self) -> PADBIST_RX_CLK_DIV_NUM_R {
-        PADBIST_RX_CLK_DIV_NUM_R::new((self.bits & 0xff) as u8)
+    pub fn padbist_rx_clk_div_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
     #[doc = "Bit 8 - Reserved"]
     #[inline(always)]
-    pub fn padbist_tx_clk_src_sel(&self) -> PADBIST_TX_CLK_SRC_SEL_R {
-        PADBIST_TX_CLK_SRC_SEL_R::new(((self.bits >> 8) & 1) != 0)
+    pub fn padbist_tx_clk_src_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - Reserved"]
     #[inline(always)]
-    pub fn padbist_tx_clk_en(&self) -> PADBIST_TX_CLK_EN_R {
-        PADBIST_TX_CLK_EN_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn padbist_tx_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bits 10:17 - Reserved"]
     #[inline(always)]
-    pub fn padbist_tx_clk_div_num(&self) -> PADBIST_TX_CLK_DIV_NUM_R {
-        PADBIST_TX_CLK_DIV_NUM_R::new(((self.bits >> 10) & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PERI_CLK_CTRL27")
-            .field("padbist_rx_clk_div_num", &self.padbist_rx_clk_div_num())
-            .field("padbist_tx_clk_src_sel", &self.padbist_tx_clk_src_sel())
-            .field("padbist_tx_clk_en", &self.padbist_tx_clk_en())
-            .field("padbist_tx_clk_div_num", &self.padbist_tx_clk_div_num())
-            .finish()
+    pub fn padbist_tx_clk_div_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 10) & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - Reserved"]
     #[inline(always)]
-    pub fn padbist_rx_clk_div_num(&mut self) -> PADBIST_RX_CLK_DIV_NUM_W<'_, PERI_CLK_CTRL27_SPEC> {
-        PADBIST_RX_CLK_DIV_NUM_W::new(self, 0)
+    pub fn padbist_rx_clk_div_num(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL27_SPEC, 8> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL27_SPEC, 8>>::new(self, 0)
     }
     #[doc = "Bit 8 - Reserved"]
     #[inline(always)]
-    pub fn padbist_tx_clk_src_sel(&mut self) -> PADBIST_TX_CLK_SRC_SEL_W<'_, PERI_CLK_CTRL27_SPEC> {
-        PADBIST_TX_CLK_SRC_SEL_W::new(self, 8)
+    pub fn padbist_tx_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL27_SPEC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL27_SPEC>>::new(self, 8)
     }
     #[doc = "Bit 9 - Reserved"]
     #[inline(always)]
-    pub fn padbist_tx_clk_en(&mut self) -> PADBIST_TX_CLK_EN_W<'_, PERI_CLK_CTRL27_SPEC> {
-        PADBIST_TX_CLK_EN_W::new(self, 9)
+    pub fn padbist_tx_clk_en(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL27_SPEC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL27_SPEC>>::new(self, 9)
     }
     #[doc = "Bits 10:17 - Reserved"]
     #[inline(always)]
-    pub fn padbist_tx_clk_div_num(&mut self) -> PADBIST_TX_CLK_DIV_NUM_W<'_, PERI_CLK_CTRL27_SPEC> {
-        PADBIST_TX_CLK_DIV_NUM_W::new(self, 10)
+    pub fn padbist_tx_clk_div_num(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL27_SPEC, 8> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL27_SPEC, 8>>::new(self, 10)
     }
 }
-#[doc = "Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`peri_clk_ctrl27::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`peri_clk_ctrl27::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PERI_CLK_CTRL27` register"]
 pub struct PERI_CLK_CTRL27_SPEC;
-impl crate::RegisterSpec for PERI_CLK_CTRL27_SPEC {
+unsafe impl crate::RegisterSpec for PERI_CLK_CTRL27_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`peri_clk_ctrl27::R`](R) reader structure"]
-impl crate::Readable for PERI_CLK_CTRL27_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`peri_clk_ctrl27::W`](W) writer structure"]
-impl crate::Writable for PERI_CLK_CTRL27_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PERI_CLK_CTRL27 to value 0"]
-impl crate::Resettable for PERI_CLK_CTRL27_SPEC {}

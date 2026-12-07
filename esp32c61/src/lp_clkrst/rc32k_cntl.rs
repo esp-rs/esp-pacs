@@ -1,45 +1,44 @@
 #[doc = "Register `RC32K_CNTL` reader"]
-pub type R = crate::R<RC32K_CNTL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RC32K_CNTL` writer"]
-pub type W = crate::W<RC32K_CNTL_SPEC>;
-#[doc = "Field `RC32K_DFREQ` reader - Configures the RC32K_CLK frequency, the clock frequency will increase with this field"]
-pub type RC32K_DFREQ_R = crate::FieldReader<u16>;
-#[doc = "Field `RC32K_DFREQ` writer - Configures the RC32K_CLK frequency, the clock frequency will increase with this field"]
-pub type RC32K_DFREQ_W<'a, REG> = crate::FieldWriter<'a, REG, 10, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 22:31 - Configures the RC32K_CLK frequency, the clock frequency will increase with this field"]
     #[inline(always)]
-    pub fn rc32k_dfreq(&self) -> RC32K_DFREQ_R {
-        RC32K_DFREQ_R::new(((self.bits >> 22) & 0x03ff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RC32K_CNTL")
-            .field("rc32k_dfreq", &self.rc32k_dfreq())
-            .finish()
+    pub fn rc32k_dfreq(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 22) & 0x03ff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 22:31 - Configures the RC32K_CLK frequency, the clock frequency will increase with this field"]
     #[inline(always)]
-    pub fn rc32k_dfreq(&mut self) -> RC32K_DFREQ_W<'_, RC32K_CNTL_SPEC> {
-        RC32K_DFREQ_W::new(self, 22)
+    pub fn rc32k_dfreq(&mut self) -> crate::FieldWriter<'_, RC32K_CNTL_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, RC32K_CNTL_SPEC, 10, u16>>::new(self, 22)
     }
 }
-#[doc = "Configures the RC32K_CLK frequency\n\nYou can [`read`](crate::Reg::read) this register and get [`rc32k_cntl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rc32k_cntl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RC32K_CNTL` register"]
 pub struct RC32K_CNTL_SPEC;
-impl crate::RegisterSpec for RC32K_CNTL_SPEC {
+unsafe impl crate::RegisterSpec for RC32K_CNTL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`rc32k_cntl::R`](R) reader structure"]
-impl crate::Readable for RC32K_CNTL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`rc32k_cntl::W`](W) writer structure"]
-impl crate::Writable for RC32K_CNTL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RC32K_CNTL to value 0x2b00_0000"]
-impl crate::Resettable for RC32K_CNTL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x2b00_0000;
 }

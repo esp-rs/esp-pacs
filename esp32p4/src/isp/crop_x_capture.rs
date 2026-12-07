@@ -1,58 +1,53 @@
 #[doc = "Register `CROP_X_CAPTURE` reader"]
-pub type R = crate::R<CROP_X_CAPTURE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CROP_X_CAPTURE` writer"]
-pub type W = crate::W<CROP_X_CAPTURE_SPEC>;
-#[doc = "Field `CROP_X_START` reader - isp_crop capture col start index"]
-pub type CROP_X_START_R = crate::FieldReader<u16>;
-#[doc = "Field `CROP_X_START` writer - isp_crop capture col start index"]
-pub type CROP_X_START_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `CROP_X_END` reader - isp_crop capture col end index"]
-pub type CROP_X_END_R = crate::FieldReader<u16>;
-#[doc = "Field `CROP_X_END` writer - isp_crop capture col end index"]
-pub type CROP_X_END_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:11 - isp_crop capture col start index"]
     #[inline(always)]
-    pub fn crop_x_start(&self) -> CROP_X_START_R {
-        CROP_X_START_R::new((self.bits & 0x0fff) as u16)
+    pub fn crop_x_start(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
     #[doc = "Bits 12:23 - isp_crop capture col end index"]
     #[inline(always)]
-    pub fn crop_x_end(&self) -> CROP_X_END_R {
-        CROP_X_END_R::new(((self.bits >> 12) & 0x0fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CROP_X_CAPTURE")
-            .field("crop_x_start", &self.crop_x_start())
-            .field("crop_x_end", &self.crop_x_end())
-            .finish()
+    pub fn crop_x_end(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 12) & 0x0fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:11 - isp_crop capture col start index"]
     #[inline(always)]
-    pub fn crop_x_start(&mut self) -> CROP_X_START_W<'_, CROP_X_CAPTURE_SPEC> {
-        CROP_X_START_W::new(self, 0)
+    pub fn crop_x_start(&mut self) -> crate::FieldWriter<'_, CROP_X_CAPTURE_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, CROP_X_CAPTURE_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bits 12:23 - isp_crop capture col end index"]
     #[inline(always)]
-    pub fn crop_x_end(&mut self) -> CROP_X_END_W<'_, CROP_X_CAPTURE_SPEC> {
-        CROP_X_END_W::new(self, 12)
+    pub fn crop_x_end(&mut self) -> crate::FieldWriter<'_, CROP_X_CAPTURE_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, CROP_X_CAPTURE_SPEC, 12, u16>>::new(self, 12)
     }
 }
-#[doc = "isp_crop col capture range register\n\nYou can [`read`](crate::Reg::read) this register and get [`crop_x_capture::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`crop_x_capture::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CROP_X_CAPTURE` register"]
 pub struct CROP_X_CAPTURE_SPEC;
-impl crate::RegisterSpec for CROP_X_CAPTURE_SPEC {
+unsafe impl crate::RegisterSpec for CROP_X_CAPTURE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`crop_x_capture::R`](R) reader structure"]
-impl crate::Readable for CROP_X_CAPTURE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`crop_x_capture::W`](W) writer structure"]
-impl crate::Writable for CROP_X_CAPTURE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CROP_X_CAPTURE to value 0"]
-impl crate::Resettable for CROP_X_CAPTURE_SPEC {}

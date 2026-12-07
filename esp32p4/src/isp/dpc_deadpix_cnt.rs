@@ -1,28 +1,25 @@
 #[doc = "Register `DPC_DEADPIX_CNT` reader"]
-pub type R = crate::R<DPC_DEADPIX_CNT_SPEC>;
-#[doc = "Field `DPC_DEADPIX_CNT` reader - this field represents the dead pixel count"]
-pub type DPC_DEADPIX_CNT_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:9 - this field represents the dead pixel count"]
     #[inline(always)]
-    pub fn dpc_deadpix_cnt(&self) -> DPC_DEADPIX_CNT_R {
-        DPC_DEADPIX_CNT_R::new((self.bits & 0x03ff) as u16)
+    pub fn dpc_deadpix_cnt(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x03ff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DPC_DEADPIX_CNT")
-            .field("dpc_deadpix_cnt", &self.dpc_deadpix_cnt())
-            .finish()
-    }
-}
-#[doc = "DPC dead-pix number register\n\nYou can [`read`](crate::Reg::read) this register and get [`dpc_deadpix_cnt::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DPC_DEADPIX_CNT` register"]
 pub struct DPC_DEADPIX_CNT_SPEC;
-impl crate::RegisterSpec for DPC_DEADPIX_CNT_SPEC {
+unsafe impl crate::RegisterSpec for DPC_DEADPIX_CNT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`dpc_deadpix_cnt::R`](R) reader structure"]
-impl crate::Readable for DPC_DEADPIX_CNT_SPEC {}
-#[doc = "`reset()` method sets DPC_DEADPIX_CNT to value 0"]
-impl crate::Resettable for DPC_DEADPIX_CNT_SPEC {}

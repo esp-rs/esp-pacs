@@ -1,31 +1,25 @@
 #[doc = "Register `SEL_AG1_WR_AXI_INFO_RECORD2` reader"]
-pub type R = crate::R<SEL_AG1_WR_AXI_INFO_RECORD2_SPEC>;
-#[doc = "Field `SEL_AG1_WR_AXI_INFO_RECORD2` reader - The latest x axi transaction information record for sel agent, \\[7:0\\] for AWLEN, \\[23:8\\] for AWID"]
-pub type SEL_AG1_WR_AXI_INFO_RECORD2_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - The latest x axi transaction information record for sel agent, \\[7:0\\] for AWLEN, \\[23:8\\] for AWID"]
     #[inline(always)]
-    pub fn sel_ag1_wr_axi_info_record2(&self) -> SEL_AG1_WR_AXI_INFO_RECORD2_R {
-        SEL_AG1_WR_AXI_INFO_RECORD2_R::new((self.bits & 0xffff) as u16)
+    pub fn sel_ag1_wr_axi_info_record2(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SEL_AG1_WR_AXI_INFO_RECORD2")
-            .field(
-                "sel_ag1_wr_axi_info_record2",
-                &self.sel_ag1_wr_axi_info_record2(),
-            )
-            .finish()
-    }
-}
-#[doc = "reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`sel_ag1_wr_axi_info_record2::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SEL_AG1_WR_AXI_INFO_RECORD2` register"]
 pub struct SEL_AG1_WR_AXI_INFO_RECORD2_SPEC;
-impl crate::RegisterSpec for SEL_AG1_WR_AXI_INFO_RECORD2_SPEC {
+unsafe impl crate::RegisterSpec for SEL_AG1_WR_AXI_INFO_RECORD2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`sel_ag1_wr_axi_info_record2::R`](R) reader structure"]
-impl crate::Readable for SEL_AG1_WR_AXI_INFO_RECORD2_SPEC {}
-#[doc = "`reset()` method sets SEL_AG1_WR_AXI_INFO_RECORD2 to value 0"]
-impl crate::Resettable for SEL_AG1_WR_AXI_INFO_RECORD2_SPEC {}

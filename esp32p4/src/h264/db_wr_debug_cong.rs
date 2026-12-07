@@ -1,65 +1,55 @@
 #[doc = "Register `DB_WR_DEBUG_CONG` reader"]
-pub type R = crate::R<DB_WR_DEBUG_CONG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DB_WR_DEBUG_CONG` writer"]
-pub type W = crate::W<DB_WR_DEBUG_CONG_SPEC>;
-#[doc = "Field `DBG_REPLACE_WR_DB_DATA_EN` reader - Configure deblocking fliter whether or not to replace write data.\\\\0: not replace\\\\1: replace"]
-pub type DBG_REPLACE_WR_DB_DATA_EN_R = crate::BitReader;
-#[doc = "Field `DBG_REPLACE_WR_DB_DATA_EN` writer - Configure deblocking fliter whether or not to replace write data.\\\\0: not replace\\\\1: replace"]
-pub type DBG_REPLACE_WR_DB_DATA_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `DBG_REPLACE_WR_DB_DATA` reader - Configure deblocking filter write data to be replaced.byte0~2 is VUY"]
-pub type DBG_REPLACE_WR_DB_DATA_R = crate::FieldReader<u32>;
-#[doc = "Field `DBG_REPLACE_WR_DB_DATA` writer - Configure deblocking filter write data to be replaced.byte0~2 is VUY"]
-pub type DBG_REPLACE_WR_DB_DATA_W<'a, REG> = crate::FieldWriter<'a, REG, 24, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Configure deblocking fliter whether or not to replace write data.\\\\0: not replace\\\\1: replace"]
     #[inline(always)]
-    pub fn dbg_replace_wr_db_data_en(&self) -> DBG_REPLACE_WR_DB_DATA_EN_R {
-        DBG_REPLACE_WR_DB_DATA_EN_R::new((self.bits & 1) != 0)
+    pub fn dbg_replace_wr_db_data_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:24 - Configure deblocking filter write data to be replaced.byte0~2 is VUY"]
     #[inline(always)]
-    pub fn dbg_replace_wr_db_data(&self) -> DBG_REPLACE_WR_DB_DATA_R {
-        DBG_REPLACE_WR_DB_DATA_R::new((self.bits >> 1) & 0x00ff_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DB_WR_DEBUG_CONG")
-            .field(
-                "dbg_replace_wr_db_data_en",
-                &self.dbg_replace_wr_db_data_en(),
-            )
-            .field("dbg_replace_wr_db_data", &self.dbg_replace_wr_db_data())
-            .finish()
+    pub fn dbg_replace_wr_db_data(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new((self.bits >> 1) & 0x00ff_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configure deblocking fliter whether or not to replace write data.\\\\0: not replace\\\\1: replace"]
     #[inline(always)]
-    pub fn dbg_replace_wr_db_data_en(
-        &mut self,
-    ) -> DBG_REPLACE_WR_DB_DATA_EN_W<'_, DB_WR_DEBUG_CONG_SPEC> {
-        DBG_REPLACE_WR_DB_DATA_EN_W::new(self, 0)
+    pub fn dbg_replace_wr_db_data_en(&mut self) -> crate::BitWriter<'_, DB_WR_DEBUG_CONG_SPEC> {
+        <crate::BitWriter<'_, DB_WR_DEBUG_CONG_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:24 - Configure deblocking filter write data to be replaced.byte0~2 is VUY"]
     #[inline(always)]
     pub fn dbg_replace_wr_db_data(
         &mut self,
-    ) -> DBG_REPLACE_WR_DB_DATA_W<'_, DB_WR_DEBUG_CONG_SPEC> {
-        DBG_REPLACE_WR_DB_DATA_W::new(self, 1)
+    ) -> crate::FieldWriter<'_, DB_WR_DEBUG_CONG_SPEC, 24, u32> {
+        <crate::FieldWriter<'_, DB_WR_DEBUG_CONG_SPEC, 24, u32>>::new(self, 1)
     }
 }
-#[doc = "Deblocking filter final data debug configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`db_wr_debug_cong::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`db_wr_debug_cong::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DB_WR_DEBUG_CONG` register"]
 pub struct DB_WR_DEBUG_CONG_SPEC;
-impl crate::RegisterSpec for DB_WR_DEBUG_CONG_SPEC {
+unsafe impl crate::RegisterSpec for DB_WR_DEBUG_CONG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`db_wr_debug_cong::R`](R) reader structure"]
-impl crate::Readable for DB_WR_DEBUG_CONG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`db_wr_debug_cong::W`](W) writer structure"]
-impl crate::Writable for DB_WR_DEBUG_CONG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DB_WR_DEBUG_CONG to value 0"]
-impl crate::Resettable for DB_WR_DEBUG_CONG_SPEC {}

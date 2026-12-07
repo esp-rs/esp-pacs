@@ -1,88 +1,87 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    clk_en0: CLK_EN0,
-    _reserved1: [u8; 0x18],
-    psram_d_pin0: PSRAM_D_PIN0,
-    psram_q_pin0: PSRAM_Q_PIN0,
-    psram_wp_pin0: PSRAM_WP_PIN0,
-    psram_hold_pin0: PSRAM_HOLD_PIN0,
-    psram_dq4_pin0: PSRAM_DQ4_PIN0,
-    psram_dq5_pin0: PSRAM_DQ5_PIN0,
-    psram_dq6_pin0: PSRAM_DQ6_PIN0,
-    psram_dq7_pin0: PSRAM_DQ7_PIN0,
-    psram_dqs_0_pin0: PSRAM_DQS_0_PIN0,
-    psram_ck_pin0: PSRAM_CK_PIN0,
-    psram_cs_pin0: PSRAM_CS_PIN0,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - apb registers auto clock gating reg"]
     #[inline(always)]
-    pub const fn clk_en0(&self) -> &CLK_EN0 {
-        &self.clk_en0
+    pub const fn clk_en0(self) -> CLK_EN0 {
+        unsafe { <CLK_EN0>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x1c - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_d_pin0(&self) -> &PSRAM_D_PIN0 {
-        &self.psram_d_pin0
+    pub const fn psram_d_pin0(self) -> PSRAM_D_PIN0 {
+        unsafe { <PSRAM_D_PIN0>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_q_pin0(&self) -> &PSRAM_Q_PIN0 {
-        &self.psram_q_pin0
+    pub const fn psram_q_pin0(self) -> PSRAM_Q_PIN0 {
+        unsafe { <PSRAM_Q_PIN0>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_wp_pin0(&self) -> &PSRAM_WP_PIN0 {
-        &self.psram_wp_pin0
+    pub const fn psram_wp_pin0(self) -> PSRAM_WP_PIN0 {
+        unsafe { <PSRAM_WP_PIN0>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_hold_pin0(&self) -> &PSRAM_HOLD_PIN0 {
-        &self.psram_hold_pin0
+    pub const fn psram_hold_pin0(self) -> PSRAM_HOLD_PIN0 {
+        unsafe { <PSRAM_HOLD_PIN0>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_dq4_pin0(&self) -> &PSRAM_DQ4_PIN0 {
-        &self.psram_dq4_pin0
+    pub const fn psram_dq4_pin0(self) -> PSRAM_DQ4_PIN0 {
+        unsafe { <PSRAM_DQ4_PIN0>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_dq5_pin0(&self) -> &PSRAM_DQ5_PIN0 {
-        &self.psram_dq5_pin0
+    pub const fn psram_dq5_pin0(self) -> PSRAM_DQ5_PIN0 {
+        unsafe { <PSRAM_DQ5_PIN0>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x34 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_dq6_pin0(&self) -> &PSRAM_DQ6_PIN0 {
-        &self.psram_dq6_pin0
+    pub const fn psram_dq6_pin0(self) -> PSRAM_DQ6_PIN0 {
+        unsafe { <PSRAM_DQ6_PIN0>::from_ptr(self.ptr.wrapping_add(52).cast()) }
     }
     #[doc = "0x38 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_dq7_pin0(&self) -> &PSRAM_DQ7_PIN0 {
-        &self.psram_dq7_pin0
+    pub const fn psram_dq7_pin0(self) -> PSRAM_DQ7_PIN0 {
+        unsafe { <PSRAM_DQ7_PIN0>::from_ptr(self.ptr.wrapping_add(56).cast()) }
     }
     #[doc = "0x3c - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_dqs_0_pin0(&self) -> &PSRAM_DQS_0_PIN0 {
-        &self.psram_dqs_0_pin0
+    pub const fn psram_dqs_0_pin0(self) -> PSRAM_DQS_0_PIN0 {
+        unsafe { <PSRAM_DQS_0_PIN0>::from_ptr(self.ptr.wrapping_add(60).cast()) }
     }
     #[doc = "0x40 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_ck_pin0(&self) -> &PSRAM_CK_PIN0 {
-        &self.psram_ck_pin0
+    pub const fn psram_ck_pin0(self) -> PSRAM_CK_PIN0 {
+        unsafe { <PSRAM_CK_PIN0>::from_ptr(self.ptr.wrapping_add(64).cast()) }
     }
     #[doc = "0x44 - IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
     #[inline(always)]
-    pub const fn psram_cs_pin0(&self) -> &PSRAM_CS_PIN0 {
-        &self.psram_cs_pin0
+    pub const fn psram_cs_pin0(self) -> PSRAM_CS_PIN0 {
+        unsafe { <PSRAM_CS_PIN0>::from_ptr(self.ptr.wrapping_add(68).cast()) }
     }
 }
-#[doc = "CLK_EN0 (rw) register accessor: apb registers auto clock gating reg\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_en0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_en0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk_en0`] module"]
+#[doc = "apb registers auto clock gating reg\n\nRead-write, reset value `0x01`. Fields: [`R`](clk_en0::R), [`W`](clk_en0::W)."]
 pub type CLK_EN0 = crate::Reg<clk_en0::CLK_EN0_SPEC>;
 #[doc = "apb registers auto clock gating reg"]
 pub mod clk_en0;
-#[doc = "PSRAM_D_PIN0 (rw) register accessor: IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG\n\nYou can [`read`](crate::Reg::read) this register and get [`psram_d_pin0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`psram_d_pin0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@psram_d_pin0`] module"]
+#[doc = "IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG\n\nRead-write, reset value `0x4000`. Fields: [`R`](psram_d_pin0::R), [`W`](psram_d_pin0::W)."]
 pub type PSRAM_D_PIN0 = crate::Reg<psram_d_pin0::PSRAM_D_PIN0_SPEC>;
 #[doc = "IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
 pub mod psram_d_pin0;
@@ -100,7 +99,7 @@ pub use PSRAM_D_PIN0 as PSRAM_DQ4_PIN0;
 pub use PSRAM_D_PIN0 as PSRAM_DQ5_PIN0;
 pub use PSRAM_D_PIN0 as PSRAM_DQ6_PIN0;
 pub use PSRAM_D_PIN0 as PSRAM_DQ7_PIN0;
-#[doc = "PSRAM_DQS_0_PIN0 (rw) register accessor: IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG\n\nYou can [`read`](crate::Reg::read) this register and get [`psram_dqs_0_pin0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`psram_dqs_0_pin0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@psram_dqs_0_pin0`] module"]
+#[doc = "IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG\n\nRead-write, reset value `0x0002_0000`. Fields: [`R`](psram_dqs_0_pin0::R), [`W`](psram_dqs_0_pin0::W)."]
 pub type PSRAM_DQS_0_PIN0 = crate::Reg<psram_dqs_0_pin0::PSRAM_DQS_0_PIN0_SPEC>;
 #[doc = "IOMUX_MSPI_PIN_PSRAM_D_PIN0_REG"]
 pub mod psram_dqs_0_pin0;

@@ -1,19 +1,13 @@
 #[doc = "Register `RNG_CFG` reader"]
-pub type R = crate::R<RNG_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RNG_CFG` writer"]
-pub type W = crate::W<RNG_CFG_SPEC>;
-#[doc = "Field `RNG_SAMPLE_ENABLE` reader - need des"]
-pub type RNG_SAMPLE_ENABLE_R = crate::BitReader;
-#[doc = "Field `RNG_SAMPLE_ENABLE` writer - need des"]
-pub type RNG_SAMPLE_ENABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `RNG_TIMER_PSCALE` reader - need des"]
-pub type RNG_TIMER_PSCALE_R = crate::FieldReader;
-#[doc = "Field `RNG_TIMER_PSCALE` writer - need des"]
-pub type RNG_TIMER_PSCALE_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `RNG_TIMER_EN` reader - need des"]
-pub type RNG_TIMER_EN_R = crate::BitReader;
-#[doc = "Field `RNG_TIMER_EN` writer - need des"]
-pub type RNG_TIMER_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 #[doc = "need des\n\nValue on reset: 3"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -34,9 +28,7 @@ impl crate::FieldSpec for RTC_TIMER_EN {
     type Ux = u8;
 }
 impl crate::IsEnum for RTC_TIMER_EN {}
-#[doc = "Field `RTC_TIMER_EN` reader - need des"]
-pub type RTC_TIMER_EN_R = crate::FieldReader<RTC_TIMER_EN>;
-impl RTC_TIMER_EN_R {
+impl crate::FieldReader<RTC_TIMER_EN> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> Option<RTC_TIMER_EN> {
@@ -57,99 +49,88 @@ impl RTC_TIMER_EN_R {
         *self == RTC_TIMER_EN::Enable
     }
 }
-#[doc = "Field `RTC_TIMER_EN` writer - need des"]
-pub type RTC_TIMER_EN_W<'a, REG> = crate::FieldWriter<'a, REG, 2, RTC_TIMER_EN>;
-impl<'a, REG> RTC_TIMER_EN_W<'a, REG>
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, RTC_TIMER_EN>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
     REG::Ux: From<u8>,
 {
     #[doc = "Disable rng xor rtc timer"]
     #[inline(always)]
-    pub fn disable(self) -> &'a mut crate::W<REG> {
+    pub fn disable(self) -> &'a mut REG::W {
         self.variant(RTC_TIMER_EN::Disable)
     }
     #[doc = "Enable rng xor rtc timer"]
     #[inline(always)]
-    pub fn enable(self) -> &'a mut crate::W<REG> {
+    pub fn enable(self) -> &'a mut REG::W {
         self.variant(RTC_TIMER_EN::Enable)
     }
 }
-#[doc = "Field `RNG_SAMPLE_CNT` reader - need des"]
-pub type RNG_SAMPLE_CNT_R = crate::FieldReader;
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - need des"]
     #[inline(always)]
-    pub fn rng_sample_enable(&self) -> RNG_SAMPLE_ENABLE_R {
-        RNG_SAMPLE_ENABLE_R::new((self.bits & 1) != 0)
+    pub fn rng_sample_enable(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:8 - need des"]
     #[inline(always)]
-    pub fn rng_timer_pscale(&self) -> RNG_TIMER_PSCALE_R {
-        RNG_TIMER_PSCALE_R::new(((self.bits >> 1) & 0xff) as u8)
+    pub fn rng_timer_pscale(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 1) & 0xff) as u8)
     }
     #[doc = "Bit 9 - need des"]
     #[inline(always)]
-    pub fn rng_timer_en(&self) -> RNG_TIMER_EN_R {
-        RNG_TIMER_EN_R::new(((self.bits >> 9) & 1) != 0)
+    pub fn rng_timer_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bits 10:11 - need des"]
     #[inline(always)]
-    pub fn rtc_timer_en(&self) -> RTC_TIMER_EN_R {
-        RTC_TIMER_EN_R::new(((self.bits >> 10) & 3) as u8)
+    pub fn rtc_timer_en(&self) -> crate::FieldReader<RTC_TIMER_EN> {
+        <crate::FieldReader<RTC_TIMER_EN>>::new(((self.bits >> 10) & 3) as u8)
     }
     #[doc = "Bits 24:31 - need des"]
     #[inline(always)]
-    pub fn rng_sample_cnt(&self) -> RNG_SAMPLE_CNT_R {
-        RNG_SAMPLE_CNT_R::new(((self.bits >> 24) & 0xff) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RNG_CFG")
-            .field("rng_sample_enable", &self.rng_sample_enable())
-            .field("rng_timer_pscale", &self.rng_timer_pscale())
-            .field("rng_timer_en", &self.rng_timer_en())
-            .field("rtc_timer_en", &self.rtc_timer_en())
-            .field("rng_sample_cnt", &self.rng_sample_cnt())
-            .finish()
+    pub fn rng_sample_cnt(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 24) & 0xff) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - need des"]
     #[inline(always)]
-    pub fn rng_sample_enable(&mut self) -> RNG_SAMPLE_ENABLE_W<'_, RNG_CFG_SPEC> {
-        RNG_SAMPLE_ENABLE_W::new(self, 0)
+    pub fn rng_sample_enable(&mut self) -> crate::BitWriter<'_, RNG_CFG_SPEC> {
+        <crate::BitWriter<'_, RNG_CFG_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:8 - need des"]
     #[inline(always)]
-    pub fn rng_timer_pscale(&mut self) -> RNG_TIMER_PSCALE_W<'_, RNG_CFG_SPEC> {
-        RNG_TIMER_PSCALE_W::new(self, 1)
+    pub fn rng_timer_pscale(&mut self) -> crate::FieldWriter<'_, RNG_CFG_SPEC, 8> {
+        <crate::FieldWriter<'_, RNG_CFG_SPEC, 8>>::new(self, 1)
     }
     #[doc = "Bit 9 - need des"]
     #[inline(always)]
-    pub fn rng_timer_en(&mut self) -> RNG_TIMER_EN_W<'_, RNG_CFG_SPEC> {
-        RNG_TIMER_EN_W::new(self, 9)
+    pub fn rng_timer_en(&mut self) -> crate::BitWriter<'_, RNG_CFG_SPEC> {
+        <crate::BitWriter<'_, RNG_CFG_SPEC>>::new(self, 9)
     }
     #[doc = "Bits 10:11 - need des"]
     #[inline(always)]
-    pub fn rtc_timer_en(&mut self) -> RTC_TIMER_EN_W<'_, RNG_CFG_SPEC> {
-        RTC_TIMER_EN_W::new(self, 10)
+    pub fn rtc_timer_en(&mut self) -> crate::FieldWriter<'_, RNG_CFG_SPEC, 2, RTC_TIMER_EN> {
+        <crate::FieldWriter<'_, RNG_CFG_SPEC, 2, RTC_TIMER_EN>>::new(self, 10)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`rng_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rng_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RNG_CFG` register"]
 pub struct RNG_CFG_SPEC;
-impl crate::RegisterSpec for RNG_CFG_SPEC {
+unsafe impl crate::RegisterSpec for RNG_CFG_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`rng_cfg::R`](R) reader structure"]
-impl crate::Readable for RNG_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`rng_cfg::W`](W) writer structure"]
-impl crate::Writable for RNG_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RNG_CFG to value 0x0ffe"]
-impl crate::Resettable for RNG_CFG_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0ffe;
 }

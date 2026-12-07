@@ -1,43 +1,43 @@
 #[doc = "Register `BLERALPTR` reader"]
-pub type R = crate::R<BLERALPTR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BLERALPTR` writer"]
-pub type W = crate::W<BLERALPTR_SPEC>;
-#[doc = "Field `RALPTR` reader - Pointer to Resolve Address List"]
-pub type RALPTR_R = crate::FieldReader<u16>;
-#[doc = "Field `RALPTR` writer - Pointer to Resolve Address List"]
-pub type RALPTR_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - Pointer to Resolve Address List"]
     #[inline(always)]
-    pub fn ralptr(&self) -> RALPTR_R {
-        RALPTR_R::new((self.bits & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BLERALPTR")
-            .field("ralptr", &self.ralptr())
-            .finish()
+    pub fn ralptr(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - Pointer to Resolve Address List"]
     #[inline(always)]
-    pub fn ralptr(&mut self) -> RALPTR_W<'_, BLERALPTR_SPEC> {
-        RALPTR_W::new(self, 0)
+    pub fn ralptr(&mut self) -> crate::FieldWriter<'_, BLERALPTR_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, BLERALPTR_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "Resolve Address List pointer\n\nYou can [`read`](crate::Reg::read) this register and get [`bleralptr::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bleralptr::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BLERALPTR` register"]
 pub struct BLERALPTR_SPEC;
-impl crate::RegisterSpec for BLERALPTR_SPEC {
+unsafe impl crate::RegisterSpec for BLERALPTR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`bleralptr::R`](R) reader structure"]
-impl crate::Readable for BLERALPTR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`bleralptr::W`](W) writer structure"]
-impl crate::Writable for BLERALPTR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BLERALPTR to value 0"]
-impl crate::Resettable for BLERALPTR_SPEC {}

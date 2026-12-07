@@ -1,88 +1,73 @@
 #[doc = "Register `SPI_SMEM_AC` reader"]
-pub type R = crate::R<SPI_SMEM_AC_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SPI_SMEM_AC` writer"]
-pub type W = crate::W<SPI_SMEM_AC_SPEC>;
-#[doc = "Field `SPI_SMEM_CS_SETUP` reader - "]
-pub type SPI_SMEM_CS_SETUP_R = crate::BitReader;
-#[doc = "Field `SPI_SMEM_CS_SETUP` writer - "]
-pub type SPI_SMEM_CS_SETUP_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SPI_SMEM_CS_HOLD` reader - "]
-pub type SPI_SMEM_CS_HOLD_R = crate::BitReader;
-#[doc = "Field `SPI_SMEM_CS_HOLD` writer - "]
-pub type SPI_SMEM_CS_HOLD_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `SPI_SMEM_CS_SETUP_TIME` reader - "]
-pub type SPI_SMEM_CS_SETUP_TIME_R = crate::FieldReader<u16>;
-#[doc = "Field `SPI_SMEM_CS_SETUP_TIME` writer - "]
-pub type SPI_SMEM_CS_SETUP_TIME_W<'a, REG> = crate::FieldWriter<'a, REG, 13, u16>;
-#[doc = "Field `SPI_SMEM_CS_HOLD_TIME` reader - "]
-pub type SPI_SMEM_CS_HOLD_TIME_R = crate::FieldReader<u16>;
-#[doc = "Field `SPI_SMEM_CS_HOLD_TIME` writer - "]
-pub type SPI_SMEM_CS_HOLD_TIME_W<'a, REG> = crate::FieldWriter<'a, REG, 13, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn spi_smem_cs_setup(&self) -> SPI_SMEM_CS_SETUP_R {
-        SPI_SMEM_CS_SETUP_R::new((self.bits & 1) != 0)
+    pub fn spi_smem_cs_setup(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn spi_smem_cs_hold(&self) -> SPI_SMEM_CS_HOLD_R {
-        SPI_SMEM_CS_HOLD_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn spi_smem_cs_hold(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bits 2:14"]
     #[inline(always)]
-    pub fn spi_smem_cs_setup_time(&self) -> SPI_SMEM_CS_SETUP_TIME_R {
-        SPI_SMEM_CS_SETUP_TIME_R::new(((self.bits >> 2) & 0x1fff) as u16)
+    pub fn spi_smem_cs_setup_time(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 2) & 0x1fff) as u16)
     }
     #[doc = "Bits 15:27"]
     #[inline(always)]
-    pub fn spi_smem_cs_hold_time(&self) -> SPI_SMEM_CS_HOLD_TIME_R {
-        SPI_SMEM_CS_HOLD_TIME_R::new(((self.bits >> 15) & 0x1fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SPI_SMEM_AC")
-            .field("spi_smem_cs_hold_time", &self.spi_smem_cs_hold_time())
-            .field("spi_smem_cs_setup_time", &self.spi_smem_cs_setup_time())
-            .field("spi_smem_cs_hold", &self.spi_smem_cs_hold())
-            .field("spi_smem_cs_setup", &self.spi_smem_cs_setup())
-            .finish()
+    pub fn spi_smem_cs_hold_time(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 15) & 0x1fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn spi_smem_cs_setup(&mut self) -> SPI_SMEM_CS_SETUP_W<'_, SPI_SMEM_AC_SPEC> {
-        SPI_SMEM_CS_SETUP_W::new(self, 0)
+    pub fn spi_smem_cs_setup(&mut self) -> crate::BitWriter<'_, SPI_SMEM_AC_SPEC> {
+        <crate::BitWriter<'_, SPI_SMEM_AC_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn spi_smem_cs_hold(&mut self) -> SPI_SMEM_CS_HOLD_W<'_, SPI_SMEM_AC_SPEC> {
-        SPI_SMEM_CS_HOLD_W::new(self, 1)
+    pub fn spi_smem_cs_hold(&mut self) -> crate::BitWriter<'_, SPI_SMEM_AC_SPEC> {
+        <crate::BitWriter<'_, SPI_SMEM_AC_SPEC>>::new(self, 1)
     }
     #[doc = "Bits 2:14"]
     #[inline(always)]
-    pub fn spi_smem_cs_setup_time(&mut self) -> SPI_SMEM_CS_SETUP_TIME_W<'_, SPI_SMEM_AC_SPEC> {
-        SPI_SMEM_CS_SETUP_TIME_W::new(self, 2)
+    pub fn spi_smem_cs_setup_time(&mut self) -> crate::FieldWriter<'_, SPI_SMEM_AC_SPEC, 13, u16> {
+        <crate::FieldWriter<'_, SPI_SMEM_AC_SPEC, 13, u16>>::new(self, 2)
     }
     #[doc = "Bits 15:27"]
     #[inline(always)]
-    pub fn spi_smem_cs_hold_time(&mut self) -> SPI_SMEM_CS_HOLD_TIME_W<'_, SPI_SMEM_AC_SPEC> {
-        SPI_SMEM_CS_HOLD_TIME_W::new(self, 15)
+    pub fn spi_smem_cs_hold_time(&mut self) -> crate::FieldWriter<'_, SPI_SMEM_AC_SPEC, 13, u16> {
+        <crate::FieldWriter<'_, SPI_SMEM_AC_SPEC, 13, u16>>::new(self, 15)
     }
 }
-#[doc = "SPI Memory SRAM Access Register\n\nYou can [`read`](crate::Reg::read) this register and get [`spi_smem_ac::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`spi_smem_ac::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SPI_SMEM_AC` register"]
 pub struct SPI_SMEM_AC_SPEC;
-impl crate::RegisterSpec for SPI_SMEM_AC_SPEC {
+unsafe impl crate::RegisterSpec for SPI_SMEM_AC_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`spi_smem_ac::R`](R) reader structure"]
-impl crate::Readable for SPI_SMEM_AC_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`spi_smem_ac::W`](W) writer structure"]
-impl crate::Writable for SPI_SMEM_AC_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SPI_SMEM_AC to value 0"]
-impl crate::Resettable for SPI_SMEM_AC_SPEC {}

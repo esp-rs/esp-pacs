@@ -1,31 +1,25 @@
 #[doc = "Register `STATUS_NEXT` reader"]
-pub type R = crate::R<STATUS_NEXT_SPEC>;
-#[doc = "Field `REG_GPIO_STATUS_INTERRUPT_NEXT` reader - Reserved"]
-pub type REG_GPIO_STATUS_INTERRUPT_NEXT_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - Reserved"]
     #[inline(always)]
-    pub fn reg_gpio_status_interrupt_next(&self) -> REG_GPIO_STATUS_INTERRUPT_NEXT_R {
-        REG_GPIO_STATUS_INTERRUPT_NEXT_R::new((self.bits & 0xffff) as u16)
+    pub fn reg_gpio_status_interrupt_next(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("STATUS_NEXT")
-            .field(
-                "reg_gpio_status_interrupt_next",
-                &self.reg_gpio_status_interrupt_next(),
-            )
-            .finish()
-    }
-}
-#[doc = "Reserved\n\nYou can [`read`](crate::Reg::read) this register and get [`status_next::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`STATUS_NEXT` register"]
 pub struct STATUS_NEXT_SPEC;
-impl crate::RegisterSpec for STATUS_NEXT_SPEC {
+unsafe impl crate::RegisterSpec for STATUS_NEXT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`status_next::R`](R) reader structure"]
-impl crate::Readable for STATUS_NEXT_SPEC {}
-#[doc = "`reset()` method sets STATUS_NEXT to value 0"]
-impl crate::Resettable for STATUS_NEXT_SPEC {}

@@ -1,7 +1,13 @@
 #[doc = "Register `LCD_DATA_DOUT_MODE` reader"]
-pub type R = crate::R<LCD_DATA_DOUT_MODE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LCD_DATA_DOUT_MODE` writer"]
-pub type W = crate::W<LCD_DATA_DOUT_MODE_SPEC>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 #[doc = "The output data bit %s is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -24,9 +30,7 @@ impl crate::FieldSpec for DELAY_MODE {
     type Ux = u8;
 }
 impl crate::IsEnum for DELAY_MODE {}
-#[doc = "Field `DOUT_MODE(0-15)` reader - The output data bit %s is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-pub type DOUT_MODE_R = crate::FieldReader<DELAY_MODE>;
-impl DOUT_MODE_R {
+impl crate::FieldReader<DELAY_MODE> {
     #[doc = "Get enumerated values variant"]
     #[inline(always)]
     pub const fn variant(&self) -> Option<DELAY_MODE> {
@@ -53,250 +57,74 @@ impl DOUT_MODE_R {
         *self == DELAY_MODE::FallingEdge
     }
 }
-#[doc = "Field `DOUT_MODE(0-15)` writer - The output data bit %s is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-pub type DOUT_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2, DELAY_MODE>;
-impl<'a, REG> DOUT_MODE_W<'a, REG>
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, DELAY_MODE>
 where
-    REG: crate::Writable + crate::RegisterSpec,
+    REG: crate::RegisterSpec,
     REG::Ux: From<u8>,
 {
     #[doc = "Output without delay"]
     #[inline(always)]
-    pub fn none(self) -> &'a mut crate::W<REG> {
+    pub fn none(self) -> &'a mut REG::W {
         self.variant(DELAY_MODE::None)
     }
     #[doc = "Delayed by the rising edge of LCD_CLK"]
     #[inline(always)]
-    pub fn raising_edge(self) -> &'a mut crate::W<REG> {
+    pub fn raising_edge(self) -> &'a mut REG::W {
         self.variant(DELAY_MODE::RaisingEdge)
     }
     #[doc = "Delayed by the falling edge of LCD_CLK"]
     #[inline(always)]
-    pub fn falling_edge(self) -> &'a mut crate::W<REG> {
+    pub fn falling_edge(self) -> &'a mut REG::W {
         self.variant(DELAY_MODE::FallingEdge)
     }
 }
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "The output data bit (0-15) is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `DOUT0_MODE` field.</div>"]
     #[inline(always)]
-    pub fn dout_mode(&self, n: u8) -> DOUT_MODE_R {
+    pub fn dout_mode(&self, n: u8) -> crate::FieldReader<DELAY_MODE> {
         #[allow(clippy::no_effect)]
         [(); 16][n as usize];
-        DOUT_MODE_R::new(((self.bits >> (n * 2)) & 3) as u8)
+        <crate::FieldReader<DELAY_MODE>>::new(((self.bits >> (n * 2)) & 3) as u8)
     }
     #[doc = "Iterator for array of:"]
     #[doc = "The output data bit (0-15) is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
     #[inline(always)]
-    pub fn dout_mode_iter(&self) -> impl Iterator<Item = DOUT_MODE_R> + '_ {
-        (0..16).map(move |n| DOUT_MODE_R::new(((self.bits >> (n * 2)) & 3) as u8))
-    }
-    #[doc = "Bits 0:1 - The output data bit 0 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout0_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new((self.bits & 3) as u8)
-    }
-    #[doc = "Bits 2:3 - The output data bit 1 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout1_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 2) & 3) as u8)
-    }
-    #[doc = "Bits 4:5 - The output data bit 2 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout2_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 4) & 3) as u8)
-    }
-    #[doc = "Bits 6:7 - The output data bit 3 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout3_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 6) & 3) as u8)
-    }
-    #[doc = "Bits 8:9 - The output data bit 4 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout4_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 8) & 3) as u8)
-    }
-    #[doc = "Bits 10:11 - The output data bit 5 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout5_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 10) & 3) as u8)
-    }
-    #[doc = "Bits 12:13 - The output data bit 6 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout6_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 12) & 3) as u8)
-    }
-    #[doc = "Bits 14:15 - The output data bit 7 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout7_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 14) & 3) as u8)
-    }
-    #[doc = "Bits 16:17 - The output data bit 8 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout8_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 16) & 3) as u8)
-    }
-    #[doc = "Bits 18:19 - The output data bit 9 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout9_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 18) & 3) as u8)
-    }
-    #[doc = "Bits 20:21 - The output data bit 10 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout10_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 20) & 3) as u8)
-    }
-    #[doc = "Bits 22:23 - The output data bit 11 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout11_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 22) & 3) as u8)
-    }
-    #[doc = "Bits 24:25 - The output data bit 12 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout12_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 24) & 3) as u8)
-    }
-    #[doc = "Bits 26:27 - The output data bit 13 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout13_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 26) & 3) as u8)
-    }
-    #[doc = "Bits 28:29 - The output data bit 14 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout14_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 28) & 3) as u8)
-    }
-    #[doc = "Bits 30:31 - The output data bit 15 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout15_mode(&self) -> DOUT_MODE_R {
-        DOUT_MODE_R::new(((self.bits >> 30) & 3) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LCD_DATA_DOUT_MODE")
-            .field("dout0_mode", &self.dout0_mode())
-            .field("dout1_mode", &self.dout1_mode())
-            .field("dout2_mode", &self.dout2_mode())
-            .field("dout3_mode", &self.dout3_mode())
-            .field("dout4_mode", &self.dout4_mode())
-            .field("dout5_mode", &self.dout5_mode())
-            .field("dout6_mode", &self.dout6_mode())
-            .field("dout7_mode", &self.dout7_mode())
-            .field("dout8_mode", &self.dout8_mode())
-            .field("dout9_mode", &self.dout9_mode())
-            .field("dout10_mode", &self.dout10_mode())
-            .field("dout11_mode", &self.dout11_mode())
-            .field("dout12_mode", &self.dout12_mode())
-            .field("dout13_mode", &self.dout13_mode())
-            .field("dout14_mode", &self.dout14_mode())
-            .field("dout15_mode", &self.dout15_mode())
-            .finish()
+    pub fn dout_mode_iter(&self) -> crate::FieldArrayIter<u32, crate::FieldReader<DELAY_MODE>> {
+        crate::FieldArrayIter::new(self.bits, 0, 2, 3, 16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "The output data bit (0-15) is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `DOUT0_MODE` field.</div>"]
     #[inline(always)]
-    pub fn dout_mode(&mut self, n: u8) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
+    pub fn dout_mode(
+        &mut self,
+        n: u8,
+    ) -> crate::FieldWriter<'_, LCD_DATA_DOUT_MODE_SPEC, 2, DELAY_MODE> {
         #[allow(clippy::no_effect)]
         [(); 16][n as usize];
-        DOUT_MODE_W::new(self, n * 2)
-    }
-    #[doc = "Bits 0:1 - The output data bit 0 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout0_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 0)
-    }
-    #[doc = "Bits 2:3 - The output data bit 1 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout1_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 2)
-    }
-    #[doc = "Bits 4:5 - The output data bit 2 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout2_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 4)
-    }
-    #[doc = "Bits 6:7 - The output data bit 3 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout3_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 6)
-    }
-    #[doc = "Bits 8:9 - The output data bit 4 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout4_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 8)
-    }
-    #[doc = "Bits 10:11 - The output data bit 5 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout5_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 10)
-    }
-    #[doc = "Bits 12:13 - The output data bit 6 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout6_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 12)
-    }
-    #[doc = "Bits 14:15 - The output data bit 7 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout7_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 14)
-    }
-    #[doc = "Bits 16:17 - The output data bit 8 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout8_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 16)
-    }
-    #[doc = "Bits 18:19 - The output data bit 9 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout9_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 18)
-    }
-    #[doc = "Bits 20:21 - The output data bit 10 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout10_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 20)
-    }
-    #[doc = "Bits 22:23 - The output data bit 11 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout11_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 22)
-    }
-    #[doc = "Bits 24:25 - The output data bit 12 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout12_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 24)
-    }
-    #[doc = "Bits 26:27 - The output data bit 13 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout13_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 26)
-    }
-    #[doc = "Bits 28:29 - The output data bit 14 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout14_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 28)
-    }
-    #[doc = "Bits 30:31 - The output data bit 15 is delayed by module clock LCD_CLK. 0: output without delay. 1: delayed by the rising edge of LCD_CLK. 2: delayed by the falling edge of LCD_CLK."]
-    #[inline(always)]
-    pub fn dout15_mode(&mut self) -> DOUT_MODE_W<'_, LCD_DATA_DOUT_MODE_SPEC> {
-        DOUT_MODE_W::new(self, 30)
+        <crate::FieldWriter<'_, LCD_DATA_DOUT_MODE_SPEC, 2, DELAY_MODE>>::new(self, n * 2)
     }
 }
-#[doc = "LCD data delay configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`lcd_data_dout_mode::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lcd_data_dout_mode::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LCD_DATA_DOUT_MODE` register"]
 pub struct LCD_DATA_DOUT_MODE_SPEC;
-impl crate::RegisterSpec for LCD_DATA_DOUT_MODE_SPEC {
+unsafe impl crate::RegisterSpec for LCD_DATA_DOUT_MODE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`lcd_data_dout_mode::R`](R) reader structure"]
-impl crate::Readable for LCD_DATA_DOUT_MODE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`lcd_data_dout_mode::W`](W) writer structure"]
-impl crate::Writable for LCD_DATA_DOUT_MODE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LCD_DATA_DOUT_MODE to value 0"]
-impl crate::Resettable for LCD_DATA_DOUT_MODE_SPEC {}

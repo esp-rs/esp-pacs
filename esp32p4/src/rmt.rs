@@ -1,503 +1,267 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    chdata: [CHDATA; 8],
-    ch_tx_conf0: [CH_TX_CONF0; 4],
-    ch_rx_conf0: (),
-    _reserved3: [u8; 0x04],
-    ch_rx_conf1: (),
-    _reserved4: [u8; 0x1c],
-    ch_tx_status: [CH_TX_STATUS; 4],
-    ch_rx_status: [CH_RX_STATUS; 4],
-    int_raw: INT_RAW,
-    int_st: INT_ST,
-    int_ena: INT_ENA,
-    int_clr: INT_CLR,
-    chcarrier_duty: [CHCARRIER_DUTY; 4],
-    ch_rx_carrier_rm: [CH_RX_CARRIER_RM; 4],
-    ch_tx_lim: [CH_TX_LIM; 4],
-    ch_rx_lim: [CH_RX_LIM; 4],
-    sys_conf: SYS_CONF,
-    tx_sim: TX_SIM,
-    ref_cnt_rst: REF_CNT_RST,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00..0x20 - The read and write data register for CHANNEL%s by apb fifo access."]
     #[inline(always)]
-    pub const fn chdata(&self, n: usize) -> &CHDATA {
-        &self.chdata[n]
+    pub const fn chdata(self, n: usize) -> CHDATA {
+        #[allow(clippy::no_effect)]
+        [(); 8][n];
+        unsafe { <CHDATA>::from_ptr(self.ptr.wrapping_add(0 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x00..0x20 - The read and write data register for CHANNEL%s by apb fifo access."]
     #[inline(always)]
-    pub fn chdata_iter(&self) -> impl Iterator<Item = &CHDATA> {
-        self.chdata.iter()
-    }
-    #[doc = "0x00 - The read and write data register for CHANNEL0 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch0data(&self) -> &CHDATA {
-        self.chdata(0)
-    }
-    #[doc = "0x04 - The read and write data register for CHANNEL1 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch1data(&self) -> &CHDATA {
-        self.chdata(1)
-    }
-    #[doc = "0x08 - The read and write data register for CHANNEL2 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch2data(&self) -> &CHDATA {
-        self.chdata(2)
-    }
-    #[doc = "0x0c - The read and write data register for CHANNEL3 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch3data(&self) -> &CHDATA {
-        self.chdata(3)
-    }
-    #[doc = "0x10 - The read and write data register for CHANNEL4 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch4data(&self) -> &CHDATA {
-        self.chdata(4)
-    }
-    #[doc = "0x14 - The read and write data register for CHANNEL5 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch5data(&self) -> &CHDATA {
-        self.chdata(5)
-    }
-    #[doc = "0x18 - The read and write data register for CHANNEL6 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch6data(&self) -> &CHDATA {
-        self.chdata(6)
-    }
-    #[doc = "0x1c - The read and write data register for CHANNEL7 by apb fifo access."]
-    #[inline(always)]
-    pub const fn ch7data(&self) -> &CHDATA {
-        self.chdata(7)
+    pub fn chdata_iter(self) -> crate::ArrayIter<CHDATA> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(0), 4, 8) }
     }
     #[doc = "0x20..0x30 - Channel %s configure register 0"]
     #[inline(always)]
-    pub const fn ch_tx_conf0(&self, n: usize) -> &CH_TX_CONF0 {
-        &self.ch_tx_conf0[n]
+    pub const fn ch_tx_conf0(self, n: usize) -> CH_TX_CONF0 {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <CH_TX_CONF0>::from_ptr(self.ptr.wrapping_add(32 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x20..0x30 - Channel %s configure register 0"]
     #[inline(always)]
-    pub fn ch_tx_conf0_iter(&self) -> impl Iterator<Item = &CH_TX_CONF0> {
-        self.ch_tx_conf0.iter()
-    }
-    #[doc = "0x20 - Channel 0 configure register 0"]
-    #[inline(always)]
-    pub const fn ch0_tx_conf0(&self) -> &CH_TX_CONF0 {
-        self.ch_tx_conf0(0)
-    }
-    #[doc = "0x24 - Channel 1 configure register 0"]
-    #[inline(always)]
-    pub const fn ch1_tx_conf0(&self) -> &CH_TX_CONF0 {
-        self.ch_tx_conf0(1)
-    }
-    #[doc = "0x28 - Channel 2 configure register 0"]
-    #[inline(always)]
-    pub const fn ch2_tx_conf0(&self) -> &CH_TX_CONF0 {
-        self.ch_tx_conf0(2)
-    }
-    #[doc = "0x2c - Channel 3 configure register 0"]
-    #[inline(always)]
-    pub const fn ch3_tx_conf0(&self) -> &CH_TX_CONF0 {
-        self.ch_tx_conf0(3)
+    pub fn ch_tx_conf0_iter(self) -> crate::ArrayIter<CH_TX_CONF0> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(32), 4, 4) }
     }
     #[doc = "0x30..0x40 - Channel %s configure register 0"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is the index of register in the array. `n == 0` corresponds to `CH4_RX_CONF0` register.</div>"]
     #[inline(always)]
-    pub const fn ch_rx_conf0(&self, n: usize) -> &CH_RX_CONF0 {
+    pub const fn ch_rx_conf0(self, n: usize) -> CH_RX_CONF0 {
         #[allow(clippy::no_effect)]
         [(); 4][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(48)
-                .add(8 * n)
-                .cast()
-        }
+        unsafe { <CH_RX_CONF0>::from_ptr(self.ptr.wrapping_add(48 + n * 8).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x30..0x40 - Channel %s configure register 0"]
     #[inline(always)]
-    pub fn ch_rx_conf0_iter(&self) -> impl Iterator<Item = &CH_RX_CONF0> {
-        (0..4).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(48)
-                .add(8 * n)
-                .cast()
-        })
-    }
-    #[doc = "0x30 - Channel 4 configure register 0"]
-    #[inline(always)]
-    pub const fn ch4_rx_conf0(&self) -> &CH_RX_CONF0 {
-        self.ch_rx_conf0(0)
-    }
-    #[doc = "0x38 - Channel 5 configure register 0"]
-    #[inline(always)]
-    pub const fn ch5_rx_conf0(&self) -> &CH_RX_CONF0 {
-        self.ch_rx_conf0(1)
-    }
-    #[doc = "0x40 - Channel 6 configure register 0"]
-    #[inline(always)]
-    pub const fn ch6_rx_conf0(&self) -> &CH_RX_CONF0 {
-        self.ch_rx_conf0(2)
-    }
-    #[doc = "0x48 - Channel 7 configure register 0"]
-    #[inline(always)]
-    pub const fn ch7_rx_conf0(&self) -> &CH_RX_CONF0 {
-        self.ch_rx_conf0(3)
+    pub fn ch_rx_conf0_iter(self) -> crate::ArrayIter<CH_RX_CONF0> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(48), 8, 4) }
     }
     #[doc = "0x34..0x44 - Channel %s configure register 1"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is the index of register in the array. `n == 0` corresponds to `CH4_RX_CONF1` register.</div>"]
     #[inline(always)]
-    pub const fn ch_rx_conf1(&self, n: usize) -> &CH_RX_CONF1 {
+    pub const fn ch_rx_conf1(self, n: usize) -> CH_RX_CONF1 {
         #[allow(clippy::no_effect)]
         [(); 4][n];
-        unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(52)
-                .add(8 * n)
-                .cast()
-        }
+        unsafe { <CH_RX_CONF1>::from_ptr(self.ptr.wrapping_add(52 + n * 8).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x34..0x44 - Channel %s configure register 1"]
     #[inline(always)]
-    pub fn ch_rx_conf1_iter(&self) -> impl Iterator<Item = &CH_RX_CONF1> {
-        (0..4).map(move |n| unsafe {
-            &*core::ptr::from_ref(self)
-                .cast::<u8>()
-                .add(52)
-                .add(8 * n)
-                .cast()
-        })
-    }
-    #[doc = "0x34 - Channel 4 configure register 1"]
-    #[inline(always)]
-    pub const fn ch4_rx_conf1(&self) -> &CH_RX_CONF1 {
-        self.ch_rx_conf1(0)
-    }
-    #[doc = "0x3c - Channel 5 configure register 1"]
-    #[inline(always)]
-    pub const fn ch5_rx_conf1(&self) -> &CH_RX_CONF1 {
-        self.ch_rx_conf1(1)
-    }
-    #[doc = "0x44 - Channel 6 configure register 1"]
-    #[inline(always)]
-    pub const fn ch6_rx_conf1(&self) -> &CH_RX_CONF1 {
-        self.ch_rx_conf1(2)
-    }
-    #[doc = "0x4c - Channel 7 configure register 1"]
-    #[inline(always)]
-    pub const fn ch7_rx_conf1(&self) -> &CH_RX_CONF1 {
-        self.ch_rx_conf1(3)
+    pub fn ch_rx_conf1_iter(self) -> crate::ArrayIter<CH_RX_CONF1> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(52), 8, 4) }
     }
     #[doc = "0x50..0x60 - Channel %s status register"]
     #[inline(always)]
-    pub const fn ch_tx_status(&self, n: usize) -> &CH_TX_STATUS {
-        &self.ch_tx_status[n]
+    pub const fn ch_tx_status(self, n: usize) -> CH_TX_STATUS {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <CH_TX_STATUS>::from_ptr(self.ptr.wrapping_add(80 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x50..0x60 - Channel %s status register"]
     #[inline(always)]
-    pub fn ch_tx_status_iter(&self) -> impl Iterator<Item = &CH_TX_STATUS> {
-        self.ch_tx_status.iter()
-    }
-    #[doc = "0x50 - Channel 0 status register"]
-    #[inline(always)]
-    pub const fn ch0_tx_status(&self) -> &CH_TX_STATUS {
-        self.ch_tx_status(0)
-    }
-    #[doc = "0x54 - Channel 1 status register"]
-    #[inline(always)]
-    pub const fn ch1_tx_status(&self) -> &CH_TX_STATUS {
-        self.ch_tx_status(1)
-    }
-    #[doc = "0x58 - Channel 2 status register"]
-    #[inline(always)]
-    pub const fn ch2_tx_status(&self) -> &CH_TX_STATUS {
-        self.ch_tx_status(2)
-    }
-    #[doc = "0x5c - Channel 3 status register"]
-    #[inline(always)]
-    pub const fn ch3_tx_status(&self) -> &CH_TX_STATUS {
-        self.ch_tx_status(3)
+    pub fn ch_tx_status_iter(self) -> crate::ArrayIter<CH_TX_STATUS> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(80), 4, 4) }
     }
     #[doc = "0x60..0x70 - Channel %s status register"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is the index of register in the array. `n == 0` corresponds to `CH4_RX_STATUS` register.</div>"]
     #[inline(always)]
-    pub const fn ch_rx_status(&self, n: usize) -> &CH_RX_STATUS {
-        &self.ch_rx_status[n]
+    pub const fn ch_rx_status(self, n: usize) -> CH_RX_STATUS {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <CH_RX_STATUS>::from_ptr(self.ptr.wrapping_add(96 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x60..0x70 - Channel %s status register"]
     #[inline(always)]
-    pub fn ch_rx_status_iter(&self) -> impl Iterator<Item = &CH_RX_STATUS> {
-        self.ch_rx_status.iter()
-    }
-    #[doc = "0x60 - Channel 4 status register"]
-    #[inline(always)]
-    pub const fn ch4_rx_status(&self) -> &CH_RX_STATUS {
-        self.ch_rx_status(0)
-    }
-    #[doc = "0x64 - Channel 5 status register"]
-    #[inline(always)]
-    pub const fn ch5_rx_status(&self) -> &CH_RX_STATUS {
-        self.ch_rx_status(1)
-    }
-    #[doc = "0x68 - Channel 6 status register"]
-    #[inline(always)]
-    pub const fn ch6_rx_status(&self) -> &CH_RX_STATUS {
-        self.ch_rx_status(2)
-    }
-    #[doc = "0x6c - Channel 7 status register"]
-    #[inline(always)]
-    pub const fn ch7_rx_status(&self) -> &CH_RX_STATUS {
-        self.ch_rx_status(3)
+    pub fn ch_rx_status_iter(self) -> crate::ArrayIter<CH_RX_STATUS> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(96), 4, 4) }
     }
     #[doc = "0x70 - Raw interrupt status"]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(112).cast()) }
     }
     #[doc = "0x74 - Masked interrupt status"]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(116).cast()) }
     }
     #[doc = "0x78 - Interrupt enable bits"]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(120).cast()) }
     }
     #[doc = "0x7c - Interrupt clear bits"]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(124).cast()) }
     }
     #[doc = "0x80..0x90 - Channel %s duty cycle configuration register"]
     #[inline(always)]
-    pub const fn chcarrier_duty(&self, n: usize) -> &CHCARRIER_DUTY {
-        &self.chcarrier_duty[n]
+    pub const fn chcarrier_duty(self, n: usize) -> CHCARRIER_DUTY {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <CHCARRIER_DUTY>::from_ptr(self.ptr.wrapping_add(128 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x80..0x90 - Channel %s duty cycle configuration register"]
     #[inline(always)]
-    pub fn chcarrier_duty_iter(&self) -> impl Iterator<Item = &CHCARRIER_DUTY> {
-        self.chcarrier_duty.iter()
-    }
-    #[doc = "0x80 - Channel 0 duty cycle configuration register"]
-    #[inline(always)]
-    pub const fn ch0carrier_duty(&self) -> &CHCARRIER_DUTY {
-        self.chcarrier_duty(0)
-    }
-    #[doc = "0x84 - Channel 1 duty cycle configuration register"]
-    #[inline(always)]
-    pub const fn ch1carrier_duty(&self) -> &CHCARRIER_DUTY {
-        self.chcarrier_duty(1)
-    }
-    #[doc = "0x88 - Channel 2 duty cycle configuration register"]
-    #[inline(always)]
-    pub const fn ch2carrier_duty(&self) -> &CHCARRIER_DUTY {
-        self.chcarrier_duty(2)
-    }
-    #[doc = "0x8c - Channel 3 duty cycle configuration register"]
-    #[inline(always)]
-    pub const fn ch3carrier_duty(&self) -> &CHCARRIER_DUTY {
-        self.chcarrier_duty(3)
+    pub fn chcarrier_duty_iter(self) -> crate::ArrayIter<CHCARRIER_DUTY> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(128), 4, 4) }
     }
     #[doc = "0x90..0xa0 - Channel %s carrier remove register"]
     #[inline(always)]
-    pub const fn ch_rx_carrier_rm(&self, n: usize) -> &CH_RX_CARRIER_RM {
-        &self.ch_rx_carrier_rm[n]
+    pub const fn ch_rx_carrier_rm(self, n: usize) -> CH_RX_CARRIER_RM {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <CH_RX_CARRIER_RM>::from_ptr(self.ptr.wrapping_add(144 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x90..0xa0 - Channel %s carrier remove register"]
     #[inline(always)]
-    pub fn ch_rx_carrier_rm_iter(&self) -> impl Iterator<Item = &CH_RX_CARRIER_RM> {
-        self.ch_rx_carrier_rm.iter()
-    }
-    #[doc = "0x90 - Channel 0 carrier remove register"]
-    #[inline(always)]
-    pub const fn ch0_rx_carrier_rm(&self) -> &CH_RX_CARRIER_RM {
-        self.ch_rx_carrier_rm(0)
-    }
-    #[doc = "0x94 - Channel 1 carrier remove register"]
-    #[inline(always)]
-    pub const fn ch1_rx_carrier_rm(&self) -> &CH_RX_CARRIER_RM {
-        self.ch_rx_carrier_rm(1)
-    }
-    #[doc = "0x98 - Channel 2 carrier remove register"]
-    #[inline(always)]
-    pub const fn ch2_rx_carrier_rm(&self) -> &CH_RX_CARRIER_RM {
-        self.ch_rx_carrier_rm(2)
-    }
-    #[doc = "0x9c - Channel 3 carrier remove register"]
-    #[inline(always)]
-    pub const fn ch3_rx_carrier_rm(&self) -> &CH_RX_CARRIER_RM {
-        self.ch_rx_carrier_rm(3)
+    pub fn ch_rx_carrier_rm_iter(self) -> crate::ArrayIter<CH_RX_CARRIER_RM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(144), 4, 4) }
     }
     #[doc = "0xa0..0xb0 - Channel %s Tx event configuration register"]
     #[inline(always)]
-    pub const fn ch_tx_lim(&self, n: usize) -> &CH_TX_LIM {
-        &self.ch_tx_lim[n]
+    pub const fn ch_tx_lim(self, n: usize) -> CH_TX_LIM {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <CH_TX_LIM>::from_ptr(self.ptr.wrapping_add(160 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0xa0..0xb0 - Channel %s Tx event configuration register"]
     #[inline(always)]
-    pub fn ch_tx_lim_iter(&self) -> impl Iterator<Item = &CH_TX_LIM> {
-        self.ch_tx_lim.iter()
-    }
-    #[doc = "0xa0 - Channel 0 Tx event configuration register"]
-    #[inline(always)]
-    pub const fn ch0_tx_lim(&self) -> &CH_TX_LIM {
-        self.ch_tx_lim(0)
-    }
-    #[doc = "0xa4 - Channel 1 Tx event configuration register"]
-    #[inline(always)]
-    pub const fn ch1_tx_lim(&self) -> &CH_TX_LIM {
-        self.ch_tx_lim(1)
-    }
-    #[doc = "0xa8 - Channel 2 Tx event configuration register"]
-    #[inline(always)]
-    pub const fn ch2_tx_lim(&self) -> &CH_TX_LIM {
-        self.ch_tx_lim(2)
-    }
-    #[doc = "0xac - Channel 3 Tx event configuration register"]
-    #[inline(always)]
-    pub const fn ch3_tx_lim(&self) -> &CH_TX_LIM {
-        self.ch_tx_lim(3)
+    pub fn ch_tx_lim_iter(self) -> crate::ArrayIter<CH_TX_LIM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(160), 4, 4) }
     }
     #[doc = "0xb0..0xc0 - Channel %s Rx event configuration register"]
     #[inline(always)]
-    pub const fn ch_rx_lim(&self, n: usize) -> &CH_RX_LIM {
-        &self.ch_rx_lim[n]
+    pub const fn ch_rx_lim(self, n: usize) -> CH_RX_LIM {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <CH_RX_LIM>::from_ptr(self.ptr.wrapping_add(176 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0xb0..0xc0 - Channel %s Rx event configuration register"]
     #[inline(always)]
-    pub fn ch_rx_lim_iter(&self) -> impl Iterator<Item = &CH_RX_LIM> {
-        self.ch_rx_lim.iter()
-    }
-    #[doc = "0xb0 - Channel 0 Rx event configuration register"]
-    #[inline(always)]
-    pub const fn ch0_rx_lim(&self) -> &CH_RX_LIM {
-        self.ch_rx_lim(0)
-    }
-    #[doc = "0xb4 - Channel 1 Rx event configuration register"]
-    #[inline(always)]
-    pub const fn ch1_rx_lim(&self) -> &CH_RX_LIM {
-        self.ch_rx_lim(1)
-    }
-    #[doc = "0xb8 - Channel 2 Rx event configuration register"]
-    #[inline(always)]
-    pub const fn ch2_rx_lim(&self) -> &CH_RX_LIM {
-        self.ch_rx_lim(2)
-    }
-    #[doc = "0xbc - Channel 3 Rx event configuration register"]
-    #[inline(always)]
-    pub const fn ch3_rx_lim(&self) -> &CH_RX_LIM {
-        self.ch_rx_lim(3)
+    pub fn ch_rx_lim_iter(self) -> crate::ArrayIter<CH_RX_LIM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(176), 4, 4) }
     }
     #[doc = "0xc0 - RMT apb configuration register"]
     #[inline(always)]
-    pub const fn sys_conf(&self) -> &SYS_CONF {
-        &self.sys_conf
+    pub const fn sys_conf(self) -> SYS_CONF {
+        unsafe { <SYS_CONF>::from_ptr(self.ptr.wrapping_add(192).cast()) }
     }
     #[doc = "0xc4 - RMT TX synchronous register"]
     #[inline(always)]
-    pub const fn tx_sim(&self) -> &TX_SIM {
-        &self.tx_sim
+    pub const fn tx_sim(self) -> TX_SIM {
+        unsafe { <TX_SIM>::from_ptr(self.ptr.wrapping_add(196).cast()) }
     }
     #[doc = "0xc8 - RMT clock divider reset register"]
     #[inline(always)]
-    pub const fn ref_cnt_rst(&self) -> &REF_CNT_RST {
-        &self.ref_cnt_rst
+    pub const fn ref_cnt_rst(self) -> REF_CNT_RST {
+        unsafe { <REF_CNT_RST>::from_ptr(self.ptr.wrapping_add(200).cast()) }
     }
     #[doc = "0xcc - RMT version register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(204).cast()) }
     }
 }
-#[doc = "CHDATA (r) register accessor: The read and write data register for CHANNEL%s by apb fifo access.\n\nYou can [`read`](crate::Reg::read) this register and get [`chdata::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@chdata`] module"]
+#[doc = "The read and write data register for CHANNEL%s by apb fifo access.\n\nRead-only, reset value `0`. Fields: [`R`](chdata::R)."]
 pub type CHDATA = crate::Reg<chdata::CHDATA_SPEC>;
 #[doc = "The read and write data register for CHANNEL%s by apb fifo access."]
 pub mod chdata;
-#[doc = "CH_TX_CONF0 (rw) register accessor: Channel %s configure register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_tx_conf0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ch_tx_conf0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_tx_conf0`] module"]
+#[doc = "Channel %s configure register 0\n\nRead-write, reset value `0x0071_0200`. Fields: [`R`](ch_tx_conf0::R), [`W`](ch_tx_conf0::W)."]
 pub type CH_TX_CONF0 = crate::Reg<ch_tx_conf0::CH_TX_CONF0_SPEC>;
 #[doc = "Channel %s configure register 0"]
 pub mod ch_tx_conf0;
-#[doc = "CH_RX_CONF0 (rw) register accessor: Channel %s configure register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_rx_conf0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ch_rx_conf0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_rx_conf0`] module"]
+#[doc = "Channel %s configure register 0\n\nRead-write, reset value `0x317f_ff02`. Fields: [`R`](ch_rx_conf0::R), [`W`](ch_rx_conf0::W)."]
 pub type CH_RX_CONF0 = crate::Reg<ch_rx_conf0::CH_RX_CONF0_SPEC>;
 #[doc = "Channel %s configure register 0"]
 pub mod ch_rx_conf0;
-#[doc = "CH_RX_CONF1 (rw) register accessor: Channel %s configure register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_rx_conf1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ch_rx_conf1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_rx_conf1`] module"]
+#[doc = "Channel %s configure register 1\n\nRead-write, reset value `0x01e8`. Fields: [`R`](ch_rx_conf1::R), [`W`](ch_rx_conf1::W)."]
 pub type CH_RX_CONF1 = crate::Reg<ch_rx_conf1::CH_RX_CONF1_SPEC>;
 #[doc = "Channel %s configure register 1"]
 pub mod ch_rx_conf1;
-#[doc = "CH_TX_STATUS (r) register accessor: Channel %s status register\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_tx_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_tx_status`] module"]
+#[doc = "Channel %s status register\n\nRead-only, reset value `0`. Fields: [`R`](ch_tx_status::R)."]
 pub type CH_TX_STATUS = crate::Reg<ch_tx_status::CH_TX_STATUS_SPEC>;
 #[doc = "Channel %s status register"]
 pub mod ch_tx_status;
-#[doc = "CH_RX_STATUS (r) register accessor: Channel %s status register\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_rx_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_rx_status`] module"]
+#[doc = "Channel %s status register\n\nRead-only, reset value `0x0006_00c0`. Fields: [`R`](ch_rx_status::R)."]
 pub type CH_RX_STATUS = crate::Reg<ch_rx_status::CH_RX_STATUS_SPEC>;
 #[doc = "Channel %s status register"]
 pub mod ch_rx_status;
-#[doc = "INT_RAW (rw) register accessor: Raw interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "Raw interrupt status\n\nRead-write, reset value `0`. Fields: [`R`](int_raw::R), [`W`](int_raw::W)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "Raw interrupt status"]
 pub mod int_raw;
-#[doc = "INT_ST (r) register accessor: Masked interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "Masked interrupt status\n\nRead-only, reset value `0`. Fields: [`R`](int_st::R)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = "Masked interrupt status"]
 pub mod int_st;
-#[doc = "INT_ENA (rw) register accessor: Interrupt enable bits\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "Interrupt enable bits\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "Interrupt enable bits"]
 pub mod int_ena;
-#[doc = "INT_CLR (w) register accessor: Interrupt clear bits\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "Interrupt clear bits\n\nWrite-only, reset value `0`. Fields: [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "Interrupt clear bits"]
 pub mod int_clr;
-#[doc = "CHCARRIER_DUTY (rw) register accessor: Channel %s duty cycle configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`chcarrier_duty::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`chcarrier_duty::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@chcarrier_duty`] module"]
+#[doc = "Channel %s duty cycle configuration register\n\nRead-write, reset value `0x0040_0040`. Fields: [`R`](chcarrier_duty::R), [`W`](chcarrier_duty::W)."]
 pub type CHCARRIER_DUTY = crate::Reg<chcarrier_duty::CHCARRIER_DUTY_SPEC>;
 #[doc = "Channel %s duty cycle configuration register"]
 pub mod chcarrier_duty;
-#[doc = "CH_RX_CARRIER_RM (rw) register accessor: Channel %s carrier remove register\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_rx_carrier_rm::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ch_rx_carrier_rm::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_rx_carrier_rm`] module"]
+#[doc = "Channel %s carrier remove register\n\nRead-write, reset value `0`. Fields: [`R`](ch_rx_carrier_rm::R), [`W`](ch_rx_carrier_rm::W)."]
 pub type CH_RX_CARRIER_RM = crate::Reg<ch_rx_carrier_rm::CH_RX_CARRIER_RM_SPEC>;
 #[doc = "Channel %s carrier remove register"]
 pub mod ch_rx_carrier_rm;
-#[doc = "CH_TX_LIM (rw) register accessor: Channel %s Tx event configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_tx_lim::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ch_tx_lim::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_tx_lim`] module"]
+#[doc = "Channel %s Tx event configuration register\n\nRead-write, reset value `0x80`. Fields: [`R`](ch_tx_lim::R), [`W`](ch_tx_lim::W)."]
 pub type CH_TX_LIM = crate::Reg<ch_tx_lim::CH_TX_LIM_SPEC>;
 #[doc = "Channel %s Tx event configuration register"]
 pub mod ch_tx_lim;
-#[doc = "CH_RX_LIM (rw) register accessor: Channel %s Rx event configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`ch_rx_lim::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ch_rx_lim::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ch_rx_lim`] module"]
+#[doc = "Channel %s Rx event configuration register\n\nRead-write, reset value `0x80`. Fields: [`R`](ch_rx_lim::R), [`W`](ch_rx_lim::W)."]
 pub type CH_RX_LIM = crate::Reg<ch_rx_lim::CH_RX_LIM_SPEC>;
 #[doc = "Channel %s Rx event configuration register"]
 pub mod ch_rx_lim;
-#[doc = "SYS_CONF (rw) register accessor: RMT apb configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`sys_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sys_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sys_conf`] module"]
+#[doc = "RMT apb configuration register\n\nRead-write, reset value `0x0500_0010`. Fields: [`R`](sys_conf::R), [`W`](sys_conf::W)."]
 pub type SYS_CONF = crate::Reg<sys_conf::SYS_CONF_SPEC>;
 #[doc = "RMT apb configuration register"]
 pub mod sys_conf;
-#[doc = "TX_SIM (rw) register accessor: RMT TX synchronous register\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_sim::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_sim::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_sim`] module"]
+#[doc = "RMT TX synchronous register\n\nRead-write, reset value `0`. Fields: [`R`](tx_sim::R), [`W`](tx_sim::W)."]
 pub type TX_SIM = crate::Reg<tx_sim::TX_SIM_SPEC>;
 #[doc = "RMT TX synchronous register"]
 pub mod tx_sim;
-#[doc = "REF_CNT_RST (w) register accessor: RMT clock divider reset register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ref_cnt_rst::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ref_cnt_rst`] module"]
+#[doc = "RMT clock divider reset register\n\nWrite-only, reset value `0`. Fields: [`W`](ref_cnt_rst::W)."]
 pub type REF_CNT_RST = crate::Reg<ref_cnt_rst::REF_CNT_RST_SPEC>;
 #[doc = "RMT clock divider reset register"]
 pub mod ref_cnt_rst;
-#[doc = "DATE (rw) register accessor: RMT version register\n\nYou can [`read`](crate::Reg::read) this register and get [`date::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`date::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@date`] module"]
+#[doc = "RMT version register\n\nRead-write, reset value `0x0220_1111`. Fields: [`R`](date::R), [`W`](date::W)."]
 pub type DATE = crate::Reg<date::DATE_SPEC>;
 #[doc = "RMT version register"]
 pub mod date;

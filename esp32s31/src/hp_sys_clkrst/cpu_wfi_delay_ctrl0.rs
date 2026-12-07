@@ -1,43 +1,43 @@
 #[doc = "Register `CPU_WFI_DELAY_CTRL0` reader"]
-pub type R = crate::R<CPU_WFI_DELAY_CTRL0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CPU_WFI_DELAY_CTRL0` writer"]
-pub type W = crate::W<CPU_WFI_DELAY_CTRL0_SPEC>;
-#[doc = "Field `CPUICM_DELAY_NUM` reader - need_des"]
-pub type CPUICM_DELAY_NUM_R = crate::FieldReader;
-#[doc = "Field `CPUICM_DELAY_NUM` writer - need_des"]
-pub type CPUICM_DELAY_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - need_des"]
     #[inline(always)]
-    pub fn cpuicm_delay_num(&self) -> CPUICM_DELAY_NUM_R {
-        CPUICM_DELAY_NUM_R::new((self.bits & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CPU_WFI_DELAY_CTRL0")
-            .field("cpuicm_delay_num", &self.cpuicm_delay_num())
-            .finish()
+    pub fn cpuicm_delay_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - need_des"]
     #[inline(always)]
-    pub fn cpuicm_delay_num(&mut self) -> CPUICM_DELAY_NUM_W<'_, CPU_WFI_DELAY_CTRL0_SPEC> {
-        CPUICM_DELAY_NUM_W::new(self, 0)
+    pub fn cpuicm_delay_num(&mut self) -> crate::FieldWriter<'_, CPU_WFI_DELAY_CTRL0_SPEC, 4> {
+        <crate::FieldWriter<'_, CPU_WFI_DELAY_CTRL0_SPEC, 4>>::new(self, 0)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`cpu_wfi_delay_ctrl0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cpu_wfi_delay_ctrl0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CPU_WFI_DELAY_CTRL0` register"]
 pub struct CPU_WFI_DELAY_CTRL0_SPEC;
-impl crate::RegisterSpec for CPU_WFI_DELAY_CTRL0_SPEC {
+unsafe impl crate::RegisterSpec for CPU_WFI_DELAY_CTRL0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cpu_wfi_delay_ctrl0::R`](R) reader structure"]
-impl crate::Readable for CPU_WFI_DELAY_CTRL0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cpu_wfi_delay_ctrl0::W`](W) writer structure"]
-impl crate::Writable for CPU_WFI_DELAY_CTRL0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CPU_WFI_DELAY_CTRL0 to value 0"]
-impl crate::Resettable for CPU_WFI_DELAY_CTRL0_SPEC {}

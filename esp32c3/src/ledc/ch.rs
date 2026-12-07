@@ -1,57 +1,70 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster CH%s, containing CH?_CONF0, CH?_HPOINT, CH?_DUTY, CH?_CONF1, CH?_DUTY_R"]
 pub struct CH {
-    conf0: CONF0,
-    hpoint: HPOINT,
-    duty: DUTY,
-    conf1: CONF1,
-    duty_r: DUTY_R,
+    ptr: *mut u8,
+}
+unsafe impl Send for CH {}
+unsafe impl crate::FromPtr for CH {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl CH {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - LEDC_LSCH0_CONF0."]
     #[inline(always)]
-    pub const fn conf0(&self) -> &CONF0 {
-        &self.conf0
+    pub const fn conf0(self) -> CONF0 {
+        unsafe { <CONF0>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - LEDC_LSCH0_HPOINT."]
     #[inline(always)]
-    pub const fn hpoint(&self) -> &HPOINT {
-        &self.hpoint
+    pub const fn hpoint(self) -> HPOINT {
+        unsafe { <HPOINT>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - LEDC_LSCH0_DUTY."]
     #[inline(always)]
-    pub const fn duty(&self) -> &DUTY {
-        &self.duty
+    pub const fn duty(self) -> DUTY {
+        unsafe { <DUTY>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - LEDC_LSCH0_CONF1."]
     #[inline(always)]
-    pub const fn conf1(&self) -> &CONF1 {
-        &self.conf1
+    pub const fn conf1(self) -> CONF1 {
+        unsafe { <CONF1>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - LEDC_LSCH0_DUTY_R."]
     #[inline(always)]
-    pub const fn duty_r(&self) -> &DUTY_R {
-        &self.duty_r
+    pub const fn duty_r(self) -> DUTY_R {
+        unsafe { <DUTY_R>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
 }
-#[doc = "CONF0 (rw) register accessor: LEDC_LSCH0_CONF0.\n\nYou can [`read`](crate::Reg::read) this register and get [`conf0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf0`] module"]
+#[doc = "LEDC_LSCH0_CONF0.\n\nRead-write, reset value `0`. Fields: [`R`](conf0::R), [`W`](conf0::W)."]
 pub type CONF0 = crate::Reg<conf0::CONF0_SPEC>;
 #[doc = "LEDC_LSCH0_CONF0."]
 pub mod conf0;
-#[doc = "HPOINT (rw) register accessor: LEDC_LSCH0_HPOINT.\n\nYou can [`read`](crate::Reg::read) this register and get [`hpoint::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hpoint::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hpoint`] module"]
+#[doc = "LEDC_LSCH0_HPOINT.\n\nRead-write, reset value `0`. Fields: [`R`](hpoint::R), [`W`](hpoint::W)."]
 pub type HPOINT = crate::Reg<hpoint::HPOINT_SPEC>;
 #[doc = "LEDC_LSCH0_HPOINT."]
 pub mod hpoint;
-#[doc = "DUTY (rw) register accessor: LEDC_LSCH0_DUTY.\n\nYou can [`read`](crate::Reg::read) this register and get [`duty::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`duty::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@duty`] module"]
+#[doc = "LEDC_LSCH0_DUTY.\n\nRead-write, reset value `0`. Fields: [`R`](duty::R), [`W`](duty::W)."]
 pub type DUTY = crate::Reg<duty::DUTY_SPEC>;
 #[doc = "LEDC_LSCH0_DUTY."]
 pub mod duty;
-#[doc = "CONF1 (rw) register accessor: LEDC_LSCH0_CONF1.\n\nYou can [`read`](crate::Reg::read) this register and get [`conf1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf1`] module"]
+#[doc = "LEDC_LSCH0_CONF1.\n\nRead-write, reset value `0x4000_0000`. Fields: [`R`](conf1::R), [`W`](conf1::W)."]
 pub type CONF1 = crate::Reg<conf1::CONF1_SPEC>;
 #[doc = "LEDC_LSCH0_CONF1."]
 pub mod conf1;
-#[doc = "DUTY_R (r) register accessor: LEDC_LSCH0_DUTY_R.\n\nYou can [`read`](crate::Reg::read) this register and get [`duty_r::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@duty_r`] module"]
+#[doc = "LEDC_LSCH0_DUTY_R.\n\nRead-only, reset value `0`. Fields: [`R`](duty_r::R)."]
 pub type DUTY_R = crate::Reg<duty_r::DUTY_R_SPEC>;
 #[doc = "LEDC_LSCH0_DUTY_R."]
 pub mod duty_r;

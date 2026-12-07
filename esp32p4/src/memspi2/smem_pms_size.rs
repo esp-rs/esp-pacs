@@ -1,43 +1,43 @@
 #[doc = "Register `SMEM_PMS%s_SIZE` reader"]
-pub type R = crate::R<SMEM_PMS_SIZE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `SMEM_PMS%s_SIZE` writer"]
-pub type W = crate::W<SMEM_PMS_SIZE_SPEC>;
-#[doc = "Field `SIZE` reader - "]
-pub type SIZE_R = crate::FieldReader<u16>;
-#[doc = "Field `SIZE` writer - "]
-pub type SIZE_W<'a, REG> = crate::FieldWriter<'a, REG, 15, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:14"]
     #[inline(always)]
-    pub fn size(&self) -> SIZE_R {
-        SIZE_R::new((self.bits & 0x7fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("SMEM_PMS_SIZE")
-            .field("size", &self.size())
-            .finish()
+    pub fn size(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x7fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:14"]
     #[inline(always)]
-    pub fn size(&mut self) -> SIZE_W<'_, SMEM_PMS_SIZE_SPEC> {
-        SIZE_W::new(self, 0)
+    pub fn size(&mut self) -> crate::FieldWriter<'_, SMEM_PMS_SIZE_SPEC, 15, u16> {
+        <crate::FieldWriter<'_, SMEM_PMS_SIZE_SPEC, 15, u16>>::new(self, 0)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`smem_pms_size::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`smem_pms_size::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`SMEM_PMS%s_SIZE` register"]
 pub struct SMEM_PMS_SIZE_SPEC;
-impl crate::RegisterSpec for SMEM_PMS_SIZE_SPEC {
+unsafe impl crate::RegisterSpec for SMEM_PMS_SIZE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`smem_pms_size::R`](R) reader structure"]
-impl crate::Readable for SMEM_PMS_SIZE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`smem_pms_size::W`](W) writer structure"]
-impl crate::Writable for SMEM_PMS_SIZE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets SMEM_PMS%s_SIZE to value 0"]
-impl crate::Resettable for SMEM_PMS_SIZE_SPEC {}

@@ -1,27 +1,43 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster TIMER%s, containing TIMER?_CONF, TIMER?_VALUE"]
 pub struct TIMER {
-    conf: CONF,
-    value: VALUE,
+    ptr: *mut u8,
+}
+unsafe impl Send for TIMER {}
+unsafe impl crate::FromPtr for TIMER {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl TIMER {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Timer 0 configuration"]
     #[inline(always)]
-    pub const fn conf(&self) -> &CONF {
-        &self.conf
+    pub const fn conf(self) -> CONF {
+        unsafe { <CONF>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Timer 0 current counter value"]
     #[inline(always)]
-    pub const fn value(&self) -> &VALUE {
-        &self.value
+    pub const fn value(self) -> VALUE {
+        unsafe { <VALUE>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
 }
-#[doc = "CONF (rw) register accessor: Timer 0 configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf`] module"]
+#[doc = "Timer 0 configuration\n\nRead-write, reset value `0x0080_0000`. Fields: [`R`](conf::R), [`W`](conf::W)."]
 pub type CONF = crate::Reg<conf::CONF_SPEC>;
 #[doc = "Timer 0 configuration"]
 pub mod conf;
-#[doc = "VALUE (r) register accessor: Timer 0 current counter value\n\nYou can [`read`](crate::Reg::read) this register and get [`value::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@value`] module"]
+#[doc = "Timer 0 current counter value\n\nRead-only, reset value `0`. Fields: [`R`](value::R)."]
 pub type VALUE = crate::Reg<value::VALUE_SPEC>;
 #[doc = "Timer 0 current counter value"]
 pub mod value;

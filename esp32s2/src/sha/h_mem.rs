@@ -1,41 +1,43 @@
 #[doc = "Register `H_MEM%s` reader"]
-pub type R = crate::R<H_MEM_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `H_MEM%s` writer"]
-pub type W = crate::W<H_MEM_SPEC>;
-#[doc = "Field `H` reader - Stores the %sth 32-bit piece of the Hash value."]
-pub type H_R = crate::FieldReader<u32>;
-#[doc = "Field `H` writer - Stores the %sth 32-bit piece of the Hash value."]
-pub type H_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Stores the %sth 32-bit piece of the Hash value."]
     #[inline(always)]
-    pub fn h(&self) -> H_R {
-        H_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("H_MEM").field("h", &self.h()).finish()
+    pub fn h(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Stores the %sth 32-bit piece of the Hash value."]
     #[inline(always)]
-    pub fn h(&mut self) -> H_W<'_, H_MEM_SPEC> {
-        H_W::new(self, 0)
+    pub fn h(&mut self) -> crate::FieldWriter<'_, H_MEM_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, H_MEM_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "Hash value\n\nYou can [`read`](crate::Reg::read) this register and get [`h_mem::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`h_mem::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`H_MEM%s` register"]
 pub struct H_MEM_SPEC;
-impl crate::RegisterSpec for H_MEM_SPEC {
+unsafe impl crate::RegisterSpec for H_MEM_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`h_mem::R`](R) reader structure"]
-impl crate::Readable for H_MEM_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`h_mem::W`](W) writer structure"]
-impl crate::Writable for H_MEM_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets H_MEM%s to value 0"]
-impl crate::Resettable for H_MEM_SPEC {}

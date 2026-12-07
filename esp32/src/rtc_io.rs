@@ -1,309 +1,282 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    out: OUT,
-    out_w1ts: OUT_W1TS,
-    out_w1tc: OUT_W1TC,
-    enable: ENABLE,
-    enable_w1ts: ENABLE_W1TS,
-    enable_w1tc: ENABLE_W1TC,
-    status: STATUS,
-    status_w1ts: STATUS_W1TS,
-    status_w1tc: STATUS_W1TC,
-    in_: IN,
-    pin: [PIN; 18],
-    rtc_debug_sel: RTC_DEBUG_SEL,
-    dig_pad_hold: DIG_PAD_HOLD,
-    hall_sens: HALL_SENS,
-    sensor_pads: SENSOR_PADS,
-    adc_pad: ADC_PAD,
-    pad_dac: [PAD_DAC; 2],
-    xtal_32k_pad: XTAL_32K_PAD,
-    touch_cfg: TOUCH_CFG,
-    touch_pad0: TOUCH_PAD0,
-    touch_pad1: TOUCH_PAD1,
-    touch_pad2: TOUCH_PAD2,
-    touch_pad3: TOUCH_PAD3,
-    touch_pad4: TOUCH_PAD4,
-    touch_pad5: TOUCH_PAD5,
-    touch_pad6: TOUCH_PAD6,
-    touch_pad7: TOUCH_PAD7,
-    touch_pad8: TOUCH_PAD8,
-    touch_pad9: TOUCH_PAD9,
-    ext_wakeup0: EXT_WAKEUP0,
-    xtl_ext_ctr: XTL_EXT_CTR,
-    sar_i2c_io: SAR_I2C_IO,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn out(&self) -> &OUT {
-        &self.out
+    pub const fn out(self) -> OUT {
+        unsafe { <OUT>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn out_w1ts(&self) -> &OUT_W1TS {
-        &self.out_w1ts
+    pub const fn out_w1ts(self) -> OUT_W1TS {
+        unsafe { <OUT_W1TS>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - "]
     #[inline(always)]
-    pub const fn out_w1tc(&self) -> &OUT_W1TC {
-        &self.out_w1tc
+    pub const fn out_w1tc(self) -> OUT_W1TC {
+        unsafe { <OUT_W1TC>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - "]
     #[inline(always)]
-    pub const fn enable(&self) -> &ENABLE {
-        &self.enable
+    pub const fn enable(self) -> ENABLE {
+        unsafe { <ENABLE>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - "]
     #[inline(always)]
-    pub const fn enable_w1ts(&self) -> &ENABLE_W1TS {
-        &self.enable_w1ts
+    pub const fn enable_w1ts(self) -> ENABLE_W1TS {
+        unsafe { <ENABLE_W1TS>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - "]
     #[inline(always)]
-    pub const fn enable_w1tc(&self) -> &ENABLE_W1TC {
-        &self.enable_w1tc
+    pub const fn enable_w1tc(self) -> ENABLE_W1TC {
+        unsafe { <ENABLE_W1TC>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - "]
     #[inline(always)]
-    pub const fn status(&self) -> &STATUS {
-        &self.status
+    pub const fn status(self) -> STATUS {
+        unsafe { <STATUS>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - "]
     #[inline(always)]
-    pub const fn status_w1ts(&self) -> &STATUS_W1TS {
-        &self.status_w1ts
+    pub const fn status_w1ts(self) -> STATUS_W1TS {
+        unsafe { <STATUS_W1TS>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - "]
     #[inline(always)]
-    pub const fn status_w1tc(&self) -> &STATUS_W1TC {
-        &self.status_w1tc
+    pub const fn status_w1tc(self) -> STATUS_W1TC {
+        unsafe { <STATUS_W1TC>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - "]
     #[inline(always)]
-    pub const fn in_(&self) -> &IN {
-        &self.in_
+    pub const fn in_(self) -> IN {
+        unsafe { <IN>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28..0x70 - "]
     #[inline(always)]
-    pub const fn pin(&self, n: usize) -> &PIN {
-        &self.pin[n]
+    pub const fn pin(self, n: usize) -> PIN {
+        #[allow(clippy::no_effect)]
+        [(); 18][n];
+        unsafe { <PIN>::from_ptr(self.ptr.wrapping_add(40 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x28..0x70 - "]
     #[inline(always)]
-    pub fn pin_iter(&self) -> impl Iterator<Item = &PIN> {
-        self.pin.iter()
+    pub fn pin_iter(self) -> crate::ArrayIter<PIN> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(40), 4, 18) }
     }
     #[doc = "0x70 - "]
     #[inline(always)]
-    pub const fn rtc_debug_sel(&self) -> &RTC_DEBUG_SEL {
-        &self.rtc_debug_sel
+    pub const fn rtc_debug_sel(self) -> RTC_DEBUG_SEL {
+        unsafe { <RTC_DEBUG_SEL>::from_ptr(self.ptr.wrapping_add(112).cast()) }
     }
     #[doc = "0x74 - "]
     #[inline(always)]
-    pub const fn dig_pad_hold(&self) -> &DIG_PAD_HOLD {
-        &self.dig_pad_hold
+    pub const fn dig_pad_hold(self) -> DIG_PAD_HOLD {
+        unsafe { <DIG_PAD_HOLD>::from_ptr(self.ptr.wrapping_add(116).cast()) }
     }
     #[doc = "0x78 - "]
     #[inline(always)]
-    pub const fn hall_sens(&self) -> &HALL_SENS {
-        &self.hall_sens
+    pub const fn hall_sens(self) -> HALL_SENS {
+        unsafe { <HALL_SENS>::from_ptr(self.ptr.wrapping_add(120).cast()) }
     }
     #[doc = "0x7c - "]
     #[inline(always)]
-    pub const fn sensor_pads(&self) -> &SENSOR_PADS {
-        &self.sensor_pads
+    pub const fn sensor_pads(self) -> SENSOR_PADS {
+        unsafe { <SENSOR_PADS>::from_ptr(self.ptr.wrapping_add(124).cast()) }
     }
     #[doc = "0x80 - "]
     #[inline(always)]
-    pub const fn adc_pad(&self) -> &ADC_PAD {
-        &self.adc_pad
+    pub const fn adc_pad(self) -> ADC_PAD {
+        unsafe { <ADC_PAD>::from_ptr(self.ptr.wrapping_add(128).cast()) }
     }
     #[doc = "0x84..0x8c - "]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is the index of register in the array. `n == 0` corresponds to `PAD_DAC1` register.</div>"]
     #[inline(always)]
-    pub const fn pad_dac(&self, n: usize) -> &PAD_DAC {
-        &self.pad_dac[n]
+    pub const fn pad_dac(self, n: usize) -> PAD_DAC {
+        #[allow(clippy::no_effect)]
+        [(); 2][n];
+        unsafe { <PAD_DAC>::from_ptr(self.ptr.wrapping_add(132 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x84..0x8c - "]
     #[inline(always)]
-    pub fn pad_dac_iter(&self) -> impl Iterator<Item = &PAD_DAC> {
-        self.pad_dac.iter()
-    }
-    #[doc = "0x84 - PAD_DAC1"]
-    #[inline(always)]
-    pub const fn pad_dac1(&self) -> &PAD_DAC {
-        self.pad_dac(0)
-    }
-    #[doc = "0x88 - PAD_DAC2"]
-    #[inline(always)]
-    pub const fn pad_dac2(&self) -> &PAD_DAC {
-        self.pad_dac(1)
+    pub fn pad_dac_iter(self) -> crate::ArrayIter<PAD_DAC> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(132), 4, 2) }
     }
     #[doc = "0x8c - "]
     #[inline(always)]
-    pub const fn xtal_32k_pad(&self) -> &XTAL_32K_PAD {
-        &self.xtal_32k_pad
+    pub const fn xtal_32k_pad(self) -> XTAL_32K_PAD {
+        unsafe { <XTAL_32K_PAD>::from_ptr(self.ptr.wrapping_add(140).cast()) }
     }
     #[doc = "0x90 - "]
     #[inline(always)]
-    pub const fn touch_cfg(&self) -> &TOUCH_CFG {
-        &self.touch_cfg
+    pub const fn touch_cfg(self) -> TOUCH_CFG {
+        unsafe { <TOUCH_CFG>::from_ptr(self.ptr.wrapping_add(144).cast()) }
     }
     #[doc = "0x94 - "]
     #[inline(always)]
-    pub const fn touch_pad0(&self) -> &TOUCH_PAD0 {
-        &self.touch_pad0
+    pub const fn touch_pad0(self) -> TOUCH_PAD0 {
+        unsafe { <TOUCH_PAD0>::from_ptr(self.ptr.wrapping_add(148).cast()) }
     }
     #[doc = "0x98 - "]
     #[inline(always)]
-    pub const fn touch_pad1(&self) -> &TOUCH_PAD1 {
-        &self.touch_pad1
+    pub const fn touch_pad1(self) -> TOUCH_PAD1 {
+        unsafe { <TOUCH_PAD1>::from_ptr(self.ptr.wrapping_add(152).cast()) }
     }
     #[doc = "0x9c - "]
     #[inline(always)]
-    pub const fn touch_pad2(&self) -> &TOUCH_PAD2 {
-        &self.touch_pad2
+    pub const fn touch_pad2(self) -> TOUCH_PAD2 {
+        unsafe { <TOUCH_PAD2>::from_ptr(self.ptr.wrapping_add(156).cast()) }
     }
     #[doc = "0xa0 - "]
     #[inline(always)]
-    pub const fn touch_pad3(&self) -> &TOUCH_PAD3 {
-        &self.touch_pad3
+    pub const fn touch_pad3(self) -> TOUCH_PAD3 {
+        unsafe { <TOUCH_PAD3>::from_ptr(self.ptr.wrapping_add(160).cast()) }
     }
     #[doc = "0xa4 - "]
     #[inline(always)]
-    pub const fn touch_pad4(&self) -> &TOUCH_PAD4 {
-        &self.touch_pad4
+    pub const fn touch_pad4(self) -> TOUCH_PAD4 {
+        unsafe { <TOUCH_PAD4>::from_ptr(self.ptr.wrapping_add(164).cast()) }
     }
     #[doc = "0xa8 - "]
     #[inline(always)]
-    pub const fn touch_pad5(&self) -> &TOUCH_PAD5 {
-        &self.touch_pad5
+    pub const fn touch_pad5(self) -> TOUCH_PAD5 {
+        unsafe { <TOUCH_PAD5>::from_ptr(self.ptr.wrapping_add(168).cast()) }
     }
     #[doc = "0xac - "]
     #[inline(always)]
-    pub const fn touch_pad6(&self) -> &TOUCH_PAD6 {
-        &self.touch_pad6
+    pub const fn touch_pad6(self) -> TOUCH_PAD6 {
+        unsafe { <TOUCH_PAD6>::from_ptr(self.ptr.wrapping_add(172).cast()) }
     }
     #[doc = "0xb0 - "]
     #[inline(always)]
-    pub const fn touch_pad7(&self) -> &TOUCH_PAD7 {
-        &self.touch_pad7
+    pub const fn touch_pad7(self) -> TOUCH_PAD7 {
+        unsafe { <TOUCH_PAD7>::from_ptr(self.ptr.wrapping_add(176).cast()) }
     }
     #[doc = "0xb4 - "]
     #[inline(always)]
-    pub const fn touch_pad8(&self) -> &TOUCH_PAD8 {
-        &self.touch_pad8
+    pub const fn touch_pad8(self) -> TOUCH_PAD8 {
+        unsafe { <TOUCH_PAD8>::from_ptr(self.ptr.wrapping_add(180).cast()) }
     }
     #[doc = "0xb8 - "]
     #[inline(always)]
-    pub const fn touch_pad9(&self) -> &TOUCH_PAD9 {
-        &self.touch_pad9
+    pub const fn touch_pad9(self) -> TOUCH_PAD9 {
+        unsafe { <TOUCH_PAD9>::from_ptr(self.ptr.wrapping_add(184).cast()) }
     }
     #[doc = "0xbc - "]
     #[inline(always)]
-    pub const fn ext_wakeup0(&self) -> &EXT_WAKEUP0 {
-        &self.ext_wakeup0
+    pub const fn ext_wakeup0(self) -> EXT_WAKEUP0 {
+        unsafe { <EXT_WAKEUP0>::from_ptr(self.ptr.wrapping_add(188).cast()) }
     }
     #[doc = "0xc0 - "]
     #[inline(always)]
-    pub const fn xtl_ext_ctr(&self) -> &XTL_EXT_CTR {
-        &self.xtl_ext_ctr
+    pub const fn xtl_ext_ctr(self) -> XTL_EXT_CTR {
+        unsafe { <XTL_EXT_CTR>::from_ptr(self.ptr.wrapping_add(192).cast()) }
     }
     #[doc = "0xc4 - "]
     #[inline(always)]
-    pub const fn sar_i2c_io(&self) -> &SAR_I2C_IO {
-        &self.sar_i2c_io
+    pub const fn sar_i2c_io(self) -> SAR_I2C_IO {
+        unsafe { <SAR_I2C_IO>::from_ptr(self.ptr.wrapping_add(196).cast()) }
     }
     #[doc = "0xc8 - "]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(200).cast()) }
     }
 }
-#[doc = "OUT (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`out::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](out::R), [`W`](out::W)."]
 pub type OUT = crate::Reg<out::OUT_SPEC>;
 #[doc = ""]
 pub mod out;
-#[doc = "OUT_W1TS (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_w1ts::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_w1ts`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](out_w1ts::W)."]
 pub type OUT_W1TS = crate::Reg<out_w1ts::OUT_W1TS_SPEC>;
 #[doc = ""]
 pub mod out_w1ts;
-#[doc = "OUT_W1TC (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_w1tc::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@out_w1tc`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](out_w1tc::W)."]
 pub type OUT_W1TC = crate::Reg<out_w1tc::OUT_W1TC_SPEC>;
 #[doc = ""]
 pub mod out_w1tc;
-#[doc = "ENABLE (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`enable::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`enable::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@enable`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](enable::R), [`W`](enable::W)."]
 pub type ENABLE = crate::Reg<enable::ENABLE_SPEC>;
 #[doc = ""]
 pub mod enable;
-#[doc = "ENABLE_W1TS (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`enable_w1ts::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@enable_w1ts`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](enable_w1ts::W)."]
 pub type ENABLE_W1TS = crate::Reg<enable_w1ts::ENABLE_W1TS_SPEC>;
 #[doc = ""]
 pub mod enable_w1ts;
-#[doc = "ENABLE_W1TC (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`enable_w1tc::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@enable_w1tc`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](enable_w1tc::W)."]
 pub type ENABLE_W1TC = crate::Reg<enable_w1tc::ENABLE_W1TC_SPEC>;
 #[doc = ""]
 pub mod enable_w1tc;
-#[doc = "STATUS (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`status::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](status::R), [`W`](status::W)."]
 pub type STATUS = crate::Reg<status::STATUS_SPEC>;
 #[doc = ""]
 pub mod status;
-#[doc = "STATUS_W1TS (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status_w1ts::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status_w1ts`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](status_w1ts::W)."]
 pub type STATUS_W1TS = crate::Reg<status_w1ts::STATUS_W1TS_SPEC>;
 #[doc = ""]
 pub mod status_w1ts;
-#[doc = "STATUS_W1TC (w) register accessor: \n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`status_w1tc::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@status_w1tc`] module"]
+#[doc = "Write-only, reset value `0`. Fields: [`W`](status_w1tc::W)."]
 pub type STATUS_W1TC = crate::Reg<status_w1tc::STATUS_W1TC_SPEC>;
 #[doc = ""]
 pub mod status_w1tc;
-#[doc = "IN (r) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`in_::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_`] module"]
+#[doc = "Read-only, reset value `0`. Fields: [`R`](in_::R)."]
 pub type IN = crate::Reg<in_::IN_SPEC>;
 #[doc = ""]
 pub mod in_;
-#[doc = "PIN (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`pin::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pin::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pin`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](pin::R), [`W`](pin::W)."]
 pub type PIN = crate::Reg<pin::PIN_SPEC>;
 #[doc = ""]
 pub mod pin;
-#[doc = "RTC_DEBUG_SEL (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`rtc_debug_sel::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rtc_debug_sel::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rtc_debug_sel`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](rtc_debug_sel::R), [`W`](rtc_debug_sel::W)."]
 pub type RTC_DEBUG_SEL = crate::Reg<rtc_debug_sel::RTC_DEBUG_SEL_SPEC>;
 #[doc = ""]
 pub mod rtc_debug_sel;
-#[doc = "DIG_PAD_HOLD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`dig_pad_hold::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dig_pad_hold::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dig_pad_hold`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](dig_pad_hold::R), [`W`](dig_pad_hold::W)."]
 pub type DIG_PAD_HOLD = crate::Reg<dig_pad_hold::DIG_PAD_HOLD_SPEC>;
 #[doc = ""]
 pub mod dig_pad_hold;
-#[doc = "HALL_SENS (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`hall_sens::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hall_sens::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hall_sens`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](hall_sens::R), [`W`](hall_sens::W)."]
 pub type HALL_SENS = crate::Reg<hall_sens::HALL_SENS_SPEC>;
 #[doc = ""]
 pub mod hall_sens;
-#[doc = "SENSOR_PADS (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`sensor_pads::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sensor_pads::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sensor_pads`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](sensor_pads::R), [`W`](sensor_pads::W)."]
 pub type SENSOR_PADS = crate::Reg<sensor_pads::SENSOR_PADS_SPEC>;
 #[doc = ""]
 pub mod sensor_pads;
-#[doc = "ADC_PAD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`adc_pad::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`adc_pad::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@adc_pad`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](adc_pad::R), [`W`](adc_pad::W)."]
 pub type ADC_PAD = crate::Reg<adc_pad::ADC_PAD_SPEC>;
 #[doc = ""]
 pub mod adc_pad;
-#[doc = "PAD_DAC (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`pad_dac::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pad_dac::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pad_dac`] module"]
+#[doc = "Read-write, reset value `0x8000_0000`. Fields: [`R`](pad_dac::R), [`W`](pad_dac::W)."]
 pub type PAD_DAC = crate::Reg<pad_dac::PAD_DAC_SPEC>;
 #[doc = ""]
 pub mod pad_dac;
-#[doc = "XTAL_32K_PAD (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`xtal_32k_pad::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`xtal_32k_pad::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@xtal_32k_pad`] module"]
+#[doc = "Read-write, reset value `0x8410_0010`. Fields: [`R`](xtal_32k_pad::R), [`W`](xtal_32k_pad::W)."]
 pub type XTAL_32K_PAD = crate::Reg<xtal_32k_pad::XTAL_32K_PAD_SPEC>;
 #[doc = ""]
 pub mod xtal_32k_pad;
-#[doc = "TOUCH_CFG (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`touch_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`touch_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@touch_cfg`] module"]
+#[doc = "Read-write, reset value `0x6600_0000`. Fields: [`R`](touch_cfg::R), [`W`](touch_cfg::W)."]
 pub type TOUCH_CFG = crate::Reg<touch_cfg::TOUCH_CFG_SPEC>;
 #[doc = ""]
 pub mod touch_cfg;
-#[doc = "TOUCH_PAD0 (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`touch_pad0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`touch_pad0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@touch_pad0`] module"]
+#[doc = "Read-write, reset value `0x5200_0000`. Fields: [`R`](touch_pad0::R), [`W`](touch_pad0::W)."]
 pub type TOUCH_PAD0 = crate::Reg<touch_pad0::TOUCH_PAD0_SPEC>;
 #[doc = ""]
 pub mod touch_pad0;
@@ -321,21 +294,21 @@ pub use TOUCH_PAD0 as TOUCH_PAD4;
 pub use TOUCH_PAD0 as TOUCH_PAD5;
 pub use TOUCH_PAD0 as TOUCH_PAD6;
 pub use TOUCH_PAD0 as TOUCH_PAD7;
-#[doc = "TOUCH_PAD8 (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`touch_pad8::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`touch_pad8::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@touch_pad8`] module"]
+#[doc = "Read-write, reset value `0x0200_0000`. Fields: [`R`](touch_pad8::R), [`W`](touch_pad8::W)."]
 pub type TOUCH_PAD8 = crate::Reg<touch_pad8::TOUCH_PAD8_SPEC>;
 #[doc = ""]
 pub mod touch_pad8;
 pub use touch_pad8 as touch_pad9;
 pub use TOUCH_PAD8 as TOUCH_PAD9;
-#[doc = "EXT_WAKEUP0 (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`ext_wakeup0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ext_wakeup0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ext_wakeup0`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](ext_wakeup0::R), [`W`](ext_wakeup0::W)."]
 pub type EXT_WAKEUP0 = crate::Reg<ext_wakeup0::EXT_WAKEUP0_SPEC>;
 #[doc = ""]
 pub mod ext_wakeup0;
-#[doc = "XTL_EXT_CTR (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`xtl_ext_ctr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`xtl_ext_ctr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@xtl_ext_ctr`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](xtl_ext_ctr::R), [`W`](xtl_ext_ctr::W)."]
 pub type XTL_EXT_CTR = crate::Reg<xtl_ext_ctr::XTL_EXT_CTR_SPEC>;
 #[doc = ""]
 pub mod xtl_ext_ctr;
-#[doc = "SAR_I2C_IO (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`sar_i2c_io::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sar_i2c_io::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sar_i2c_io`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](sar_i2c_io::R), [`W`](sar_i2c_io::W)."]
 pub type SAR_I2C_IO = crate::Reg<sar_i2c_io::SAR_I2C_IO_SPEC>;
 #[doc = ""]
 pub mod sar_i2c_io;

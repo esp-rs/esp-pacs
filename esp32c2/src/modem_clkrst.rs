@@ -1,63 +1,70 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    clk_conf: CLK_CONF,
-    modem_lp_timer_conf: MODEM_LP_TIMER_CONF,
-    coex_lp_clk_conf: COEX_LP_CLK_CONF,
-    _reserved_3_date: [u8; 0x04],
-    etm_clk_conf: ETM_CLK_CONF,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - "]
     #[inline(always)]
-    pub const fn clk_conf(&self) -> &CLK_CONF {
-        &self.clk_conf
+    pub const fn clk_conf(self) -> CLK_CONF {
+        unsafe { <CLK_CONF>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - "]
     #[inline(always)]
-    pub const fn modem_lp_timer_conf(&self) -> &MODEM_LP_TIMER_CONF {
-        &self.modem_lp_timer_conf
+    pub const fn modem_lp_timer_conf(self) -> MODEM_LP_TIMER_CONF {
+        unsafe { <MODEM_LP_TIMER_CONF>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - "]
     #[inline(always)]
-    pub const fn coex_lp_clk_conf(&self) -> &COEX_LP_CLK_CONF {
-        &self.coex_lp_clk_conf
-    }
-    #[doc = "0x0c - APB_CTRL_DATE_REG"]
-    #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        unsafe { &*core::ptr::from_ref(self).cast::<u8>().add(12).cast() }
+    pub const fn coex_lp_clk_conf(self) -> COEX_LP_CLK_CONF {
+        unsafe { <COEX_LP_CLK_CONF>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - "]
     #[inline(always)]
-    pub const fn ble_timer_clk_conf(&self) -> &BLE_TIMER_CLK_CONF {
-        unsafe { &*core::ptr::from_ref(self).cast::<u8>().add(12).cast() }
+    pub const fn ble_timer_clk_conf(self) -> BLE_TIMER_CLK_CONF {
+        unsafe { <BLE_TIMER_CLK_CONF>::from_ptr(self.ptr.wrapping_add(12).cast()) }
+    }
+    #[doc = "0x0c - APB_CTRL_DATE_REG"]
+    #[inline(always)]
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - "]
     #[inline(always)]
-    pub const fn etm_clk_conf(&self) -> &ETM_CLK_CONF {
-        &self.etm_clk_conf
+    pub const fn etm_clk_conf(self) -> ETM_CLK_CONF {
+        unsafe { <ETM_CLK_CONF>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
 }
-#[doc = "CLK_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk_conf`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](clk_conf::R), [`W`](clk_conf::W)."]
 pub type CLK_CONF = crate::Reg<clk_conf::CLK_CONF_SPEC>;
 #[doc = ""]
 pub mod clk_conf;
-#[doc = "MODEM_LP_TIMER_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`modem_lp_timer_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`modem_lp_timer_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@modem_lp_timer_conf`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](modem_lp_timer_conf::R), [`W`](modem_lp_timer_conf::W)."]
 pub type MODEM_LP_TIMER_CONF = crate::Reg<modem_lp_timer_conf::MODEM_LP_TIMER_CONF_SPEC>;
 #[doc = ""]
 pub mod modem_lp_timer_conf;
-#[doc = "COEX_LP_CLK_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`coex_lp_clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_lp_clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_lp_clk_conf`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](coex_lp_clk_conf::R), [`W`](coex_lp_clk_conf::W)."]
 pub type COEX_LP_CLK_CONF = crate::Reg<coex_lp_clk_conf::COEX_LP_CLK_CONF_SPEC>;
 #[doc = ""]
 pub mod coex_lp_clk_conf;
-#[doc = "BLE_TIMER_CLK_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`ble_timer_clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ble_timer_clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ble_timer_clk_conf`] module"]
+#[doc = "Read-write, reset value `0x03`. Fields: [`R`](ble_timer_clk_conf::R), [`W`](ble_timer_clk_conf::W)."]
 pub type BLE_TIMER_CLK_CONF = crate::Reg<ble_timer_clk_conf::BLE_TIMER_CLK_CONF_SPEC>;
 #[doc = ""]
 pub mod ble_timer_clk_conf;
 pub use crate::apb_ctrl::{date, DATE};
-#[doc = "ETM_CLK_CONF (rw) register accessor: \n\nYou can [`read`](crate::Reg::read) this register and get [`etm_clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`etm_clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@etm_clk_conf`] module"]
+#[doc = "Read-write, reset value `0`. Fields: [`R`](etm_clk_conf::R), [`W`](etm_clk_conf::W)."]
 pub type ETM_CLK_CONF = crate::Reg<etm_clk_conf::ETM_CLK_CONF_SPEC>;
 #[doc = ""]
 pub mod etm_clk_conf;

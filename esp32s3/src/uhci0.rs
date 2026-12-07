@@ -1,183 +1,181 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    conf0: CONF0,
-    int_raw: INT_RAW,
-    int_st: INT_ST,
-    int_ena: INT_ENA,
-    int_clr: INT_CLR,
-    app_int_set: APP_INT_SET,
-    conf1: CONF1,
-    state0: STATE0,
-    state1: STATE1,
-    escape_conf: ESCAPE_CONF,
-    hung_conf: HUNG_CONF,
-    ack_num: ACK_NUM,
-    rx_head: RX_HEAD,
-    quick_sent: QUICK_SENT,
-    reg_q: [REG_Q; 7],
-    esc_conf: [ESC_CONF; 4],
-    pkt_thres: PKT_THRES,
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - UHCI configuration register"]
     #[inline(always)]
-    pub const fn conf0(&self) -> &CONF0 {
-        &self.conf0
+    pub const fn conf0(self) -> CONF0 {
+        unsafe { <CONF0>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Raw interrupt status"]
     #[inline(always)]
-    pub const fn int_raw(&self) -> &INT_RAW {
-        &self.int_raw
+    pub const fn int_raw(self) -> INT_RAW {
+        unsafe { <INT_RAW>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - Masked interrupt status"]
     #[inline(always)]
-    pub const fn int_st(&self) -> &INT_ST {
-        &self.int_st
+    pub const fn int_st(self) -> INT_ST {
+        unsafe { <INT_ST>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - Interrupt enable bits"]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Interrupt clear bits"]
     #[inline(always)]
-    pub const fn int_clr(&self) -> &INT_CLR {
-        &self.int_clr
+    pub const fn int_clr(self) -> INT_CLR {
+        unsafe { <INT_CLR>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - Software interrupt trigger source"]
     #[inline(always)]
-    pub const fn app_int_set(&self) -> &APP_INT_SET {
-        &self.app_int_set
+    pub const fn app_int_set(self) -> APP_INT_SET {
+        unsafe { <APP_INT_SET>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - UHCI configuration register"]
     #[inline(always)]
-    pub const fn conf1(&self) -> &CONF1 {
-        &self.conf1
+    pub const fn conf1(self) -> CONF1 {
+        unsafe { <CONF1>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - UHCI receive status"]
     #[inline(always)]
-    pub const fn state0(&self) -> &STATE0 {
-        &self.state0
+    pub const fn state0(self) -> STATE0 {
+        unsafe { <STATE0>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - UHCI transmit status"]
     #[inline(always)]
-    pub const fn state1(&self) -> &STATE1 {
-        &self.state1
+    pub const fn state1(self) -> STATE1 {
+        unsafe { <STATE1>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - Escape character configuration"]
     #[inline(always)]
-    pub const fn escape_conf(&self) -> &ESCAPE_CONF {
-        &self.escape_conf
+    pub const fn escape_conf(self) -> ESCAPE_CONF {
+        unsafe { <ESCAPE_CONF>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - Timeout configuration"]
     #[inline(always)]
-    pub const fn hung_conf(&self) -> &HUNG_CONF {
-        &self.hung_conf
+    pub const fn hung_conf(self) -> HUNG_CONF {
+        unsafe { <HUNG_CONF>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - UHCI ACK number configuration"]
     #[inline(always)]
-    pub const fn ack_num(&self) -> &ACK_NUM {
-        &self.ack_num
+    pub const fn ack_num(self) -> ACK_NUM {
+        unsafe { <ACK_NUM>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - UHCI packet header register"]
     #[inline(always)]
-    pub const fn rx_head(&self) -> &RX_HEAD {
-        &self.rx_head
+    pub const fn rx_head(self) -> RX_HEAD {
+        unsafe { <RX_HEAD>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x34 - UHCI quick send configuration register"]
     #[inline(always)]
-    pub const fn quick_sent(&self) -> &QUICK_SENT {
-        &self.quick_sent
+    pub const fn quick_sent(self) -> QUICK_SENT {
+        unsafe { <QUICK_SENT>::from_ptr(self.ptr.wrapping_add(52).cast()) }
     }
     #[doc = "0x38..0x70 - Cluster REG_Q%s, containing REG_Q?_WORD0, REG_Q?_WORD1"]
     #[inline(always)]
-    pub const fn reg_q(&self, n: usize) -> &REG_Q {
-        &self.reg_q[n]
+    pub const fn reg_q(self, n: usize) -> REG_Q {
+        #[allow(clippy::no_effect)]
+        [(); 7][n];
+        unsafe { <REG_Q>::from_ptr(self.ptr.wrapping_add(56 + n * 8).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x38..0x70 - Cluster REG_Q%s, containing REG_Q?_WORD0, REG_Q?_WORD1"]
     #[inline(always)]
-    pub fn reg_q_iter(&self) -> impl Iterator<Item = &REG_Q> {
-        self.reg_q.iter()
+    pub fn reg_q_iter(self) -> crate::ArrayIter<REG_Q> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(56), 8, 7) }
     }
     #[doc = "0x70..0x80 - Escape sequence configuration register %s"]
     #[inline(always)]
-    pub const fn esc_conf(&self, n: usize) -> &ESC_CONF {
-        &self.esc_conf[n]
+    pub const fn esc_conf(self, n: usize) -> ESC_CONF {
+        #[allow(clippy::no_effect)]
+        [(); 4][n];
+        unsafe { <ESC_CONF>::from_ptr(self.ptr.wrapping_add(112 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x70..0x80 - Escape sequence configuration register %s"]
     #[inline(always)]
-    pub fn esc_conf_iter(&self) -> impl Iterator<Item = &ESC_CONF> {
-        self.esc_conf.iter()
+    pub fn esc_conf_iter(self) -> crate::ArrayIter<ESC_CONF> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(112), 4, 4) }
     }
     #[doc = "0x80 - Configure register for packet length"]
     #[inline(always)]
-    pub const fn pkt_thres(&self) -> &PKT_THRES {
-        &self.pkt_thres
+    pub const fn pkt_thres(self) -> PKT_THRES {
+        unsafe { <PKT_THRES>::from_ptr(self.ptr.wrapping_add(128).cast()) }
     }
     #[doc = "0x84 - UHCI version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(132).cast()) }
     }
 }
-#[doc = "CONF0 (rw) register accessor: UHCI configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`conf0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf0`] module"]
+#[doc = "UHCI configuration register\n\nRead-write, reset value `0x06e0`. Fields: [`R`](conf0::R), [`W`](conf0::W)."]
 pub type CONF0 = crate::Reg<conf0::CONF0_SPEC>;
 #[doc = "UHCI configuration register"]
 pub mod conf0;
-#[doc = "INT_RAW (rw) register accessor: Raw interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`int_raw::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_raw::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_raw`] module"]
+#[doc = "Raw interrupt status\n\nRead-write, reset value `0`. Fields: [`R`](int_raw::R), [`W`](int_raw::W)."]
 pub type INT_RAW = crate::Reg<int_raw::INT_RAW_SPEC>;
 #[doc = "Raw interrupt status"]
 pub mod int_raw;
-#[doc = "INT_ST (r) register accessor: Masked interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+#[doc = "Masked interrupt status\n\nRead-only, reset value `0`. Fields: [`R`](int_st::R)."]
 pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
 #[doc = "Masked interrupt status"]
 pub mod int_st;
-#[doc = "INT_ENA (rw) register accessor: Interrupt enable bits\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "Interrupt enable bits\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "Interrupt enable bits"]
 pub mod int_ena;
-#[doc = "INT_CLR (w) register accessor: Interrupt clear bits\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clr`] module"]
+#[doc = "Interrupt clear bits\n\nWrite-only, reset value `0`. Fields: [`W`](int_clr::W)."]
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "Interrupt clear bits"]
 pub mod int_clr;
-#[doc = "APP_INT_SET (w) register accessor: Software interrupt trigger source\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`app_int_set::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@app_int_set`] module"]
+#[doc = "Software interrupt trigger source\n\nWrite-only, reset value `0`. Fields: [`W`](app_int_set::W)."]
 pub type APP_INT_SET = crate::Reg<app_int_set::APP_INT_SET_SPEC>;
 #[doc = "Software interrupt trigger source"]
 pub mod app_int_set;
-#[doc = "CONF1 (rw) register accessor: UHCI configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`conf1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf1`] module"]
+#[doc = "UHCI configuration register\n\nRead-write, reset value `0x33`. Fields: [`R`](conf1::R), [`W`](conf1::W)."]
 pub type CONF1 = crate::Reg<conf1::CONF1_SPEC>;
 #[doc = "UHCI configuration register"]
 pub mod conf1;
-#[doc = "STATE0 (r) register accessor: UHCI receive status\n\nYou can [`read`](crate::Reg::read) this register and get [`state0::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@state0`] module"]
+#[doc = "UHCI receive status\n\nRead-only, reset value `0`. Fields: [`R`](state0::R)."]
 pub type STATE0 = crate::Reg<state0::STATE0_SPEC>;
 #[doc = "UHCI receive status"]
 pub mod state0;
-#[doc = "STATE1 (r) register accessor: UHCI transmit status\n\nYou can [`read`](crate::Reg::read) this register and get [`state1::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@state1`] module"]
+#[doc = "UHCI transmit status\n\nRead-only, reset value `0`. Fields: [`R`](state1::R)."]
 pub type STATE1 = crate::Reg<state1::STATE1_SPEC>;
 #[doc = "UHCI transmit status"]
 pub mod state1;
-#[doc = "ESCAPE_CONF (rw) register accessor: Escape character configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`escape_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`escape_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@escape_conf`] module"]
+#[doc = "Escape character configuration\n\nRead-write, reset value `0x33`. Fields: [`R`](escape_conf::R), [`W`](escape_conf::W)."]
 pub type ESCAPE_CONF = crate::Reg<escape_conf::ESCAPE_CONF_SPEC>;
 #[doc = "Escape character configuration"]
 pub mod escape_conf;
-#[doc = "HUNG_CONF (rw) register accessor: Timeout configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`hung_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`hung_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@hung_conf`] module"]
+#[doc = "Timeout configuration\n\nRead-write, reset value `0x0081_0810`. Fields: [`R`](hung_conf::R), [`W`](hung_conf::W)."]
 pub type HUNG_CONF = crate::Reg<hung_conf::HUNG_CONF_SPEC>;
 #[doc = "Timeout configuration"]
 pub mod hung_conf;
-#[doc = "ACK_NUM (rw) register accessor: UHCI ACK number configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`ack_num::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ack_num::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ack_num`] module"]
+#[doc = "UHCI ACK number configuration\n\nRead-write, reset value `0x08`. Fields: [`R`](ack_num::R), [`W`](ack_num::W)."]
 pub type ACK_NUM = crate::Reg<ack_num::ACK_NUM_SPEC>;
 #[doc = "UHCI ACK number configuration"]
 pub mod ack_num;
-#[doc = "RX_HEAD (r) register accessor: UHCI packet header register\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_head::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_head`] module"]
+#[doc = "UHCI packet header register\n\nRead-only, reset value `0`. Fields: [`R`](rx_head::R)."]
 pub type RX_HEAD = crate::Reg<rx_head::RX_HEAD_SPEC>;
 #[doc = "UHCI packet header register"]
 pub mod rx_head;
-#[doc = "QUICK_SENT (rw) register accessor: UHCI quick send configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`quick_sent::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`quick_sent::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@quick_sent`] module"]
+#[doc = "UHCI quick send configuration register\n\nRead-write, reset value `0`. Fields: [`R`](quick_sent::R), [`W`](quick_sent::W)."]
 pub type QUICK_SENT = crate::Reg<quick_sent::QUICK_SENT_SPEC>;
 #[doc = "UHCI quick send configuration register"]
 pub mod quick_sent;
@@ -186,11 +184,11 @@ pub use self::reg_q::REG_Q;
 #[doc = r"Cluster"]
 #[doc = "Cluster REG_Q%s, containing REG_Q?_WORD0, REG_Q?_WORD1"]
 pub mod reg_q;
-#[doc = "ESC_CONF (rw) register accessor: Escape sequence configuration register %s\n\nYou can [`read`](crate::Reg::read) this register and get [`esc_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`esc_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@esc_conf`] module"]
+#[doc = "Escape sequence configuration register %s\n\nRead-write, reset value `0x00dc_dbc0`. Fields: [`R`](esc_conf::R), [`W`](esc_conf::W)."]
 pub type ESC_CONF = crate::Reg<esc_conf::ESC_CONF_SPEC>;
 #[doc = "Escape sequence configuration register %s"]
 pub mod esc_conf;
-#[doc = "PKT_THRES (rw) register accessor: Configure register for packet length\n\nYou can [`read`](crate::Reg::read) this register and get [`pkt_thres::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pkt_thres::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pkt_thres`] module"]
+#[doc = "Configure register for packet length\n\nRead-write, reset value `0x80`. Fields: [`R`](pkt_thres::R), [`W`](pkt_thres::W)."]
 pub type PKT_THRES = crate::Reg<pkt_thres::PKT_THRES_SPEC>;
 #[doc = "Configure register for packet length"]
 pub mod pkt_thres;

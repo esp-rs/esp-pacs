@@ -1,43 +1,43 @@
 #[doc = "Register `REG_Q5_WORD0` reader"]
-pub type R = crate::R<REG_Q5_WORD0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `REG_Q5_WORD0` writer"]
-pub type W = crate::W<REG_Q5_WORD0_SPEC>;
-#[doc = "Field `SEND_Q5_WORD0` reader - Data to be transmitted in Q5 register."]
-pub type SEND_Q5_WORD0_R = crate::FieldReader<u32>;
-#[doc = "Field `SEND_Q5_WORD0` writer - Data to be transmitted in Q5 register."]
-pub type SEND_Q5_WORD0_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Data to be transmitted in Q5 register."]
     #[inline(always)]
-    pub fn send_q5_word0(&self) -> SEND_Q5_WORD0_R {
-        SEND_Q5_WORD0_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("REG_Q5_WORD0")
-            .field("send_q5_word0", &self.send_q5_word0())
-            .finish()
+    pub fn send_q5_word0(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Data to be transmitted in Q5 register."]
     #[inline(always)]
-    pub fn send_q5_word0(&mut self) -> SEND_Q5_WORD0_W<'_, REG_Q5_WORD0_SPEC> {
-        SEND_Q5_WORD0_W::new(self, 0)
+    pub fn send_q5_word0(&mut self) -> crate::FieldWriter<'_, REG_Q5_WORD0_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, REG_Q5_WORD0_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "Q5 WORD0 quick send register\n\nYou can [`read`](crate::Reg::read) this register and get [`reg_q5_word0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`reg_q5_word0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`REG_Q5_WORD0` register"]
 pub struct REG_Q5_WORD0_SPEC;
-impl crate::RegisterSpec for REG_Q5_WORD0_SPEC {
+unsafe impl crate::RegisterSpec for REG_Q5_WORD0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`reg_q5_word0::R`](R) reader structure"]
-impl crate::Readable for REG_Q5_WORD0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`reg_q5_word0::W`](W) writer structure"]
-impl crate::Writable for REG_Q5_WORD0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets REG_Q5_WORD0 to value 0"]
-impl crate::Resettable for REG_Q5_WORD0_SPEC {}

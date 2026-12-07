@@ -1,28 +1,25 @@
 #[doc = "Register `LP_CORE_DMACTIVE_LPCORE` reader"]
-pub type R = crate::R<LP_CORE_DMACTIVE_LPCORE_SPEC>;
-#[doc = "Field `LP_CORE_DMACTIVE_LPCORE` reader - "]
-pub type LP_CORE_DMACTIVE_LPCORE_R = crate::BitReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn lp_core_dmactive_lpcore(&self) -> LP_CORE_DMACTIVE_LPCORE_R {
-        LP_CORE_DMACTIVE_LPCORE_R::new((self.bits & 1) != 0)
+    pub fn lp_core_dmactive_lpcore(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LP_CORE_DMACTIVE_LPCORE")
-            .field("lp_core_dmactive_lpcore", &self.lp_core_dmactive_lpcore())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`lp_core_dmactive_lpcore::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LP_CORE_DMACTIVE_LPCORE` register"]
 pub struct LP_CORE_DMACTIVE_LPCORE_SPEC;
-impl crate::RegisterSpec for LP_CORE_DMACTIVE_LPCORE_SPEC {
+unsafe impl crate::RegisterSpec for LP_CORE_DMACTIVE_LPCORE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`lp_core_dmactive_lpcore::R`](R) reader structure"]
-impl crate::Readable for LP_CORE_DMACTIVE_LPCORE_SPEC {}
-#[doc = "`reset()` method sets LP_CORE_DMACTIVE_LPCORE to value 0"]
-impl crate::Resettable for LP_CORE_DMACTIVE_LPCORE_SPEC {}

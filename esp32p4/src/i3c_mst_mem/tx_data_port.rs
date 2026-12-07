@@ -1,43 +1,43 @@
 #[doc = "Register `TX_DATA_PORT` reader"]
-pub type R = crate::R<TX_DATA_PORT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TX_DATA_PORT` writer"]
-pub type W = crate::W<TX_DATA_PORT_SPEC>;
-#[doc = "Field `REG_TX_DATA_PORT` reader - Transmit Data Port. Transmit data is mapped to the Tx-data buffer and transmit data is always packed in 4-byte aligned data words. If the length of data transfer is not aligned to 4-bytes boundary, then there will be extra(unused) bytes(the additional data bytes have to be ignored) at the end of the transferred data. The valid data must be identified using the DATA_LENGTH filed in the Response Descriptor."]
-pub type REG_TX_DATA_PORT_R = crate::FieldReader<u32>;
-#[doc = "Field `REG_TX_DATA_PORT` writer - Transmit Data Port. Transmit data is mapped to the Tx-data buffer and transmit data is always packed in 4-byte aligned data words. If the length of data transfer is not aligned to 4-bytes boundary, then there will be extra(unused) bytes(the additional data bytes have to be ignored) at the end of the transferred data. The valid data must be identified using the DATA_LENGTH filed in the Response Descriptor."]
-pub type REG_TX_DATA_PORT_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Transmit Data Port. Transmit data is mapped to the Tx-data buffer and transmit data is always packed in 4-byte aligned data words. If the length of data transfer is not aligned to 4-bytes boundary, then there will be extra(unused) bytes(the additional data bytes have to be ignored) at the end of the transferred data. The valid data must be identified using the DATA_LENGTH filed in the Response Descriptor."]
     #[inline(always)]
-    pub fn reg_tx_data_port(&self) -> REG_TX_DATA_PORT_R {
-        REG_TX_DATA_PORT_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TX_DATA_PORT")
-            .field("reg_tx_data_port", &self.reg_tx_data_port())
-            .finish()
+    pub fn reg_tx_data_port(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Transmit Data Port. Transmit data is mapped to the Tx-data buffer and transmit data is always packed in 4-byte aligned data words. If the length of data transfer is not aligned to 4-bytes boundary, then there will be extra(unused) bytes(the additional data bytes have to be ignored) at the end of the transferred data. The valid data must be identified using the DATA_LENGTH filed in the Response Descriptor."]
     #[inline(always)]
-    pub fn reg_tx_data_port(&mut self) -> REG_TX_DATA_PORT_W<'_, TX_DATA_PORT_SPEC> {
-        REG_TX_DATA_PORT_W::new(self, 0)
+    pub fn reg_tx_data_port(&mut self) -> crate::FieldWriter<'_, TX_DATA_PORT_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, TX_DATA_PORT_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_data_port::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_data_port::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TX_DATA_PORT` register"]
 pub struct TX_DATA_PORT_SPEC;
-impl crate::RegisterSpec for TX_DATA_PORT_SPEC {
+unsafe impl crate::RegisterSpec for TX_DATA_PORT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tx_data_port::R`](R) reader structure"]
-impl crate::Readable for TX_DATA_PORT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tx_data_port::W`](W) writer structure"]
-impl crate::Writable for TX_DATA_PORT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TX_DATA_PORT to value 0"]
-impl crate::Resettable for TX_DATA_PORT_SPEC {}

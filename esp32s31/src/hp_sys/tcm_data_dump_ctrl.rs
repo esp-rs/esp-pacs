@@ -1,43 +1,43 @@
 #[doc = "Register `TCM_DATA_DUMP_CTRL` reader"]
-pub type R = crate::R<TCM_DATA_DUMP_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TCM_DATA_DUMP_CTRL` writer"]
-pub type W = crate::W<TCM_DATA_DUMP_CTRL_SPEC>;
-#[doc = "Field `TCM_DATA_DUMP_EN` reader - hp tcm_data dump switch"]
-pub type TCM_DATA_DUMP_EN_R = crate::FieldReader<u32>;
-#[doc = "Field `TCM_DATA_DUMP_EN` writer - hp tcm_data dump switch"]
-pub type TCM_DATA_DUMP_EN_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - hp tcm_data dump switch"]
     #[inline(always)]
-    pub fn tcm_data_dump_en(&self) -> TCM_DATA_DUMP_EN_R {
-        TCM_DATA_DUMP_EN_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TCM_DATA_DUMP_CTRL")
-            .field("tcm_data_dump_en", &self.tcm_data_dump_en())
-            .finish()
+    pub fn tcm_data_dump_en(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - hp tcm_data dump switch"]
     #[inline(always)]
-    pub fn tcm_data_dump_en(&mut self) -> TCM_DATA_DUMP_EN_W<'_, TCM_DATA_DUMP_CTRL_SPEC> {
-        TCM_DATA_DUMP_EN_W::new(self, 0)
+    pub fn tcm_data_dump_en(&mut self) -> crate::FieldWriter<'_, TCM_DATA_DUMP_CTRL_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, TCM_DATA_DUMP_CTRL_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`tcm_data_dump_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tcm_data_dump_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TCM_DATA_DUMP_CTRL` register"]
 pub struct TCM_DATA_DUMP_CTRL_SPEC;
-impl crate::RegisterSpec for TCM_DATA_DUMP_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for TCM_DATA_DUMP_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tcm_data_dump_ctrl::R`](R) reader structure"]
-impl crate::Readable for TCM_DATA_DUMP_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tcm_data_dump_ctrl::W`](W) writer structure"]
-impl crate::Writable for TCM_DATA_DUMP_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TCM_DATA_DUMP_CTRL to value 0"]
-impl crate::Resettable for TCM_DATA_DUMP_CTRL_SPEC {}

@@ -1,37 +1,52 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Cluster UART%s, containing UART?_CONF, UART?_SCLK_CONF, UART?_PD_CTRL"]
 pub struct UART {
-    conf: CONF,
-    clk_conf: CLK_CONF,
-    pd_ctrl: PD_CTRL,
+    ptr: *mut u8,
+}
+unsafe impl Send for UART {}
+unsafe impl crate::FromPtr for UART {
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> Self {
+        Self { ptr }
+    }
 }
 impl UART {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - UART0 configuration register"]
     #[inline(always)]
-    pub const fn conf(&self) -> &CONF {
-        &self.conf
+    pub const fn conf(self) -> CONF {
+        unsafe { <CONF>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - UART0_SCLK configuration register"]
     #[inline(always)]
-    pub const fn clk_conf(&self) -> &CLK_CONF {
-        &self.clk_conf
+    pub const fn clk_conf(self) -> CLK_CONF {
+        unsafe { <CLK_CONF>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - UART0 power control register"]
     #[inline(always)]
-    pub const fn pd_ctrl(&self) -> &PD_CTRL {
-        &self.pd_ctrl
+    pub const fn pd_ctrl(self) -> PD_CTRL {
+        unsafe { <PD_CTRL>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
 }
-#[doc = "CONF (rw) register accessor: UART0 configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@conf`] module"]
+#[doc = "UART0 configuration register\n\nRead-write, reset value `0x01`. Fields: [`R`](conf::R), [`W`](conf::W)."]
 pub type CONF = crate::Reg<conf::CONF_SPEC>;
 #[doc = "UART0 configuration register"]
 pub mod conf;
-#[doc = "CLK_CONF (rw) register accessor: UART0_SCLK configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clk_conf`] module"]
+#[doc = "UART0_SCLK configuration register\n\nRead-write, reset value `0x0070_0000`. Fields: [`R`](clk_conf::R), [`W`](clk_conf::W)."]
 pub type CLK_CONF = crate::Reg<clk_conf::CLK_CONF_SPEC>;
 #[doc = "UART0_SCLK configuration register"]
 pub mod clk_conf;
-#[doc = "PD_CTRL (rw) register accessor: UART0 power control register\n\nYou can [`read`](crate::Reg::read) this register and get [`pd_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pd_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pd_ctrl`] module"]
+#[doc = "UART0 power control register\n\nRead-write, reset value `0x02`. Fields: [`R`](pd_ctrl::R), [`W`](pd_ctrl::W)."]
 pub type PD_CTRL = crate::Reg<pd_ctrl::PD_CTRL_SPEC>;
 #[doc = "UART0 power control register"]
 pub mod pd_ctrl;

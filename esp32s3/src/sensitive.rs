@@ -1,1179 +1,981 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    cache_dataarray_connect_0: CACHE_DATAARRAY_CONNECT_0,
-    cache_dataarray_connect_1: CACHE_DATAARRAY_CONNECT_1,
-    apb_peripheral_access_0: APB_PERIPHERAL_ACCESS_0,
-    apb_peripheral_access_1: APB_PERIPHERAL_ACCESS_1,
-    internal_sram_usage_0: INTERNAL_SRAM_USAGE_0,
-    internal_sram_usage_1: INTERNAL_SRAM_USAGE_1,
-    internal_sram_usage_2: INTERNAL_SRAM_USAGE_2,
-    internal_sram_usage_3: INTERNAL_SRAM_USAGE_3,
-    internal_sram_usage_4: INTERNAL_SRAM_USAGE_4,
-    retention_disable: RETENTION_DISABLE,
-    cache_tag_access_0: CACHE_TAG_ACCESS_0,
-    cache_tag_access_1: CACHE_TAG_ACCESS_1,
-    cache_mmu_access_0: CACHE_MMU_ACCESS_0,
-    cache_mmu_access_1: CACHE_MMU_ACCESS_1,
-    dma_apbperi: [DMA_APBPERI; 15],
-    dma_apbperi_pms_monitor_0: DMA_APBPERI_PMS_MONITOR_0,
-    dma_apbperi_pms_monitor_1: DMA_APBPERI_PMS_MONITOR_1,
-    dma_apbperi_pms_monitor_2: DMA_APBPERI_PMS_MONITOR_2,
-    dma_apbperi_pms_monitor_3: DMA_APBPERI_PMS_MONITOR_3,
-    core_x_iram0_dram0_dma_split_line_constrain_0: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0,
-    core_x_iram0_dram0_dma_split_line_constrain_1: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1,
-    core_x_iram0_dram0_dma_split_line_constrain_2: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2,
-    core_x_iram0_dram0_dma_split_line_constrain_3: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3,
-    core_x_iram0_dram0_dma_split_line_constrain_4: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4,
-    core_x_iram0_dram0_dma_split_line_constrain_5: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5,
-    core_x_iram0_pms_constrain_0: CORE_X_IRAM0_PMS_CONSTRAIN_0,
-    core_x_iram0_pms_constrain_1: CORE_X_IRAM0_PMS_CONSTRAIN_1,
-    core_x_iram0_pms_constrain_2: CORE_X_IRAM0_PMS_CONSTRAIN_2,
-    core_0_iram0_pms_monitor_0: CORE_0_IRAM0_PMS_MONITOR_0,
-    core_0_iram0_pms_monitor_1: CORE_0_IRAM0_PMS_MONITOR_1,
-    core_0_iram0_pms_monitor_2: CORE_0_IRAM0_PMS_MONITOR_2,
-    core_1_iram0_pms_monitor_0: CORE_1_IRAM0_PMS_MONITOR_0,
-    core_1_iram0_pms_monitor_1: CORE_1_IRAM0_PMS_MONITOR_1,
-    core_1_iram0_pms_monitor_2: CORE_1_IRAM0_PMS_MONITOR_2,
-    core_x_dram0_pms_constrain_0: CORE_X_DRAM0_PMS_CONSTRAIN_0,
-    core_x_dram0_pms_constrain_1: CORE_X_DRAM0_PMS_CONSTRAIN_1,
-    core_0_dram0_pms_monitor_0: CORE_0_DRAM0_PMS_MONITOR_0,
-    core_0_dram0_pms_monitor_1: CORE_0_DRAM0_PMS_MONITOR_1,
-    core_0_dram0_pms_monitor_2: CORE_0_DRAM0_PMS_MONITOR_2,
-    core_0_dram0_pms_monitor_3: CORE_0_DRAM0_PMS_MONITOR_3,
-    core_1_dram0_pms_monitor_0: CORE_1_DRAM0_PMS_MONITOR_0,
-    core_1_dram0_pms_monitor_1: CORE_1_DRAM0_PMS_MONITOR_1,
-    core_1_dram0_pms_monitor_2: CORE_1_DRAM0_PMS_MONITOR_2,
-    core_1_dram0_pms_monitor_3: CORE_1_DRAM0_PMS_MONITOR_3,
-    core_0_pif_pms_constrain_0: CORE_0_PIF_PMS_CONSTRAIN_0,
-    core_0_pif_pms_constrain_1: CORE_0_PIF_PMS_CONSTRAIN_1,
-    core_0_pif_pms_constrain_2: CORE_0_PIF_PMS_CONSTRAIN_2,
-    core_0_pif_pms_constrain_3: CORE_0_PIF_PMS_CONSTRAIN_3,
-    core_0_pif_pms_constrain_4: CORE_0_PIF_PMS_CONSTRAIN_4,
-    core_0_pif_pms_constrain_5: CORE_0_PIF_PMS_CONSTRAIN_5,
-    core_0_pif_pms_constrain_6: CORE_0_PIF_PMS_CONSTRAIN_6,
-    core_0_pif_pms_constrain_7: CORE_0_PIF_PMS_CONSTRAIN_7,
-    core_0_pif_pms_constrain_8: CORE_0_PIF_PMS_CONSTRAIN_8,
-    core_0_pif_pms_constrain_9: CORE_0_PIF_PMS_CONSTRAIN_9,
-    core_0_pif_pms_constrain_10: CORE_0_PIF_PMS_CONSTRAIN_10,
-    core_0_pif_pms_constrain_11: CORE_0_PIF_PMS_CONSTRAIN_11,
-    core_0_pif_pms_constrain_12: CORE_0_PIF_PMS_CONSTRAIN_12,
-    core_0_pif_pms_constrain_13: CORE_0_PIF_PMS_CONSTRAIN_13,
-    core_0_pif_pms_constrain_14: CORE_0_PIF_PMS_CONSTRAIN_14,
-    core_0_region_pms_constrain_0: CORE_0_REGION_PMS_CONSTRAIN_0,
-    core_0_region_pms_constrain_1: CORE_0_REGION_PMS_CONSTRAIN_1,
-    core_0_region_pms_constrain_2: CORE_0_REGION_PMS_CONSTRAIN_2,
-    core_0_region_pms_constrain_3: CORE_0_REGION_PMS_CONSTRAIN_3,
-    core_0_region_pms_constrain_4: CORE_0_REGION_PMS_CONSTRAIN_4,
-    core_0_region_pms_constrain_5: CORE_0_REGION_PMS_CONSTRAIN_5,
-    core_0_region_pms_constrain_6: CORE_0_REGION_PMS_CONSTRAIN_6,
-    core_0_region_pms_constrain_7: CORE_0_REGION_PMS_CONSTRAIN_7,
-    core_0_region_pms_constrain_8: CORE_0_REGION_PMS_CONSTRAIN_8,
-    core_0_region_pms_constrain_9: CORE_0_REGION_PMS_CONSTRAIN_9,
-    core_0_region_pms_constrain_10: CORE_0_REGION_PMS_CONSTRAIN_10,
-    core_0_region_pms_constrain_11: CORE_0_REGION_PMS_CONSTRAIN_11,
-    core_0_region_pms_constrain_12: CORE_0_REGION_PMS_CONSTRAIN_12,
-    core_0_region_pms_constrain_13: CORE_0_REGION_PMS_CONSTRAIN_13,
-    core_0_region_pms_constrain_14: CORE_0_REGION_PMS_CONSTRAIN_14,
-    core_0_pif_pms_monitor_0: CORE_0_PIF_PMS_MONITOR_0,
-    core_0_pif_pms_monitor_1: CORE_0_PIF_PMS_MONITOR_1,
-    core_0_pif_pms_monitor_2: CORE_0_PIF_PMS_MONITOR_2,
-    core_0_pif_pms_monitor_3: CORE_0_PIF_PMS_MONITOR_3,
-    core_0_pif_pms_monitor_4: CORE_0_PIF_PMS_MONITOR_4,
-    core_0_pif_pms_monitor_5: CORE_0_PIF_PMS_MONITOR_5,
-    core_0_pif_pms_monitor_6: CORE_0_PIF_PMS_MONITOR_6,
-    core_0_vecbase_override_lock: CORE_0_VECBASE_OVERRIDE_LOCK,
-    core_0_vecbase_override_0: CORE_0_VECBASE_OVERRIDE_0,
-    core_0_vecbase_override_1: CORE_0_VECBASE_OVERRIDE_1,
-    core_0_vecbase_override_2: CORE_0_VECBASE_OVERRIDE_2,
-    core_0_toomanyexceptions_m_override_0: CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_0,
-    core_0_toomanyexceptions_m_override_1: CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_1,
-    core_1_pif_pms_constrain_0: CORE_1_PIF_PMS_CONSTRAIN_0,
-    core_1_pif_pms_constrain_1: CORE_1_PIF_PMS_CONSTRAIN_1,
-    core_1_pif_pms_constrain_2: CORE_1_PIF_PMS_CONSTRAIN_2,
-    core_1_pif_pms_constrain_3: CORE_1_PIF_PMS_CONSTRAIN_3,
-    core_1_pif_pms_constrain_4: CORE_1_PIF_PMS_CONSTRAIN_4,
-    core_1_pif_pms_constrain_5: CORE_1_PIF_PMS_CONSTRAIN_5,
-    core_1_pif_pms_constrain_6: CORE_1_PIF_PMS_CONSTRAIN_6,
-    core_1_pif_pms_constrain_7: CORE_1_PIF_PMS_CONSTRAIN_7,
-    core_1_pif_pms_constrain_8: CORE_1_PIF_PMS_CONSTRAIN_8,
-    core_1_pif_pms_constrain_9: CORE_1_PIF_PMS_CONSTRAIN_9,
-    core_1_pif_pms_constrain_10: CORE_1_PIF_PMS_CONSTRAIN_10,
-    core_1_pif_pms_constrain_11: CORE_1_PIF_PMS_CONSTRAIN_11,
-    core_1_pif_pms_constrain_12: CORE_1_PIF_PMS_CONSTRAIN_12,
-    core_1_pif_pms_constrain_13: CORE_1_PIF_PMS_CONSTRAIN_13,
-    core_1_pif_pms_constrain_14: CORE_1_PIF_PMS_CONSTRAIN_14,
-    core_1_region_pms_constrain_0: CORE_1_REGION_PMS_CONSTRAIN_0,
-    core_1_region_pms_constrain_1: CORE_1_REGION_PMS_CONSTRAIN_1,
-    core_1_region_pms_constrain_2: CORE_1_REGION_PMS_CONSTRAIN_2,
-    core_1_region_pms_constrain_3: CORE_1_REGION_PMS_CONSTRAIN_3,
-    core_1_region_pms_constrain_4: CORE_1_REGION_PMS_CONSTRAIN_4,
-    core_1_region_pms_constrain_5: CORE_1_REGION_PMS_CONSTRAIN_5,
-    core_1_region_pms_constrain_6: CORE_1_REGION_PMS_CONSTRAIN_6,
-    core_1_region_pms_constrain_7: CORE_1_REGION_PMS_CONSTRAIN_7,
-    core_1_region_pms_constrain_8: CORE_1_REGION_PMS_CONSTRAIN_8,
-    core_1_region_pms_constrain_9: CORE_1_REGION_PMS_CONSTRAIN_9,
-    core_1_region_pms_constrain_10: CORE_1_REGION_PMS_CONSTRAIN_10,
-    core_1_region_pms_constrain_11: CORE_1_REGION_PMS_CONSTRAIN_11,
-    core_1_region_pms_constrain_12: CORE_1_REGION_PMS_CONSTRAIN_12,
-    core_1_region_pms_constrain_13: CORE_1_REGION_PMS_CONSTRAIN_13,
-    core_1_region_pms_constrain_14: CORE_1_REGION_PMS_CONSTRAIN_14,
-    core_1_pif_pms_monitor_0: CORE_1_PIF_PMS_MONITOR_0,
-    core_1_pif_pms_monitor_1: CORE_1_PIF_PMS_MONITOR_1,
-    core_1_pif_pms_monitor_2: CORE_1_PIF_PMS_MONITOR_2,
-    core_1_pif_pms_monitor_3: CORE_1_PIF_PMS_MONITOR_3,
-    core_1_pif_pms_monitor_4: CORE_1_PIF_PMS_MONITOR_4,
-    core_1_pif_pms_monitor_5: CORE_1_PIF_PMS_MONITOR_5,
-    core_1_pif_pms_monitor_6: CORE_1_PIF_PMS_MONITOR_6,
-    core_1_vecbase_override_lock: CORE_1_VECBASE_OVERRIDE_LOCK,
-    core_1_vecbase_override_0: CORE_1_VECBASE_OVERRIDE_0,
-    core_1_vecbase_override_1: CORE_1_VECBASE_OVERRIDE_1,
-    core_1_vecbase_override_2: CORE_1_VECBASE_OVERRIDE_2,
-    core_1_toomanyexceptions_m_override_0: CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_0,
-    core_1_toomanyexceptions_m_override_1: CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_1,
-    backup_bus_pms_constrain_0: BACKUP_BUS_PMS_CONSTRAIN_0,
-    backup_bus_pms_constrain_1: BACKUP_BUS_PMS_CONSTRAIN_1,
-    backup_bus_pms_constrain_2: BACKUP_BUS_PMS_CONSTRAIN_2,
-    backup_bus_pms_constrain_3: BACKUP_BUS_PMS_CONSTRAIN_3,
-    backup_bus_pms_constrain_4: BACKUP_BUS_PMS_CONSTRAIN_4,
-    backup_bus_pms_constrain_5: BACKUP_BUS_PMS_CONSTRAIN_5,
-    backup_bus_pms_constrain_6: BACKUP_BUS_PMS_CONSTRAIN_6,
-    backup_bus_pms_monitor_0: BACKUP_BUS_PMS_MONITOR_0,
-    backup_bus_pms_monitor_1: BACKUP_BUS_PMS_MONITOR_1,
-    backup_bus_pms_monitor_2: BACKUP_BUS_PMS_MONITOR_2,
-    backup_bus_pms_monitor_3: BACKUP_BUS_PMS_MONITOR_3,
-    edma_boundary_lock: EDMA_BOUNDARY_LOCK,
-    edma_boundary_0: EDMA_BOUNDARY_0,
-    edma_boundary_1: EDMA_BOUNDARY_1,
-    edma_boundary_2: EDMA_BOUNDARY_2,
-    edma_pms_spi2_lock: EDMA_PMS_SPI2_LOCK,
-    edma_pms_spi2: EDMA_PMS_SPI2,
-    edma_pms_spi3_lock: EDMA_PMS_SPI3_LOCK,
-    edma_pms_spi3: EDMA_PMS_SPI3,
-    edma_pms_uhci0_lock: EDMA_PMS_UHCI0_LOCK,
-    edma_pms_uhci0: EDMA_PMS_UHCI0,
-    edma_pms_i2s0_lock: EDMA_PMS_I2S0_LOCK,
-    edma_pms_i2s0: EDMA_PMS_I2S0,
-    edma_pms_i2s1_lock: EDMA_PMS_I2S1_LOCK,
-    edma_pms_i2s1: EDMA_PMS_I2S1,
-    edma_pms_lcd_cam_lock: EDMA_PMS_LCD_CAM_LOCK,
-    edma_pms_lcd_cam: EDMA_PMS_LCD_CAM,
-    edma_pms_aes_lock: EDMA_PMS_AES_LOCK,
-    edma_pms_aes: EDMA_PMS_AES,
-    edma_pms_sha_lock: EDMA_PMS_SHA_LOCK,
-    edma_pms_sha: EDMA_PMS_SHA,
-    edma_pms_adc_dac_lock: EDMA_PMS_ADC_DAC_LOCK,
-    edma_pms_adc_dac: EDMA_PMS_ADC_DAC,
-    edma_pms_rmt_lock: EDMA_PMS_RMT_LOCK,
-    edma_pms_rmt: EDMA_PMS_RMT,
-    clock_gate: CLOCK_GATE,
-    rtc_pms: RTC_PMS,
-    _reserved167: [u8; 0x0cec],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Cache data array configuration register 0."]
     #[inline(always)]
-    pub const fn cache_dataarray_connect_0(&self) -> &CACHE_DATAARRAY_CONNECT_0 {
-        &self.cache_dataarray_connect_0
+    pub const fn cache_dataarray_connect_0(self) -> CACHE_DATAARRAY_CONNECT_0 {
+        unsafe { <CACHE_DATAARRAY_CONNECT_0>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - Cache data array configuration register 1."]
     #[inline(always)]
-    pub const fn cache_dataarray_connect_1(&self) -> &CACHE_DATAARRAY_CONNECT_1 {
-        &self.cache_dataarray_connect_1
+    pub const fn cache_dataarray_connect_1(self) -> CACHE_DATAARRAY_CONNECT_1 {
+        unsafe { <CACHE_DATAARRAY_CONNECT_1>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - APB peripheral configuration register 0."]
     #[inline(always)]
-    pub const fn apb_peripheral_access_0(&self) -> &APB_PERIPHERAL_ACCESS_0 {
-        &self.apb_peripheral_access_0
+    pub const fn apb_peripheral_access_0(self) -> APB_PERIPHERAL_ACCESS_0 {
+        unsafe { <APB_PERIPHERAL_ACCESS_0>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - APB peripheral configuration register 1."]
     #[inline(always)]
-    pub const fn apb_peripheral_access_1(&self) -> &APB_PERIPHERAL_ACCESS_1 {
-        &self.apb_peripheral_access_1
+    pub const fn apb_peripheral_access_1(self) -> APB_PERIPHERAL_ACCESS_1 {
+        unsafe { <APB_PERIPHERAL_ACCESS_1>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Internal SRAM configuration register 0."]
     #[inline(always)]
-    pub const fn internal_sram_usage_0(&self) -> &INTERNAL_SRAM_USAGE_0 {
-        &self.internal_sram_usage_0
+    pub const fn internal_sram_usage_0(self) -> INTERNAL_SRAM_USAGE_0 {
+        unsafe { <INTERNAL_SRAM_USAGE_0>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - Internal SRAM configuration register 1."]
     #[inline(always)]
-    pub const fn internal_sram_usage_1(&self) -> &INTERNAL_SRAM_USAGE_1 {
-        &self.internal_sram_usage_1
+    pub const fn internal_sram_usage_1(self) -> INTERNAL_SRAM_USAGE_1 {
+        unsafe { <INTERNAL_SRAM_USAGE_1>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - Internal SRAM configuration register 2."]
     #[inline(always)]
-    pub const fn internal_sram_usage_2(&self) -> &INTERNAL_SRAM_USAGE_2 {
-        &self.internal_sram_usage_2
+    pub const fn internal_sram_usage_2(self) -> INTERNAL_SRAM_USAGE_2 {
+        unsafe { <INTERNAL_SRAM_USAGE_2>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Internal SRAM configuration register 3."]
     #[inline(always)]
-    pub const fn internal_sram_usage_3(&self) -> &INTERNAL_SRAM_USAGE_3 {
-        &self.internal_sram_usage_3
+    pub const fn internal_sram_usage_3(self) -> INTERNAL_SRAM_USAGE_3 {
+        unsafe { <INTERNAL_SRAM_USAGE_3>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - Internal SRAM configuration register 4."]
     #[inline(always)]
-    pub const fn internal_sram_usage_4(&self) -> &INTERNAL_SRAM_USAGE_4 {
-        &self.internal_sram_usage_4
+    pub const fn internal_sram_usage_4(self) -> INTERNAL_SRAM_USAGE_4 {
+        unsafe { <INTERNAL_SRAM_USAGE_4>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - Retention configuration register."]
     #[inline(always)]
-    pub const fn retention_disable(&self) -> &RETENTION_DISABLE {
-        &self.retention_disable
+    pub const fn retention_disable(self) -> RETENTION_DISABLE {
+        unsafe { <RETENTION_DISABLE>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - Cache tag configuration register 0."]
     #[inline(always)]
-    pub const fn cache_tag_access_0(&self) -> &CACHE_TAG_ACCESS_0 {
-        &self.cache_tag_access_0
+    pub const fn cache_tag_access_0(self) -> CACHE_TAG_ACCESS_0 {
+        unsafe { <CACHE_TAG_ACCESS_0>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - Cache tag configuration register 1."]
     #[inline(always)]
-    pub const fn cache_tag_access_1(&self) -> &CACHE_TAG_ACCESS_1 {
-        &self.cache_tag_access_1
+    pub const fn cache_tag_access_1(self) -> CACHE_TAG_ACCESS_1 {
+        unsafe { <CACHE_TAG_ACCESS_1>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - Cache MMU configuration register 0."]
     #[inline(always)]
-    pub const fn cache_mmu_access_0(&self) -> &CACHE_MMU_ACCESS_0 {
-        &self.cache_mmu_access_0
+    pub const fn cache_mmu_access_0(self) -> CACHE_MMU_ACCESS_0 {
+        unsafe { <CACHE_MMU_ACCESS_0>::from_ptr(self.ptr.wrapping_add(48).cast()) }
     }
     #[doc = "0x34 - Cache MMU configuration register 1."]
     #[inline(always)]
-    pub const fn cache_mmu_access_1(&self) -> &CACHE_MMU_ACCESS_1 {
-        &self.cache_mmu_access_1
+    pub const fn cache_mmu_access_1(self) -> CACHE_MMU_ACCESS_1 {
+        unsafe { <CACHE_MMU_ACCESS_1>::from_ptr(self.ptr.wrapping_add(52).cast()) }
     }
     #[doc = "0x38..0xb0 - Cluster DMA_APBPERI%s, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is the index of cluster in the array. `n == 0` corresponds to `DMA_APBPERI_SPI2` cluster.</div>"]
     #[inline(always)]
-    pub const fn dma_apbperi(&self, n: usize) -> &DMA_APBPERI {
-        &self.dma_apbperi[n]
+    pub const fn dma_apbperi(self, n: usize) -> DMA_APBPERI {
+        #[allow(clippy::no_effect)]
+        [(); 15][n];
+        unsafe { <DMA_APBPERI>::from_ptr(self.ptr.wrapping_add(56 + n * 8).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x38..0xb0 - Cluster DMA_APBPERI%s, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
     #[inline(always)]
-    pub fn dma_apbperi_iter(&self) -> impl Iterator<Item = &DMA_APBPERI> {
-        self.dma_apbperi.iter()
-    }
-    #[doc = "0x38..0x40 - Cluster DMA_APBPERI_SPI2, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_spi2(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(0)
-    }
-    #[doc = "0x40..0x48 - Cluster DMA_APBPERI_SPI3, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_spi3(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(1)
-    }
-    #[doc = "0x48..0x50 - Cluster DMA_APBPERI_UHCI0, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_uhci0(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(2)
-    }
-    #[doc = "0x50..0x58 - Cluster DMA_APBPERI_I2S0, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_i2s0(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(3)
-    }
-    #[doc = "0x58..0x60 - Cluster DMA_APBPERI_I2S1, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_i2s1(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(4)
-    }
-    #[doc = "0x60..0x68 - Cluster DMA_APBPERI_MAC, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_mac(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(5)
-    }
-    #[doc = "0x68..0x70 - Cluster DMA_APBPERI_BACKUP, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_backup(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(6)
-    }
-    #[doc = "0x70..0x78 - Cluster DMA_APBPERI_AES, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_aes(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(7)
-    }
-    #[doc = "0x78..0x80 - Cluster DMA_APBPERI_SHA, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_sha(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(8)
-    }
-    #[doc = "0x80..0x88 - Cluster DMA_APBPERI_ADC_DAC, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_adc_dac(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(9)
-    }
-    #[doc = "0x88..0x90 - Cluster DMA_APBPERI_RMT, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_rmt(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(10)
-    }
-    #[doc = "0x90..0x98 - Cluster DMA_APBPERI_LCD_CAM, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_lcd_cam(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(11)
-    }
-    #[doc = "0x98..0xa0 - Cluster DMA_APBPERI_USB, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_usb(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(12)
-    }
-    #[doc = "0xa0..0xa8 - Cluster DMA_APBPERI_LC, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_lc(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(13)
-    }
-    #[doc = "0xa8..0xb0 - Cluster DMA_APBPERI_SDIO, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
-    #[inline(always)]
-    pub const fn dma_apbperi_sdio(&self) -> &DMA_APBPERI {
-        self.dma_apbperi(14)
+    pub fn dma_apbperi_iter(self) -> crate::ArrayIter<DMA_APBPERI> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(56), 8, 15) }
     }
     #[doc = "0xb0 - dma permission monitor configuration register 0."]
     #[inline(always)]
-    pub const fn dma_apbperi_pms_monitor_0(&self) -> &DMA_APBPERI_PMS_MONITOR_0 {
-        &self.dma_apbperi_pms_monitor_0
+    pub const fn dma_apbperi_pms_monitor_0(self) -> DMA_APBPERI_PMS_MONITOR_0 {
+        unsafe { <DMA_APBPERI_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(176).cast()) }
     }
     #[doc = "0xb4 - dma permission monitor configuration register 1."]
     #[inline(always)]
-    pub const fn dma_apbperi_pms_monitor_1(&self) -> &DMA_APBPERI_PMS_MONITOR_1 {
-        &self.dma_apbperi_pms_monitor_1
+    pub const fn dma_apbperi_pms_monitor_1(self) -> DMA_APBPERI_PMS_MONITOR_1 {
+        unsafe { <DMA_APBPERI_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(180).cast()) }
     }
     #[doc = "0xb8 - dma permission monitor configuration register 2."]
     #[inline(always)]
-    pub const fn dma_apbperi_pms_monitor_2(&self) -> &DMA_APBPERI_PMS_MONITOR_2 {
-        &self.dma_apbperi_pms_monitor_2
+    pub const fn dma_apbperi_pms_monitor_2(self) -> DMA_APBPERI_PMS_MONITOR_2 {
+        unsafe { <DMA_APBPERI_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(184).cast()) }
     }
     #[doc = "0xbc - dma permission monitor configuration register 3."]
     #[inline(always)]
-    pub const fn dma_apbperi_pms_monitor_3(&self) -> &DMA_APBPERI_PMS_MONITOR_3 {
-        &self.dma_apbperi_pms_monitor_3
+    pub const fn dma_apbperi_pms_monitor_3(self) -> DMA_APBPERI_PMS_MONITOR_3 {
+        unsafe { <DMA_APBPERI_PMS_MONITOR_3>::from_ptr(self.ptr.wrapping_add(188).cast()) }
     }
     #[doc = "0xc0 - sram split line configuration register 0"]
     #[inline(always)]
     pub const fn core_x_iram0_dram0_dma_split_line_constrain_0(
-        &self,
-    ) -> &CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0 {
-        &self.core_x_iram0_dram0_dma_split_line_constrain_0
+        self,
+    ) -> CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0 {
+        unsafe {
+            <CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0>::from_ptr(
+                self.ptr.wrapping_add(192).cast(),
+            )
+        }
     }
     #[doc = "0xc4 - sram split line configuration register 1"]
     #[inline(always)]
     pub const fn core_x_iram0_dram0_dma_split_line_constrain_1(
-        &self,
-    ) -> &CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1 {
-        &self.core_x_iram0_dram0_dma_split_line_constrain_1
+        self,
+    ) -> CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1 {
+        unsafe {
+            <CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1>::from_ptr(
+                self.ptr.wrapping_add(196).cast(),
+            )
+        }
     }
     #[doc = "0xc8 - sram split line configuration register 1"]
     #[inline(always)]
     pub const fn core_x_iram0_dram0_dma_split_line_constrain_2(
-        &self,
-    ) -> &CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2 {
-        &self.core_x_iram0_dram0_dma_split_line_constrain_2
+        self,
+    ) -> CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2 {
+        unsafe {
+            <CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2>::from_ptr(
+                self.ptr.wrapping_add(200).cast(),
+            )
+        }
     }
     #[doc = "0xcc - sram split line configuration register 1"]
     #[inline(always)]
     pub const fn core_x_iram0_dram0_dma_split_line_constrain_3(
-        &self,
-    ) -> &CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3 {
-        &self.core_x_iram0_dram0_dma_split_line_constrain_3
+        self,
+    ) -> CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3 {
+        unsafe {
+            <CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3>::from_ptr(
+                self.ptr.wrapping_add(204).cast(),
+            )
+        }
     }
     #[doc = "0xd0 - sram split line configuration register 1"]
     #[inline(always)]
     pub const fn core_x_iram0_dram0_dma_split_line_constrain_4(
-        &self,
-    ) -> &CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4 {
-        &self.core_x_iram0_dram0_dma_split_line_constrain_4
+        self,
+    ) -> CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4 {
+        unsafe {
+            <CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4>::from_ptr(
+                self.ptr.wrapping_add(208).cast(),
+            )
+        }
     }
     #[doc = "0xd4 - sram split line configuration register 1"]
     #[inline(always)]
     pub const fn core_x_iram0_dram0_dma_split_line_constrain_5(
-        &self,
-    ) -> &CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5 {
-        &self.core_x_iram0_dram0_dma_split_line_constrain_5
+        self,
+    ) -> CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5 {
+        unsafe {
+            <CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5>::from_ptr(
+                self.ptr.wrapping_add(212).cast(),
+            )
+        }
     }
     #[doc = "0xd8 - corex iram0 permission configuration register 0"]
     #[inline(always)]
-    pub const fn core_x_iram0_pms_constrain_0(&self) -> &CORE_X_IRAM0_PMS_CONSTRAIN_0 {
-        &self.core_x_iram0_pms_constrain_0
+    pub const fn core_x_iram0_pms_constrain_0(self) -> CORE_X_IRAM0_PMS_CONSTRAIN_0 {
+        unsafe { <CORE_X_IRAM0_PMS_CONSTRAIN_0>::from_ptr(self.ptr.wrapping_add(216).cast()) }
     }
     #[doc = "0xdc - corex iram0 permission configuration register 0"]
     #[inline(always)]
-    pub const fn core_x_iram0_pms_constrain_1(&self) -> &CORE_X_IRAM0_PMS_CONSTRAIN_1 {
-        &self.core_x_iram0_pms_constrain_1
+    pub const fn core_x_iram0_pms_constrain_1(self) -> CORE_X_IRAM0_PMS_CONSTRAIN_1 {
+        unsafe { <CORE_X_IRAM0_PMS_CONSTRAIN_1>::from_ptr(self.ptr.wrapping_add(220).cast()) }
     }
     #[doc = "0xe0 - corex iram0 permission configuration register 1"]
     #[inline(always)]
-    pub const fn core_x_iram0_pms_constrain_2(&self) -> &CORE_X_IRAM0_PMS_CONSTRAIN_2 {
-        &self.core_x_iram0_pms_constrain_2
+    pub const fn core_x_iram0_pms_constrain_2(self) -> CORE_X_IRAM0_PMS_CONSTRAIN_2 {
+        unsafe { <CORE_X_IRAM0_PMS_CONSTRAIN_2>::from_ptr(self.ptr.wrapping_add(224).cast()) }
     }
     #[doc = "0xe4 - core0 iram0 permission monitor configuration register 0"]
     #[inline(always)]
-    pub const fn core_0_iram0_pms_monitor_0(&self) -> &CORE_0_IRAM0_PMS_MONITOR_0 {
-        &self.core_0_iram0_pms_monitor_0
+    pub const fn core_0_iram0_pms_monitor_0(self) -> CORE_0_IRAM0_PMS_MONITOR_0 {
+        unsafe { <CORE_0_IRAM0_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(228).cast()) }
     }
     #[doc = "0xe8 - core0 iram0 permission monitor configuration register 1"]
     #[inline(always)]
-    pub const fn core_0_iram0_pms_monitor_1(&self) -> &CORE_0_IRAM0_PMS_MONITOR_1 {
-        &self.core_0_iram0_pms_monitor_1
+    pub const fn core_0_iram0_pms_monitor_1(self) -> CORE_0_IRAM0_PMS_MONITOR_1 {
+        unsafe { <CORE_0_IRAM0_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(232).cast()) }
     }
     #[doc = "0xec - core0 iram0 permission monitor configuration register 2"]
     #[inline(always)]
-    pub const fn core_0_iram0_pms_monitor_2(&self) -> &CORE_0_IRAM0_PMS_MONITOR_2 {
-        &self.core_0_iram0_pms_monitor_2
+    pub const fn core_0_iram0_pms_monitor_2(self) -> CORE_0_IRAM0_PMS_MONITOR_2 {
+        unsafe { <CORE_0_IRAM0_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(236).cast()) }
     }
     #[doc = "0xf0 - core1 iram0 permission monitor configuration register 0"]
     #[inline(always)]
-    pub const fn core_1_iram0_pms_monitor_0(&self) -> &CORE_1_IRAM0_PMS_MONITOR_0 {
-        &self.core_1_iram0_pms_monitor_0
+    pub const fn core_1_iram0_pms_monitor_0(self) -> CORE_1_IRAM0_PMS_MONITOR_0 {
+        unsafe { <CORE_1_IRAM0_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(240).cast()) }
     }
     #[doc = "0xf4 - core1 iram0 permission monitor configuration register 1"]
     #[inline(always)]
-    pub const fn core_1_iram0_pms_monitor_1(&self) -> &CORE_1_IRAM0_PMS_MONITOR_1 {
-        &self.core_1_iram0_pms_monitor_1
+    pub const fn core_1_iram0_pms_monitor_1(self) -> CORE_1_IRAM0_PMS_MONITOR_1 {
+        unsafe { <CORE_1_IRAM0_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(244).cast()) }
     }
     #[doc = "0xf8 - core1 iram0 permission monitor configuration register 2"]
     #[inline(always)]
-    pub const fn core_1_iram0_pms_monitor_2(&self) -> &CORE_1_IRAM0_PMS_MONITOR_2 {
-        &self.core_1_iram0_pms_monitor_2
+    pub const fn core_1_iram0_pms_monitor_2(self) -> CORE_1_IRAM0_PMS_MONITOR_2 {
+        unsafe { <CORE_1_IRAM0_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(248).cast()) }
     }
     #[doc = "0xfc - corex dram0 permission configuration register 0"]
     #[inline(always)]
-    pub const fn core_x_dram0_pms_constrain_0(&self) -> &CORE_X_DRAM0_PMS_CONSTRAIN_0 {
-        &self.core_x_dram0_pms_constrain_0
+    pub const fn core_x_dram0_pms_constrain_0(self) -> CORE_X_DRAM0_PMS_CONSTRAIN_0 {
+        unsafe { <CORE_X_DRAM0_PMS_CONSTRAIN_0>::from_ptr(self.ptr.wrapping_add(252).cast()) }
     }
     #[doc = "0x100 - corex dram0 permission configuration register 1"]
     #[inline(always)]
-    pub const fn core_x_dram0_pms_constrain_1(&self) -> &CORE_X_DRAM0_PMS_CONSTRAIN_1 {
-        &self.core_x_dram0_pms_constrain_1
+    pub const fn core_x_dram0_pms_constrain_1(self) -> CORE_X_DRAM0_PMS_CONSTRAIN_1 {
+        unsafe { <CORE_X_DRAM0_PMS_CONSTRAIN_1>::from_ptr(self.ptr.wrapping_add(256).cast()) }
     }
     #[doc = "0x104 - core0 dram0 permission monitor configuration register 0"]
     #[inline(always)]
-    pub const fn core_0_dram0_pms_monitor_0(&self) -> &CORE_0_DRAM0_PMS_MONITOR_0 {
-        &self.core_0_dram0_pms_monitor_0
+    pub const fn core_0_dram0_pms_monitor_0(self) -> CORE_0_DRAM0_PMS_MONITOR_0 {
+        unsafe { <CORE_0_DRAM0_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(260).cast()) }
     }
     #[doc = "0x108 - core0 dram0 permission monitor configuration register 1"]
     #[inline(always)]
-    pub const fn core_0_dram0_pms_monitor_1(&self) -> &CORE_0_DRAM0_PMS_MONITOR_1 {
-        &self.core_0_dram0_pms_monitor_1
+    pub const fn core_0_dram0_pms_monitor_1(self) -> CORE_0_DRAM0_PMS_MONITOR_1 {
+        unsafe { <CORE_0_DRAM0_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(264).cast()) }
     }
     #[doc = "0x10c - core0 dram0 permission monitor configuration register 2."]
     #[inline(always)]
-    pub const fn core_0_dram0_pms_monitor_2(&self) -> &CORE_0_DRAM0_PMS_MONITOR_2 {
-        &self.core_0_dram0_pms_monitor_2
+    pub const fn core_0_dram0_pms_monitor_2(self) -> CORE_0_DRAM0_PMS_MONITOR_2 {
+        unsafe { <CORE_0_DRAM0_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(268).cast()) }
     }
     #[doc = "0x110 - core0 dram0 permission monitor configuration register 3."]
     #[inline(always)]
-    pub const fn core_0_dram0_pms_monitor_3(&self) -> &CORE_0_DRAM0_PMS_MONITOR_3 {
-        &self.core_0_dram0_pms_monitor_3
+    pub const fn core_0_dram0_pms_monitor_3(self) -> CORE_0_DRAM0_PMS_MONITOR_3 {
+        unsafe { <CORE_0_DRAM0_PMS_MONITOR_3>::from_ptr(self.ptr.wrapping_add(272).cast()) }
     }
     #[doc = "0x114 - core1 dram0 permission monitor configuration register 0"]
     #[inline(always)]
-    pub const fn core_1_dram0_pms_monitor_0(&self) -> &CORE_1_DRAM0_PMS_MONITOR_0 {
-        &self.core_1_dram0_pms_monitor_0
+    pub const fn core_1_dram0_pms_monitor_0(self) -> CORE_1_DRAM0_PMS_MONITOR_0 {
+        unsafe { <CORE_1_DRAM0_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(276).cast()) }
     }
     #[doc = "0x118 - core1 dram0 permission monitor configuration register 1"]
     #[inline(always)]
-    pub const fn core_1_dram0_pms_monitor_1(&self) -> &CORE_1_DRAM0_PMS_MONITOR_1 {
-        &self.core_1_dram0_pms_monitor_1
+    pub const fn core_1_dram0_pms_monitor_1(self) -> CORE_1_DRAM0_PMS_MONITOR_1 {
+        unsafe { <CORE_1_DRAM0_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(280).cast()) }
     }
     #[doc = "0x11c - core1 dram0 permission monitor configuration register 2."]
     #[inline(always)]
-    pub const fn core_1_dram0_pms_monitor_2(&self) -> &CORE_1_DRAM0_PMS_MONITOR_2 {
-        &self.core_1_dram0_pms_monitor_2
+    pub const fn core_1_dram0_pms_monitor_2(self) -> CORE_1_DRAM0_PMS_MONITOR_2 {
+        unsafe { <CORE_1_DRAM0_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(284).cast()) }
     }
     #[doc = "0x120 - core1 dram0 permission monitor configuration register 3."]
     #[inline(always)]
-    pub const fn core_1_dram0_pms_monitor_3(&self) -> &CORE_1_DRAM0_PMS_MONITOR_3 {
-        &self.core_1_dram0_pms_monitor_3
+    pub const fn core_1_dram0_pms_monitor_3(self) -> CORE_1_DRAM0_PMS_MONITOR_3 {
+        unsafe { <CORE_1_DRAM0_PMS_MONITOR_3>::from_ptr(self.ptr.wrapping_add(288).cast()) }
     }
     #[doc = "0x124 - Core0 access peripherals permission configuration register 0."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_0(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_0 {
-        &self.core_0_pif_pms_constrain_0
+    pub const fn core_0_pif_pms_constrain_0(self) -> CORE_0_PIF_PMS_CONSTRAIN_0 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_0>::from_ptr(self.ptr.wrapping_add(292).cast()) }
     }
     #[doc = "0x128 - Core0 access peripherals permission configuration register 1."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_1(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_1 {
-        &self.core_0_pif_pms_constrain_1
+    pub const fn core_0_pif_pms_constrain_1(self) -> CORE_0_PIF_PMS_CONSTRAIN_1 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_1>::from_ptr(self.ptr.wrapping_add(296).cast()) }
     }
     #[doc = "0x12c - Core0 access peripherals permission configuration register 2."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_2(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_2 {
-        &self.core_0_pif_pms_constrain_2
+    pub const fn core_0_pif_pms_constrain_2(self) -> CORE_0_PIF_PMS_CONSTRAIN_2 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_2>::from_ptr(self.ptr.wrapping_add(300).cast()) }
     }
     #[doc = "0x130 - Core0 access peripherals permission configuration register 3."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_3(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_3 {
-        &self.core_0_pif_pms_constrain_3
+    pub const fn core_0_pif_pms_constrain_3(self) -> CORE_0_PIF_PMS_CONSTRAIN_3 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_3>::from_ptr(self.ptr.wrapping_add(304).cast()) }
     }
     #[doc = "0x134 - Core0 access peripherals permission configuration register 4."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_4(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_4 {
-        &self.core_0_pif_pms_constrain_4
+    pub const fn core_0_pif_pms_constrain_4(self) -> CORE_0_PIF_PMS_CONSTRAIN_4 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_4>::from_ptr(self.ptr.wrapping_add(308).cast()) }
     }
     #[doc = "0x138 - Core0 access peripherals permission configuration register 5."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_5(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_5 {
-        &self.core_0_pif_pms_constrain_5
+    pub const fn core_0_pif_pms_constrain_5(self) -> CORE_0_PIF_PMS_CONSTRAIN_5 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_5>::from_ptr(self.ptr.wrapping_add(312).cast()) }
     }
     #[doc = "0x13c - Core0 access peripherals permission configuration register 6."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_6(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_6 {
-        &self.core_0_pif_pms_constrain_6
+    pub const fn core_0_pif_pms_constrain_6(self) -> CORE_0_PIF_PMS_CONSTRAIN_6 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_6>::from_ptr(self.ptr.wrapping_add(316).cast()) }
     }
     #[doc = "0x140 - Core0 access peripherals permission configuration register 7."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_7(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_7 {
-        &self.core_0_pif_pms_constrain_7
+    pub const fn core_0_pif_pms_constrain_7(self) -> CORE_0_PIF_PMS_CONSTRAIN_7 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_7>::from_ptr(self.ptr.wrapping_add(320).cast()) }
     }
     #[doc = "0x144 - Core0 access peripherals permission configuration register 8."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_8(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_8 {
-        &self.core_0_pif_pms_constrain_8
+    pub const fn core_0_pif_pms_constrain_8(self) -> CORE_0_PIF_PMS_CONSTRAIN_8 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_8>::from_ptr(self.ptr.wrapping_add(324).cast()) }
     }
     #[doc = "0x148 - Core0 access peripherals permission configuration register 9."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_9(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_9 {
-        &self.core_0_pif_pms_constrain_9
+    pub const fn core_0_pif_pms_constrain_9(self) -> CORE_0_PIF_PMS_CONSTRAIN_9 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_9>::from_ptr(self.ptr.wrapping_add(328).cast()) }
     }
     #[doc = "0x14c - Core0 access peripherals permission configuration register 10."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_10(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_10 {
-        &self.core_0_pif_pms_constrain_10
+    pub const fn core_0_pif_pms_constrain_10(self) -> CORE_0_PIF_PMS_CONSTRAIN_10 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_10>::from_ptr(self.ptr.wrapping_add(332).cast()) }
     }
     #[doc = "0x150 - Core0 access peripherals permission configuration register 11."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_11(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_11 {
-        &self.core_0_pif_pms_constrain_11
+    pub const fn core_0_pif_pms_constrain_11(self) -> CORE_0_PIF_PMS_CONSTRAIN_11 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_11>::from_ptr(self.ptr.wrapping_add(336).cast()) }
     }
     #[doc = "0x154 - Core0 access peripherals permission configuration register 12."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_12(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_12 {
-        &self.core_0_pif_pms_constrain_12
+    pub const fn core_0_pif_pms_constrain_12(self) -> CORE_0_PIF_PMS_CONSTRAIN_12 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_12>::from_ptr(self.ptr.wrapping_add(340).cast()) }
     }
     #[doc = "0x158 - Core0 access peripherals permission configuration register 13."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_13(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_13 {
-        &self.core_0_pif_pms_constrain_13
+    pub const fn core_0_pif_pms_constrain_13(self) -> CORE_0_PIF_PMS_CONSTRAIN_13 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_13>::from_ptr(self.ptr.wrapping_add(344).cast()) }
     }
     #[doc = "0x15c - Core0 access peripherals permission configuration register 14."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_constrain_14(&self) -> &CORE_0_PIF_PMS_CONSTRAIN_14 {
-        &self.core_0_pif_pms_constrain_14
+    pub const fn core_0_pif_pms_constrain_14(self) -> CORE_0_PIF_PMS_CONSTRAIN_14 {
+        unsafe { <CORE_0_PIF_PMS_CONSTRAIN_14>::from_ptr(self.ptr.wrapping_add(348).cast()) }
     }
     #[doc = "0x160 - Core0 region permission register 0."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_0(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_0 {
-        &self.core_0_region_pms_constrain_0
+    pub const fn core_0_region_pms_constrain_0(self) -> CORE_0_REGION_PMS_CONSTRAIN_0 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_0>::from_ptr(self.ptr.wrapping_add(352).cast()) }
     }
     #[doc = "0x164 - Core0 region permission register 1."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_1(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_1 {
-        &self.core_0_region_pms_constrain_1
+    pub const fn core_0_region_pms_constrain_1(self) -> CORE_0_REGION_PMS_CONSTRAIN_1 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_1>::from_ptr(self.ptr.wrapping_add(356).cast()) }
     }
     #[doc = "0x168 - Core0 region permission register 2."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_2(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_2 {
-        &self.core_0_region_pms_constrain_2
+    pub const fn core_0_region_pms_constrain_2(self) -> CORE_0_REGION_PMS_CONSTRAIN_2 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_2>::from_ptr(self.ptr.wrapping_add(360).cast()) }
     }
     #[doc = "0x16c - Core0 region permission register 3."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_3(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_3 {
-        &self.core_0_region_pms_constrain_3
+    pub const fn core_0_region_pms_constrain_3(self) -> CORE_0_REGION_PMS_CONSTRAIN_3 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_3>::from_ptr(self.ptr.wrapping_add(364).cast()) }
     }
     #[doc = "0x170 - Core0 region permission register 4."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_4(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_4 {
-        &self.core_0_region_pms_constrain_4
+    pub const fn core_0_region_pms_constrain_4(self) -> CORE_0_REGION_PMS_CONSTRAIN_4 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_4>::from_ptr(self.ptr.wrapping_add(368).cast()) }
     }
     #[doc = "0x174 - Core0 region permission register 5."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_5(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_5 {
-        &self.core_0_region_pms_constrain_5
+    pub const fn core_0_region_pms_constrain_5(self) -> CORE_0_REGION_PMS_CONSTRAIN_5 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_5>::from_ptr(self.ptr.wrapping_add(372).cast()) }
     }
     #[doc = "0x178 - Core0 region permission register 6."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_6(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_6 {
-        &self.core_0_region_pms_constrain_6
+    pub const fn core_0_region_pms_constrain_6(self) -> CORE_0_REGION_PMS_CONSTRAIN_6 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_6>::from_ptr(self.ptr.wrapping_add(376).cast()) }
     }
     #[doc = "0x17c - Core0 region permission register 7."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_7(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_7 {
-        &self.core_0_region_pms_constrain_7
+    pub const fn core_0_region_pms_constrain_7(self) -> CORE_0_REGION_PMS_CONSTRAIN_7 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_7>::from_ptr(self.ptr.wrapping_add(380).cast()) }
     }
     #[doc = "0x180 - Core0 region permission register 8."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_8(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_8 {
-        &self.core_0_region_pms_constrain_8
+    pub const fn core_0_region_pms_constrain_8(self) -> CORE_0_REGION_PMS_CONSTRAIN_8 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_8>::from_ptr(self.ptr.wrapping_add(384).cast()) }
     }
     #[doc = "0x184 - Core0 region permission register 9."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_9(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_9 {
-        &self.core_0_region_pms_constrain_9
+    pub const fn core_0_region_pms_constrain_9(self) -> CORE_0_REGION_PMS_CONSTRAIN_9 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_9>::from_ptr(self.ptr.wrapping_add(388).cast()) }
     }
     #[doc = "0x188 - Core0 region permission register 10."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_10(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_10 {
-        &self.core_0_region_pms_constrain_10
+    pub const fn core_0_region_pms_constrain_10(self) -> CORE_0_REGION_PMS_CONSTRAIN_10 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_10>::from_ptr(self.ptr.wrapping_add(392).cast()) }
     }
     #[doc = "0x18c - Core0 region permission register 11."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_11(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_11 {
-        &self.core_0_region_pms_constrain_11
+    pub const fn core_0_region_pms_constrain_11(self) -> CORE_0_REGION_PMS_CONSTRAIN_11 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_11>::from_ptr(self.ptr.wrapping_add(396).cast()) }
     }
     #[doc = "0x190 - Core0 region permission register 12."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_12(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_12 {
-        &self.core_0_region_pms_constrain_12
+    pub const fn core_0_region_pms_constrain_12(self) -> CORE_0_REGION_PMS_CONSTRAIN_12 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_12>::from_ptr(self.ptr.wrapping_add(400).cast()) }
     }
     #[doc = "0x194 - Core0 region permission register 13."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_13(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_13 {
-        &self.core_0_region_pms_constrain_13
+    pub const fn core_0_region_pms_constrain_13(self) -> CORE_0_REGION_PMS_CONSTRAIN_13 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_13>::from_ptr(self.ptr.wrapping_add(404).cast()) }
     }
     #[doc = "0x198 - Core0 region permission register 14."]
     #[inline(always)]
-    pub const fn core_0_region_pms_constrain_14(&self) -> &CORE_0_REGION_PMS_CONSTRAIN_14 {
-        &self.core_0_region_pms_constrain_14
+    pub const fn core_0_region_pms_constrain_14(self) -> CORE_0_REGION_PMS_CONSTRAIN_14 {
+        unsafe { <CORE_0_REGION_PMS_CONSTRAIN_14>::from_ptr(self.ptr.wrapping_add(408).cast()) }
     }
     #[doc = "0x19c - Core0 permission report register 0."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_monitor_0(&self) -> &CORE_0_PIF_PMS_MONITOR_0 {
-        &self.core_0_pif_pms_monitor_0
+    pub const fn core_0_pif_pms_monitor_0(self) -> CORE_0_PIF_PMS_MONITOR_0 {
+        unsafe { <CORE_0_PIF_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(412).cast()) }
     }
     #[doc = "0x1a0 - Core0 permission report register 1."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_monitor_1(&self) -> &CORE_0_PIF_PMS_MONITOR_1 {
-        &self.core_0_pif_pms_monitor_1
+    pub const fn core_0_pif_pms_monitor_1(self) -> CORE_0_PIF_PMS_MONITOR_1 {
+        unsafe { <CORE_0_PIF_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(416).cast()) }
     }
     #[doc = "0x1a4 - Core0 permission report register 2."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_monitor_2(&self) -> &CORE_0_PIF_PMS_MONITOR_2 {
-        &self.core_0_pif_pms_monitor_2
+    pub const fn core_0_pif_pms_monitor_2(self) -> CORE_0_PIF_PMS_MONITOR_2 {
+        unsafe { <CORE_0_PIF_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(420).cast()) }
     }
     #[doc = "0x1a8 - Core0 permission report register 3."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_monitor_3(&self) -> &CORE_0_PIF_PMS_MONITOR_3 {
-        &self.core_0_pif_pms_monitor_3
+    pub const fn core_0_pif_pms_monitor_3(self) -> CORE_0_PIF_PMS_MONITOR_3 {
+        unsafe { <CORE_0_PIF_PMS_MONITOR_3>::from_ptr(self.ptr.wrapping_add(424).cast()) }
     }
     #[doc = "0x1ac - Core0 permission report register 4."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_monitor_4(&self) -> &CORE_0_PIF_PMS_MONITOR_4 {
-        &self.core_0_pif_pms_monitor_4
+    pub const fn core_0_pif_pms_monitor_4(self) -> CORE_0_PIF_PMS_MONITOR_4 {
+        unsafe { <CORE_0_PIF_PMS_MONITOR_4>::from_ptr(self.ptr.wrapping_add(428).cast()) }
     }
     #[doc = "0x1b0 - Core0 permission report register 5."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_monitor_5(&self) -> &CORE_0_PIF_PMS_MONITOR_5 {
-        &self.core_0_pif_pms_monitor_5
+    pub const fn core_0_pif_pms_monitor_5(self) -> CORE_0_PIF_PMS_MONITOR_5 {
+        unsafe { <CORE_0_PIF_PMS_MONITOR_5>::from_ptr(self.ptr.wrapping_add(432).cast()) }
     }
     #[doc = "0x1b4 - Core0 permission report register 6."]
     #[inline(always)]
-    pub const fn core_0_pif_pms_monitor_6(&self) -> &CORE_0_PIF_PMS_MONITOR_6 {
-        &self.core_0_pif_pms_monitor_6
+    pub const fn core_0_pif_pms_monitor_6(self) -> CORE_0_PIF_PMS_MONITOR_6 {
+        unsafe { <CORE_0_PIF_PMS_MONITOR_6>::from_ptr(self.ptr.wrapping_add(436).cast()) }
     }
     #[doc = "0x1b8 - core0 vecbase override configuration register 0"]
     #[inline(always)]
-    pub const fn core_0_vecbase_override_lock(&self) -> &CORE_0_VECBASE_OVERRIDE_LOCK {
-        &self.core_0_vecbase_override_lock
+    pub const fn core_0_vecbase_override_lock(self) -> CORE_0_VECBASE_OVERRIDE_LOCK {
+        unsafe { <CORE_0_VECBASE_OVERRIDE_LOCK>::from_ptr(self.ptr.wrapping_add(440).cast()) }
     }
     #[doc = "0x1bc - core0 vecbase override configuration register 0"]
     #[inline(always)]
-    pub const fn core_0_vecbase_override_0(&self) -> &CORE_0_VECBASE_OVERRIDE_0 {
-        &self.core_0_vecbase_override_0
+    pub const fn core_0_vecbase_override_0(self) -> CORE_0_VECBASE_OVERRIDE_0 {
+        unsafe { <CORE_0_VECBASE_OVERRIDE_0>::from_ptr(self.ptr.wrapping_add(444).cast()) }
     }
     #[doc = "0x1c0 - core0 vecbase override configuration register 1"]
     #[inline(always)]
-    pub const fn core_0_vecbase_override_1(&self) -> &CORE_0_VECBASE_OVERRIDE_1 {
-        &self.core_0_vecbase_override_1
+    pub const fn core_0_vecbase_override_1(self) -> CORE_0_VECBASE_OVERRIDE_1 {
+        unsafe { <CORE_0_VECBASE_OVERRIDE_1>::from_ptr(self.ptr.wrapping_add(448).cast()) }
     }
     #[doc = "0x1c4 - core0 vecbase override configuration register 1"]
     #[inline(always)]
-    pub const fn core_0_vecbase_override_2(&self) -> &CORE_0_VECBASE_OVERRIDE_2 {
-        &self.core_0_vecbase_override_2
+    pub const fn core_0_vecbase_override_2(self) -> CORE_0_VECBASE_OVERRIDE_2 {
+        unsafe { <CORE_0_VECBASE_OVERRIDE_2>::from_ptr(self.ptr.wrapping_add(452).cast()) }
     }
     #[doc = "0x1c8 - core0 toomanyexception override configuration register 0."]
     #[inline(always)]
     pub const fn core_0_toomanyexceptions_m_override_0(
-        &self,
-    ) -> &CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_0 {
-        &self.core_0_toomanyexceptions_m_override_0
+        self,
+    ) -> CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_0 {
+        unsafe {
+            <CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_0>::from_ptr(self.ptr.wrapping_add(456).cast())
+        }
     }
     #[doc = "0x1cc - core0 toomanyexception override configuration register 1."]
     #[inline(always)]
     pub const fn core_0_toomanyexceptions_m_override_1(
-        &self,
-    ) -> &CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_1 {
-        &self.core_0_toomanyexceptions_m_override_1
+        self,
+    ) -> CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_1 {
+        unsafe {
+            <CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_1>::from_ptr(self.ptr.wrapping_add(460).cast())
+        }
     }
     #[doc = "0x1d0 - Core1 access peripherals permission configuration register 0."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_0(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_0 {
-        &self.core_1_pif_pms_constrain_0
+    pub const fn core_1_pif_pms_constrain_0(self) -> CORE_1_PIF_PMS_CONSTRAIN_0 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_0>::from_ptr(self.ptr.wrapping_add(464).cast()) }
     }
     #[doc = "0x1d4 - Core1 access peripherals permission configuration register 1."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_1(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_1 {
-        &self.core_1_pif_pms_constrain_1
+    pub const fn core_1_pif_pms_constrain_1(self) -> CORE_1_PIF_PMS_CONSTRAIN_1 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_1>::from_ptr(self.ptr.wrapping_add(468).cast()) }
     }
     #[doc = "0x1d8 - Core1 access peripherals permission configuration register 2."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_2(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_2 {
-        &self.core_1_pif_pms_constrain_2
+    pub const fn core_1_pif_pms_constrain_2(self) -> CORE_1_PIF_PMS_CONSTRAIN_2 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_2>::from_ptr(self.ptr.wrapping_add(472).cast()) }
     }
     #[doc = "0x1dc - Core1 access peripherals permission configuration register 3."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_3(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_3 {
-        &self.core_1_pif_pms_constrain_3
+    pub const fn core_1_pif_pms_constrain_3(self) -> CORE_1_PIF_PMS_CONSTRAIN_3 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_3>::from_ptr(self.ptr.wrapping_add(476).cast()) }
     }
     #[doc = "0x1e0 - Core1 access peripherals permission configuration register 4."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_4(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_4 {
-        &self.core_1_pif_pms_constrain_4
+    pub const fn core_1_pif_pms_constrain_4(self) -> CORE_1_PIF_PMS_CONSTRAIN_4 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_4>::from_ptr(self.ptr.wrapping_add(480).cast()) }
     }
     #[doc = "0x1e4 - Core1 access peripherals permission configuration register 5."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_5(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_5 {
-        &self.core_1_pif_pms_constrain_5
+    pub const fn core_1_pif_pms_constrain_5(self) -> CORE_1_PIF_PMS_CONSTRAIN_5 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_5>::from_ptr(self.ptr.wrapping_add(484).cast()) }
     }
     #[doc = "0x1e8 - Core1 access peripherals permission configuration register 6."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_6(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_6 {
-        &self.core_1_pif_pms_constrain_6
+    pub const fn core_1_pif_pms_constrain_6(self) -> CORE_1_PIF_PMS_CONSTRAIN_6 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_6>::from_ptr(self.ptr.wrapping_add(488).cast()) }
     }
     #[doc = "0x1ec - Core1 access peripherals permission configuration register 7."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_7(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_7 {
-        &self.core_1_pif_pms_constrain_7
+    pub const fn core_1_pif_pms_constrain_7(self) -> CORE_1_PIF_PMS_CONSTRAIN_7 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_7>::from_ptr(self.ptr.wrapping_add(492).cast()) }
     }
     #[doc = "0x1f0 - Core1 access peripherals permission configuration register 8."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_8(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_8 {
-        &self.core_1_pif_pms_constrain_8
+    pub const fn core_1_pif_pms_constrain_8(self) -> CORE_1_PIF_PMS_CONSTRAIN_8 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_8>::from_ptr(self.ptr.wrapping_add(496).cast()) }
     }
     #[doc = "0x1f4 - Core1 access peripherals permission configuration register 9."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_9(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_9 {
-        &self.core_1_pif_pms_constrain_9
+    pub const fn core_1_pif_pms_constrain_9(self) -> CORE_1_PIF_PMS_CONSTRAIN_9 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_9>::from_ptr(self.ptr.wrapping_add(500).cast()) }
     }
     #[doc = "0x1f8 - core1 access peripherals permission configuration register 10."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_10(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_10 {
-        &self.core_1_pif_pms_constrain_10
+    pub const fn core_1_pif_pms_constrain_10(self) -> CORE_1_PIF_PMS_CONSTRAIN_10 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_10>::from_ptr(self.ptr.wrapping_add(504).cast()) }
     }
     #[doc = "0x1fc - core1 access peripherals permission configuration register 11."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_11(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_11 {
-        &self.core_1_pif_pms_constrain_11
+    pub const fn core_1_pif_pms_constrain_11(self) -> CORE_1_PIF_PMS_CONSTRAIN_11 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_11>::from_ptr(self.ptr.wrapping_add(508).cast()) }
     }
     #[doc = "0x200 - core1 access peripherals permission configuration register 12."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_12(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_12 {
-        &self.core_1_pif_pms_constrain_12
+    pub const fn core_1_pif_pms_constrain_12(self) -> CORE_1_PIF_PMS_CONSTRAIN_12 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_12>::from_ptr(self.ptr.wrapping_add(512).cast()) }
     }
     #[doc = "0x204 - core1 access peripherals permission configuration register 13."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_13(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_13 {
-        &self.core_1_pif_pms_constrain_13
+    pub const fn core_1_pif_pms_constrain_13(self) -> CORE_1_PIF_PMS_CONSTRAIN_13 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_13>::from_ptr(self.ptr.wrapping_add(516).cast()) }
     }
     #[doc = "0x208 - core1 access peripherals permission configuration register 14."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_constrain_14(&self) -> &CORE_1_PIF_PMS_CONSTRAIN_14 {
-        &self.core_1_pif_pms_constrain_14
+    pub const fn core_1_pif_pms_constrain_14(self) -> CORE_1_PIF_PMS_CONSTRAIN_14 {
+        unsafe { <CORE_1_PIF_PMS_CONSTRAIN_14>::from_ptr(self.ptr.wrapping_add(520).cast()) }
     }
     #[doc = "0x20c - core1 region permission register 0."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_0(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_0 {
-        &self.core_1_region_pms_constrain_0
+    pub const fn core_1_region_pms_constrain_0(self) -> CORE_1_REGION_PMS_CONSTRAIN_0 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_0>::from_ptr(self.ptr.wrapping_add(524).cast()) }
     }
     #[doc = "0x210 - core1 region permission register 1."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_1(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_1 {
-        &self.core_1_region_pms_constrain_1
+    pub const fn core_1_region_pms_constrain_1(self) -> CORE_1_REGION_PMS_CONSTRAIN_1 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_1>::from_ptr(self.ptr.wrapping_add(528).cast()) }
     }
     #[doc = "0x214 - core1 region permission register 2."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_2(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_2 {
-        &self.core_1_region_pms_constrain_2
+    pub const fn core_1_region_pms_constrain_2(self) -> CORE_1_REGION_PMS_CONSTRAIN_2 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_2>::from_ptr(self.ptr.wrapping_add(532).cast()) }
     }
     #[doc = "0x218 - core1 region permission register 3."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_3(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_3 {
-        &self.core_1_region_pms_constrain_3
+    pub const fn core_1_region_pms_constrain_3(self) -> CORE_1_REGION_PMS_CONSTRAIN_3 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_3>::from_ptr(self.ptr.wrapping_add(536).cast()) }
     }
     #[doc = "0x21c - core1 region permission register 4."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_4(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_4 {
-        &self.core_1_region_pms_constrain_4
+    pub const fn core_1_region_pms_constrain_4(self) -> CORE_1_REGION_PMS_CONSTRAIN_4 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_4>::from_ptr(self.ptr.wrapping_add(540).cast()) }
     }
     #[doc = "0x220 - core1 region permission register 5."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_5(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_5 {
-        &self.core_1_region_pms_constrain_5
+    pub const fn core_1_region_pms_constrain_5(self) -> CORE_1_REGION_PMS_CONSTRAIN_5 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_5>::from_ptr(self.ptr.wrapping_add(544).cast()) }
     }
     #[doc = "0x224 - core1 region permission register 6."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_6(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_6 {
-        &self.core_1_region_pms_constrain_6
+    pub const fn core_1_region_pms_constrain_6(self) -> CORE_1_REGION_PMS_CONSTRAIN_6 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_6>::from_ptr(self.ptr.wrapping_add(548).cast()) }
     }
     #[doc = "0x228 - core1 region permission register 7."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_7(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_7 {
-        &self.core_1_region_pms_constrain_7
+    pub const fn core_1_region_pms_constrain_7(self) -> CORE_1_REGION_PMS_CONSTRAIN_7 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_7>::from_ptr(self.ptr.wrapping_add(552).cast()) }
     }
     #[doc = "0x22c - core1 region permission register 8."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_8(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_8 {
-        &self.core_1_region_pms_constrain_8
+    pub const fn core_1_region_pms_constrain_8(self) -> CORE_1_REGION_PMS_CONSTRAIN_8 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_8>::from_ptr(self.ptr.wrapping_add(556).cast()) }
     }
     #[doc = "0x230 - core1 region permission register 9."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_9(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_9 {
-        &self.core_1_region_pms_constrain_9
+    pub const fn core_1_region_pms_constrain_9(self) -> CORE_1_REGION_PMS_CONSTRAIN_9 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_9>::from_ptr(self.ptr.wrapping_add(560).cast()) }
     }
     #[doc = "0x234 - core1 region permission register 10."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_10(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_10 {
-        &self.core_1_region_pms_constrain_10
+    pub const fn core_1_region_pms_constrain_10(self) -> CORE_1_REGION_PMS_CONSTRAIN_10 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_10>::from_ptr(self.ptr.wrapping_add(564).cast()) }
     }
     #[doc = "0x238 - core1 region permission register 11."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_11(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_11 {
-        &self.core_1_region_pms_constrain_11
+    pub const fn core_1_region_pms_constrain_11(self) -> CORE_1_REGION_PMS_CONSTRAIN_11 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_11>::from_ptr(self.ptr.wrapping_add(568).cast()) }
     }
     #[doc = "0x23c - core1 region permission register 12."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_12(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_12 {
-        &self.core_1_region_pms_constrain_12
+    pub const fn core_1_region_pms_constrain_12(self) -> CORE_1_REGION_PMS_CONSTRAIN_12 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_12>::from_ptr(self.ptr.wrapping_add(572).cast()) }
     }
     #[doc = "0x240 - core1 region permission register 13."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_13(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_13 {
-        &self.core_1_region_pms_constrain_13
+    pub const fn core_1_region_pms_constrain_13(self) -> CORE_1_REGION_PMS_CONSTRAIN_13 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_13>::from_ptr(self.ptr.wrapping_add(576).cast()) }
     }
     #[doc = "0x244 - core1 region permission register 14."]
     #[inline(always)]
-    pub const fn core_1_region_pms_constrain_14(&self) -> &CORE_1_REGION_PMS_CONSTRAIN_14 {
-        &self.core_1_region_pms_constrain_14
+    pub const fn core_1_region_pms_constrain_14(self) -> CORE_1_REGION_PMS_CONSTRAIN_14 {
+        unsafe { <CORE_1_REGION_PMS_CONSTRAIN_14>::from_ptr(self.ptr.wrapping_add(580).cast()) }
     }
     #[doc = "0x248 - core1 permission report register 0."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_monitor_0(&self) -> &CORE_1_PIF_PMS_MONITOR_0 {
-        &self.core_1_pif_pms_monitor_0
+    pub const fn core_1_pif_pms_monitor_0(self) -> CORE_1_PIF_PMS_MONITOR_0 {
+        unsafe { <CORE_1_PIF_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(584).cast()) }
     }
     #[doc = "0x24c - core1 permission report register 1."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_monitor_1(&self) -> &CORE_1_PIF_PMS_MONITOR_1 {
-        &self.core_1_pif_pms_monitor_1
+    pub const fn core_1_pif_pms_monitor_1(self) -> CORE_1_PIF_PMS_MONITOR_1 {
+        unsafe { <CORE_1_PIF_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(588).cast()) }
     }
     #[doc = "0x250 - core1 permission report register 2."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_monitor_2(&self) -> &CORE_1_PIF_PMS_MONITOR_2 {
-        &self.core_1_pif_pms_monitor_2
+    pub const fn core_1_pif_pms_monitor_2(self) -> CORE_1_PIF_PMS_MONITOR_2 {
+        unsafe { <CORE_1_PIF_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(592).cast()) }
     }
     #[doc = "0x254 - core1 permission report register 3."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_monitor_3(&self) -> &CORE_1_PIF_PMS_MONITOR_3 {
-        &self.core_1_pif_pms_monitor_3
+    pub const fn core_1_pif_pms_monitor_3(self) -> CORE_1_PIF_PMS_MONITOR_3 {
+        unsafe { <CORE_1_PIF_PMS_MONITOR_3>::from_ptr(self.ptr.wrapping_add(596).cast()) }
     }
     #[doc = "0x258 - core1 permission report register 4."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_monitor_4(&self) -> &CORE_1_PIF_PMS_MONITOR_4 {
-        &self.core_1_pif_pms_monitor_4
+    pub const fn core_1_pif_pms_monitor_4(self) -> CORE_1_PIF_PMS_MONITOR_4 {
+        unsafe { <CORE_1_PIF_PMS_MONITOR_4>::from_ptr(self.ptr.wrapping_add(600).cast()) }
     }
     #[doc = "0x25c - core1 permission report register 5."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_monitor_5(&self) -> &CORE_1_PIF_PMS_MONITOR_5 {
-        &self.core_1_pif_pms_monitor_5
+    pub const fn core_1_pif_pms_monitor_5(self) -> CORE_1_PIF_PMS_MONITOR_5 {
+        unsafe { <CORE_1_PIF_PMS_MONITOR_5>::from_ptr(self.ptr.wrapping_add(604).cast()) }
     }
     #[doc = "0x260 - core1 permission report register 6."]
     #[inline(always)]
-    pub const fn core_1_pif_pms_monitor_6(&self) -> &CORE_1_PIF_PMS_MONITOR_6 {
-        &self.core_1_pif_pms_monitor_6
+    pub const fn core_1_pif_pms_monitor_6(self) -> CORE_1_PIF_PMS_MONITOR_6 {
+        unsafe { <CORE_1_PIF_PMS_MONITOR_6>::from_ptr(self.ptr.wrapping_add(608).cast()) }
     }
     #[doc = "0x264 - core1 vecbase override configuration register 0"]
     #[inline(always)]
-    pub const fn core_1_vecbase_override_lock(&self) -> &CORE_1_VECBASE_OVERRIDE_LOCK {
-        &self.core_1_vecbase_override_lock
+    pub const fn core_1_vecbase_override_lock(self) -> CORE_1_VECBASE_OVERRIDE_LOCK {
+        unsafe { <CORE_1_VECBASE_OVERRIDE_LOCK>::from_ptr(self.ptr.wrapping_add(612).cast()) }
     }
     #[doc = "0x268 - core1 vecbase override configuration register 0"]
     #[inline(always)]
-    pub const fn core_1_vecbase_override_0(&self) -> &CORE_1_VECBASE_OVERRIDE_0 {
-        &self.core_1_vecbase_override_0
+    pub const fn core_1_vecbase_override_0(self) -> CORE_1_VECBASE_OVERRIDE_0 {
+        unsafe { <CORE_1_VECBASE_OVERRIDE_0>::from_ptr(self.ptr.wrapping_add(616).cast()) }
     }
     #[doc = "0x26c - core1 vecbase override configuration register 1"]
     #[inline(always)]
-    pub const fn core_1_vecbase_override_1(&self) -> &CORE_1_VECBASE_OVERRIDE_1 {
-        &self.core_1_vecbase_override_1
+    pub const fn core_1_vecbase_override_1(self) -> CORE_1_VECBASE_OVERRIDE_1 {
+        unsafe { <CORE_1_VECBASE_OVERRIDE_1>::from_ptr(self.ptr.wrapping_add(620).cast()) }
     }
     #[doc = "0x270 - core1 vecbase override configuration register 1"]
     #[inline(always)]
-    pub const fn core_1_vecbase_override_2(&self) -> &CORE_1_VECBASE_OVERRIDE_2 {
-        &self.core_1_vecbase_override_2
+    pub const fn core_1_vecbase_override_2(self) -> CORE_1_VECBASE_OVERRIDE_2 {
+        unsafe { <CORE_1_VECBASE_OVERRIDE_2>::from_ptr(self.ptr.wrapping_add(624).cast()) }
     }
     #[doc = "0x274 - core1 toomanyexception override configuration register 0."]
     #[inline(always)]
     pub const fn core_1_toomanyexceptions_m_override_0(
-        &self,
-    ) -> &CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_0 {
-        &self.core_1_toomanyexceptions_m_override_0
+        self,
+    ) -> CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_0 {
+        unsafe {
+            <CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_0>::from_ptr(self.ptr.wrapping_add(628).cast())
+        }
     }
     #[doc = "0x278 - core1 toomanyexception override configuration register 1."]
     #[inline(always)]
     pub const fn core_1_toomanyexceptions_m_override_1(
-        &self,
-    ) -> &CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_1 {
-        &self.core_1_toomanyexceptions_m_override_1
+        self,
+    ) -> CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_1 {
+        unsafe {
+            <CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_1>::from_ptr(self.ptr.wrapping_add(632).cast())
+        }
     }
     #[doc = "0x27c - BackUp access peripherals permission configuration register 0."]
     #[inline(always)]
-    pub const fn backup_bus_pms_constrain_0(&self) -> &BACKUP_BUS_PMS_CONSTRAIN_0 {
-        &self.backup_bus_pms_constrain_0
+    pub const fn backup_bus_pms_constrain_0(self) -> BACKUP_BUS_PMS_CONSTRAIN_0 {
+        unsafe { <BACKUP_BUS_PMS_CONSTRAIN_0>::from_ptr(self.ptr.wrapping_add(636).cast()) }
     }
     #[doc = "0x280 - BackUp access peripherals permission configuration register 1."]
     #[inline(always)]
-    pub const fn backup_bus_pms_constrain_1(&self) -> &BACKUP_BUS_PMS_CONSTRAIN_1 {
-        &self.backup_bus_pms_constrain_1
+    pub const fn backup_bus_pms_constrain_1(self) -> BACKUP_BUS_PMS_CONSTRAIN_1 {
+        unsafe { <BACKUP_BUS_PMS_CONSTRAIN_1>::from_ptr(self.ptr.wrapping_add(640).cast()) }
     }
     #[doc = "0x284 - BackUp access peripherals permission configuration register 2."]
     #[inline(always)]
-    pub const fn backup_bus_pms_constrain_2(&self) -> &BACKUP_BUS_PMS_CONSTRAIN_2 {
-        &self.backup_bus_pms_constrain_2
+    pub const fn backup_bus_pms_constrain_2(self) -> BACKUP_BUS_PMS_CONSTRAIN_2 {
+        unsafe { <BACKUP_BUS_PMS_CONSTRAIN_2>::from_ptr(self.ptr.wrapping_add(644).cast()) }
     }
     #[doc = "0x288 - BackUp access peripherals permission configuration register 3."]
     #[inline(always)]
-    pub const fn backup_bus_pms_constrain_3(&self) -> &BACKUP_BUS_PMS_CONSTRAIN_3 {
-        &self.backup_bus_pms_constrain_3
+    pub const fn backup_bus_pms_constrain_3(self) -> BACKUP_BUS_PMS_CONSTRAIN_3 {
+        unsafe { <BACKUP_BUS_PMS_CONSTRAIN_3>::from_ptr(self.ptr.wrapping_add(648).cast()) }
     }
     #[doc = "0x28c - BackUp access peripherals permission configuration register 4."]
     #[inline(always)]
-    pub const fn backup_bus_pms_constrain_4(&self) -> &BACKUP_BUS_PMS_CONSTRAIN_4 {
-        &self.backup_bus_pms_constrain_4
+    pub const fn backup_bus_pms_constrain_4(self) -> BACKUP_BUS_PMS_CONSTRAIN_4 {
+        unsafe { <BACKUP_BUS_PMS_CONSTRAIN_4>::from_ptr(self.ptr.wrapping_add(652).cast()) }
     }
     #[doc = "0x290 - BackUp access peripherals permission configuration register 5."]
     #[inline(always)]
-    pub const fn backup_bus_pms_constrain_5(&self) -> &BACKUP_BUS_PMS_CONSTRAIN_5 {
-        &self.backup_bus_pms_constrain_5
+    pub const fn backup_bus_pms_constrain_5(self) -> BACKUP_BUS_PMS_CONSTRAIN_5 {
+        unsafe { <BACKUP_BUS_PMS_CONSTRAIN_5>::from_ptr(self.ptr.wrapping_add(656).cast()) }
     }
     #[doc = "0x294 - BackUp access peripherals permission configuration register 6."]
     #[inline(always)]
-    pub const fn backup_bus_pms_constrain_6(&self) -> &BACKUP_BUS_PMS_CONSTRAIN_6 {
-        &self.backup_bus_pms_constrain_6
+    pub const fn backup_bus_pms_constrain_6(self) -> BACKUP_BUS_PMS_CONSTRAIN_6 {
+        unsafe { <BACKUP_BUS_PMS_CONSTRAIN_6>::from_ptr(self.ptr.wrapping_add(660).cast()) }
     }
     #[doc = "0x298 - BackUp permission report register 0."]
     #[inline(always)]
-    pub const fn backup_bus_pms_monitor_0(&self) -> &BACKUP_BUS_PMS_MONITOR_0 {
-        &self.backup_bus_pms_monitor_0
+    pub const fn backup_bus_pms_monitor_0(self) -> BACKUP_BUS_PMS_MONITOR_0 {
+        unsafe { <BACKUP_BUS_PMS_MONITOR_0>::from_ptr(self.ptr.wrapping_add(664).cast()) }
     }
     #[doc = "0x29c - BackUp permission report register 1."]
     #[inline(always)]
-    pub const fn backup_bus_pms_monitor_1(&self) -> &BACKUP_BUS_PMS_MONITOR_1 {
-        &self.backup_bus_pms_monitor_1
+    pub const fn backup_bus_pms_monitor_1(self) -> BACKUP_BUS_PMS_MONITOR_1 {
+        unsafe { <BACKUP_BUS_PMS_MONITOR_1>::from_ptr(self.ptr.wrapping_add(668).cast()) }
     }
     #[doc = "0x2a0 - BackUp permission report register 2."]
     #[inline(always)]
-    pub const fn backup_bus_pms_monitor_2(&self) -> &BACKUP_BUS_PMS_MONITOR_2 {
-        &self.backup_bus_pms_monitor_2
+    pub const fn backup_bus_pms_monitor_2(self) -> BACKUP_BUS_PMS_MONITOR_2 {
+        unsafe { <BACKUP_BUS_PMS_MONITOR_2>::from_ptr(self.ptr.wrapping_add(672).cast()) }
     }
     #[doc = "0x2a4 - BackUp permission report register 3."]
     #[inline(always)]
-    pub const fn backup_bus_pms_monitor_3(&self) -> &BACKUP_BUS_PMS_MONITOR_3 {
-        &self.backup_bus_pms_monitor_3
+    pub const fn backup_bus_pms_monitor_3(self) -> BACKUP_BUS_PMS_MONITOR_3 {
+        unsafe { <BACKUP_BUS_PMS_MONITOR_3>::from_ptr(self.ptr.wrapping_add(676).cast()) }
     }
     #[doc = "0x2a8 - EDMA boundary lock register."]
     #[inline(always)]
-    pub const fn edma_boundary_lock(&self) -> &EDMA_BOUNDARY_LOCK {
-        &self.edma_boundary_lock
+    pub const fn edma_boundary_lock(self) -> EDMA_BOUNDARY_LOCK {
+        unsafe { <EDMA_BOUNDARY_LOCK>::from_ptr(self.ptr.wrapping_add(680).cast()) }
     }
     #[doc = "0x2ac - EDMA boundary 0 configuration"]
     #[inline(always)]
-    pub const fn edma_boundary_0(&self) -> &EDMA_BOUNDARY_0 {
-        &self.edma_boundary_0
+    pub const fn edma_boundary_0(self) -> EDMA_BOUNDARY_0 {
+        unsafe { <EDMA_BOUNDARY_0>::from_ptr(self.ptr.wrapping_add(684).cast()) }
     }
     #[doc = "0x2b0 - EDMA boundary 1 configuration"]
     #[inline(always)]
-    pub const fn edma_boundary_1(&self) -> &EDMA_BOUNDARY_1 {
-        &self.edma_boundary_1
+    pub const fn edma_boundary_1(self) -> EDMA_BOUNDARY_1 {
+        unsafe { <EDMA_BOUNDARY_1>::from_ptr(self.ptr.wrapping_add(688).cast()) }
     }
     #[doc = "0x2b4 - EDMA boundary 2 configuration"]
     #[inline(always)]
-    pub const fn edma_boundary_2(&self) -> &EDMA_BOUNDARY_2 {
-        &self.edma_boundary_2
+    pub const fn edma_boundary_2(self) -> EDMA_BOUNDARY_2 {
+        unsafe { <EDMA_BOUNDARY_2>::from_ptr(self.ptr.wrapping_add(692).cast()) }
     }
     #[doc = "0x2b8 - EDMA-SPI2 permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_spi2_lock(&self) -> &EDMA_PMS_SPI2_LOCK {
-        &self.edma_pms_spi2_lock
+    pub const fn edma_pms_spi2_lock(self) -> EDMA_PMS_SPI2_LOCK {
+        unsafe { <EDMA_PMS_SPI2_LOCK>::from_ptr(self.ptr.wrapping_add(696).cast()) }
     }
     #[doc = "0x2bc - EDMA-SPI2 permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_spi2(&self) -> &EDMA_PMS_SPI2 {
-        &self.edma_pms_spi2
+    pub const fn edma_pms_spi2(self) -> EDMA_PMS_SPI2 {
+        unsafe { <EDMA_PMS_SPI2>::from_ptr(self.ptr.wrapping_add(700).cast()) }
     }
     #[doc = "0x2c0 - EDMA-SPI3 permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_spi3_lock(&self) -> &EDMA_PMS_SPI3_LOCK {
-        &self.edma_pms_spi3_lock
+    pub const fn edma_pms_spi3_lock(self) -> EDMA_PMS_SPI3_LOCK {
+        unsafe { <EDMA_PMS_SPI3_LOCK>::from_ptr(self.ptr.wrapping_add(704).cast()) }
     }
     #[doc = "0x2c4 - EDMA-SPI3 permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_spi3(&self) -> &EDMA_PMS_SPI3 {
-        &self.edma_pms_spi3
+    pub const fn edma_pms_spi3(self) -> EDMA_PMS_SPI3 {
+        unsafe { <EDMA_PMS_SPI3>::from_ptr(self.ptr.wrapping_add(708).cast()) }
     }
     #[doc = "0x2c8 - EDMA-UHCI0 permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_uhci0_lock(&self) -> &EDMA_PMS_UHCI0_LOCK {
-        &self.edma_pms_uhci0_lock
+    pub const fn edma_pms_uhci0_lock(self) -> EDMA_PMS_UHCI0_LOCK {
+        unsafe { <EDMA_PMS_UHCI0_LOCK>::from_ptr(self.ptr.wrapping_add(712).cast()) }
     }
     #[doc = "0x2cc - EDMA-UHCI0 permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_uhci0(&self) -> &EDMA_PMS_UHCI0 {
-        &self.edma_pms_uhci0
+    pub const fn edma_pms_uhci0(self) -> EDMA_PMS_UHCI0 {
+        unsafe { <EDMA_PMS_UHCI0>::from_ptr(self.ptr.wrapping_add(716).cast()) }
     }
     #[doc = "0x2d0 - EDMA-I2S0 permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_i2s0_lock(&self) -> &EDMA_PMS_I2S0_LOCK {
-        &self.edma_pms_i2s0_lock
+    pub const fn edma_pms_i2s0_lock(self) -> EDMA_PMS_I2S0_LOCK {
+        unsafe { <EDMA_PMS_I2S0_LOCK>::from_ptr(self.ptr.wrapping_add(720).cast()) }
     }
     #[doc = "0x2d4 - EDMA-I2S0 permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_i2s0(&self) -> &EDMA_PMS_I2S0 {
-        &self.edma_pms_i2s0
+    pub const fn edma_pms_i2s0(self) -> EDMA_PMS_I2S0 {
+        unsafe { <EDMA_PMS_I2S0>::from_ptr(self.ptr.wrapping_add(724).cast()) }
     }
     #[doc = "0x2d8 - EDMA-I2S1 permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_i2s1_lock(&self) -> &EDMA_PMS_I2S1_LOCK {
-        &self.edma_pms_i2s1_lock
+    pub const fn edma_pms_i2s1_lock(self) -> EDMA_PMS_I2S1_LOCK {
+        unsafe { <EDMA_PMS_I2S1_LOCK>::from_ptr(self.ptr.wrapping_add(728).cast()) }
     }
     #[doc = "0x2dc - EDMA-I2S1 permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_i2s1(&self) -> &EDMA_PMS_I2S1 {
-        &self.edma_pms_i2s1
+    pub const fn edma_pms_i2s1(self) -> EDMA_PMS_I2S1 {
+        unsafe { <EDMA_PMS_I2S1>::from_ptr(self.ptr.wrapping_add(732).cast()) }
     }
     #[doc = "0x2e0 - EDMA-LCD/CAM permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_lcd_cam_lock(&self) -> &EDMA_PMS_LCD_CAM_LOCK {
-        &self.edma_pms_lcd_cam_lock
+    pub const fn edma_pms_lcd_cam_lock(self) -> EDMA_PMS_LCD_CAM_LOCK {
+        unsafe { <EDMA_PMS_LCD_CAM_LOCK>::from_ptr(self.ptr.wrapping_add(736).cast()) }
     }
     #[doc = "0x2e4 - EDMA-LCD/CAM permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_lcd_cam(&self) -> &EDMA_PMS_LCD_CAM {
-        &self.edma_pms_lcd_cam
+    pub const fn edma_pms_lcd_cam(self) -> EDMA_PMS_LCD_CAM {
+        unsafe { <EDMA_PMS_LCD_CAM>::from_ptr(self.ptr.wrapping_add(740).cast()) }
     }
     #[doc = "0x2e8 - EDMA-AES permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_aes_lock(&self) -> &EDMA_PMS_AES_LOCK {
-        &self.edma_pms_aes_lock
+    pub const fn edma_pms_aes_lock(self) -> EDMA_PMS_AES_LOCK {
+        unsafe { <EDMA_PMS_AES_LOCK>::from_ptr(self.ptr.wrapping_add(744).cast()) }
     }
     #[doc = "0x2ec - EDMA-AES permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_aes(&self) -> &EDMA_PMS_AES {
-        &self.edma_pms_aes
+    pub const fn edma_pms_aes(self) -> EDMA_PMS_AES {
+        unsafe { <EDMA_PMS_AES>::from_ptr(self.ptr.wrapping_add(748).cast()) }
     }
     #[doc = "0x2f0 - EDMA-SHA permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_sha_lock(&self) -> &EDMA_PMS_SHA_LOCK {
-        &self.edma_pms_sha_lock
+    pub const fn edma_pms_sha_lock(self) -> EDMA_PMS_SHA_LOCK {
+        unsafe { <EDMA_PMS_SHA_LOCK>::from_ptr(self.ptr.wrapping_add(752).cast()) }
     }
     #[doc = "0x2f4 - EDMA-SHA permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_sha(&self) -> &EDMA_PMS_SHA {
-        &self.edma_pms_sha
+    pub const fn edma_pms_sha(self) -> EDMA_PMS_SHA {
+        unsafe { <EDMA_PMS_SHA>::from_ptr(self.ptr.wrapping_add(756).cast()) }
     }
     #[doc = "0x2f8 - EDMA-ADC/DAC permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_adc_dac_lock(&self) -> &EDMA_PMS_ADC_DAC_LOCK {
-        &self.edma_pms_adc_dac_lock
+    pub const fn edma_pms_adc_dac_lock(self) -> EDMA_PMS_ADC_DAC_LOCK {
+        unsafe { <EDMA_PMS_ADC_DAC_LOCK>::from_ptr(self.ptr.wrapping_add(760).cast()) }
     }
     #[doc = "0x2fc - EDMA-ADC/DAC permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_adc_dac(&self) -> &EDMA_PMS_ADC_DAC {
-        &self.edma_pms_adc_dac
+    pub const fn edma_pms_adc_dac(self) -> EDMA_PMS_ADC_DAC {
+        unsafe { <EDMA_PMS_ADC_DAC>::from_ptr(self.ptr.wrapping_add(764).cast()) }
     }
     #[doc = "0x300 - EDMA-RMT permission lock register."]
     #[inline(always)]
-    pub const fn edma_pms_rmt_lock(&self) -> &EDMA_PMS_RMT_LOCK {
-        &self.edma_pms_rmt_lock
+    pub const fn edma_pms_rmt_lock(self) -> EDMA_PMS_RMT_LOCK {
+        unsafe { <EDMA_PMS_RMT_LOCK>::from_ptr(self.ptr.wrapping_add(768).cast()) }
     }
     #[doc = "0x304 - EDMA-RMT permission control register."]
     #[inline(always)]
-    pub const fn edma_pms_rmt(&self) -> &EDMA_PMS_RMT {
-        &self.edma_pms_rmt
+    pub const fn edma_pms_rmt(self) -> EDMA_PMS_RMT {
+        unsafe { <EDMA_PMS_RMT>::from_ptr(self.ptr.wrapping_add(772).cast()) }
     }
     #[doc = "0x308 - Sensitive module clock gate configuration register."]
     #[inline(always)]
-    pub const fn clock_gate(&self) -> &CLOCK_GATE {
-        &self.clock_gate
+    pub const fn clock_gate(self) -> CLOCK_GATE {
+        unsafe { <CLOCK_GATE>::from_ptr(self.ptr.wrapping_add(776).cast()) }
     }
     #[doc = "0x30c - RTC coprocessor permission register."]
     #[inline(always)]
-    pub const fn rtc_pms(&self) -> &RTC_PMS {
-        &self.rtc_pms
+    pub const fn rtc_pms(self) -> RTC_PMS {
+        unsafe { <RTC_PMS>::from_ptr(self.ptr.wrapping_add(780).cast()) }
     }
     #[doc = "0xffc - Sensitive version register."]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(4092).cast()) }
     }
 }
-#[doc = "CACHE_DATAARRAY_CONNECT_0 (rw) register accessor: Cache data array configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_dataarray_connect_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_dataarray_connect_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cache_dataarray_connect_0`] module"]
+#[doc = "Cache data array configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](cache_dataarray_connect_0::R), [`W`](cache_dataarray_connect_0::W)."]
 pub type CACHE_DATAARRAY_CONNECT_0 =
     crate::Reg<cache_dataarray_connect_0::CACHE_DATAARRAY_CONNECT_0_SPEC>;
 #[doc = "Cache data array configuration register 0."]
 pub mod cache_dataarray_connect_0;
-#[doc = "CACHE_DATAARRAY_CONNECT_1 (rw) register accessor: Cache data array configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_dataarray_connect_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_dataarray_connect_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cache_dataarray_connect_1`] module"]
+#[doc = "Cache data array configuration register 1.\n\nRead-write, reset value `0xff`. Fields: [`R`](cache_dataarray_connect_1::R), [`W`](cache_dataarray_connect_1::W)."]
 pub type CACHE_DATAARRAY_CONNECT_1 =
     crate::Reg<cache_dataarray_connect_1::CACHE_DATAARRAY_CONNECT_1_SPEC>;
 #[doc = "Cache data array configuration register 1."]
 pub mod cache_dataarray_connect_1;
-#[doc = "APB_PERIPHERAL_ACCESS_0 (rw) register accessor: APB peripheral configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`apb_peripheral_access_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`apb_peripheral_access_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@apb_peripheral_access_0`] module"]
+#[doc = "APB peripheral configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](apb_peripheral_access_0::R), [`W`](apb_peripheral_access_0::W)."]
 pub type APB_PERIPHERAL_ACCESS_0 =
     crate::Reg<apb_peripheral_access_0::APB_PERIPHERAL_ACCESS_0_SPEC>;
 #[doc = "APB peripheral configuration register 0."]
 pub mod apb_peripheral_access_0;
-#[doc = "APB_PERIPHERAL_ACCESS_1 (rw) register accessor: APB peripheral configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`apb_peripheral_access_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`apb_peripheral_access_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@apb_peripheral_access_1`] module"]
+#[doc = "APB peripheral configuration register 1.\n\nRead-write, reset value `0x01`. Fields: [`R`](apb_peripheral_access_1::R), [`W`](apb_peripheral_access_1::W)."]
 pub type APB_PERIPHERAL_ACCESS_1 =
     crate::Reg<apb_peripheral_access_1::APB_PERIPHERAL_ACCESS_1_SPEC>;
 #[doc = "APB peripheral configuration register 1."]
 pub mod apb_peripheral_access_1;
-#[doc = "INTERNAL_SRAM_USAGE_0 (rw) register accessor: Internal SRAM configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`internal_sram_usage_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`internal_sram_usage_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@internal_sram_usage_0`] module"]
+#[doc = "Internal SRAM configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](internal_sram_usage_0::R), [`W`](internal_sram_usage_0::W)."]
 pub type INTERNAL_SRAM_USAGE_0 = crate::Reg<internal_sram_usage_0::INTERNAL_SRAM_USAGE_0_SPEC>;
 #[doc = "Internal SRAM configuration register 0."]
 pub mod internal_sram_usage_0;
-#[doc = "INTERNAL_SRAM_USAGE_1 (rw) register accessor: Internal SRAM configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`internal_sram_usage_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`internal_sram_usage_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@internal_sram_usage_1`] module"]
+#[doc = "Internal SRAM configuration register 1.\n\nRead-write, reset value `0x07ff`. Fields: [`R`](internal_sram_usage_1::R), [`W`](internal_sram_usage_1::W)."]
 pub type INTERNAL_SRAM_USAGE_1 = crate::Reg<internal_sram_usage_1::INTERNAL_SRAM_USAGE_1_SPEC>;
 #[doc = "Internal SRAM configuration register 1."]
 pub mod internal_sram_usage_1;
-#[doc = "INTERNAL_SRAM_USAGE_2 (rw) register accessor: Internal SRAM configuration register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`internal_sram_usage_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`internal_sram_usage_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@internal_sram_usage_2`] module"]
+#[doc = "Internal SRAM configuration register 2.\n\nRead-write, reset value `0`. Fields: [`R`](internal_sram_usage_2::R), [`W`](internal_sram_usage_2::W)."]
 pub type INTERNAL_SRAM_USAGE_2 = crate::Reg<internal_sram_usage_2::INTERNAL_SRAM_USAGE_2_SPEC>;
 #[doc = "Internal SRAM configuration register 2."]
 pub mod internal_sram_usage_2;
-#[doc = "INTERNAL_SRAM_USAGE_3 (rw) register accessor: Internal SRAM configuration register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`internal_sram_usage_3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`internal_sram_usage_3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@internal_sram_usage_3`] module"]
+#[doc = "Internal SRAM configuration register 3.\n\nRead-write, reset value `0`. Fields: [`R`](internal_sram_usage_3::R), [`W`](internal_sram_usage_3::W)."]
 pub type INTERNAL_SRAM_USAGE_3 = crate::Reg<internal_sram_usage_3::INTERNAL_SRAM_USAGE_3_SPEC>;
 #[doc = "Internal SRAM configuration register 3."]
 pub mod internal_sram_usage_3;
-#[doc = "INTERNAL_SRAM_USAGE_4 (rw) register accessor: Internal SRAM configuration register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`internal_sram_usage_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`internal_sram_usage_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@internal_sram_usage_4`] module"]
+#[doc = "Internal SRAM configuration register 4.\n\nRead-write, reset value `0`. Fields: [`R`](internal_sram_usage_4::R), [`W`](internal_sram_usage_4::W)."]
 pub type INTERNAL_SRAM_USAGE_4 = crate::Reg<internal_sram_usage_4::INTERNAL_SRAM_USAGE_4_SPEC>;
 #[doc = "Internal SRAM configuration register 4."]
 pub mod internal_sram_usage_4;
-#[doc = "RETENTION_DISABLE (rw) register accessor: Retention configuration register.\n\nYou can [`read`](crate::Reg::read) this register and get [`retention_disable::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`retention_disable::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@retention_disable`] module"]
+#[doc = "Retention configuration register.\n\nRead-write, reset value `0`. Fields: [`R`](retention_disable::R), [`W`](retention_disable::W)."]
 pub type RETENTION_DISABLE = crate::Reg<retention_disable::RETENTION_DISABLE_SPEC>;
 #[doc = "Retention configuration register."]
 pub mod retention_disable;
-#[doc = "CACHE_TAG_ACCESS_0 (rw) register accessor: Cache tag configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_tag_access_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_tag_access_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cache_tag_access_0`] module"]
+#[doc = "Cache tag configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](cache_tag_access_0::R), [`W`](cache_tag_access_0::W)."]
 pub type CACHE_TAG_ACCESS_0 = crate::Reg<cache_tag_access_0::CACHE_TAG_ACCESS_0_SPEC>;
 #[doc = "Cache tag configuration register 0."]
 pub mod cache_tag_access_0;
-#[doc = "CACHE_TAG_ACCESS_1 (rw) register accessor: Cache tag configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_tag_access_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_tag_access_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cache_tag_access_1`] module"]
+#[doc = "Cache tag configuration register 1.\n\nRead-write, reset value `0x0f`. Fields: [`R`](cache_tag_access_1::R), [`W`](cache_tag_access_1::W)."]
 pub type CACHE_TAG_ACCESS_1 = crate::Reg<cache_tag_access_1::CACHE_TAG_ACCESS_1_SPEC>;
 #[doc = "Cache tag configuration register 1."]
 pub mod cache_tag_access_1;
-#[doc = "CACHE_MMU_ACCESS_0 (rw) register accessor: Cache MMU configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_mmu_access_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_mmu_access_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cache_mmu_access_0`] module"]
+#[doc = "Cache MMU configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](cache_mmu_access_0::R), [`W`](cache_mmu_access_0::W)."]
 pub type CACHE_MMU_ACCESS_0 = crate::Reg<cache_mmu_access_0::CACHE_MMU_ACCESS_0_SPEC>;
 #[doc = "Cache MMU configuration register 0."]
 pub mod cache_mmu_access_0;
-#[doc = "CACHE_MMU_ACCESS_1 (rw) register accessor: Cache MMU configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_mmu_access_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_mmu_access_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@cache_mmu_access_1`] module"]
+#[doc = "Cache MMU configuration register 1.\n\nRead-write, reset value `0x03`. Fields: [`R`](cache_mmu_access_1::R), [`W`](cache_mmu_access_1::W)."]
 pub type CACHE_MMU_ACCESS_1 = crate::Reg<cache_mmu_access_1::CACHE_MMU_ACCESS_1_SPEC>;
 #[doc = "Cache MMU configuration register 1."]
 pub mod cache_mmu_access_1;
@@ -1182,731 +984,731 @@ pub use self::dma_apbperi::DMA_APBPERI;
 #[doc = r"Cluster"]
 #[doc = "Cluster DMA_APBPERI%s, containing DMA_APBPERI*_PMS_CONSTRAIN_0, DMA_APBPERI*_PMS_CONSTRAIN_1"]
 pub mod dma_apbperi;
-#[doc = "DMA_APBPERI_PMS_MONITOR_0 (rw) register accessor: dma permission monitor configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`dma_apbperi_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dma_apbperi_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dma_apbperi_pms_monitor_0`] module"]
+#[doc = "dma permission monitor configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](dma_apbperi_pms_monitor_0::R), [`W`](dma_apbperi_pms_monitor_0::W)."]
 pub type DMA_APBPERI_PMS_MONITOR_0 =
     crate::Reg<dma_apbperi_pms_monitor_0::DMA_APBPERI_PMS_MONITOR_0_SPEC>;
 #[doc = "dma permission monitor configuration register 0."]
 pub mod dma_apbperi_pms_monitor_0;
-#[doc = "DMA_APBPERI_PMS_MONITOR_1 (rw) register accessor: dma permission monitor configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`dma_apbperi_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dma_apbperi_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dma_apbperi_pms_monitor_1`] module"]
+#[doc = "dma permission monitor configuration register 1.\n\nRead-write, reset value `0x03`. Fields: [`R`](dma_apbperi_pms_monitor_1::R), [`W`](dma_apbperi_pms_monitor_1::W)."]
 pub type DMA_APBPERI_PMS_MONITOR_1 =
     crate::Reg<dma_apbperi_pms_monitor_1::DMA_APBPERI_PMS_MONITOR_1_SPEC>;
 #[doc = "dma permission monitor configuration register 1."]
 pub mod dma_apbperi_pms_monitor_1;
-#[doc = "DMA_APBPERI_PMS_MONITOR_2 (r) register accessor: dma permission monitor configuration register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`dma_apbperi_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dma_apbperi_pms_monitor_2`] module"]
+#[doc = "dma permission monitor configuration register 2.\n\nRead-only, reset value `0`. Fields: [`R`](dma_apbperi_pms_monitor_2::R)."]
 pub type DMA_APBPERI_PMS_MONITOR_2 =
     crate::Reg<dma_apbperi_pms_monitor_2::DMA_APBPERI_PMS_MONITOR_2_SPEC>;
 #[doc = "dma permission monitor configuration register 2."]
 pub mod dma_apbperi_pms_monitor_2;
-#[doc = "DMA_APBPERI_PMS_MONITOR_3 (r) register accessor: dma permission monitor configuration register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`dma_apbperi_pms_monitor_3::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dma_apbperi_pms_monitor_3`] module"]
+#[doc = "dma permission monitor configuration register 3.\n\nRead-only, reset value `0`. Fields: [`R`](dma_apbperi_pms_monitor_3::R)."]
 pub type DMA_APBPERI_PMS_MONITOR_3 =
     crate::Reg<dma_apbperi_pms_monitor_3::DMA_APBPERI_PMS_MONITOR_3_SPEC>;
 #[doc = "dma permission monitor configuration register 3."]
 pub mod dma_apbperi_pms_monitor_3;
-#[doc = "CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0 (rw) register accessor: sram split line configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_dram0_dma_split_line_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_dram0_dma_split_line_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_dram0_dma_split_line_constrain_0`] module"]
+#[doc = "sram split line configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_x_iram0_dram0_dma_split_line_constrain_0::R), [`W`](core_x_iram0_dram0_dma_split_line_constrain_0::W)."]
 pub type CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0 = crate :: Reg < core_x_iram0_dram0_dma_split_line_constrain_0 :: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0_SPEC > ;
 #[doc = "sram split line configuration register 0"]
 pub mod core_x_iram0_dram0_dma_split_line_constrain_0;
-#[doc = "CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1 (rw) register accessor: sram split line configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_dram0_dma_split_line_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_dram0_dma_split_line_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_dram0_dma_split_line_constrain_1`] module"]
+#[doc = "sram split line configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_x_iram0_dram0_dma_split_line_constrain_1::R), [`W`](core_x_iram0_dram0_dma_split_line_constrain_1::W)."]
 pub type CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1 = crate :: Reg < core_x_iram0_dram0_dma_split_line_constrain_1 :: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1_SPEC > ;
 #[doc = "sram split line configuration register 1"]
 pub mod core_x_iram0_dram0_dma_split_line_constrain_1;
-#[doc = "CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2 (rw) register accessor: sram split line configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_dram0_dma_split_line_constrain_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_dram0_dma_split_line_constrain_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_dram0_dma_split_line_constrain_2`] module"]
+#[doc = "sram split line configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_x_iram0_dram0_dma_split_line_constrain_2::R), [`W`](core_x_iram0_dram0_dma_split_line_constrain_2::W)."]
 pub type CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2 = crate :: Reg < core_x_iram0_dram0_dma_split_line_constrain_2 :: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2_SPEC > ;
 #[doc = "sram split line configuration register 1"]
 pub mod core_x_iram0_dram0_dma_split_line_constrain_2;
-#[doc = "CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3 (rw) register accessor: sram split line configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_dram0_dma_split_line_constrain_3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_dram0_dma_split_line_constrain_3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_dram0_dma_split_line_constrain_3`] module"]
+#[doc = "sram split line configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_x_iram0_dram0_dma_split_line_constrain_3::R), [`W`](core_x_iram0_dram0_dma_split_line_constrain_3::W)."]
 pub type CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3 = crate :: Reg < core_x_iram0_dram0_dma_split_line_constrain_3 :: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3_SPEC > ;
 #[doc = "sram split line configuration register 1"]
 pub mod core_x_iram0_dram0_dma_split_line_constrain_3;
-#[doc = "CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4 (rw) register accessor: sram split line configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_dram0_dma_split_line_constrain_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_dram0_dma_split_line_constrain_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_dram0_dma_split_line_constrain_4`] module"]
+#[doc = "sram split line configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_x_iram0_dram0_dma_split_line_constrain_4::R), [`W`](core_x_iram0_dram0_dma_split_line_constrain_4::W)."]
 pub type CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4 = crate :: Reg < core_x_iram0_dram0_dma_split_line_constrain_4 :: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4_SPEC > ;
 #[doc = "sram split line configuration register 1"]
 pub mod core_x_iram0_dram0_dma_split_line_constrain_4;
-#[doc = "CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5 (rw) register accessor: sram split line configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_dram0_dma_split_line_constrain_5::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_dram0_dma_split_line_constrain_5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_dram0_dma_split_line_constrain_5`] module"]
+#[doc = "sram split line configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_x_iram0_dram0_dma_split_line_constrain_5::R), [`W`](core_x_iram0_dram0_dma_split_line_constrain_5::W)."]
 pub type CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5 = crate :: Reg < core_x_iram0_dram0_dma_split_line_constrain_5 :: CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5_SPEC > ;
 #[doc = "sram split line configuration register 1"]
 pub mod core_x_iram0_dram0_dma_split_line_constrain_5;
-#[doc = "CORE_X_IRAM0_PMS_CONSTRAIN_0 (rw) register accessor: corex iram0 permission configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_pms_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_pms_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_pms_constrain_0`] module"]
+#[doc = "corex iram0 permission configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_x_iram0_pms_constrain_0::R), [`W`](core_x_iram0_pms_constrain_0::W)."]
 pub type CORE_X_IRAM0_PMS_CONSTRAIN_0 =
     crate::Reg<core_x_iram0_pms_constrain_0::CORE_X_IRAM0_PMS_CONSTRAIN_0_SPEC>;
 #[doc = "corex iram0 permission configuration register 0"]
 pub mod core_x_iram0_pms_constrain_0;
-#[doc = "CORE_X_IRAM0_PMS_CONSTRAIN_1 (rw) register accessor: corex iram0 permission configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_pms_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_pms_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_pms_constrain_1`] module"]
+#[doc = "corex iram0 permission configuration register 0\n\nRead-write, reset value `0x001f_ffff`. Fields: [`R`](core_x_iram0_pms_constrain_1::R), [`W`](core_x_iram0_pms_constrain_1::W)."]
 pub type CORE_X_IRAM0_PMS_CONSTRAIN_1 =
     crate::Reg<core_x_iram0_pms_constrain_1::CORE_X_IRAM0_PMS_CONSTRAIN_1_SPEC>;
 #[doc = "corex iram0 permission configuration register 0"]
 pub mod core_x_iram0_pms_constrain_1;
-#[doc = "CORE_X_IRAM0_PMS_CONSTRAIN_2 (rw) register accessor: corex iram0 permission configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_pms_constrain_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_pms_constrain_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_iram0_pms_constrain_2`] module"]
+#[doc = "corex iram0 permission configuration register 1\n\nRead-write, reset value `0x001f_ffff`. Fields: [`R`](core_x_iram0_pms_constrain_2::R), [`W`](core_x_iram0_pms_constrain_2::W)."]
 pub type CORE_X_IRAM0_PMS_CONSTRAIN_2 =
     crate::Reg<core_x_iram0_pms_constrain_2::CORE_X_IRAM0_PMS_CONSTRAIN_2_SPEC>;
 #[doc = "corex iram0 permission configuration register 1"]
 pub mod core_x_iram0_pms_constrain_2;
-#[doc = "CORE_0_IRAM0_PMS_MONITOR_0 (rw) register accessor: core0 iram0 permission monitor configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_iram0_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_iram0_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_iram0_pms_monitor_0`] module"]
+#[doc = "core0 iram0 permission monitor configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_0_iram0_pms_monitor_0::R), [`W`](core_0_iram0_pms_monitor_0::W)."]
 pub type CORE_0_IRAM0_PMS_MONITOR_0 =
     crate::Reg<core_0_iram0_pms_monitor_0::CORE_0_IRAM0_PMS_MONITOR_0_SPEC>;
 #[doc = "core0 iram0 permission monitor configuration register 0"]
 pub mod core_0_iram0_pms_monitor_0;
-#[doc = "CORE_0_IRAM0_PMS_MONITOR_1 (rw) register accessor: core0 iram0 permission monitor configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_iram0_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_iram0_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_iram0_pms_monitor_1`] module"]
+#[doc = "core0 iram0 permission monitor configuration register 1\n\nRead-write, reset value `0x03`. Fields: [`R`](core_0_iram0_pms_monitor_1::R), [`W`](core_0_iram0_pms_monitor_1::W)."]
 pub type CORE_0_IRAM0_PMS_MONITOR_1 =
     crate::Reg<core_0_iram0_pms_monitor_1::CORE_0_IRAM0_PMS_MONITOR_1_SPEC>;
 #[doc = "core0 iram0 permission monitor configuration register 1"]
 pub mod core_0_iram0_pms_monitor_1;
-#[doc = "CORE_0_IRAM0_PMS_MONITOR_2 (r) register accessor: core0 iram0 permission monitor configuration register 2\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_iram0_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_iram0_pms_monitor_2`] module"]
+#[doc = "core0 iram0 permission monitor configuration register 2\n\nRead-only, reset value `0`. Fields: [`R`](core_0_iram0_pms_monitor_2::R)."]
 pub type CORE_0_IRAM0_PMS_MONITOR_2 =
     crate::Reg<core_0_iram0_pms_monitor_2::CORE_0_IRAM0_PMS_MONITOR_2_SPEC>;
 #[doc = "core0 iram0 permission monitor configuration register 2"]
 pub mod core_0_iram0_pms_monitor_2;
-#[doc = "CORE_1_IRAM0_PMS_MONITOR_0 (rw) register accessor: core1 iram0 permission monitor configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_iram0_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_iram0_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_iram0_pms_monitor_0`] module"]
+#[doc = "core1 iram0 permission monitor configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_1_iram0_pms_monitor_0::R), [`W`](core_1_iram0_pms_monitor_0::W)."]
 pub type CORE_1_IRAM0_PMS_MONITOR_0 =
     crate::Reg<core_1_iram0_pms_monitor_0::CORE_1_IRAM0_PMS_MONITOR_0_SPEC>;
 #[doc = "core1 iram0 permission monitor configuration register 0"]
 pub mod core_1_iram0_pms_monitor_0;
-#[doc = "CORE_1_IRAM0_PMS_MONITOR_1 (rw) register accessor: core1 iram0 permission monitor configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_iram0_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_iram0_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_iram0_pms_monitor_1`] module"]
+#[doc = "core1 iram0 permission monitor configuration register 1\n\nRead-write, reset value `0x03`. Fields: [`R`](core_1_iram0_pms_monitor_1::R), [`W`](core_1_iram0_pms_monitor_1::W)."]
 pub type CORE_1_IRAM0_PMS_MONITOR_1 =
     crate::Reg<core_1_iram0_pms_monitor_1::CORE_1_IRAM0_PMS_MONITOR_1_SPEC>;
 #[doc = "core1 iram0 permission monitor configuration register 1"]
 pub mod core_1_iram0_pms_monitor_1;
-#[doc = "CORE_1_IRAM0_PMS_MONITOR_2 (r) register accessor: core1 iram0 permission monitor configuration register 2\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_iram0_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_iram0_pms_monitor_2`] module"]
+#[doc = "core1 iram0 permission monitor configuration register 2\n\nRead-only, reset value `0`. Fields: [`R`](core_1_iram0_pms_monitor_2::R)."]
 pub type CORE_1_IRAM0_PMS_MONITOR_2 =
     crate::Reg<core_1_iram0_pms_monitor_2::CORE_1_IRAM0_PMS_MONITOR_2_SPEC>;
 #[doc = "core1 iram0 permission monitor configuration register 2"]
 pub mod core_1_iram0_pms_monitor_2;
-#[doc = "CORE_X_DRAM0_PMS_CONSTRAIN_0 (rw) register accessor: corex dram0 permission configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_dram0_pms_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_dram0_pms_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_dram0_pms_constrain_0`] module"]
+#[doc = "corex dram0 permission configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_x_dram0_pms_constrain_0::R), [`W`](core_x_dram0_pms_constrain_0::W)."]
 pub type CORE_X_DRAM0_PMS_CONSTRAIN_0 =
     crate::Reg<core_x_dram0_pms_constrain_0::CORE_X_DRAM0_PMS_CONSTRAIN_0_SPEC>;
 #[doc = "corex dram0 permission configuration register 0"]
 pub mod core_x_dram0_pms_constrain_0;
-#[doc = "CORE_X_DRAM0_PMS_CONSTRAIN_1 (rw) register accessor: corex dram0 permission configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_dram0_pms_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_dram0_pms_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_x_dram0_pms_constrain_1`] module"]
+#[doc = "corex dram0 permission configuration register 1\n\nRead-write, reset value `0x0fff_ffff`. Fields: [`R`](core_x_dram0_pms_constrain_1::R), [`W`](core_x_dram0_pms_constrain_1::W)."]
 pub type CORE_X_DRAM0_PMS_CONSTRAIN_1 =
     crate::Reg<core_x_dram0_pms_constrain_1::CORE_X_DRAM0_PMS_CONSTRAIN_1_SPEC>;
 #[doc = "corex dram0 permission configuration register 1"]
 pub mod core_x_dram0_pms_constrain_1;
-#[doc = "CORE_0_DRAM0_PMS_MONITOR_0 (rw) register accessor: core0 dram0 permission monitor configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_dram0_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_dram0_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_dram0_pms_monitor_0`] module"]
+#[doc = "core0 dram0 permission monitor configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_0_dram0_pms_monitor_0::R), [`W`](core_0_dram0_pms_monitor_0::W)."]
 pub type CORE_0_DRAM0_PMS_MONITOR_0 =
     crate::Reg<core_0_dram0_pms_monitor_0::CORE_0_DRAM0_PMS_MONITOR_0_SPEC>;
 #[doc = "core0 dram0 permission monitor configuration register 0"]
 pub mod core_0_dram0_pms_monitor_0;
-#[doc = "CORE_0_DRAM0_PMS_MONITOR_1 (rw) register accessor: core0 dram0 permission monitor configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_dram0_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_dram0_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_dram0_pms_monitor_1`] module"]
+#[doc = "core0 dram0 permission monitor configuration register 1\n\nRead-write, reset value `0x03`. Fields: [`R`](core_0_dram0_pms_monitor_1::R), [`W`](core_0_dram0_pms_monitor_1::W)."]
 pub type CORE_0_DRAM0_PMS_MONITOR_1 =
     crate::Reg<core_0_dram0_pms_monitor_1::CORE_0_DRAM0_PMS_MONITOR_1_SPEC>;
 #[doc = "core0 dram0 permission monitor configuration register 1"]
 pub mod core_0_dram0_pms_monitor_1;
-#[doc = "CORE_0_DRAM0_PMS_MONITOR_2 (r) register accessor: core0 dram0 permission monitor configuration register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_dram0_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_dram0_pms_monitor_2`] module"]
+#[doc = "core0 dram0 permission monitor configuration register 2.\n\nRead-only, reset value `0`. Fields: [`R`](core_0_dram0_pms_monitor_2::R)."]
 pub type CORE_0_DRAM0_PMS_MONITOR_2 =
     crate::Reg<core_0_dram0_pms_monitor_2::CORE_0_DRAM0_PMS_MONITOR_2_SPEC>;
 #[doc = "core0 dram0 permission monitor configuration register 2."]
 pub mod core_0_dram0_pms_monitor_2;
-#[doc = "CORE_0_DRAM0_PMS_MONITOR_3 (r) register accessor: core0 dram0 permission monitor configuration register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_dram0_pms_monitor_3::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_dram0_pms_monitor_3`] module"]
+#[doc = "core0 dram0 permission monitor configuration register 3.\n\nRead-only, reset value `0`. Fields: [`R`](core_0_dram0_pms_monitor_3::R)."]
 pub type CORE_0_DRAM0_PMS_MONITOR_3 =
     crate::Reg<core_0_dram0_pms_monitor_3::CORE_0_DRAM0_PMS_MONITOR_3_SPEC>;
 #[doc = "core0 dram0 permission monitor configuration register 3."]
 pub mod core_0_dram0_pms_monitor_3;
-#[doc = "CORE_1_DRAM0_PMS_MONITOR_0 (rw) register accessor: core1 dram0 permission monitor configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_dram0_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_dram0_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_dram0_pms_monitor_0`] module"]
+#[doc = "core1 dram0 permission monitor configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_1_dram0_pms_monitor_0::R), [`W`](core_1_dram0_pms_monitor_0::W)."]
 pub type CORE_1_DRAM0_PMS_MONITOR_0 =
     crate::Reg<core_1_dram0_pms_monitor_0::CORE_1_DRAM0_PMS_MONITOR_0_SPEC>;
 #[doc = "core1 dram0 permission monitor configuration register 0"]
 pub mod core_1_dram0_pms_monitor_0;
-#[doc = "CORE_1_DRAM0_PMS_MONITOR_1 (rw) register accessor: core1 dram0 permission monitor configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_dram0_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_dram0_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_dram0_pms_monitor_1`] module"]
+#[doc = "core1 dram0 permission monitor configuration register 1\n\nRead-write, reset value `0x03`. Fields: [`R`](core_1_dram0_pms_monitor_1::R), [`W`](core_1_dram0_pms_monitor_1::W)."]
 pub type CORE_1_DRAM0_PMS_MONITOR_1 =
     crate::Reg<core_1_dram0_pms_monitor_1::CORE_1_DRAM0_PMS_MONITOR_1_SPEC>;
 #[doc = "core1 dram0 permission monitor configuration register 1"]
 pub mod core_1_dram0_pms_monitor_1;
-#[doc = "CORE_1_DRAM0_PMS_MONITOR_2 (r) register accessor: core1 dram0 permission monitor configuration register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_dram0_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_dram0_pms_monitor_2`] module"]
+#[doc = "core1 dram0 permission monitor configuration register 2.\n\nRead-only, reset value `0`. Fields: [`R`](core_1_dram0_pms_monitor_2::R)."]
 pub type CORE_1_DRAM0_PMS_MONITOR_2 =
     crate::Reg<core_1_dram0_pms_monitor_2::CORE_1_DRAM0_PMS_MONITOR_2_SPEC>;
 #[doc = "core1 dram0 permission monitor configuration register 2."]
 pub mod core_1_dram0_pms_monitor_2;
-#[doc = "CORE_1_DRAM0_PMS_MONITOR_3 (r) register accessor: core1 dram0 permission monitor configuration register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_dram0_pms_monitor_3::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_dram0_pms_monitor_3`] module"]
+#[doc = "core1 dram0 permission monitor configuration register 3.\n\nRead-only, reset value `0`. Fields: [`R`](core_1_dram0_pms_monitor_3::R)."]
 pub type CORE_1_DRAM0_PMS_MONITOR_3 =
     crate::Reg<core_1_dram0_pms_monitor_3::CORE_1_DRAM0_PMS_MONITOR_3_SPEC>;
 #[doc = "core1 dram0 permission monitor configuration register 3."]
 pub mod core_1_dram0_pms_monitor_3;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_0 (rw) register accessor: Core0 access peripherals permission configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_0`] module"]
+#[doc = "Core0 access peripherals permission configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_pif_pms_constrain_0::R), [`W`](core_0_pif_pms_constrain_0::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_0 =
     crate::Reg<core_0_pif_pms_constrain_0::CORE_0_PIF_PMS_CONSTRAIN_0_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 0."]
 pub mod core_0_pif_pms_constrain_0;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_1 (rw) register accessor: Core0 access peripherals permission configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_1`] module"]
+#[doc = "Core0 access peripherals permission configuration register 1.\n\nRead-write, reset value `0xff33_cfff`. Fields: [`R`](core_0_pif_pms_constrain_1::R), [`W`](core_0_pif_pms_constrain_1::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_1 =
     crate::Reg<core_0_pif_pms_constrain_1::CORE_0_PIF_PMS_CONSTRAIN_1_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 1."]
 pub mod core_0_pif_pms_constrain_1;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_2 (rw) register accessor: Core0 access peripherals permission configuration register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_2`] module"]
+#[doc = "Core0 access peripherals permission configuration register 2.\n\nRead-write, reset value `0xffcf_fff3`. Fields: [`R`](core_0_pif_pms_constrain_2::R), [`W`](core_0_pif_pms_constrain_2::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_2 =
     crate::Reg<core_0_pif_pms_constrain_2::CORE_0_PIF_PMS_CONSTRAIN_2_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 2."]
 pub mod core_0_pif_pms_constrain_2;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_3 (rw) register accessor: Core0 access peripherals permission configuration register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_3`] module"]
+#[doc = "Core0 access peripherals permission configuration register 3.\n\nRead-write, reset value `0x3cc3_ffff`. Fields: [`R`](core_0_pif_pms_constrain_3::R), [`W`](core_0_pif_pms_constrain_3::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_3 =
     crate::Reg<core_0_pif_pms_constrain_3::CORE_0_PIF_PMS_CONSTRAIN_3_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 3."]
 pub mod core_0_pif_pms_constrain_3;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_4 (rw) register accessor: Core0 access peripherals permission configuration register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_4`] module"]
+#[doc = "Core0 access peripherals permission configuration register 4.\n\nRead-write, reset value `0xffff_ffff`. Fields: [`R`](core_0_pif_pms_constrain_4::R), [`W`](core_0_pif_pms_constrain_4::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_4 =
     crate::Reg<core_0_pif_pms_constrain_4::CORE_0_PIF_PMS_CONSTRAIN_4_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 4."]
 pub mod core_0_pif_pms_constrain_4;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_5 (rw) register accessor: Core0 access peripherals permission configuration register 5.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_5::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_5`] module"]
+#[doc = "Core0 access peripherals permission configuration register 5.\n\nRead-write, reset value `0xff33_cfff`. Fields: [`R`](core_0_pif_pms_constrain_5::R), [`W`](core_0_pif_pms_constrain_5::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_5 =
     crate::Reg<core_0_pif_pms_constrain_5::CORE_0_PIF_PMS_CONSTRAIN_5_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 5."]
 pub mod core_0_pif_pms_constrain_5;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_6 (rw) register accessor: Core0 access peripherals permission configuration register 6.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_6::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_6::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_6`] module"]
+#[doc = "Core0 access peripherals permission configuration register 6.\n\nRead-write, reset value `0xffcf_fff3`. Fields: [`R`](core_0_pif_pms_constrain_6::R), [`W`](core_0_pif_pms_constrain_6::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_6 =
     crate::Reg<core_0_pif_pms_constrain_6::CORE_0_PIF_PMS_CONSTRAIN_6_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 6."]
 pub mod core_0_pif_pms_constrain_6;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_7 (rw) register accessor: Core0 access peripherals permission configuration register 7.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_7::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_7::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_7`] module"]
+#[doc = "Core0 access peripherals permission configuration register 7.\n\nRead-write, reset value `0x3cc3_ffff`. Fields: [`R`](core_0_pif_pms_constrain_7::R), [`W`](core_0_pif_pms_constrain_7::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_7 =
     crate::Reg<core_0_pif_pms_constrain_7::CORE_0_PIF_PMS_CONSTRAIN_7_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 7."]
 pub mod core_0_pif_pms_constrain_7;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_8 (rw) register accessor: Core0 access peripherals permission configuration register 8.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_8::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_8::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_8`] module"]
+#[doc = "Core0 access peripherals permission configuration register 8.\n\nRead-write, reset value `0xffff_ffff`. Fields: [`R`](core_0_pif_pms_constrain_8::R), [`W`](core_0_pif_pms_constrain_8::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_8 =
     crate::Reg<core_0_pif_pms_constrain_8::CORE_0_PIF_PMS_CONSTRAIN_8_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 8."]
 pub mod core_0_pif_pms_constrain_8;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_9 (rw) register accessor: Core0 access peripherals permission configuration register 9.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_9::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_9::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_9`] module"]
+#[doc = "Core0 access peripherals permission configuration register 9.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_0_pif_pms_constrain_9::R), [`W`](core_0_pif_pms_constrain_9::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_9 =
     crate::Reg<core_0_pif_pms_constrain_9::CORE_0_PIF_PMS_CONSTRAIN_9_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 9."]
 pub mod core_0_pif_pms_constrain_9;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_10 (rw) register accessor: Core0 access peripherals permission configuration register 10.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_10::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_10::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_10`] module"]
+#[doc = "Core0 access peripherals permission configuration register 10.\n\nRead-write, reset value `0x0fff`. Fields: [`R`](core_0_pif_pms_constrain_10::R), [`W`](core_0_pif_pms_constrain_10::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_10 =
     crate::Reg<core_0_pif_pms_constrain_10::CORE_0_PIF_PMS_CONSTRAIN_10_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 10."]
 pub mod core_0_pif_pms_constrain_10;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_11 (rw) register accessor: Core0 access peripherals permission configuration register 11.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_11::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_11::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_11`] module"]
+#[doc = "Core0 access peripherals permission configuration register 11.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_0_pif_pms_constrain_11::R), [`W`](core_0_pif_pms_constrain_11::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_11 =
     crate::Reg<core_0_pif_pms_constrain_11::CORE_0_PIF_PMS_CONSTRAIN_11_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 11."]
 pub mod core_0_pif_pms_constrain_11;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_12 (rw) register accessor: Core0 access peripherals permission configuration register 12.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_12::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_12::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_12`] module"]
+#[doc = "Core0 access peripherals permission configuration register 12.\n\nRead-write, reset value `0x0fff`. Fields: [`R`](core_0_pif_pms_constrain_12::R), [`W`](core_0_pif_pms_constrain_12::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_12 =
     crate::Reg<core_0_pif_pms_constrain_12::CORE_0_PIF_PMS_CONSTRAIN_12_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 12."]
 pub mod core_0_pif_pms_constrain_12;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_13 (rw) register accessor: Core0 access peripherals permission configuration register 13.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_13::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_13::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_13`] module"]
+#[doc = "Core0 access peripherals permission configuration register 13.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_0_pif_pms_constrain_13::R), [`W`](core_0_pif_pms_constrain_13::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_13 =
     crate::Reg<core_0_pif_pms_constrain_13::CORE_0_PIF_PMS_CONSTRAIN_13_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 13."]
 pub mod core_0_pif_pms_constrain_13;
-#[doc = "CORE_0_PIF_PMS_CONSTRAIN_14 (rw) register accessor: Core0 access peripherals permission configuration register 14.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_constrain_14::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_constrain_14::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_constrain_14`] module"]
+#[doc = "Core0 access peripherals permission configuration register 14.\n\nRead-write, reset value `0x0fff`. Fields: [`R`](core_0_pif_pms_constrain_14::R), [`W`](core_0_pif_pms_constrain_14::W)."]
 pub type CORE_0_PIF_PMS_CONSTRAIN_14 =
     crate::Reg<core_0_pif_pms_constrain_14::CORE_0_PIF_PMS_CONSTRAIN_14_SPEC>;
 #[doc = "Core0 access peripherals permission configuration register 14."]
 pub mod core_0_pif_pms_constrain_14;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_0 (rw) register accessor: Core0 region permission register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_0`] module"]
+#[doc = "Core0 region permission register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_0::R), [`W`](core_0_region_pms_constrain_0::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_0 =
     crate::Reg<core_0_region_pms_constrain_0::CORE_0_REGION_PMS_CONSTRAIN_0_SPEC>;
 #[doc = "Core0 region permission register 0."]
 pub mod core_0_region_pms_constrain_0;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_1 (rw) register accessor: Core0 region permission register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_1`] module"]
+#[doc = "Core0 region permission register 1.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_0_region_pms_constrain_1::R), [`W`](core_0_region_pms_constrain_1::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_1 =
     crate::Reg<core_0_region_pms_constrain_1::CORE_0_REGION_PMS_CONSTRAIN_1_SPEC>;
 #[doc = "Core0 region permission register 1."]
 pub mod core_0_region_pms_constrain_1;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_2 (rw) register accessor: Core0 region permission register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_2`] module"]
+#[doc = "Core0 region permission register 2.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_0_region_pms_constrain_2::R), [`W`](core_0_region_pms_constrain_2::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_2 =
     crate::Reg<core_0_region_pms_constrain_2::CORE_0_REGION_PMS_CONSTRAIN_2_SPEC>;
 #[doc = "Core0 region permission register 2."]
 pub mod core_0_region_pms_constrain_2;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_3 (rw) register accessor: Core0 region permission register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_3`] module"]
+#[doc = "Core0 region permission register 3.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_3::R), [`W`](core_0_region_pms_constrain_3::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_3 =
     crate::Reg<core_0_region_pms_constrain_3::CORE_0_REGION_PMS_CONSTRAIN_3_SPEC>;
 #[doc = "Core0 region permission register 3."]
 pub mod core_0_region_pms_constrain_3;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_4 (rw) register accessor: Core0 region permission register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_4`] module"]
+#[doc = "Core0 region permission register 4.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_4::R), [`W`](core_0_region_pms_constrain_4::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_4 =
     crate::Reg<core_0_region_pms_constrain_4::CORE_0_REGION_PMS_CONSTRAIN_4_SPEC>;
 #[doc = "Core0 region permission register 4."]
 pub mod core_0_region_pms_constrain_4;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_5 (rw) register accessor: Core0 region permission register 5.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_5::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_5`] module"]
+#[doc = "Core0 region permission register 5.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_5::R), [`W`](core_0_region_pms_constrain_5::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_5 =
     crate::Reg<core_0_region_pms_constrain_5::CORE_0_REGION_PMS_CONSTRAIN_5_SPEC>;
 #[doc = "Core0 region permission register 5."]
 pub mod core_0_region_pms_constrain_5;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_6 (rw) register accessor: Core0 region permission register 6.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_6::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_6::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_6`] module"]
+#[doc = "Core0 region permission register 6.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_6::R), [`W`](core_0_region_pms_constrain_6::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_6 =
     crate::Reg<core_0_region_pms_constrain_6::CORE_0_REGION_PMS_CONSTRAIN_6_SPEC>;
 #[doc = "Core0 region permission register 6."]
 pub mod core_0_region_pms_constrain_6;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_7 (rw) register accessor: Core0 region permission register 7.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_7::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_7::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_7`] module"]
+#[doc = "Core0 region permission register 7.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_7::R), [`W`](core_0_region_pms_constrain_7::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_7 =
     crate::Reg<core_0_region_pms_constrain_7::CORE_0_REGION_PMS_CONSTRAIN_7_SPEC>;
 #[doc = "Core0 region permission register 7."]
 pub mod core_0_region_pms_constrain_7;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_8 (rw) register accessor: Core0 region permission register 8.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_8::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_8::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_8`] module"]
+#[doc = "Core0 region permission register 8.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_8::R), [`W`](core_0_region_pms_constrain_8::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_8 =
     crate::Reg<core_0_region_pms_constrain_8::CORE_0_REGION_PMS_CONSTRAIN_8_SPEC>;
 #[doc = "Core0 region permission register 8."]
 pub mod core_0_region_pms_constrain_8;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_9 (rw) register accessor: Core0 region permission register 9.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_9::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_9::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_9`] module"]
+#[doc = "Core0 region permission register 9.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_9::R), [`W`](core_0_region_pms_constrain_9::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_9 =
     crate::Reg<core_0_region_pms_constrain_9::CORE_0_REGION_PMS_CONSTRAIN_9_SPEC>;
 #[doc = "Core0 region permission register 9."]
 pub mod core_0_region_pms_constrain_9;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_10 (rw) register accessor: Core0 region permission register 10.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_10::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_10::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_10`] module"]
+#[doc = "Core0 region permission register 10.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_10::R), [`W`](core_0_region_pms_constrain_10::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_10 =
     crate::Reg<core_0_region_pms_constrain_10::CORE_0_REGION_PMS_CONSTRAIN_10_SPEC>;
 #[doc = "Core0 region permission register 10."]
 pub mod core_0_region_pms_constrain_10;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_11 (rw) register accessor: Core0 region permission register 11.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_11::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_11::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_11`] module"]
+#[doc = "Core0 region permission register 11.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_11::R), [`W`](core_0_region_pms_constrain_11::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_11 =
     crate::Reg<core_0_region_pms_constrain_11::CORE_0_REGION_PMS_CONSTRAIN_11_SPEC>;
 #[doc = "Core0 region permission register 11."]
 pub mod core_0_region_pms_constrain_11;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_12 (rw) register accessor: Core0 region permission register 12.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_12::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_12::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_12`] module"]
+#[doc = "Core0 region permission register 12.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_12::R), [`W`](core_0_region_pms_constrain_12::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_12 =
     crate::Reg<core_0_region_pms_constrain_12::CORE_0_REGION_PMS_CONSTRAIN_12_SPEC>;
 #[doc = "Core0 region permission register 12."]
 pub mod core_0_region_pms_constrain_12;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_13 (rw) register accessor: Core0 region permission register 13.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_13::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_13::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_13`] module"]
+#[doc = "Core0 region permission register 13.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_13::R), [`W`](core_0_region_pms_constrain_13::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_13 =
     crate::Reg<core_0_region_pms_constrain_13::CORE_0_REGION_PMS_CONSTRAIN_13_SPEC>;
 #[doc = "Core0 region permission register 13."]
 pub mod core_0_region_pms_constrain_13;
-#[doc = "CORE_0_REGION_PMS_CONSTRAIN_14 (rw) register accessor: Core0 region permission register 14.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_region_pms_constrain_14::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_region_pms_constrain_14::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_region_pms_constrain_14`] module"]
+#[doc = "Core0 region permission register 14.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_region_pms_constrain_14::R), [`W`](core_0_region_pms_constrain_14::W)."]
 pub type CORE_0_REGION_PMS_CONSTRAIN_14 =
     crate::Reg<core_0_region_pms_constrain_14::CORE_0_REGION_PMS_CONSTRAIN_14_SPEC>;
 #[doc = "Core0 region permission register 14."]
 pub mod core_0_region_pms_constrain_14;
-#[doc = "CORE_0_PIF_PMS_MONITOR_0 (rw) register accessor: Core0 permission report register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_monitor_0`] module"]
+#[doc = "Core0 permission report register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_pif_pms_monitor_0::R), [`W`](core_0_pif_pms_monitor_0::W)."]
 pub type CORE_0_PIF_PMS_MONITOR_0 =
     crate::Reg<core_0_pif_pms_monitor_0::CORE_0_PIF_PMS_MONITOR_0_SPEC>;
 #[doc = "Core0 permission report register 0."]
 pub mod core_0_pif_pms_monitor_0;
-#[doc = "CORE_0_PIF_PMS_MONITOR_1 (rw) register accessor: Core0 permission report register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_monitor_1`] module"]
+#[doc = "Core0 permission report register 1.\n\nRead-write, reset value `0x03`. Fields: [`R`](core_0_pif_pms_monitor_1::R), [`W`](core_0_pif_pms_monitor_1::W)."]
 pub type CORE_0_PIF_PMS_MONITOR_1 =
     crate::Reg<core_0_pif_pms_monitor_1::CORE_0_PIF_PMS_MONITOR_1_SPEC>;
 #[doc = "Core0 permission report register 1."]
 pub mod core_0_pif_pms_monitor_1;
-#[doc = "CORE_0_PIF_PMS_MONITOR_2 (r) register accessor: Core0 permission report register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_monitor_2`] module"]
+#[doc = "Core0 permission report register 2.\n\nRead-only, reset value `0`. Fields: [`R`](core_0_pif_pms_monitor_2::R)."]
 pub type CORE_0_PIF_PMS_MONITOR_2 =
     crate::Reg<core_0_pif_pms_monitor_2::CORE_0_PIF_PMS_MONITOR_2_SPEC>;
 #[doc = "Core0 permission report register 2."]
 pub mod core_0_pif_pms_monitor_2;
-#[doc = "CORE_0_PIF_PMS_MONITOR_3 (r) register accessor: Core0 permission report register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_monitor_3::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_monitor_3`] module"]
+#[doc = "Core0 permission report register 3.\n\nRead-only, reset value `0`. Fields: [`R`](core_0_pif_pms_monitor_3::R)."]
 pub type CORE_0_PIF_PMS_MONITOR_3 =
     crate::Reg<core_0_pif_pms_monitor_3::CORE_0_PIF_PMS_MONITOR_3_SPEC>;
 #[doc = "Core0 permission report register 3."]
 pub mod core_0_pif_pms_monitor_3;
-#[doc = "CORE_0_PIF_PMS_MONITOR_4 (rw) register accessor: Core0 permission report register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_monitor_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_pif_pms_monitor_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_monitor_4`] module"]
+#[doc = "Core0 permission report register 4.\n\nRead-write, reset value `0x03`. Fields: [`R`](core_0_pif_pms_monitor_4::R), [`W`](core_0_pif_pms_monitor_4::W)."]
 pub type CORE_0_PIF_PMS_MONITOR_4 =
     crate::Reg<core_0_pif_pms_monitor_4::CORE_0_PIF_PMS_MONITOR_4_SPEC>;
 #[doc = "Core0 permission report register 4."]
 pub mod core_0_pif_pms_monitor_4;
-#[doc = "CORE_0_PIF_PMS_MONITOR_5 (r) register accessor: Core0 permission report register 5.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_monitor_5::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_monitor_5`] module"]
+#[doc = "Core0 permission report register 5.\n\nRead-only, reset value `0`. Fields: [`R`](core_0_pif_pms_monitor_5::R)."]
 pub type CORE_0_PIF_PMS_MONITOR_5 =
     crate::Reg<core_0_pif_pms_monitor_5::CORE_0_PIF_PMS_MONITOR_5_SPEC>;
 #[doc = "Core0 permission report register 5."]
 pub mod core_0_pif_pms_monitor_5;
-#[doc = "CORE_0_PIF_PMS_MONITOR_6 (r) register accessor: Core0 permission report register 6.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_pif_pms_monitor_6::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_pif_pms_monitor_6`] module"]
+#[doc = "Core0 permission report register 6.\n\nRead-only, reset value `0`. Fields: [`R`](core_0_pif_pms_monitor_6::R)."]
 pub type CORE_0_PIF_PMS_MONITOR_6 =
     crate::Reg<core_0_pif_pms_monitor_6::CORE_0_PIF_PMS_MONITOR_6_SPEC>;
 #[doc = "Core0 permission report register 6."]
 pub mod core_0_pif_pms_monitor_6;
-#[doc = "CORE_0_VECBASE_OVERRIDE_LOCK (rw) register accessor: core0 vecbase override configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_vecbase_override_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_vecbase_override_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_vecbase_override_lock`] module"]
+#[doc = "core0 vecbase override configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_0_vecbase_override_lock::R), [`W`](core_0_vecbase_override_lock::W)."]
 pub type CORE_0_VECBASE_OVERRIDE_LOCK =
     crate::Reg<core_0_vecbase_override_lock::CORE_0_VECBASE_OVERRIDE_LOCK_SPEC>;
 #[doc = "core0 vecbase override configuration register 0"]
 pub mod core_0_vecbase_override_lock;
-#[doc = "CORE_0_VECBASE_OVERRIDE_0 (rw) register accessor: core0 vecbase override configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_vecbase_override_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_vecbase_override_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_vecbase_override_0`] module"]
+#[doc = "core0 vecbase override configuration register 0\n\nRead-write, reset value `0x01`. Fields: [`R`](core_0_vecbase_override_0::R), [`W`](core_0_vecbase_override_0::W)."]
 pub type CORE_0_VECBASE_OVERRIDE_0 =
     crate::Reg<core_0_vecbase_override_0::CORE_0_VECBASE_OVERRIDE_0_SPEC>;
 #[doc = "core0 vecbase override configuration register 0"]
 pub mod core_0_vecbase_override_0;
-#[doc = "CORE_0_VECBASE_OVERRIDE_1 (rw) register accessor: core0 vecbase override configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_vecbase_override_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_vecbase_override_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_vecbase_override_1`] module"]
+#[doc = "core0 vecbase override configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_0_vecbase_override_1::R), [`W`](core_0_vecbase_override_1::W)."]
 pub type CORE_0_VECBASE_OVERRIDE_1 =
     crate::Reg<core_0_vecbase_override_1::CORE_0_VECBASE_OVERRIDE_1_SPEC>;
 #[doc = "core0 vecbase override configuration register 1"]
 pub mod core_0_vecbase_override_1;
-#[doc = "CORE_0_VECBASE_OVERRIDE_2 (rw) register accessor: core0 vecbase override configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_vecbase_override_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_vecbase_override_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_vecbase_override_2`] module"]
+#[doc = "core0 vecbase override configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_0_vecbase_override_2::R), [`W`](core_0_vecbase_override_2::W)."]
 pub type CORE_0_VECBASE_OVERRIDE_2 =
     crate::Reg<core_0_vecbase_override_2::CORE_0_VECBASE_OVERRIDE_2_SPEC>;
 #[doc = "core0 vecbase override configuration register 1"]
 pub mod core_0_vecbase_override_2;
-#[doc = "CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_0 (rw) register accessor: core0 toomanyexception override configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_toomanyexceptions_m_override_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_toomanyexceptions_m_override_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_toomanyexceptions_m_override_0`] module"]
+#[doc = "core0 toomanyexception override configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_0_toomanyexceptions_m_override_0::R), [`W`](core_0_toomanyexceptions_m_override_0::W)."]
 pub type CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_0 =
     crate::Reg<core_0_toomanyexceptions_m_override_0::CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_0_SPEC>;
 #[doc = "core0 toomanyexception override configuration register 0."]
 pub mod core_0_toomanyexceptions_m_override_0;
-#[doc = "CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_1 (rw) register accessor: core0 toomanyexception override configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_0_toomanyexceptions_m_override_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_0_toomanyexceptions_m_override_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_0_toomanyexceptions_m_override_1`] module"]
+#[doc = "core0 toomanyexception override configuration register 1.\n\nRead-write, reset value `0x01`. Fields: [`R`](core_0_toomanyexceptions_m_override_1::R), [`W`](core_0_toomanyexceptions_m_override_1::W)."]
 pub type CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_1 =
     crate::Reg<core_0_toomanyexceptions_m_override_1::CORE_0_TOOMANYEXCEPTIONS_M_OVERRIDE_1_SPEC>;
 #[doc = "core0 toomanyexception override configuration register 1."]
 pub mod core_0_toomanyexceptions_m_override_1;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_0 (rw) register accessor: Core1 access peripherals permission configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_0`] module"]
+#[doc = "Core1 access peripherals permission configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_pif_pms_constrain_0::R), [`W`](core_1_pif_pms_constrain_0::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_0 =
     crate::Reg<core_1_pif_pms_constrain_0::CORE_1_PIF_PMS_CONSTRAIN_0_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 0."]
 pub mod core_1_pif_pms_constrain_0;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_1 (rw) register accessor: Core1 access peripherals permission configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_1`] module"]
+#[doc = "Core1 access peripherals permission configuration register 1.\n\nRead-write, reset value `0xff33_cfff`. Fields: [`R`](core_1_pif_pms_constrain_1::R), [`W`](core_1_pif_pms_constrain_1::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_1 =
     crate::Reg<core_1_pif_pms_constrain_1::CORE_1_PIF_PMS_CONSTRAIN_1_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 1."]
 pub mod core_1_pif_pms_constrain_1;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_2 (rw) register accessor: Core1 access peripherals permission configuration register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_2`] module"]
+#[doc = "Core1 access peripherals permission configuration register 2.\n\nRead-write, reset value `0xffcf_fff3`. Fields: [`R`](core_1_pif_pms_constrain_2::R), [`W`](core_1_pif_pms_constrain_2::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_2 =
     crate::Reg<core_1_pif_pms_constrain_2::CORE_1_PIF_PMS_CONSTRAIN_2_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 2."]
 pub mod core_1_pif_pms_constrain_2;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_3 (rw) register accessor: Core1 access peripherals permission configuration register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_3`] module"]
+#[doc = "Core1 access peripherals permission configuration register 3.\n\nRead-write, reset value `0x3cc3_ffff`. Fields: [`R`](core_1_pif_pms_constrain_3::R), [`W`](core_1_pif_pms_constrain_3::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_3 =
     crate::Reg<core_1_pif_pms_constrain_3::CORE_1_PIF_PMS_CONSTRAIN_3_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 3."]
 pub mod core_1_pif_pms_constrain_3;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_4 (rw) register accessor: Core1 access peripherals permission configuration register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_4`] module"]
+#[doc = "Core1 access peripherals permission configuration register 4.\n\nRead-write, reset value `0xffff_ffff`. Fields: [`R`](core_1_pif_pms_constrain_4::R), [`W`](core_1_pif_pms_constrain_4::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_4 =
     crate::Reg<core_1_pif_pms_constrain_4::CORE_1_PIF_PMS_CONSTRAIN_4_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 4."]
 pub mod core_1_pif_pms_constrain_4;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_5 (rw) register accessor: Core1 access peripherals permission configuration register 5.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_5::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_5`] module"]
+#[doc = "Core1 access peripherals permission configuration register 5.\n\nRead-write, reset value `0xff33_cfff`. Fields: [`R`](core_1_pif_pms_constrain_5::R), [`W`](core_1_pif_pms_constrain_5::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_5 =
     crate::Reg<core_1_pif_pms_constrain_5::CORE_1_PIF_PMS_CONSTRAIN_5_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 5."]
 pub mod core_1_pif_pms_constrain_5;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_6 (rw) register accessor: Core1 access peripherals permission configuration register 6.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_6::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_6::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_6`] module"]
+#[doc = "Core1 access peripherals permission configuration register 6.\n\nRead-write, reset value `0xffcf_fff3`. Fields: [`R`](core_1_pif_pms_constrain_6::R), [`W`](core_1_pif_pms_constrain_6::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_6 =
     crate::Reg<core_1_pif_pms_constrain_6::CORE_1_PIF_PMS_CONSTRAIN_6_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 6."]
 pub mod core_1_pif_pms_constrain_6;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_7 (rw) register accessor: Core1 access peripherals permission configuration register 7.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_7::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_7::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_7`] module"]
+#[doc = "Core1 access peripherals permission configuration register 7.\n\nRead-write, reset value `0x3cc3_ffff`. Fields: [`R`](core_1_pif_pms_constrain_7::R), [`W`](core_1_pif_pms_constrain_7::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_7 =
     crate::Reg<core_1_pif_pms_constrain_7::CORE_1_PIF_PMS_CONSTRAIN_7_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 7."]
 pub mod core_1_pif_pms_constrain_7;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_8 (rw) register accessor: Core1 access peripherals permission configuration register 8.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_8::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_8::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_8`] module"]
+#[doc = "Core1 access peripherals permission configuration register 8.\n\nRead-write, reset value `0xffff_ffff`. Fields: [`R`](core_1_pif_pms_constrain_8::R), [`W`](core_1_pif_pms_constrain_8::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_8 =
     crate::Reg<core_1_pif_pms_constrain_8::CORE_1_PIF_PMS_CONSTRAIN_8_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 8."]
 pub mod core_1_pif_pms_constrain_8;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_9 (rw) register accessor: Core1 access peripherals permission configuration register 9.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_9::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_9::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_9`] module"]
+#[doc = "Core1 access peripherals permission configuration register 9.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_1_pif_pms_constrain_9::R), [`W`](core_1_pif_pms_constrain_9::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_9 =
     crate::Reg<core_1_pif_pms_constrain_9::CORE_1_PIF_PMS_CONSTRAIN_9_SPEC>;
 #[doc = "Core1 access peripherals permission configuration register 9."]
 pub mod core_1_pif_pms_constrain_9;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_10 (rw) register accessor: core1 access peripherals permission configuration register 10.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_10::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_10::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_10`] module"]
+#[doc = "core1 access peripherals permission configuration register 10.\n\nRead-write, reset value `0x0fff`. Fields: [`R`](core_1_pif_pms_constrain_10::R), [`W`](core_1_pif_pms_constrain_10::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_10 =
     crate::Reg<core_1_pif_pms_constrain_10::CORE_1_PIF_PMS_CONSTRAIN_10_SPEC>;
 #[doc = "core1 access peripherals permission configuration register 10."]
 pub mod core_1_pif_pms_constrain_10;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_11 (rw) register accessor: core1 access peripherals permission configuration register 11.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_11::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_11::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_11`] module"]
+#[doc = "core1 access peripherals permission configuration register 11.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_1_pif_pms_constrain_11::R), [`W`](core_1_pif_pms_constrain_11::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_11 =
     crate::Reg<core_1_pif_pms_constrain_11::CORE_1_PIF_PMS_CONSTRAIN_11_SPEC>;
 #[doc = "core1 access peripherals permission configuration register 11."]
 pub mod core_1_pif_pms_constrain_11;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_12 (rw) register accessor: core1 access peripherals permission configuration register 12.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_12::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_12::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_12`] module"]
+#[doc = "core1 access peripherals permission configuration register 12.\n\nRead-write, reset value `0x0fff`. Fields: [`R`](core_1_pif_pms_constrain_12::R), [`W`](core_1_pif_pms_constrain_12::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_12 =
     crate::Reg<core_1_pif_pms_constrain_12::CORE_1_PIF_PMS_CONSTRAIN_12_SPEC>;
 #[doc = "core1 access peripherals permission configuration register 12."]
 pub mod core_1_pif_pms_constrain_12;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_13 (rw) register accessor: core1 access peripherals permission configuration register 13.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_13::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_13::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_13`] module"]
+#[doc = "core1 access peripherals permission configuration register 13.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_1_pif_pms_constrain_13::R), [`W`](core_1_pif_pms_constrain_13::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_13 =
     crate::Reg<core_1_pif_pms_constrain_13::CORE_1_PIF_PMS_CONSTRAIN_13_SPEC>;
 #[doc = "core1 access peripherals permission configuration register 13."]
 pub mod core_1_pif_pms_constrain_13;
-#[doc = "CORE_1_PIF_PMS_CONSTRAIN_14 (rw) register accessor: core1 access peripherals permission configuration register 14.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_constrain_14::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_constrain_14::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_constrain_14`] module"]
+#[doc = "core1 access peripherals permission configuration register 14.\n\nRead-write, reset value `0x0fff`. Fields: [`R`](core_1_pif_pms_constrain_14::R), [`W`](core_1_pif_pms_constrain_14::W)."]
 pub type CORE_1_PIF_PMS_CONSTRAIN_14 =
     crate::Reg<core_1_pif_pms_constrain_14::CORE_1_PIF_PMS_CONSTRAIN_14_SPEC>;
 #[doc = "core1 access peripherals permission configuration register 14."]
 pub mod core_1_pif_pms_constrain_14;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_0 (rw) register accessor: core1 region permission register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_0`] module"]
+#[doc = "core1 region permission register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_0::R), [`W`](core_1_region_pms_constrain_0::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_0 =
     crate::Reg<core_1_region_pms_constrain_0::CORE_1_REGION_PMS_CONSTRAIN_0_SPEC>;
 #[doc = "core1 region permission register 0."]
 pub mod core_1_region_pms_constrain_0;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_1 (rw) register accessor: core1 region permission register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_1`] module"]
+#[doc = "core1 region permission register 1.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_1_region_pms_constrain_1::R), [`W`](core_1_region_pms_constrain_1::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_1 =
     crate::Reg<core_1_region_pms_constrain_1::CORE_1_REGION_PMS_CONSTRAIN_1_SPEC>;
 #[doc = "core1 region permission register 1."]
 pub mod core_1_region_pms_constrain_1;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_2 (rw) register accessor: core1 region permission register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_2`] module"]
+#[doc = "core1 region permission register 2.\n\nRead-write, reset value `0x003f_ffff`. Fields: [`R`](core_1_region_pms_constrain_2::R), [`W`](core_1_region_pms_constrain_2::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_2 =
     crate::Reg<core_1_region_pms_constrain_2::CORE_1_REGION_PMS_CONSTRAIN_2_SPEC>;
 #[doc = "core1 region permission register 2."]
 pub mod core_1_region_pms_constrain_2;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_3 (rw) register accessor: core1 region permission register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_3`] module"]
+#[doc = "core1 region permission register 3.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_3::R), [`W`](core_1_region_pms_constrain_3::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_3 =
     crate::Reg<core_1_region_pms_constrain_3::CORE_1_REGION_PMS_CONSTRAIN_3_SPEC>;
 #[doc = "core1 region permission register 3."]
 pub mod core_1_region_pms_constrain_3;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_4 (rw) register accessor: core1 region permission register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_4`] module"]
+#[doc = "core1 region permission register 4.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_4::R), [`W`](core_1_region_pms_constrain_4::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_4 =
     crate::Reg<core_1_region_pms_constrain_4::CORE_1_REGION_PMS_CONSTRAIN_4_SPEC>;
 #[doc = "core1 region permission register 4."]
 pub mod core_1_region_pms_constrain_4;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_5 (rw) register accessor: core1 region permission register 5.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_5::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_5`] module"]
+#[doc = "core1 region permission register 5.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_5::R), [`W`](core_1_region_pms_constrain_5::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_5 =
     crate::Reg<core_1_region_pms_constrain_5::CORE_1_REGION_PMS_CONSTRAIN_5_SPEC>;
 #[doc = "core1 region permission register 5."]
 pub mod core_1_region_pms_constrain_5;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_6 (rw) register accessor: core1 region permission register 6.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_6::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_6::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_6`] module"]
+#[doc = "core1 region permission register 6.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_6::R), [`W`](core_1_region_pms_constrain_6::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_6 =
     crate::Reg<core_1_region_pms_constrain_6::CORE_1_REGION_PMS_CONSTRAIN_6_SPEC>;
 #[doc = "core1 region permission register 6."]
 pub mod core_1_region_pms_constrain_6;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_7 (rw) register accessor: core1 region permission register 7.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_7::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_7::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_7`] module"]
+#[doc = "core1 region permission register 7.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_7::R), [`W`](core_1_region_pms_constrain_7::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_7 =
     crate::Reg<core_1_region_pms_constrain_7::CORE_1_REGION_PMS_CONSTRAIN_7_SPEC>;
 #[doc = "core1 region permission register 7."]
 pub mod core_1_region_pms_constrain_7;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_8 (rw) register accessor: core1 region permission register 8.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_8::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_8::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_8`] module"]
+#[doc = "core1 region permission register 8.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_8::R), [`W`](core_1_region_pms_constrain_8::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_8 =
     crate::Reg<core_1_region_pms_constrain_8::CORE_1_REGION_PMS_CONSTRAIN_8_SPEC>;
 #[doc = "core1 region permission register 8."]
 pub mod core_1_region_pms_constrain_8;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_9 (rw) register accessor: core1 region permission register 9.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_9::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_9::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_9`] module"]
+#[doc = "core1 region permission register 9.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_9::R), [`W`](core_1_region_pms_constrain_9::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_9 =
     crate::Reg<core_1_region_pms_constrain_9::CORE_1_REGION_PMS_CONSTRAIN_9_SPEC>;
 #[doc = "core1 region permission register 9."]
 pub mod core_1_region_pms_constrain_9;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_10 (rw) register accessor: core1 region permission register 10.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_10::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_10::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_10`] module"]
+#[doc = "core1 region permission register 10.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_10::R), [`W`](core_1_region_pms_constrain_10::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_10 =
     crate::Reg<core_1_region_pms_constrain_10::CORE_1_REGION_PMS_CONSTRAIN_10_SPEC>;
 #[doc = "core1 region permission register 10."]
 pub mod core_1_region_pms_constrain_10;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_11 (rw) register accessor: core1 region permission register 11.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_11::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_11::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_11`] module"]
+#[doc = "core1 region permission register 11.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_11::R), [`W`](core_1_region_pms_constrain_11::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_11 =
     crate::Reg<core_1_region_pms_constrain_11::CORE_1_REGION_PMS_CONSTRAIN_11_SPEC>;
 #[doc = "core1 region permission register 11."]
 pub mod core_1_region_pms_constrain_11;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_12 (rw) register accessor: core1 region permission register 12.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_12::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_12::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_12`] module"]
+#[doc = "core1 region permission register 12.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_12::R), [`W`](core_1_region_pms_constrain_12::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_12 =
     crate::Reg<core_1_region_pms_constrain_12::CORE_1_REGION_PMS_CONSTRAIN_12_SPEC>;
 #[doc = "core1 region permission register 12."]
 pub mod core_1_region_pms_constrain_12;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_13 (rw) register accessor: core1 region permission register 13.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_13::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_13::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_13`] module"]
+#[doc = "core1 region permission register 13.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_13::R), [`W`](core_1_region_pms_constrain_13::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_13 =
     crate::Reg<core_1_region_pms_constrain_13::CORE_1_REGION_PMS_CONSTRAIN_13_SPEC>;
 #[doc = "core1 region permission register 13."]
 pub mod core_1_region_pms_constrain_13;
-#[doc = "CORE_1_REGION_PMS_CONSTRAIN_14 (rw) register accessor: core1 region permission register 14.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_region_pms_constrain_14::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_region_pms_constrain_14::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_region_pms_constrain_14`] module"]
+#[doc = "core1 region permission register 14.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_region_pms_constrain_14::R), [`W`](core_1_region_pms_constrain_14::W)."]
 pub type CORE_1_REGION_PMS_CONSTRAIN_14 =
     crate::Reg<core_1_region_pms_constrain_14::CORE_1_REGION_PMS_CONSTRAIN_14_SPEC>;
 #[doc = "core1 region permission register 14."]
 pub mod core_1_region_pms_constrain_14;
-#[doc = "CORE_1_PIF_PMS_MONITOR_0 (rw) register accessor: core1 permission report register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_monitor_0`] module"]
+#[doc = "core1 permission report register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_pif_pms_monitor_0::R), [`W`](core_1_pif_pms_monitor_0::W)."]
 pub type CORE_1_PIF_PMS_MONITOR_0 =
     crate::Reg<core_1_pif_pms_monitor_0::CORE_1_PIF_PMS_MONITOR_0_SPEC>;
 #[doc = "core1 permission report register 0."]
 pub mod core_1_pif_pms_monitor_0;
-#[doc = "CORE_1_PIF_PMS_MONITOR_1 (rw) register accessor: core1 permission report register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_monitor_1`] module"]
+#[doc = "core1 permission report register 1.\n\nRead-write, reset value `0x03`. Fields: [`R`](core_1_pif_pms_monitor_1::R), [`W`](core_1_pif_pms_monitor_1::W)."]
 pub type CORE_1_PIF_PMS_MONITOR_1 =
     crate::Reg<core_1_pif_pms_monitor_1::CORE_1_PIF_PMS_MONITOR_1_SPEC>;
 #[doc = "core1 permission report register 1."]
 pub mod core_1_pif_pms_monitor_1;
-#[doc = "CORE_1_PIF_PMS_MONITOR_2 (r) register accessor: core1 permission report register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_monitor_2`] module"]
+#[doc = "core1 permission report register 2.\n\nRead-only, reset value `0`. Fields: [`R`](core_1_pif_pms_monitor_2::R)."]
 pub type CORE_1_PIF_PMS_MONITOR_2 =
     crate::Reg<core_1_pif_pms_monitor_2::CORE_1_PIF_PMS_MONITOR_2_SPEC>;
 #[doc = "core1 permission report register 2."]
 pub mod core_1_pif_pms_monitor_2;
-#[doc = "CORE_1_PIF_PMS_MONITOR_3 (r) register accessor: core1 permission report register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_monitor_3::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_monitor_3`] module"]
+#[doc = "core1 permission report register 3.\n\nRead-only, reset value `0`. Fields: [`R`](core_1_pif_pms_monitor_3::R)."]
 pub type CORE_1_PIF_PMS_MONITOR_3 =
     crate::Reg<core_1_pif_pms_monitor_3::CORE_1_PIF_PMS_MONITOR_3_SPEC>;
 #[doc = "core1 permission report register 3."]
 pub mod core_1_pif_pms_monitor_3;
-#[doc = "CORE_1_PIF_PMS_MONITOR_4 (rw) register accessor: core1 permission report register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_monitor_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_pif_pms_monitor_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_monitor_4`] module"]
+#[doc = "core1 permission report register 4.\n\nRead-write, reset value `0x03`. Fields: [`R`](core_1_pif_pms_monitor_4::R), [`W`](core_1_pif_pms_monitor_4::W)."]
 pub type CORE_1_PIF_PMS_MONITOR_4 =
     crate::Reg<core_1_pif_pms_monitor_4::CORE_1_PIF_PMS_MONITOR_4_SPEC>;
 #[doc = "core1 permission report register 4."]
 pub mod core_1_pif_pms_monitor_4;
-#[doc = "CORE_1_PIF_PMS_MONITOR_5 (r) register accessor: core1 permission report register 5.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_monitor_5::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_monitor_5`] module"]
+#[doc = "core1 permission report register 5.\n\nRead-only, reset value `0`. Fields: [`R`](core_1_pif_pms_monitor_5::R)."]
 pub type CORE_1_PIF_PMS_MONITOR_5 =
     crate::Reg<core_1_pif_pms_monitor_5::CORE_1_PIF_PMS_MONITOR_5_SPEC>;
 #[doc = "core1 permission report register 5."]
 pub mod core_1_pif_pms_monitor_5;
-#[doc = "CORE_1_PIF_PMS_MONITOR_6 (r) register accessor: core1 permission report register 6.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_pif_pms_monitor_6::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_pif_pms_monitor_6`] module"]
+#[doc = "core1 permission report register 6.\n\nRead-only, reset value `0`. Fields: [`R`](core_1_pif_pms_monitor_6::R)."]
 pub type CORE_1_PIF_PMS_MONITOR_6 =
     crate::Reg<core_1_pif_pms_monitor_6::CORE_1_PIF_PMS_MONITOR_6_SPEC>;
 #[doc = "core1 permission report register 6."]
 pub mod core_1_pif_pms_monitor_6;
-#[doc = "CORE_1_VECBASE_OVERRIDE_LOCK (rw) register accessor: core1 vecbase override configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_vecbase_override_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_vecbase_override_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_vecbase_override_lock`] module"]
+#[doc = "core1 vecbase override configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](core_1_vecbase_override_lock::R), [`W`](core_1_vecbase_override_lock::W)."]
 pub type CORE_1_VECBASE_OVERRIDE_LOCK =
     crate::Reg<core_1_vecbase_override_lock::CORE_1_VECBASE_OVERRIDE_LOCK_SPEC>;
 #[doc = "core1 vecbase override configuration register 0"]
 pub mod core_1_vecbase_override_lock;
-#[doc = "CORE_1_VECBASE_OVERRIDE_0 (rw) register accessor: core1 vecbase override configuration register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_vecbase_override_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_vecbase_override_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_vecbase_override_0`] module"]
+#[doc = "core1 vecbase override configuration register 0\n\nRead-write, reset value `0x01`. Fields: [`R`](core_1_vecbase_override_0::R), [`W`](core_1_vecbase_override_0::W)."]
 pub type CORE_1_VECBASE_OVERRIDE_0 =
     crate::Reg<core_1_vecbase_override_0::CORE_1_VECBASE_OVERRIDE_0_SPEC>;
 #[doc = "core1 vecbase override configuration register 0"]
 pub mod core_1_vecbase_override_0;
-#[doc = "CORE_1_VECBASE_OVERRIDE_1 (rw) register accessor: core1 vecbase override configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_vecbase_override_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_vecbase_override_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_vecbase_override_1`] module"]
+#[doc = "core1 vecbase override configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_1_vecbase_override_1::R), [`W`](core_1_vecbase_override_1::W)."]
 pub type CORE_1_VECBASE_OVERRIDE_1 =
     crate::Reg<core_1_vecbase_override_1::CORE_1_VECBASE_OVERRIDE_1_SPEC>;
 #[doc = "core1 vecbase override configuration register 1"]
 pub mod core_1_vecbase_override_1;
-#[doc = "CORE_1_VECBASE_OVERRIDE_2 (rw) register accessor: core1 vecbase override configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_vecbase_override_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_vecbase_override_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_vecbase_override_2`] module"]
+#[doc = "core1 vecbase override configuration register 1\n\nRead-write, reset value `0`. Fields: [`R`](core_1_vecbase_override_2::R), [`W`](core_1_vecbase_override_2::W)."]
 pub type CORE_1_VECBASE_OVERRIDE_2 =
     crate::Reg<core_1_vecbase_override_2::CORE_1_VECBASE_OVERRIDE_2_SPEC>;
 #[doc = "core1 vecbase override configuration register 1"]
 pub mod core_1_vecbase_override_2;
-#[doc = "CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_0 (rw) register accessor: core1 toomanyexception override configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_toomanyexceptions_m_override_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_toomanyexceptions_m_override_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_toomanyexceptions_m_override_0`] module"]
+#[doc = "core1 toomanyexception override configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](core_1_toomanyexceptions_m_override_0::R), [`W`](core_1_toomanyexceptions_m_override_0::W)."]
 pub type CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_0 =
     crate::Reg<core_1_toomanyexceptions_m_override_0::CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_0_SPEC>;
 #[doc = "core1 toomanyexception override configuration register 0."]
 pub mod core_1_toomanyexceptions_m_override_0;
-#[doc = "CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_1 (rw) register accessor: core1 toomanyexception override configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`core_1_toomanyexceptions_m_override_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_1_toomanyexceptions_m_override_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@core_1_toomanyexceptions_m_override_1`] module"]
+#[doc = "core1 toomanyexception override configuration register 1.\n\nRead-write, reset value `0x01`. Fields: [`R`](core_1_toomanyexceptions_m_override_1::R), [`W`](core_1_toomanyexceptions_m_override_1::W)."]
 pub type CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_1 =
     crate::Reg<core_1_toomanyexceptions_m_override_1::CORE_1_TOOMANYEXCEPTIONS_M_OVERRIDE_1_SPEC>;
 #[doc = "core1 toomanyexception override configuration register 1."]
 pub mod core_1_toomanyexceptions_m_override_1;
-#[doc = "BACKUP_BUS_PMS_CONSTRAIN_0 (rw) register accessor: BackUp access peripherals permission configuration register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_constrain_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_constrain_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_constrain_0`] module"]
+#[doc = "BackUp access peripherals permission configuration register 0.\n\nRead-write, reset value `0`. Fields: [`R`](backup_bus_pms_constrain_0::R), [`W`](backup_bus_pms_constrain_0::W)."]
 pub type BACKUP_BUS_PMS_CONSTRAIN_0 =
     crate::Reg<backup_bus_pms_constrain_0::BACKUP_BUS_PMS_CONSTRAIN_0_SPEC>;
 #[doc = "BackUp access peripherals permission configuration register 0."]
 pub mod backup_bus_pms_constrain_0;
-#[doc = "BACKUP_BUS_PMS_CONSTRAIN_1 (rw) register accessor: BackUp access peripherals permission configuration register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_constrain_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_constrain_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_constrain_1`] module"]
+#[doc = "BackUp access peripherals permission configuration register 1.\n\nRead-write, reset value `0xff33_cfff`. Fields: [`R`](backup_bus_pms_constrain_1::R), [`W`](backup_bus_pms_constrain_1::W)."]
 pub type BACKUP_BUS_PMS_CONSTRAIN_1 =
     crate::Reg<backup_bus_pms_constrain_1::BACKUP_BUS_PMS_CONSTRAIN_1_SPEC>;
 #[doc = "BackUp access peripherals permission configuration register 1."]
 pub mod backup_bus_pms_constrain_1;
-#[doc = "BACKUP_BUS_PMS_CONSTRAIN_2 (rw) register accessor: BackUp access peripherals permission configuration register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_constrain_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_constrain_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_constrain_2`] module"]
+#[doc = "BackUp access peripherals permission configuration register 2.\n\nRead-write, reset value `0xffcf_fff3`. Fields: [`R`](backup_bus_pms_constrain_2::R), [`W`](backup_bus_pms_constrain_2::W)."]
 pub type BACKUP_BUS_PMS_CONSTRAIN_2 =
     crate::Reg<backup_bus_pms_constrain_2::BACKUP_BUS_PMS_CONSTRAIN_2_SPEC>;
 #[doc = "BackUp access peripherals permission configuration register 2."]
 pub mod backup_bus_pms_constrain_2;
-#[doc = "BACKUP_BUS_PMS_CONSTRAIN_3 (rw) register accessor: BackUp access peripherals permission configuration register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_constrain_3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_constrain_3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_constrain_3`] module"]
+#[doc = "BackUp access peripherals permission configuration register 3.\n\nRead-write, reset value `0x3cc3_ffff`. Fields: [`R`](backup_bus_pms_constrain_3::R), [`W`](backup_bus_pms_constrain_3::W)."]
 pub type BACKUP_BUS_PMS_CONSTRAIN_3 =
     crate::Reg<backup_bus_pms_constrain_3::BACKUP_BUS_PMS_CONSTRAIN_3_SPEC>;
 #[doc = "BackUp access peripherals permission configuration register 3."]
 pub mod backup_bus_pms_constrain_3;
-#[doc = "BACKUP_BUS_PMS_CONSTRAIN_4 (rw) register accessor: BackUp access peripherals permission configuration register 4.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_constrain_4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_constrain_4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_constrain_4`] module"]
+#[doc = "BackUp access peripherals permission configuration register 4.\n\nRead-write, reset value `0xffff_ffff`. Fields: [`R`](backup_bus_pms_constrain_4::R), [`W`](backup_bus_pms_constrain_4::W)."]
 pub type BACKUP_BUS_PMS_CONSTRAIN_4 =
     crate::Reg<backup_bus_pms_constrain_4::BACKUP_BUS_PMS_CONSTRAIN_4_SPEC>;
 #[doc = "BackUp access peripherals permission configuration register 4."]
 pub mod backup_bus_pms_constrain_4;
-#[doc = "BACKUP_BUS_PMS_CONSTRAIN_5 (rw) register accessor: BackUp access peripherals permission configuration register 5.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_constrain_5::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_constrain_5::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_constrain_5`] module"]
+#[doc = "BackUp access peripherals permission configuration register 5.\n\nRead-write, reset value `0x07ff`. Fields: [`R`](backup_bus_pms_constrain_5::R), [`W`](backup_bus_pms_constrain_5::W)."]
 pub type BACKUP_BUS_PMS_CONSTRAIN_5 =
     crate::Reg<backup_bus_pms_constrain_5::BACKUP_BUS_PMS_CONSTRAIN_5_SPEC>;
 #[doc = "BackUp access peripherals permission configuration register 5."]
 pub mod backup_bus_pms_constrain_5;
-#[doc = "BACKUP_BUS_PMS_CONSTRAIN_6 (rw) register accessor: BackUp access peripherals permission configuration register 6.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_constrain_6::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_constrain_6::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_constrain_6`] module"]
+#[doc = "BackUp access peripherals permission configuration register 6.\n\nRead-write, reset value `0x3f`. Fields: [`R`](backup_bus_pms_constrain_6::R), [`W`](backup_bus_pms_constrain_6::W)."]
 pub type BACKUP_BUS_PMS_CONSTRAIN_6 =
     crate::Reg<backup_bus_pms_constrain_6::BACKUP_BUS_PMS_CONSTRAIN_6_SPEC>;
 #[doc = "BackUp access peripherals permission configuration register 6."]
 pub mod backup_bus_pms_constrain_6;
-#[doc = "BACKUP_BUS_PMS_MONITOR_0 (rw) register accessor: BackUp permission report register 0.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_monitor_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_monitor_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_monitor_0`] module"]
+#[doc = "BackUp permission report register 0.\n\nRead-write, reset value `0`. Fields: [`R`](backup_bus_pms_monitor_0::R), [`W`](backup_bus_pms_monitor_0::W)."]
 pub type BACKUP_BUS_PMS_MONITOR_0 =
     crate::Reg<backup_bus_pms_monitor_0::BACKUP_BUS_PMS_MONITOR_0_SPEC>;
 #[doc = "BackUp permission report register 0."]
 pub mod backup_bus_pms_monitor_0;
-#[doc = "BACKUP_BUS_PMS_MONITOR_1 (rw) register accessor: BackUp permission report register 1.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_monitor_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_bus_pms_monitor_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_monitor_1`] module"]
+#[doc = "BackUp permission report register 1.\n\nRead-write, reset value `0x03`. Fields: [`R`](backup_bus_pms_monitor_1::R), [`W`](backup_bus_pms_monitor_1::W)."]
 pub type BACKUP_BUS_PMS_MONITOR_1 =
     crate::Reg<backup_bus_pms_monitor_1::BACKUP_BUS_PMS_MONITOR_1_SPEC>;
 #[doc = "BackUp permission report register 1."]
 pub mod backup_bus_pms_monitor_1;
-#[doc = "BACKUP_BUS_PMS_MONITOR_2 (r) register accessor: BackUp permission report register 2.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_monitor_2::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_monitor_2`] module"]
+#[doc = "BackUp permission report register 2.\n\nRead-only, reset value `0`. Fields: [`R`](backup_bus_pms_monitor_2::R)."]
 pub type BACKUP_BUS_PMS_MONITOR_2 =
     crate::Reg<backup_bus_pms_monitor_2::BACKUP_BUS_PMS_MONITOR_2_SPEC>;
 #[doc = "BackUp permission report register 2."]
 pub mod backup_bus_pms_monitor_2;
-#[doc = "BACKUP_BUS_PMS_MONITOR_3 (r) register accessor: BackUp permission report register 3.\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_bus_pms_monitor_3::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@backup_bus_pms_monitor_3`] module"]
+#[doc = "BackUp permission report register 3.\n\nRead-only, reset value `0`. Fields: [`R`](backup_bus_pms_monitor_3::R)."]
 pub type BACKUP_BUS_PMS_MONITOR_3 =
     crate::Reg<backup_bus_pms_monitor_3::BACKUP_BUS_PMS_MONITOR_3_SPEC>;
 #[doc = "BackUp permission report register 3."]
 pub mod backup_bus_pms_monitor_3;
-#[doc = "EDMA_BOUNDARY_LOCK (rw) register accessor: EDMA boundary lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_boundary_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_boundary_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_boundary_lock`] module"]
+#[doc = "EDMA boundary lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_boundary_lock::R), [`W`](edma_boundary_lock::W)."]
 pub type EDMA_BOUNDARY_LOCK = crate::Reg<edma_boundary_lock::EDMA_BOUNDARY_LOCK_SPEC>;
 #[doc = "EDMA boundary lock register."]
 pub mod edma_boundary_lock;
-#[doc = "EDMA_BOUNDARY_0 (rw) register accessor: EDMA boundary 0 configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_boundary_0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_boundary_0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_boundary_0`] module"]
+#[doc = "EDMA boundary 0 configuration\n\nRead-write, reset value `0`. Fields: [`R`](edma_boundary_0::R), [`W`](edma_boundary_0::W)."]
 pub type EDMA_BOUNDARY_0 = crate::Reg<edma_boundary_0::EDMA_BOUNDARY_0_SPEC>;
 #[doc = "EDMA boundary 0 configuration"]
 pub mod edma_boundary_0;
-#[doc = "EDMA_BOUNDARY_1 (rw) register accessor: EDMA boundary 1 configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_boundary_1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_boundary_1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_boundary_1`] module"]
+#[doc = "EDMA boundary 1 configuration\n\nRead-write, reset value `0x2000`. Fields: [`R`](edma_boundary_1::R), [`W`](edma_boundary_1::W)."]
 pub type EDMA_BOUNDARY_1 = crate::Reg<edma_boundary_1::EDMA_BOUNDARY_1_SPEC>;
 #[doc = "EDMA boundary 1 configuration"]
 pub mod edma_boundary_1;
-#[doc = "EDMA_BOUNDARY_2 (rw) register accessor: EDMA boundary 2 configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_boundary_2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_boundary_2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_boundary_2`] module"]
+#[doc = "EDMA boundary 2 configuration\n\nRead-write, reset value `0x2000`. Fields: [`R`](edma_boundary_2::R), [`W`](edma_boundary_2::W)."]
 pub type EDMA_BOUNDARY_2 = crate::Reg<edma_boundary_2::EDMA_BOUNDARY_2_SPEC>;
 #[doc = "EDMA boundary 2 configuration"]
 pub mod edma_boundary_2;
-#[doc = "EDMA_PMS_SPI2_LOCK (rw) register accessor: EDMA-SPI2 permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_spi2_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_spi2_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_spi2_lock`] module"]
+#[doc = "EDMA-SPI2 permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_spi2_lock::R), [`W`](edma_pms_spi2_lock::W)."]
 pub type EDMA_PMS_SPI2_LOCK = crate::Reg<edma_pms_spi2_lock::EDMA_PMS_SPI2_LOCK_SPEC>;
 #[doc = "EDMA-SPI2 permission lock register."]
 pub mod edma_pms_spi2_lock;
-#[doc = "EDMA_PMS_SPI2 (rw) register accessor: EDMA-SPI2 permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_spi2::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_spi2::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_spi2`] module"]
+#[doc = "EDMA-SPI2 permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_spi2::R), [`W`](edma_pms_spi2::W)."]
 pub type EDMA_PMS_SPI2 = crate::Reg<edma_pms_spi2::EDMA_PMS_SPI2_SPEC>;
 #[doc = "EDMA-SPI2 permission control register."]
 pub mod edma_pms_spi2;
-#[doc = "EDMA_PMS_SPI3_LOCK (rw) register accessor: EDMA-SPI3 permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_spi3_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_spi3_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_spi3_lock`] module"]
+#[doc = "EDMA-SPI3 permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_spi3_lock::R), [`W`](edma_pms_spi3_lock::W)."]
 pub type EDMA_PMS_SPI3_LOCK = crate::Reg<edma_pms_spi3_lock::EDMA_PMS_SPI3_LOCK_SPEC>;
 #[doc = "EDMA-SPI3 permission lock register."]
 pub mod edma_pms_spi3_lock;
-#[doc = "EDMA_PMS_SPI3 (rw) register accessor: EDMA-SPI3 permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_spi3::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_spi3::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_spi3`] module"]
+#[doc = "EDMA-SPI3 permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_spi3::R), [`W`](edma_pms_spi3::W)."]
 pub type EDMA_PMS_SPI3 = crate::Reg<edma_pms_spi3::EDMA_PMS_SPI3_SPEC>;
 #[doc = "EDMA-SPI3 permission control register."]
 pub mod edma_pms_spi3;
-#[doc = "EDMA_PMS_UHCI0_LOCK (rw) register accessor: EDMA-UHCI0 permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_uhci0_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_uhci0_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_uhci0_lock`] module"]
+#[doc = "EDMA-UHCI0 permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_uhci0_lock::R), [`W`](edma_pms_uhci0_lock::W)."]
 pub type EDMA_PMS_UHCI0_LOCK = crate::Reg<edma_pms_uhci0_lock::EDMA_PMS_UHCI0_LOCK_SPEC>;
 #[doc = "EDMA-UHCI0 permission lock register."]
 pub mod edma_pms_uhci0_lock;
-#[doc = "EDMA_PMS_UHCI0 (rw) register accessor: EDMA-UHCI0 permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_uhci0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_uhci0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_uhci0`] module"]
+#[doc = "EDMA-UHCI0 permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_uhci0::R), [`W`](edma_pms_uhci0::W)."]
 pub type EDMA_PMS_UHCI0 = crate::Reg<edma_pms_uhci0::EDMA_PMS_UHCI0_SPEC>;
 #[doc = "EDMA-UHCI0 permission control register."]
 pub mod edma_pms_uhci0;
-#[doc = "EDMA_PMS_I2S0_LOCK (rw) register accessor: EDMA-I2S0 permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_i2s0_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_i2s0_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_i2s0_lock`] module"]
+#[doc = "EDMA-I2S0 permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_i2s0_lock::R), [`W`](edma_pms_i2s0_lock::W)."]
 pub type EDMA_PMS_I2S0_LOCK = crate::Reg<edma_pms_i2s0_lock::EDMA_PMS_I2S0_LOCK_SPEC>;
 #[doc = "EDMA-I2S0 permission lock register."]
 pub mod edma_pms_i2s0_lock;
-#[doc = "EDMA_PMS_I2S0 (rw) register accessor: EDMA-I2S0 permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_i2s0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_i2s0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_i2s0`] module"]
+#[doc = "EDMA-I2S0 permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_i2s0::R), [`W`](edma_pms_i2s0::W)."]
 pub type EDMA_PMS_I2S0 = crate::Reg<edma_pms_i2s0::EDMA_PMS_I2S0_SPEC>;
 #[doc = "EDMA-I2S0 permission control register."]
 pub mod edma_pms_i2s0;
-#[doc = "EDMA_PMS_I2S1_LOCK (rw) register accessor: EDMA-I2S1 permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_i2s1_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_i2s1_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_i2s1_lock`] module"]
+#[doc = "EDMA-I2S1 permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_i2s1_lock::R), [`W`](edma_pms_i2s1_lock::W)."]
 pub type EDMA_PMS_I2S1_LOCK = crate::Reg<edma_pms_i2s1_lock::EDMA_PMS_I2S1_LOCK_SPEC>;
 #[doc = "EDMA-I2S1 permission lock register."]
 pub mod edma_pms_i2s1_lock;
-#[doc = "EDMA_PMS_I2S1 (rw) register accessor: EDMA-I2S1 permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_i2s1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_i2s1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_i2s1`] module"]
+#[doc = "EDMA-I2S1 permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_i2s1::R), [`W`](edma_pms_i2s1::W)."]
 pub type EDMA_PMS_I2S1 = crate::Reg<edma_pms_i2s1::EDMA_PMS_I2S1_SPEC>;
 #[doc = "EDMA-I2S1 permission control register."]
 pub mod edma_pms_i2s1;
-#[doc = "EDMA_PMS_LCD_CAM_LOCK (rw) register accessor: EDMA-LCD/CAM permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_lcd_cam_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_lcd_cam_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_lcd_cam_lock`] module"]
+#[doc = "EDMA-LCD/CAM permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_lcd_cam_lock::R), [`W`](edma_pms_lcd_cam_lock::W)."]
 pub type EDMA_PMS_LCD_CAM_LOCK = crate::Reg<edma_pms_lcd_cam_lock::EDMA_PMS_LCD_CAM_LOCK_SPEC>;
 #[doc = "EDMA-LCD/CAM permission lock register."]
 pub mod edma_pms_lcd_cam_lock;
-#[doc = "EDMA_PMS_LCD_CAM (rw) register accessor: EDMA-LCD/CAM permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_lcd_cam::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_lcd_cam::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_lcd_cam`] module"]
+#[doc = "EDMA-LCD/CAM permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_lcd_cam::R), [`W`](edma_pms_lcd_cam::W)."]
 pub type EDMA_PMS_LCD_CAM = crate::Reg<edma_pms_lcd_cam::EDMA_PMS_LCD_CAM_SPEC>;
 #[doc = "EDMA-LCD/CAM permission control register."]
 pub mod edma_pms_lcd_cam;
-#[doc = "EDMA_PMS_AES_LOCK (rw) register accessor: EDMA-AES permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_aes_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_aes_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_aes_lock`] module"]
+#[doc = "EDMA-AES permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_aes_lock::R), [`W`](edma_pms_aes_lock::W)."]
 pub type EDMA_PMS_AES_LOCK = crate::Reg<edma_pms_aes_lock::EDMA_PMS_AES_LOCK_SPEC>;
 #[doc = "EDMA-AES permission lock register."]
 pub mod edma_pms_aes_lock;
-#[doc = "EDMA_PMS_AES (rw) register accessor: EDMA-AES permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_aes::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_aes::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_aes`] module"]
+#[doc = "EDMA-AES permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_aes::R), [`W`](edma_pms_aes::W)."]
 pub type EDMA_PMS_AES = crate::Reg<edma_pms_aes::EDMA_PMS_AES_SPEC>;
 #[doc = "EDMA-AES permission control register."]
 pub mod edma_pms_aes;
-#[doc = "EDMA_PMS_SHA_LOCK (rw) register accessor: EDMA-SHA permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_sha_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_sha_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_sha_lock`] module"]
+#[doc = "EDMA-SHA permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_sha_lock::R), [`W`](edma_pms_sha_lock::W)."]
 pub type EDMA_PMS_SHA_LOCK = crate::Reg<edma_pms_sha_lock::EDMA_PMS_SHA_LOCK_SPEC>;
 #[doc = "EDMA-SHA permission lock register."]
 pub mod edma_pms_sha_lock;
-#[doc = "EDMA_PMS_SHA (rw) register accessor: EDMA-SHA permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_sha::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_sha::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_sha`] module"]
+#[doc = "EDMA-SHA permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_sha::R), [`W`](edma_pms_sha::W)."]
 pub type EDMA_PMS_SHA = crate::Reg<edma_pms_sha::EDMA_PMS_SHA_SPEC>;
 #[doc = "EDMA-SHA permission control register."]
 pub mod edma_pms_sha;
-#[doc = "EDMA_PMS_ADC_DAC_LOCK (rw) register accessor: EDMA-ADC/DAC permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_adc_dac_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_adc_dac_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_adc_dac_lock`] module"]
+#[doc = "EDMA-ADC/DAC permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_adc_dac_lock::R), [`W`](edma_pms_adc_dac_lock::W)."]
 pub type EDMA_PMS_ADC_DAC_LOCK = crate::Reg<edma_pms_adc_dac_lock::EDMA_PMS_ADC_DAC_LOCK_SPEC>;
 #[doc = "EDMA-ADC/DAC permission lock register."]
 pub mod edma_pms_adc_dac_lock;
-#[doc = "EDMA_PMS_ADC_DAC (rw) register accessor: EDMA-ADC/DAC permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_adc_dac::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_adc_dac::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_adc_dac`] module"]
+#[doc = "EDMA-ADC/DAC permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_adc_dac::R), [`W`](edma_pms_adc_dac::W)."]
 pub type EDMA_PMS_ADC_DAC = crate::Reg<edma_pms_adc_dac::EDMA_PMS_ADC_DAC_SPEC>;
 #[doc = "EDMA-ADC/DAC permission control register."]
 pub mod edma_pms_adc_dac;
-#[doc = "EDMA_PMS_RMT_LOCK (rw) register accessor: EDMA-RMT permission lock register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_rmt_lock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_rmt_lock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_rmt_lock`] module"]
+#[doc = "EDMA-RMT permission lock register.\n\nRead-write, reset value `0`. Fields: [`R`](edma_pms_rmt_lock::R), [`W`](edma_pms_rmt_lock::W)."]
 pub type EDMA_PMS_RMT_LOCK = crate::Reg<edma_pms_rmt_lock::EDMA_PMS_RMT_LOCK_SPEC>;
 #[doc = "EDMA-RMT permission lock register."]
 pub mod edma_pms_rmt_lock;
-#[doc = "EDMA_PMS_RMT (rw) register accessor: EDMA-RMT permission control register.\n\nYou can [`read`](crate::Reg::read) this register and get [`edma_pms_rmt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`edma_pms_rmt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@edma_pms_rmt`] module"]
+#[doc = "EDMA-RMT permission control register.\n\nRead-write, reset value `0x0f`. Fields: [`R`](edma_pms_rmt::R), [`W`](edma_pms_rmt::W)."]
 pub type EDMA_PMS_RMT = crate::Reg<edma_pms_rmt::EDMA_PMS_RMT_SPEC>;
 #[doc = "EDMA-RMT permission control register."]
 pub mod edma_pms_rmt;
-#[doc = "CLOCK_GATE (rw) register accessor: Sensitive module clock gate configuration register.\n\nYou can [`read`](crate::Reg::read) this register and get [`clock_gate::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clock_gate::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@clock_gate`] module"]
+#[doc = "Sensitive module clock gate configuration register.\n\nRead-write, reset value `0x01`. Fields: [`R`](clock_gate::R), [`W`](clock_gate::W)."]
 pub type CLOCK_GATE = crate::Reg<clock_gate::CLOCK_GATE_SPEC>;
 #[doc = "Sensitive module clock gate configuration register."]
 pub mod clock_gate;
-#[doc = "RTC_PMS (rw) register accessor: RTC coprocessor permission register.\n\nYou can [`read`](crate::Reg::read) this register and get [`rtc_pms::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rtc_pms::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rtc_pms`] module"]
+#[doc = "RTC coprocessor permission register.\n\nRead-write, reset value `0`. Fields: [`R`](rtc_pms::R), [`W`](rtc_pms::W)."]
 pub type RTC_PMS = crate::Reg<rtc_pms::RTC_PMS_SPEC>;
 #[doc = "RTC coprocessor permission register."]
 pub mod rtc_pms;

@@ -1,88 +1,73 @@
 #[doc = "Register `TSIZ` reader"]
-pub type R = crate::R<TSIZ_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TSIZ` writer"]
-pub type W = crate::W<TSIZ_SPEC>;
-#[doc = "Field `XFERSIZE` reader - "]
-pub type XFERSIZE_R = crate::FieldReader<u32>;
-#[doc = "Field `XFERSIZE` writer - "]
-pub type XFERSIZE_W<'a, REG> = crate::FieldWriter<'a, REG, 19, u32>;
-#[doc = "Field `PKTCNT` reader - "]
-pub type PKTCNT_R = crate::FieldReader<u16>;
-#[doc = "Field `PKTCNT` writer - "]
-pub type PKTCNT_W<'a, REG> = crate::FieldWriter<'a, REG, 10, u16>;
-#[doc = "Field `PID` reader - "]
-pub type PID_R = crate::FieldReader;
-#[doc = "Field `PID` writer - "]
-pub type PID_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `DOPNG` reader - "]
-pub type DOPNG_R = crate::BitReader;
-#[doc = "Field `DOPNG` writer - "]
-pub type DOPNG_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:18"]
     #[inline(always)]
-    pub fn xfersize(&self) -> XFERSIZE_R {
-        XFERSIZE_R::new(self.bits & 0x0007_ffff)
+    pub fn xfersize(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x0007_ffff)
     }
     #[doc = "Bits 19:28"]
     #[inline(always)]
-    pub fn pktcnt(&self) -> PKTCNT_R {
-        PKTCNT_R::new(((self.bits >> 19) & 0x03ff) as u16)
+    pub fn pktcnt(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 19) & 0x03ff) as u16)
     }
     #[doc = "Bits 29:30"]
     #[inline(always)]
-    pub fn pid(&self) -> PID_R {
-        PID_R::new(((self.bits >> 29) & 3) as u8)
+    pub fn pid(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 29) & 3) as u8)
     }
     #[doc = "Bit 31"]
     #[inline(always)]
-    pub fn dopng(&self) -> DOPNG_R {
-        DOPNG_R::new(((self.bits >> 31) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TSIZ")
-            .field("xfersize", &self.xfersize())
-            .field("pktcnt", &self.pktcnt())
-            .field("pid", &self.pid())
-            .field("dopng", &self.dopng())
-            .finish()
+    pub fn dopng(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:18"]
     #[inline(always)]
-    pub fn xfersize(&mut self) -> XFERSIZE_W<'_, TSIZ_SPEC> {
-        XFERSIZE_W::new(self, 0)
+    pub fn xfersize(&mut self) -> crate::FieldWriter<'_, TSIZ_SPEC, 19, u32> {
+        <crate::FieldWriter<'_, TSIZ_SPEC, 19, u32>>::new(self, 0)
     }
     #[doc = "Bits 19:28"]
     #[inline(always)]
-    pub fn pktcnt(&mut self) -> PKTCNT_W<'_, TSIZ_SPEC> {
-        PKTCNT_W::new(self, 19)
+    pub fn pktcnt(&mut self) -> crate::FieldWriter<'_, TSIZ_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, TSIZ_SPEC, 10, u16>>::new(self, 19)
     }
     #[doc = "Bits 29:30"]
     #[inline(always)]
-    pub fn pid(&mut self) -> PID_W<'_, TSIZ_SPEC> {
-        PID_W::new(self, 29)
+    pub fn pid(&mut self) -> crate::FieldWriter<'_, TSIZ_SPEC, 2> {
+        <crate::FieldWriter<'_, TSIZ_SPEC, 2>>::new(self, 29)
     }
     #[doc = "Bit 31"]
     #[inline(always)]
-    pub fn dopng(&mut self) -> DOPNG_W<'_, TSIZ_SPEC> {
-        DOPNG_W::new(self, 31)
+    pub fn dopng(&mut self) -> crate::BitWriter<'_, TSIZ_SPEC> {
+        <crate::BitWriter<'_, TSIZ_SPEC>>::new(self, 31)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`tsiz::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tsiz::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TSIZ` register"]
 pub struct TSIZ_SPEC;
-impl crate::RegisterSpec for TSIZ_SPEC {
+unsafe impl crate::RegisterSpec for TSIZ_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tsiz::R`](R) reader structure"]
-impl crate::Readable for TSIZ_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tsiz::W`](W) writer structure"]
-impl crate::Writable for TSIZ_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TSIZ to value 0"]
-impl crate::Resettable for TSIZ_SPEC {}

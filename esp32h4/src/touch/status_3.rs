@@ -1,44 +1,35 @@
 #[doc = "Register `STATUS_3` reader"]
-pub type R = crate::R<STATUS_3_SPEC>;
-#[doc = "Field `PAD3_DATA` reader - need_des"]
-pub type PAD3_DATA_R = crate::FieldReader<u16>;
-#[doc = "Field `PAD3_DEBOUNCE_CNT` reader - need_des"]
-pub type PAD3_DEBOUNCE_CNT_R = crate::FieldReader;
-#[doc = "Field `PAD3_NN_CNT` reader - need_des"]
-pub type PAD3_NN_CNT_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - need_des"]
     #[inline(always)]
-    pub fn pad3_data(&self) -> PAD3_DATA_R {
-        PAD3_DATA_R::new((self.bits & 0xffff) as u16)
+    pub fn pad3_data(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bits 16:18 - need_des"]
     #[inline(always)]
-    pub fn pad3_debounce_cnt(&self) -> PAD3_DEBOUNCE_CNT_R {
-        PAD3_DEBOUNCE_CNT_R::new(((self.bits >> 16) & 7) as u8)
+    pub fn pad3_debounce_cnt(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 7) as u8)
     }
     #[doc = "Bits 19:22 - need_des"]
     #[inline(always)]
-    pub fn pad3_nn_cnt(&self) -> PAD3_NN_CNT_R {
-        PAD3_NN_CNT_R::new(((self.bits >> 19) & 0x0f) as u8)
+    pub fn pad3_nn_cnt(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 19) & 0x0f) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("STATUS_3")
-            .field("pad3_data", &self.pad3_data())
-            .field("pad3_debounce_cnt", &self.pad3_debounce_cnt())
-            .field("pad3_nn_cnt", &self.pad3_nn_cnt())
-            .finish()
-    }
-}
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`status_3::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`STATUS_3` register"]
 pub struct STATUS_3_SPEC;
-impl crate::RegisterSpec for STATUS_3_SPEC {
+unsafe impl crate::RegisterSpec for STATUS_3_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`status_3::R`](R) reader structure"]
-impl crate::Readable for STATUS_3_SPEC {}
-#[doc = "`reset()` method sets STATUS_3 to value 0"]
-impl crate::Resettable for STATUS_3_SPEC {}

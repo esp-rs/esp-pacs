@@ -1,34 +1,42 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    otg_conf: OTG_CONF,
-    test_conf: TEST_CONF,
-    _reserved2: [u8; 0x03f4],
-    date: DATE,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - USB OTG Wrapper Configure Register"]
     #[inline(always)]
-    pub const fn otg_conf(&self) -> &OTG_CONF {
-        &self.otg_conf
+    pub const fn otg_conf(self) -> OTG_CONF {
+        unsafe { <OTG_CONF>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - USB Internal PHY Testing Register"]
     #[inline(always)]
-    pub const fn test_conf(&self) -> &TEST_CONF {
-        &self.test_conf
+    pub const fn test_conf(self) -> TEST_CONF {
+        unsafe { <TEST_CONF>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x3fc - Version Control Register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(1020).cast()) }
     }
 }
-#[doc = "OTG_CONF (rw) register accessor: USB OTG Wrapper Configure Register\n\nYou can [`read`](crate::Reg::read) this register and get [`otg_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`otg_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@otg_conf`] module"]
+#[doc = "USB OTG Wrapper Configure Register\n\nRead-write, reset value `0x001c_0000`. Fields: [`R`](otg_conf::R), [`W`](otg_conf::W)."]
 pub type OTG_CONF = crate::Reg<otg_conf::OTG_CONF_SPEC>;
 #[doc = "USB OTG Wrapper Configure Register"]
 pub mod otg_conf;
-#[doc = "TEST_CONF (rw) register accessor: USB Internal PHY Testing Register\n\nYou can [`read`](crate::Reg::read) this register and get [`test_conf::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`test_conf::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@test_conf`] module"]
+#[doc = "USB Internal PHY Testing Register\n\nRead-write, reset value `0`. Fields: [`R`](test_conf::R), [`W`](test_conf::W)."]
 pub type TEST_CONF = crate::Reg<test_conf::TEST_CONF_SPEC>;
 #[doc = "USB Internal PHY Testing Register"]
 pub mod test_conf;

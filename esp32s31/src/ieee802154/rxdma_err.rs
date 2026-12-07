@@ -1,43 +1,43 @@
 #[doc = "Register `RXDMA_ERR` reader"]
-pub type R = crate::R<RXDMA_ERR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RXDMA_ERR` writer"]
-pub type W = crate::W<RXDMA_ERR_SPEC>;
-#[doc = "Field `RXDMA_ERR` reader - "]
-pub type RXDMA_ERR_R = crate::FieldReader;
-#[doc = "Field `RXDMA_ERR` writer - "]
-pub type RXDMA_ERR_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn rxdma_err(&self) -> RXDMA_ERR_R {
-        RXDMA_ERR_R::new((self.bits & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RXDMA_ERR")
-            .field("rxdma_err", &self.rxdma_err())
-            .finish()
+    pub fn rxdma_err(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn rxdma_err(&mut self) -> RXDMA_ERR_W<'_, RXDMA_ERR_SPEC> {
-        RXDMA_ERR_W::new(self, 0)
+    pub fn rxdma_err(&mut self) -> crate::FieldWriter<'_, RXDMA_ERR_SPEC, 4> {
+        <crate::FieldWriter<'_, RXDMA_ERR_SPEC, 4>>::new(self, 0)
     }
 }
-#[doc = "RXDMA_ERR\n\nYou can [`read`](crate::Reg::read) this register and get [`rxdma_err::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rxdma_err::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RXDMA_ERR` register"]
 pub struct RXDMA_ERR_SPEC;
-impl crate::RegisterSpec for RXDMA_ERR_SPEC {
+unsafe impl crate::RegisterSpec for RXDMA_ERR_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`rxdma_err::R`](R) reader structure"]
-impl crate::Readable for RXDMA_ERR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`rxdma_err::W`](W) writer structure"]
-impl crate::Writable for RXDMA_ERR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RXDMA_ERR to value 0"]
-impl crate::Resettable for RXDMA_ERR_SPEC {}

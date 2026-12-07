@@ -1,43 +1,43 @@
 #[doc = "Register `COMMAND_BUF_PORT` reader"]
-pub type R = crate::R<COMMAND_BUF_PORT_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `COMMAND_BUF_PORT` writer"]
-pub type W = crate::W<COMMAND_BUF_PORT_SPEC>;
-#[doc = "Field `REG_COMMAND` reader - Contains a Command Descriptor structure that depends on the requested transfer type. Command Descriptor structure is used to schedule the transfers to devices on I3C bus."]
-pub type REG_COMMAND_R = crate::FieldReader<u32>;
-#[doc = "Field `REG_COMMAND` writer - Contains a Command Descriptor structure that depends on the requested transfer type. Command Descriptor structure is used to schedule the transfers to devices on I3C bus."]
-pub type REG_COMMAND_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Contains a Command Descriptor structure that depends on the requested transfer type. Command Descriptor structure is used to schedule the transfers to devices on I3C bus."]
     #[inline(always)]
-    pub fn reg_command(&self) -> REG_COMMAND_R {
-        REG_COMMAND_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("COMMAND_BUF_PORT")
-            .field("reg_command", &self.reg_command())
-            .finish()
+    pub fn reg_command(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Contains a Command Descriptor structure that depends on the requested transfer type. Command Descriptor structure is used to schedule the transfers to devices on I3C bus."]
     #[inline(always)]
-    pub fn reg_command(&mut self) -> REG_COMMAND_W<'_, COMMAND_BUF_PORT_SPEC> {
-        REG_COMMAND_W::new(self, 0)
+    pub fn reg_command(&mut self) -> crate::FieldWriter<'_, COMMAND_BUF_PORT_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, COMMAND_BUF_PORT_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`command_buf_port::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`command_buf_port::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`COMMAND_BUF_PORT` register"]
 pub struct COMMAND_BUF_PORT_SPEC;
-impl crate::RegisterSpec for COMMAND_BUF_PORT_SPEC {
+unsafe impl crate::RegisterSpec for COMMAND_BUF_PORT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`command_buf_port::R`](R) reader structure"]
-impl crate::Readable for COMMAND_BUF_PORT_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`command_buf_port::W`](W) writer structure"]
-impl crate::Writable for COMMAND_BUF_PORT_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets COMMAND_BUF_PORT to value 0"]
-impl crate::Resettable for COMMAND_BUF_PORT_SPEC {}

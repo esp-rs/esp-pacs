@@ -1,18 +1,28 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0xf0],
-    tx_interp_ctrl: TX_INTERP_CTRL,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0xf0 - FE2 TX Interpolation Control Register"]
     #[inline(always)]
-    pub const fn tx_interp_ctrl(&self) -> &TX_INTERP_CTRL {
-        &self.tx_interp_ctrl
+    pub const fn tx_interp_ctrl(self) -> TX_INTERP_CTRL {
+        unsafe { <TX_INTERP_CTRL>::from_ptr(self.ptr.wrapping_add(240).cast()) }
     }
 }
-#[doc = "TX_INTERP_CTRL (rw) register accessor: FE2 TX Interpolation Control Register\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_interp_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_interp_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_interp_ctrl`] module"]
+#[doc = "FE2 TX Interpolation Control Register\n\nRead-write, reset value `0`. Fields: [`R`](tx_interp_ctrl::R), [`W`](tx_interp_ctrl::W)."]
 pub type TX_INTERP_CTRL = crate::Reg<tx_interp_ctrl::TX_INTERP_CTRL_SPEC>;
 #[doc = "FE2 TX Interpolation Control Register"]
 pub mod tx_interp_ctrl;

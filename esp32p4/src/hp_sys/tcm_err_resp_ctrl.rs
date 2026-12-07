@@ -1,43 +1,43 @@
 #[doc = "Register `TCM_ERR_RESP_CTRL` reader"]
-pub type R = crate::R<TCM_ERR_RESP_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TCM_ERR_RESP_CTRL` writer"]
-pub type W = crate::W<TCM_ERR_RESP_CTRL_SPEC>;
-#[doc = "Field `TCM_ERR_RESP_EN` reader - Set 1 to turn on tcm error response"]
-pub type TCM_ERR_RESP_EN_R = crate::BitReader;
-#[doc = "Field `TCM_ERR_RESP_EN` writer - Set 1 to turn on tcm error response"]
-pub type TCM_ERR_RESP_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set 1 to turn on tcm error response"]
     #[inline(always)]
-    pub fn tcm_err_resp_en(&self) -> TCM_ERR_RESP_EN_R {
-        TCM_ERR_RESP_EN_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TCM_ERR_RESP_CTRL")
-            .field("tcm_err_resp_en", &self.tcm_err_resp_en())
-            .finish()
+    pub fn tcm_err_resp_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set 1 to turn on tcm error response"]
     #[inline(always)]
-    pub fn tcm_err_resp_en(&mut self) -> TCM_ERR_RESP_EN_W<'_, TCM_ERR_RESP_CTRL_SPEC> {
-        TCM_ERR_RESP_EN_W::new(self, 0)
+    pub fn tcm_err_resp_en(&mut self) -> crate::BitWriter<'_, TCM_ERR_RESP_CTRL_SPEC> {
+        <crate::BitWriter<'_, TCM_ERR_RESP_CTRL_SPEC>>::new(self, 0)
     }
 }
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`tcm_err_resp_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tcm_err_resp_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TCM_ERR_RESP_CTRL` register"]
 pub struct TCM_ERR_RESP_CTRL_SPEC;
-impl crate::RegisterSpec for TCM_ERR_RESP_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for TCM_ERR_RESP_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tcm_err_resp_ctrl::R`](R) reader structure"]
-impl crate::Readable for TCM_ERR_RESP_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tcm_err_resp_ctrl::W`](W) writer structure"]
-impl crate::Writable for TCM_ERR_RESP_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TCM_ERR_RESP_CTRL to value 0"]
-impl crate::Resettable for TCM_ERR_RESP_CTRL_SPEC {}

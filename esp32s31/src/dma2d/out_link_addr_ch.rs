@@ -1,43 +1,43 @@
 #[doc = "Register `OUT_LINK_ADDR_CH%s` reader"]
-pub type R = crate::R<OUT_LINK_ADDR_CH_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `OUT_LINK_ADDR_CH%s` writer"]
-pub type W = crate::W<OUT_LINK_ADDR_CH_SPEC>;
-#[doc = "Field `OUTLINK_ADDR_CH` reader - This register stores the first outlink descriptor's address."]
-pub type OUTLINK_ADDR_CH_R = crate::FieldReader<u32>;
-#[doc = "Field `OUTLINK_ADDR_CH` writer - This register stores the first outlink descriptor's address."]
-pub type OUTLINK_ADDR_CH_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - This register stores the first outlink descriptor's address."]
     #[inline(always)]
-    pub fn outlink_addr_ch(&self) -> OUTLINK_ADDR_CH_R {
-        OUTLINK_ADDR_CH_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("OUT_LINK_ADDR_CH")
-            .field("outlink_addr_ch", &self.outlink_addr_ch())
-            .finish()
+    pub fn outlink_addr_ch(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - This register stores the first outlink descriptor's address."]
     #[inline(always)]
-    pub fn outlink_addr_ch(&mut self) -> OUTLINK_ADDR_CH_W<'_, OUT_LINK_ADDR_CH_SPEC> {
-        OUTLINK_ADDR_CH_W::new(self, 0)
+    pub fn outlink_addr_ch(&mut self) -> crate::FieldWriter<'_, OUT_LINK_ADDR_CH_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, OUT_LINK_ADDR_CH_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "Configures the tx descriptor address of channel %s\n\nYou can [`read`](crate::Reg::read) this register and get [`out_link_addr_ch::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`out_link_addr_ch::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`OUT_LINK_ADDR_CH%s` register"]
 pub struct OUT_LINK_ADDR_CH_SPEC;
-impl crate::RegisterSpec for OUT_LINK_ADDR_CH_SPEC {
+unsafe impl crate::RegisterSpec for OUT_LINK_ADDR_CH_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`out_link_addr_ch::R`](R) reader structure"]
-impl crate::Readable for OUT_LINK_ADDR_CH_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`out_link_addr_ch::W`](W) writer structure"]
-impl crate::Writable for OUT_LINK_ADDR_CH_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets OUT_LINK_ADDR_CH%s to value 0"]
-impl crate::Resettable for OUT_LINK_ADDR_CH_SPEC {}

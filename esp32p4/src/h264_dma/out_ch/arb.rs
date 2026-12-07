@@ -1,75 +1,64 @@
 #[doc = "Register `ARB` reader"]
-pub type R = crate::R<ARB_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `ARB` writer"]
-pub type W = crate::W<ARB_SPEC>;
-#[doc = "Field `OUT_ARB_TOKEN_NUM` reader - Set the max number of token count of arbiter"]
-pub type OUT_ARB_TOKEN_NUM_R = crate::FieldReader;
-#[doc = "Field `OUT_ARB_TOKEN_NUM` writer - Set the max number of token count of arbiter"]
-pub type OUT_ARB_TOKEN_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `EXTER_OUT_ARB_PRIORITY` reader - Set the priority of channel"]
-pub type EXTER_OUT_ARB_PRIORITY_R = crate::FieldReader;
-#[doc = "Field `EXTER_OUT_ARB_PRIORITY` writer - Set the priority of channel"]
-pub type EXTER_OUT_ARB_PRIORITY_W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
-#[doc = "Field `INTER_OUT_ARB_PRIORITY` reader - Set the priority of channel"]
-pub type INTER_OUT_ARB_PRIORITY_R = crate::BitReader;
-#[doc = "Field `INTER_OUT_ARB_PRIORITY` writer - Set the priority of channel"]
-pub type INTER_OUT_ARB_PRIORITY_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3 - Set the max number of token count of arbiter"]
     #[inline(always)]
-    pub fn out_arb_token_num(&self) -> OUT_ARB_TOKEN_NUM_R {
-        OUT_ARB_TOKEN_NUM_R::new((self.bits & 0x0f) as u8)
+    pub fn out_arb_token_num(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
     #[doc = "Bits 4:5 - Set the priority of channel"]
     #[inline(always)]
-    pub fn exter_out_arb_priority(&self) -> EXTER_OUT_ARB_PRIORITY_R {
-        EXTER_OUT_ARB_PRIORITY_R::new(((self.bits >> 4) & 3) as u8)
+    pub fn exter_out_arb_priority(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
     }
     #[doc = "Bit 6 - Set the priority of channel"]
     #[inline(always)]
-    pub fn inter_out_arb_priority(&self) -> INTER_OUT_ARB_PRIORITY_R {
-        INTER_OUT_ARB_PRIORITY_R::new(((self.bits >> 6) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ARB")
-            .field("out_arb_token_num", &self.out_arb_token_num())
-            .field("exter_out_arb_priority", &self.exter_out_arb_priority())
-            .field("inter_out_arb_priority", &self.inter_out_arb_priority())
-            .finish()
+    pub fn inter_out_arb_priority(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3 - Set the max number of token count of arbiter"]
     #[inline(always)]
-    pub fn out_arb_token_num(&mut self) -> OUT_ARB_TOKEN_NUM_W<'_, ARB_SPEC> {
-        OUT_ARB_TOKEN_NUM_W::new(self, 0)
+    pub fn out_arb_token_num(&mut self) -> crate::FieldWriter<'_, ARB_SPEC, 4> {
+        <crate::FieldWriter<'_, ARB_SPEC, 4>>::new(self, 0)
     }
     #[doc = "Bits 4:5 - Set the priority of channel"]
     #[inline(always)]
-    pub fn exter_out_arb_priority(&mut self) -> EXTER_OUT_ARB_PRIORITY_W<'_, ARB_SPEC> {
-        EXTER_OUT_ARB_PRIORITY_W::new(self, 4)
+    pub fn exter_out_arb_priority(&mut self) -> crate::FieldWriter<'_, ARB_SPEC, 2> {
+        <crate::FieldWriter<'_, ARB_SPEC, 2>>::new(self, 4)
     }
     #[doc = "Bit 6 - Set the priority of channel"]
     #[inline(always)]
-    pub fn inter_out_arb_priority(&mut self) -> INTER_OUT_ARB_PRIORITY_W<'_, ARB_SPEC> {
-        INTER_OUT_ARB_PRIORITY_W::new(self, 6)
+    pub fn inter_out_arb_priority(&mut self) -> crate::BitWriter<'_, ARB_SPEC> {
+        <crate::BitWriter<'_, ARB_SPEC>>::new(self, 6)
     }
 }
-#[doc = "TX CHx arb register\n\nYou can [`read`](crate::Reg::read) this register and get [`arb::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`arb::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`ARB` register"]
 pub struct ARB_SPEC;
-impl crate::RegisterSpec for ARB_SPEC {
+unsafe impl crate::RegisterSpec for ARB_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`arb::R`](R) reader structure"]
-impl crate::Readable for ARB_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`arb::W`](W) writer structure"]
-impl crate::Writable for ARB_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets ARB to value 0x11"]
-impl crate::Resettable for ARB_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x11;
 }

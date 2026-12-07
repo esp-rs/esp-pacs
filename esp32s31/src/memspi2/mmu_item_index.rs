@@ -1,43 +1,43 @@
 #[doc = "Register `MMU_ITEM_INDEX` reader"]
-pub type R = crate::R<MMU_ITEM_INDEX_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `MMU_ITEM_INDEX` writer"]
-pub type W = crate::W<MMU_ITEM_INDEX_SPEC>;
-#[doc = "Field `MMU_ITEM_INDEX` reader - "]
-pub type MMU_ITEM_INDEX_R = crate::FieldReader<u32>;
-#[doc = "Field `MMU_ITEM_INDEX` writer - "]
-pub type MMU_ITEM_INDEX_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn mmu_item_index(&self) -> MMU_ITEM_INDEX_R {
-        MMU_ITEM_INDEX_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("MMU_ITEM_INDEX")
-            .field("mmu_item_index", &self.mmu_item_index())
-            .finish()
+    pub fn mmu_item_index(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn mmu_item_index(&mut self) -> MMU_ITEM_INDEX_W<'_, MMU_ITEM_INDEX_SPEC> {
-        MMU_ITEM_INDEX_W::new(self, 0)
+    pub fn mmu_item_index(&mut self) -> crate::FieldWriter<'_, MMU_ITEM_INDEX_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, MMU_ITEM_INDEX_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "MSPI-MMU item index register\n\nYou can [`read`](crate::Reg::read) this register and get [`mmu_item_index::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mmu_item_index::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MMU_ITEM_INDEX` register"]
 pub struct MMU_ITEM_INDEX_SPEC;
-impl crate::RegisterSpec for MMU_ITEM_INDEX_SPEC {
+unsafe impl crate::RegisterSpec for MMU_ITEM_INDEX_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`mmu_item_index::R`](R) reader structure"]
-impl crate::Readable for MMU_ITEM_INDEX_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`mmu_item_index::W`](W) writer structure"]
-impl crate::Writable for MMU_ITEM_INDEX_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets MMU_ITEM_INDEX to value 0"]
-impl crate::Resettable for MMU_ITEM_INDEX_SPEC {}

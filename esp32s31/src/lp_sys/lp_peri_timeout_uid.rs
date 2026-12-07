@@ -1,28 +1,25 @@
 #[doc = "Register `LP_PERI_TIMEOUT_UID` reader"]
-pub type R = crate::R<LP_PERI_TIMEOUT_UID_SPEC>;
-#[doc = "Field `LP_PERI_TIMEOUT_UID` reader - "]
-pub type LP_PERI_TIMEOUT_UID_R = crate::FieldReader;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7"]
     #[inline(always)]
-    pub fn lp_peri_timeout_uid(&self) -> LP_PERI_TIMEOUT_UID_R {
-        LP_PERI_TIMEOUT_UID_R::new((self.bits & 0xff) as u8)
+    pub fn lp_peri_timeout_uid(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LP_PERI_TIMEOUT_UID")
-            .field("lp_peri_timeout_uid", &self.lp_peri_timeout_uid())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`lp_peri_timeout_uid::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LP_PERI_TIMEOUT_UID` register"]
 pub struct LP_PERI_TIMEOUT_UID_SPEC;
-impl crate::RegisterSpec for LP_PERI_TIMEOUT_UID_SPEC {
+unsafe impl crate::RegisterSpec for LP_PERI_TIMEOUT_UID_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`lp_peri_timeout_uid::R`](R) reader structure"]
-impl crate::Readable for LP_PERI_TIMEOUT_UID_SPEC {}
-#[doc = "`reset()` method sets LP_PERI_TIMEOUT_UID to value 0"]
-impl crate::Resettable for LP_PERI_TIMEOUT_UID_SPEC {}

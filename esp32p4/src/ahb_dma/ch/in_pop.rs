@@ -1,45 +1,44 @@
 #[doc = "Register `IN_POP` reader"]
-pub type R = crate::R<IN_POP_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `IN_POP` writer"]
-pub type W = crate::W<IN_POP_SPEC>;
-#[doc = "Field `INFIFO_RDATA` reader - Represents the data popped from AHB_DMA FIFO."]
-pub type INFIFO_RDATA_R = crate::FieldReader<u16>;
-#[doc = "Field `INFIFO_POP` writer - Configures whether to pop data from AHB_DMA FIFO.\\\\0: Invalid. No effect\\\\1: Pop\\\\"]
-pub type INFIFO_POP_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:11 - Represents the data popped from AHB_DMA FIFO."]
     #[inline(always)]
-    pub fn infifo_rdata(&self) -> INFIFO_RDATA_R {
-        INFIFO_RDATA_R::new((self.bits & 0x0fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("IN_POP")
-            .field("infifo_rdata", &self.infifo_rdata())
-            .finish()
+    pub fn infifo_rdata(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 12 - Configures whether to pop data from AHB_DMA FIFO.\\\\0: Invalid. No effect\\\\1: Pop\\\\"]
     #[inline(always)]
-    pub fn infifo_pop(&mut self) -> INFIFO_POP_W<'_, IN_POP_SPEC> {
-        INFIFO_POP_W::new(self, 12)
+    pub fn infifo_pop(&mut self) -> crate::BitWriter<'_, IN_POP_SPEC> {
+        <crate::BitWriter<'_, IN_POP_SPEC>>::new(self, 12)
     }
 }
-#[doc = "Receive FIFO status of RX channel 0\n\nYou can [`read`](crate::Reg::read) this register and get [`in_pop::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`in_pop::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`IN_POP` register"]
 pub struct IN_POP_SPEC;
-impl crate::RegisterSpec for IN_POP_SPEC {
+unsafe impl crate::RegisterSpec for IN_POP_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`in_pop::R`](R) reader structure"]
-impl crate::Readable for IN_POP_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`in_pop::W`](W) writer structure"]
-impl crate::Writable for IN_POP_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets IN_POP to value 0x0800"]
-impl crate::Resettable for IN_POP_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x0800;
 }

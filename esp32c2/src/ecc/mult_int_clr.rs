@@ -1,29 +1,27 @@
 #[doc = "Register `MULT_INT_CLR` writer"]
-pub type W = crate::W<MULT_INT_CLR_SPEC>;
-#[doc = "Field `CALC_DONE` writer - Set this bit to clear the i2s_rx_done_int interrupt"]
-pub type CALC_DONE_W<'a, REG> = crate::BitWriter1C<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<MULT_INT_CLR_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set this bit to clear the i2s_rx_done_int interrupt"]
     #[inline(always)]
-    pub fn calc_done(&mut self) -> CALC_DONE_W<'_, MULT_INT_CLR_SPEC> {
-        CALC_DONE_W::new(self, 0)
+    pub fn calc_done(&mut self) -> crate::BitWriter1C<'_, MULT_INT_CLR_SPEC> {
+        <crate::BitWriter1C<'_, MULT_INT_CLR_SPEC>>::new(self, 0)
     }
 }
-#[doc = "I2S interrupt clear register.\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mult_int_clr::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`MULT_INT_CLR` register"]
 pub struct MULT_INT_CLR_SPEC;
-impl crate::RegisterSpec for MULT_INT_CLR_SPEC {
+unsafe impl crate::RegisterSpec for MULT_INT_CLR_SPEC {
     type Ux = u32;
-}
-#[doc = "`write(|w| ..)` method takes [`mult_int_clr::W`](W) writer structure"]
-impl crate::Writable for MULT_INT_CLR_SPEC {
-    type Safety = crate::Unsafe;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
     const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x01;
 }
-#[doc = "`reset()` method sets MULT_INT_CLR to value 0"]
-impl crate::Resettable for MULT_INT_CLR_SPEC {}

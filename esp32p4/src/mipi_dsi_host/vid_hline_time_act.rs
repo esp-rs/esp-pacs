@@ -1,28 +1,25 @@
 #[doc = "Register `VID_HLINE_TIME_ACT` reader"]
-pub type R = crate::R<VID_HLINE_TIME_ACT_SPEC>;
-#[doc = "Field `VID_HLINE_TIME_ACT` reader - NA"]
-pub type VID_HLINE_TIME_ACT_R = crate::FieldReader<u16>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:14 - NA"]
     #[inline(always)]
-    pub fn vid_hline_time_act(&self) -> VID_HLINE_TIME_ACT_R {
-        VID_HLINE_TIME_ACT_R::new((self.bits & 0x7fff) as u16)
+    pub fn vid_hline_time_act(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x7fff) as u16)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("VID_HLINE_TIME_ACT")
-            .field("vid_hline_time_act", &self.vid_hline_time_act())
-            .finish()
-    }
-}
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`vid_hline_time_act::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`VID_HLINE_TIME_ACT` register"]
 pub struct VID_HLINE_TIME_ACT_SPEC;
-impl crate::RegisterSpec for VID_HLINE_TIME_ACT_SPEC {
+unsafe impl crate::RegisterSpec for VID_HLINE_TIME_ACT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`vid_hline_time_act::R`](R) reader structure"]
-impl crate::Readable for VID_HLINE_TIME_ACT_SPEC {}
-#[doc = "`reset()` method sets VID_HLINE_TIME_ACT to value 0"]
-impl crate::Resettable for VID_HLINE_TIME_ACT_SPEC {}

@@ -1,60 +1,54 @@
 #[doc = "Register `PDM_FREQ_CONF` reader"]
-pub type R = crate::R<PDM_FREQ_CONF_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PDM_FREQ_CONF` writer"]
-pub type W = crate::W<PDM_FREQ_CONF_SPEC>;
-#[doc = "Field `TX_PDM_FS` reader - "]
-pub type TX_PDM_FS_R = crate::FieldReader<u16>;
-#[doc = "Field `TX_PDM_FS` writer - "]
-pub type TX_PDM_FS_W<'a, REG> = crate::FieldWriter<'a, REG, 10, u16>;
-#[doc = "Field `TX_PDM_FP` reader - "]
-pub type TX_PDM_FP_R = crate::FieldReader<u16>;
-#[doc = "Field `TX_PDM_FP` writer - "]
-pub type TX_PDM_FP_W<'a, REG> = crate::FieldWriter<'a, REG, 10, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:9"]
     #[inline(always)]
-    pub fn tx_pdm_fs(&self) -> TX_PDM_FS_R {
-        TX_PDM_FS_R::new((self.bits & 0x03ff) as u16)
+    pub fn tx_pdm_fs(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x03ff) as u16)
     }
     #[doc = "Bits 10:19"]
     #[inline(always)]
-    pub fn tx_pdm_fp(&self) -> TX_PDM_FP_R {
-        TX_PDM_FP_R::new(((self.bits >> 10) & 0x03ff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PDM_FREQ_CONF")
-            .field("tx_pdm_fs", &self.tx_pdm_fs())
-            .field("tx_pdm_fp", &self.tx_pdm_fp())
-            .finish()
+    pub fn tx_pdm_fp(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 10) & 0x03ff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:9"]
     #[inline(always)]
-    pub fn tx_pdm_fs(&mut self) -> TX_PDM_FS_W<'_, PDM_FREQ_CONF_SPEC> {
-        TX_PDM_FS_W::new(self, 0)
+    pub fn tx_pdm_fs(&mut self) -> crate::FieldWriter<'_, PDM_FREQ_CONF_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, PDM_FREQ_CONF_SPEC, 10, u16>>::new(self, 0)
     }
     #[doc = "Bits 10:19"]
     #[inline(always)]
-    pub fn tx_pdm_fp(&mut self) -> TX_PDM_FP_W<'_, PDM_FREQ_CONF_SPEC> {
-        TX_PDM_FP_W::new(self, 10)
+    pub fn tx_pdm_fp(&mut self) -> crate::FieldWriter<'_, PDM_FREQ_CONF_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, PDM_FREQ_CONF_SPEC, 10, u16>>::new(self, 10)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`pdm_freq_conf::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pdm_freq_conf::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PDM_FREQ_CONF` register"]
 pub struct PDM_FREQ_CONF_SPEC;
-impl crate::RegisterSpec for PDM_FREQ_CONF_SPEC {
+unsafe impl crate::RegisterSpec for PDM_FREQ_CONF_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`pdm_freq_conf::R`](R) reader structure"]
-impl crate::Readable for PDM_FREQ_CONF_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pdm_freq_conf::W`](W) writer structure"]
-impl crate::Writable for PDM_FREQ_CONF_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PDM_FREQ_CONF to value 0x000f_01e0"]
-impl crate::Resettable for PDM_FREQ_CONF_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x000f_01e0;
 }

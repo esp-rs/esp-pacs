@@ -1,43 +1,43 @@
 #[doc = "Register `CACHE_CLOCK_GATE` reader"]
-pub type R = crate::R<CACHE_CLOCK_GATE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CACHE_CLOCK_GATE` writer"]
-pub type W = crate::W<CACHE_CLOCK_GATE_SPEC>;
-#[doc = "Field `CACHE_CLK_EN` reader - The bit is used to enable clock gate when access all registers in this module."]
-pub type CACHE_CLK_EN_R = crate::BitReader;
-#[doc = "Field `CACHE_CLK_EN` writer - The bit is used to enable clock gate when access all registers in this module."]
-pub type CACHE_CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - The bit is used to enable clock gate when access all registers in this module."]
     #[inline(always)]
-    pub fn cache_clk_en(&self) -> CACHE_CLK_EN_R {
-        CACHE_CLK_EN_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CACHE_CLOCK_GATE")
-            .field("cache_clk_en", &self.cache_clk_en())
-            .finish()
+    pub fn cache_clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - The bit is used to enable clock gate when access all registers in this module."]
     #[inline(always)]
-    pub fn cache_clk_en(&mut self) -> CACHE_CLK_EN_W<'_, CACHE_CLOCK_GATE_SPEC> {
-        CACHE_CLK_EN_W::new(self, 0)
+    pub fn cache_clk_en(&mut self) -> crate::BitWriter<'_, CACHE_CLOCK_GATE_SPEC> {
+        <crate::BitWriter<'_, CACHE_CLOCK_GATE_SPEC>>::new(self, 0)
     }
 }
-#[doc = "Clock gate control register\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_clock_gate::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_clock_gate::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CACHE_CLOCK_GATE` register"]
 pub struct CACHE_CLOCK_GATE_SPEC;
-impl crate::RegisterSpec for CACHE_CLOCK_GATE_SPEC {
+unsafe impl crate::RegisterSpec for CACHE_CLOCK_GATE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cache_clock_gate::R`](R) reader structure"]
-impl crate::Readable for CACHE_CLOCK_GATE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cache_clock_gate::W`](W) writer structure"]
-impl crate::Writable for CACHE_CLOCK_GATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CACHE_CLOCK_GATE to value 0"]
-impl crate::Resettable for CACHE_CLOCK_GATE_SPEC {}

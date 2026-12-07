@@ -1,43 +1,43 @@
 #[doc = "Register `FE_CFG` reader"]
-pub type R = crate::R<FE_CFG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `FE_CFG` writer"]
-pub type W = crate::W<FE_CFG_SPEC>;
-#[doc = "Field `FE_CFG` reader - "]
-pub type FE_CFG_R = crate::FieldReader<u32>;
-#[doc = "Field `FE_CFG` writer - "]
-pub type FE_CFG_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn fe_cfg(&self) -> FE_CFG_R {
-        FE_CFG_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FE_CFG")
-            .field("fe_cfg", &self.fe_cfg())
-            .finish()
+    pub fn fe_cfg(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn fe_cfg(&mut self) -> FE_CFG_W<'_, FE_CFG_SPEC> {
-        FE_CFG_W::new(self, 0)
+    pub fn fe_cfg(&mut self) -> crate::FieldWriter<'_, FE_CFG_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, FE_CFG_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "FE_CFG\n\nYou can [`read`](crate::Reg::read) this register and get [`fe_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`fe_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`FE_CFG` register"]
 pub struct FE_CFG_SPEC;
-impl crate::RegisterSpec for FE_CFG_SPEC {
+unsafe impl crate::RegisterSpec for FE_CFG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`fe_cfg::R`](R) reader structure"]
-impl crate::Readable for FE_CFG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`fe_cfg::W`](W) writer structure"]
-impl crate::Writable for FE_CFG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets FE_CFG to value 0"]
-impl crate::Resettable for FE_CFG_SPEC {}

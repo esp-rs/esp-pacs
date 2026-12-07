@@ -1,43 +1,49 @@
 #[doc = "Register `LOAD_HI` reader"]
-pub type R = crate::R<LOAD_HI_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LOAD_HI` writer"]
-pub type W = crate::W<LOAD_HI_SPEC>;
-#[doc = "Field `LOAD_HI` reader - The value to be loaded into system timer, high 32 bits."]
-pub type LOAD_HI_R = crate::FieldReader<u32>;
-#[doc = "Field `LOAD_HI` writer - The value to be loaded into system timer, high 32 bits."]
-pub type LOAD_HI_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32, crate::Safe>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - The value to be loaded into system timer, high 32 bits."]
     #[inline(always)]
-    pub fn load_hi(&self) -> LOAD_HI_R {
-        LOAD_HI_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LOAD_HI")
-            .field("load_hi", &self.load_hi())
-            .finish()
+    pub fn load_hi(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
+    #[doc = r" Writes raw bits to the register."]
+    #[inline(always)]
+    pub fn set(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - The value to be loaded into system timer, high 32 bits."]
     #[inline(always)]
-    pub fn load_hi(&mut self) -> LOAD_HI_W<'_, LOAD_HI_SPEC> {
-        LOAD_HI_W::new(self, 0)
+    pub fn load_hi(&mut self) -> crate::FieldWriter<'_, LOAD_HI_SPEC, 32, u32, crate::Safe> {
+        <crate::FieldWriter<'_, LOAD_HI_SPEC, 32, u32, crate::Safe>>::new(self, 0)
     }
 }
-#[doc = "High 32 bits to be loaded to system timer\n\nYou can [`read`](crate::Reg::read) this register and get [`load_hi::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`load_hi::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LOAD_HI` register"]
 pub struct LOAD_HI_SPEC;
-impl crate::RegisterSpec for LOAD_HI_SPEC {
+unsafe impl crate::RegisterSpec for LOAD_HI_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`load_hi::R`](R) reader structure"]
-impl crate::Readable for LOAD_HI_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`load_hi::W`](W) writer structure"]
-impl crate::Writable for LOAD_HI_SPEC {
-    type Safety = crate::Safe;
-}
-#[doc = "`reset()` method sets LOAD_HI to value 0"]
-impl crate::Resettable for LOAD_HI_SPEC {}

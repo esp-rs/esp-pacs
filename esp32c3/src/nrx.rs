@@ -1,18 +1,28 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0xd4],
-    nrxpd_ctrl: NRXPD_CTRL,
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0xd4 - NRX Power Down Control Register"]
     #[inline(always)]
-    pub const fn nrxpd_ctrl(&self) -> &NRXPD_CTRL {
-        &self.nrxpd_ctrl
+    pub const fn nrxpd_ctrl(self) -> NRXPD_CTRL {
+        unsafe { <NRXPD_CTRL>::from_ptr(self.ptr.wrapping_add(212).cast()) }
     }
 }
-#[doc = "NRXPD_CTRL (rw) register accessor: NRX Power Down Control Register\n\nYou can [`read`](crate::Reg::read) this register and get [`nrxpd_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`nrxpd_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@nrxpd_ctrl`] module"]
+#[doc = "NRX Power Down Control Register\n\nRead-write, reset value `0`. Fields: [`R`](nrxpd_ctrl::R), [`W`](nrxpd_ctrl::W)."]
 pub type NRXPD_CTRL = crate::Reg<nrxpd_ctrl::NRXPD_CTRL_SPEC>;
 #[doc = "NRX Power Down Control Register"]
 pub mod nrxpd_ctrl;

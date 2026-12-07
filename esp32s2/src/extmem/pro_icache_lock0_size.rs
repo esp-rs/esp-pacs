@@ -1,45 +1,45 @@
 #[doc = "Register `PRO_ICACHE_LOCK0_SIZE` reader"]
-pub type R = crate::R<PRO_ICACHE_LOCK0_SIZE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `PRO_ICACHE_LOCK0_SIZE` writer"]
-pub type W = crate::W<PRO_ICACHE_LOCK0_SIZE_SPEC>;
-#[doc = "Field `PRO_ICACHE_LOCK0_SIZE` reader - The bits are used to configure the first length of data locking, which is combined with PRO_ICACHE_LOCK0_ADDR_REG"]
-pub type PRO_ICACHE_LOCK0_SIZE_R = crate::FieldReader<u16>;
-#[doc = "Field `PRO_ICACHE_LOCK0_SIZE` writer - The bits are used to configure the first length of data locking, which is combined with PRO_ICACHE_LOCK0_ADDR_REG"]
-pub type PRO_ICACHE_LOCK0_SIZE_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:15 - The bits are used to configure the first length of data locking, which is combined with PRO_ICACHE_LOCK0_ADDR_REG"]
     #[inline(always)]
-    pub fn pro_icache_lock0_size(&self) -> PRO_ICACHE_LOCK0_SIZE_R {
-        PRO_ICACHE_LOCK0_SIZE_R::new((self.bits & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("PRO_ICACHE_LOCK0_SIZE")
-            .field("pro_icache_lock0_size", &self.pro_icache_lock0_size())
-            .finish()
+    pub fn pro_icache_lock0_size(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:15 - The bits are used to configure the first length of data locking, which is combined with PRO_ICACHE_LOCK0_ADDR_REG"]
     #[inline(always)]
     pub fn pro_icache_lock0_size(
         &mut self,
-    ) -> PRO_ICACHE_LOCK0_SIZE_W<'_, PRO_ICACHE_LOCK0_SIZE_SPEC> {
-        PRO_ICACHE_LOCK0_SIZE_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, PRO_ICACHE_LOCK0_SIZE_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, PRO_ICACHE_LOCK0_SIZE_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "register description\n\nYou can [`read`](crate::Reg::read) this register and get [`pro_icache_lock0_size::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pro_icache_lock0_size::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`PRO_ICACHE_LOCK0_SIZE` register"]
 pub struct PRO_ICACHE_LOCK0_SIZE_SPEC;
-impl crate::RegisterSpec for PRO_ICACHE_LOCK0_SIZE_SPEC {
+unsafe impl crate::RegisterSpec for PRO_ICACHE_LOCK0_SIZE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`pro_icache_lock0_size::R`](R) reader structure"]
-impl crate::Readable for PRO_ICACHE_LOCK0_SIZE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`pro_icache_lock0_size::W`](W) writer structure"]
-impl crate::Writable for PRO_ICACHE_LOCK0_SIZE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets PRO_ICACHE_LOCK0_SIZE to value 0"]
-impl crate::Resettable for PRO_ICACHE_LOCK0_SIZE_SPEC {}

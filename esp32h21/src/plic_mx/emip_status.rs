@@ -1,28 +1,25 @@
 #[doc = "Register `EMIP_STATUS` reader"]
-pub type R = crate::R<EMIP_STATUS_SPEC>;
-#[doc = "Field `CPU_EIP_STATUS` reader - "]
-pub type CPU_EIP_STATUS_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn cpu_eip_status(&self) -> CPU_EIP_STATUS_R {
-        CPU_EIP_STATUS_R::new(self.bits)
+    pub fn cpu_eip_status(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("EMIP_STATUS")
-            .field("cpu_eip_status", &self.cpu_eip_status())
-            .finish()
-    }
-}
-#[doc = "PLIC EMIP Status Register\n\nYou can [`read`](crate::Reg::read) this register and get [`emip_status::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`EMIP_STATUS` register"]
 pub struct EMIP_STATUS_SPEC;
-impl crate::RegisterSpec for EMIP_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for EMIP_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`emip_status::R`](R) reader structure"]
-impl crate::Readable for EMIP_STATUS_SPEC {}
-#[doc = "`reset()` method sets EMIP_STATUS to value 0"]
-impl crate::Resettable for EMIP_STATUS_SPEC {}

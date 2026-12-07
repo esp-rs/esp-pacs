@@ -1,73 +1,63 @@
 #[doc = "Register `TX_STATUS` reader"]
-pub type R = crate::R<TX_STATUS_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `TX_STATUS` writer"]
-pub type W = crate::W<TX_STATUS_SPEC>;
-#[doc = "Field `TX_STATE` reader - "]
-pub type TX_STATE_R = crate::FieldReader;
-#[doc = "Field `TX_STATE` writer - "]
-pub type TX_STATE_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `TX_ABORT_STATUS` reader - "]
-pub type TX_ABORT_STATUS_R = crate::FieldReader;
-#[doc = "Field `TX_ABORT_STATUS` writer - "]
-pub type TX_ABORT_STATUS_W<'a, REG> = crate::FieldWriter<'a, REG, 5>;
-#[doc = "Field `TX_SEC_ERROR_CODE` reader - "]
-pub type TX_SEC_ERROR_CODE_R = crate::FieldReader;
-#[doc = "Field `TX_SEC_ERROR_CODE` writer - "]
-pub type TX_SEC_ERROR_CODE_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn tx_state(&self) -> TX_STATE_R {
-        TX_STATE_R::new((self.bits & 0x0f) as u8)
+    pub fn tx_state(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x0f) as u8)
     }
     #[doc = "Bits 4:8"]
     #[inline(always)]
-    pub fn tx_abort_status(&self) -> TX_ABORT_STATUS_R {
-        TX_ABORT_STATUS_R::new(((self.bits >> 4) & 0x1f) as u8)
+    pub fn tx_abort_status(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 4) & 0x1f) as u8)
     }
     #[doc = "Bits 16:19"]
     #[inline(always)]
-    pub fn tx_sec_error_code(&self) -> TX_SEC_ERROR_CODE_R {
-        TX_SEC_ERROR_CODE_R::new(((self.bits >> 16) & 0x0f) as u8)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TX_STATUS")
-            .field("tx_state", &self.tx_state())
-            .field("tx_abort_status", &self.tx_abort_status())
-            .field("tx_sec_error_code", &self.tx_sec_error_code())
-            .finish()
+    pub fn tx_sec_error_code(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 16) & 0x0f) as u8)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:3"]
     #[inline(always)]
-    pub fn tx_state(&mut self) -> TX_STATE_W<'_, TX_STATUS_SPEC> {
-        TX_STATE_W::new(self, 0)
+    pub fn tx_state(&mut self) -> crate::FieldWriter<'_, TX_STATUS_SPEC, 4> {
+        <crate::FieldWriter<'_, TX_STATUS_SPEC, 4>>::new(self, 0)
     }
     #[doc = "Bits 4:8"]
     #[inline(always)]
-    pub fn tx_abort_status(&mut self) -> TX_ABORT_STATUS_W<'_, TX_STATUS_SPEC> {
-        TX_ABORT_STATUS_W::new(self, 4)
+    pub fn tx_abort_status(&mut self) -> crate::FieldWriter<'_, TX_STATUS_SPEC, 5> {
+        <crate::FieldWriter<'_, TX_STATUS_SPEC, 5>>::new(self, 4)
     }
     #[doc = "Bits 16:19"]
     #[inline(always)]
-    pub fn tx_sec_error_code(&mut self) -> TX_SEC_ERROR_CODE_W<'_, TX_STATUS_SPEC> {
-        TX_SEC_ERROR_CODE_W::new(self, 16)
+    pub fn tx_sec_error_code(&mut self) -> crate::FieldWriter<'_, TX_STATUS_SPEC, 4> {
+        <crate::FieldWriter<'_, TX_STATUS_SPEC, 4>>::new(self, 16)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_status::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_status::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`TX_STATUS` register"]
 pub struct TX_STATUS_SPEC;
-impl crate::RegisterSpec for TX_STATUS_SPEC {
+unsafe impl crate::RegisterSpec for TX_STATUS_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`tx_status::R`](R) reader structure"]
-impl crate::Readable for TX_STATUS_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`tx_status::W`](W) writer structure"]
-impl crate::Writable for TX_STATUS_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets TX_STATUS to value 0"]
-impl crate::Resettable for TX_STATUS_SPEC {}

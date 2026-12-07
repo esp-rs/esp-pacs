@@ -1,43 +1,43 @@
 #[doc = "Register `BLEADVTIM` reader"]
-pub type R = crate::R<BLEADVTIM_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BLEADVTIM` writer"]
-pub type W = crate::W<BLEADVTIM_SPEC>;
-#[doc = "Field `ADVINT` reader - Time in us between sent advertisement packets"]
-pub type ADVINT_R = crate::FieldReader<u16>;
-#[doc = "Field `ADVINT` writer - Time in us between sent advertisement packets"]
-pub type ADVINT_W<'a, REG> = crate::FieldWriter<'a, REG, 14, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:13 - Time in us between sent advertisement packets"]
     #[inline(always)]
-    pub fn advint(&self) -> ADVINT_R {
-        ADVINT_R::new((self.bits & 0x3fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BLEADVTIM")
-            .field("advint", &self.advint())
-            .finish()
+    pub fn advint(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new((self.bits & 0x3fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:13 - Time in us between sent advertisement packets"]
     #[inline(always)]
-    pub fn advint(&mut self) -> ADVINT_W<'_, BLEADVTIM_SPEC> {
-        ADVINT_W::new(self, 0)
+    pub fn advint(&mut self) -> crate::FieldWriter<'_, BLEADVTIM_SPEC, 14, u16> {
+        <crate::FieldWriter<'_, BLEADVTIM_SPEC, 14, u16>>::new(self, 0)
     }
 }
-#[doc = "Advertising Packet Interval\n\nYou can [`read`](crate::Reg::read) this register and get [`bleadvtim::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bleadvtim::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BLEADVTIM` register"]
 pub struct BLEADVTIM_SPEC;
-impl crate::RegisterSpec for BLEADVTIM_SPEC {
+unsafe impl crate::RegisterSpec for BLEADVTIM_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`bleadvtim::R`](R) reader structure"]
-impl crate::Readable for BLEADVTIM_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`bleadvtim::W`](W) writer structure"]
-impl crate::Writable for BLEADVTIM_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BLEADVTIM to value 0"]
-impl crate::Resettable for BLEADVTIM_SPEC {}

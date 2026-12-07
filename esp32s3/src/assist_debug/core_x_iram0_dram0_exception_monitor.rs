@@ -1,47 +1,46 @@
 #[doc = "Register `CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR%s` reader"]
-pub type R = crate::R<CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR%s` writer"]
-pub type W = crate::W<CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC>;
-#[doc = "Field `LIMIT_CYCLE_0` reader - busy monitor window cycle"]
-pub type LIMIT_CYCLE_0_R = crate::FieldReader<u32>;
-#[doc = "Field `LIMIT_CYCLE_0` writer - busy monitor window cycle"]
-pub type LIMIT_CYCLE_0_W<'a, REG> = crate::FieldWriter<'a, REG, 20, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:19 - busy monitor window cycle"]
     #[inline(always)]
-    pub fn limit_cycle_0(&self) -> LIMIT_CYCLE_0_R {
-        LIMIT_CYCLE_0_R::new(self.bits & 0x000f_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR")
-            .field("limit_cycle_0", &self.limit_cycle_0())
-            .finish()
+    pub fn limit_cycle_0(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x000f_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:19 - busy monitor window cycle"]
     #[inline(always)]
     pub fn limit_cycle_0(
         &mut self,
-    ) -> LIMIT_CYCLE_0_W<'_, CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC> {
-        LIMIT_CYCLE_0_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC, 20, u32> {
+        <crate::FieldWriter<'_, CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC, 20, u32>>::new(self, 0)
     }
 }
-#[doc = "`¯\\_(ツ)_/¯`\n\nYou can [`read`](crate::Reg::read) this register and get [`core_x_iram0_dram0_exception_monitor::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`core_x_iram0_dram0_exception_monitor::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR%s` register"]
 pub struct CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC;
-impl crate::RegisterSpec for CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC {
+unsafe impl crate::RegisterSpec for CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`core_x_iram0_dram0_exception_monitor::R`](R) reader structure"]
-impl crate::Readable for CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`core_x_iram0_dram0_exception_monitor::W`](W) writer structure"]
-impl crate::Writable for CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR%s to value 0x000f_ffff"]
-impl crate::Resettable for CORE_X_IRAM0_DRAM0_EXCEPTION_MONITOR_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x000f_ffff;
 }

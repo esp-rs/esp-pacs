@@ -1,36 +1,32 @@
 #[doc = "Register `INT_CLR` writer"]
-pub type W = crate::W<INT_CLR_SPEC>;
-#[doc = "Field `SUPER_WDT` writer - Configure whether to clear the timeout interrupt signal sent by SWD to CPU.\\\\0: No\\\\1: Yes"]
-pub type SUPER_WDT_W<'a, REG> = crate::BitWriter1C<'a, REG>;
-#[doc = "Field `WDT` writer - Configure whether to clear the timeout interrupt signal sent by RWDT to CPU.\\\\0: No\\\\1: Yes"]
-pub type WDT_W<'a, REG> = crate::BitWriter1C<'a, REG>;
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for crate::generic::Reg<INT_CLR_SPEC> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "(not readable)")
-    }
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 30 - Configure whether to clear the timeout interrupt signal sent by SWD to CPU.\\\\0: No\\\\1: Yes"]
     #[inline(always)]
-    pub fn super_wdt(&mut self) -> SUPER_WDT_W<'_, INT_CLR_SPEC> {
-        SUPER_WDT_W::new(self, 30)
+    pub fn super_wdt(&mut self) -> crate::BitWriter1C<'_, INT_CLR_SPEC> {
+        <crate::BitWriter1C<'_, INT_CLR_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - Configure whether to clear the timeout interrupt signal sent by RWDT to CPU.\\\\0: No\\\\1: Yes"]
     #[inline(always)]
-    pub fn wdt(&mut self) -> WDT_W<'_, INT_CLR_SPEC> {
-        WDT_W::new(self, 31)
+    pub fn wdt(&mut self) -> crate::BitWriter1C<'_, INT_CLR_SPEC> {
+        <crate::BitWriter1C<'_, INT_CLR_SPEC>>::new(self, 31)
     }
 }
-#[doc = "The interrupt clear register of WDT\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clr::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`INT_CLR` register"]
 pub struct INT_CLR_SPEC;
-impl crate::RegisterSpec for INT_CLR_SPEC {
+unsafe impl crate::RegisterSpec for INT_CLR_SPEC {
     type Ux = u32;
-}
-#[doc = "`write(|w| ..)` method takes [`int_clr::W`](W) writer structure"]
-impl crate::Writable for INT_CLR_SPEC {
-    type Safety = crate::Unsafe;
+    type Access = crate::WriteOnly;
+    type R = ();
+    type W = W;
     const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0xc000_0000;
 }
-#[doc = "`reset()` method sets INT_CLR to value 0"]
-impl crate::Resettable for INT_CLR_SPEC {}

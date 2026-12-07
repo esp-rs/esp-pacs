@@ -1,76 +1,64 @@
 #[doc = "Register `RESET_STATE` reader"]
-pub type R = crate::R<RESET_STATE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RESET_STATE` writer"]
-pub type W = crate::W<RESET_STATE_SPEC>;
-#[doc = "Field `RESET_CAUSE_PROCPU` reader - Stores the CPU reset cause."]
-pub type RESET_CAUSE_PROCPU_R = crate::FieldReader;
-#[doc = "Field `RESET_CAUSE_APPCPU` reader - reset cause of APP CPU"]
-pub type RESET_CAUSE_APPCPU_R = crate::FieldReader;
-#[doc = "Field `APPCPU_STAT_VECTOR_SEL` reader - APP CPU state vector sel"]
-pub type APPCPU_STAT_VECTOR_SEL_R = crate::BitReader;
-#[doc = "Field `APPCPU_STAT_VECTOR_SEL` writer - APP CPU state vector sel"]
-pub type APPCPU_STAT_VECTOR_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `PROCPU_STAT_VECTOR_SEL` reader - Selects the CPU state vector."]
-pub type PROCPU_STAT_VECTOR_SEL_R = crate::BitReader;
-#[doc = "Field `PROCPU_STAT_VECTOR_SEL` writer - Selects the CPU state vector."]
-pub type PROCPU_STAT_VECTOR_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:5 - Stores the CPU reset cause."]
     #[inline(always)]
-    pub fn reset_cause_procpu(&self) -> RESET_CAUSE_PROCPU_R {
-        RESET_CAUSE_PROCPU_R::new((self.bits & 0x3f) as u8)
+    pub fn reset_cause_procpu(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0x3f) as u8)
     }
     #[doc = "Bits 6:11 - reset cause of APP CPU"]
     #[inline(always)]
-    pub fn reset_cause_appcpu(&self) -> RESET_CAUSE_APPCPU_R {
-        RESET_CAUSE_APPCPU_R::new(((self.bits >> 6) & 0x3f) as u8)
+    pub fn reset_cause_appcpu(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 6) & 0x3f) as u8)
     }
     #[doc = "Bit 12 - APP CPU state vector sel"]
     #[inline(always)]
-    pub fn appcpu_stat_vector_sel(&self) -> APPCPU_STAT_VECTOR_SEL_R {
-        APPCPU_STAT_VECTOR_SEL_R::new(((self.bits >> 12) & 1) != 0)
+    pub fn appcpu_stat_vector_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
     #[doc = "Bit 13 - Selects the CPU state vector."]
     #[inline(always)]
-    pub fn procpu_stat_vector_sel(&self) -> PROCPU_STAT_VECTOR_SEL_R {
-        PROCPU_STAT_VECTOR_SEL_R::new(((self.bits >> 13) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RESET_STATE")
-            .field("reset_cause_procpu", &self.reset_cause_procpu())
-            .field("reset_cause_appcpu", &self.reset_cause_appcpu())
-            .field("appcpu_stat_vector_sel", &self.appcpu_stat_vector_sel())
-            .field("procpu_stat_vector_sel", &self.procpu_stat_vector_sel())
-            .finish()
+    pub fn procpu_stat_vector_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 13) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 12 - APP CPU state vector sel"]
     #[inline(always)]
-    pub fn appcpu_stat_vector_sel(&mut self) -> APPCPU_STAT_VECTOR_SEL_W<'_, RESET_STATE_SPEC> {
-        APPCPU_STAT_VECTOR_SEL_W::new(self, 12)
+    pub fn appcpu_stat_vector_sel(&mut self) -> crate::BitWriter<'_, RESET_STATE_SPEC> {
+        <crate::BitWriter<'_, RESET_STATE_SPEC>>::new(self, 12)
     }
     #[doc = "Bit 13 - Selects the CPU state vector."]
     #[inline(always)]
-    pub fn procpu_stat_vector_sel(&mut self) -> PROCPU_STAT_VECTOR_SEL_W<'_, RESET_STATE_SPEC> {
-        PROCPU_STAT_VECTOR_SEL_W::new(self, 13)
+    pub fn procpu_stat_vector_sel(&mut self) -> crate::BitWriter<'_, RESET_STATE_SPEC> {
+        <crate::BitWriter<'_, RESET_STATE_SPEC>>::new(self, 13)
     }
 }
-#[doc = "Indicates the CPU reset source. For more information about the reset cause, please refer to Table \\ref{table:resetreasons} in Chapter \\ref{module:ResetandClock} \\textit{\nameref{module:ResetandClock}}.\n\nYou can [`read`](crate::Reg::read) this register and get [`reset_state::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`reset_state::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RESET_STATE` register"]
 pub struct RESET_STATE_SPEC;
-impl crate::RegisterSpec for RESET_STATE_SPEC {
+unsafe impl crate::RegisterSpec for RESET_STATE_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`reset_state::R`](R) reader structure"]
-impl crate::Readable for RESET_STATE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`reset_state::W`](W) writer structure"]
-impl crate::Writable for RESET_STATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RESET_STATE to value 0x3000"]
-impl crate::Resettable for RESET_STATE_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x3000;
 }

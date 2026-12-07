@@ -1,28 +1,25 @@
 #[doc = "Register `BLK7_W4` reader"]
-pub type R = crate::R<BLK7_W4_SPEC>;
-#[doc = "Field `BLOCK7_W4` reader - Otp block7 word4 data."]
-pub type BLOCK7_W4_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Otp block7 word4 data."]
     #[inline(always)]
-    pub fn block7_w4(&self) -> BLOCK7_W4_R {
-        BLOCK7_W4_R::new(self.bits)
+    pub fn block7_w4(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BLK7_W4")
-            .field("block7_w4", &self.block7_w4())
-            .finish()
-    }
-}
-#[doc = "Otp debuger block7 data register4.\n\nYou can [`read`](crate::Reg::read) this register and get [`blk7_w4::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BLK7_W4` register"]
 pub struct BLK7_W4_SPEC;
-impl crate::RegisterSpec for BLK7_W4_SPEC {
+unsafe impl crate::RegisterSpec for BLK7_W4_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`blk7_w4::R`](R) reader structure"]
-impl crate::Readable for BLK7_W4_SPEC {}
-#[doc = "`reset()` method sets BLK7_W4 to value 0"]
-impl crate::Resettable for BLK7_W4_SPEC {}

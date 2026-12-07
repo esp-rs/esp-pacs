@@ -1,28 +1,25 @@
 #[doc = "Register `LP_PROBE_OUT` reader"]
-pub type R = crate::R<LP_PROBE_OUT_SPEC>;
-#[doc = "Field `PROBE_TOP_OUT` reader - need_des"]
-pub type PROBE_TOP_OUT_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - need_des"]
     #[inline(always)]
-    pub fn probe_top_out(&self) -> PROBE_TOP_OUT_R {
-        PROBE_TOP_OUT_R::new(self.bits)
+    pub fn probe_top_out(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LP_PROBE_OUT")
-            .field("probe_top_out", &self.probe_top_out())
-            .finish()
-    }
-}
-#[doc = "need_des\n\nYou can [`read`](crate::Reg::read) this register and get [`lp_probe_out::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LP_PROBE_OUT` register"]
 pub struct LP_PROBE_OUT_SPEC;
-impl crate::RegisterSpec for LP_PROBE_OUT_SPEC {
+unsafe impl crate::RegisterSpec for LP_PROBE_OUT_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`lp_probe_out::R`](R) reader structure"]
-impl crate::Readable for LP_PROBE_OUT_SPEC {}
-#[doc = "`reset()` method sets LP_PROBE_OUT to value 0"]
-impl crate::Resettable for LP_PROBE_OUT_SPEC {}

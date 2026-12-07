@@ -1,73 +1,63 @@
 #[doc = "Register `CLK_GATE` reader"]
-pub type R = crate::R<CLK_GATE_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CLK_GATE` writer"]
-pub type W = crate::W<CLK_GATE_SPEC>;
-#[doc = "Field `CLK_EN` reader - "]
-pub type CLK_EN_R = crate::BitReader;
-#[doc = "Field `CLK_EN` writer - "]
-pub type CLK_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MST_CLK_ACTIVE` reader - "]
-pub type MST_CLK_ACTIVE_R = crate::BitReader;
-#[doc = "Field `MST_CLK_ACTIVE` writer - "]
-pub type MST_CLK_ACTIVE_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `MST_CLK_SEL` reader - "]
-pub type MST_CLK_SEL_R = crate::BitReader;
-#[doc = "Field `MST_CLK_SEL` writer - "]
-pub type MST_CLK_SEL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn clk_en(&self) -> CLK_EN_R {
-        CLK_EN_R::new((self.bits & 1) != 0)
+    pub fn clk_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn mst_clk_active(&self) -> MST_CLK_ACTIVE_R {
-        MST_CLK_ACTIVE_R::new(((self.bits >> 1) & 1) != 0)
+    pub fn mst_clk_active(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn mst_clk_sel(&self) -> MST_CLK_SEL_R {
-        MST_CLK_SEL_R::new(((self.bits >> 2) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CLK_GATE")
-            .field("clk_en", &self.clk_en())
-            .field("mst_clk_active", &self.mst_clk_active())
-            .field("mst_clk_sel", &self.mst_clk_sel())
-            .finish()
+    pub fn mst_clk_sel(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0"]
     #[inline(always)]
-    pub fn clk_en(&mut self) -> CLK_EN_W<'_, CLK_GATE_SPEC> {
-        CLK_EN_W::new(self, 0)
+    pub fn clk_en(&mut self) -> crate::BitWriter<'_, CLK_GATE_SPEC> {
+        <crate::BitWriter<'_, CLK_GATE_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1"]
     #[inline(always)]
-    pub fn mst_clk_active(&mut self) -> MST_CLK_ACTIVE_W<'_, CLK_GATE_SPEC> {
-        MST_CLK_ACTIVE_W::new(self, 1)
+    pub fn mst_clk_active(&mut self) -> crate::BitWriter<'_, CLK_GATE_SPEC> {
+        <crate::BitWriter<'_, CLK_GATE_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2"]
     #[inline(always)]
-    pub fn mst_clk_sel(&mut self) -> MST_CLK_SEL_W<'_, CLK_GATE_SPEC> {
-        MST_CLK_SEL_W::new(self, 2)
+    pub fn mst_clk_sel(&mut self) -> crate::BitWriter<'_, CLK_GATE_SPEC> {
+        <crate::BitWriter<'_, CLK_GATE_SPEC>>::new(self, 2)
     }
 }
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`clk_gate::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`clk_gate::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CLK_GATE` register"]
 pub struct CLK_GATE_SPEC;
-impl crate::RegisterSpec for CLK_GATE_SPEC {
+unsafe impl crate::RegisterSpec for CLK_GATE_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`clk_gate::R`](R) reader structure"]
-impl crate::Readable for CLK_GATE_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`clk_gate::W`](W) writer structure"]
-impl crate::Writable for CLK_GATE_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CLK_GATE to value 0"]
-impl crate::Resettable for CLK_GATE_SPEC {}

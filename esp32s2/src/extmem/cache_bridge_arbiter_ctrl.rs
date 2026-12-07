@@ -1,45 +1,45 @@
 #[doc = "Register `CACHE_BRIDGE_ARBITER_CTRL` reader"]
-pub type R = crate::R<CACHE_BRIDGE_ARBITER_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `CACHE_BRIDGE_ARBITER_CTRL` writer"]
-pub type W = crate::W<CACHE_BRIDGE_ARBITER_CTRL_SPEC>;
-#[doc = "Field `ALLOC_WB_HOLD_ARBITER` reader - Reserved."]
-pub type ALLOC_WB_HOLD_ARBITER_R = crate::BitReader;
-#[doc = "Field `ALLOC_WB_HOLD_ARBITER` writer - Reserved."]
-pub type ALLOC_WB_HOLD_ARBITER_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Reserved."]
     #[inline(always)]
-    pub fn alloc_wb_hold_arbiter(&self) -> ALLOC_WB_HOLD_ARBITER_R {
-        ALLOC_WB_HOLD_ARBITER_R::new((self.bits & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CACHE_BRIDGE_ARBITER_CTRL")
-            .field("alloc_wb_hold_arbiter", &self.alloc_wb_hold_arbiter())
-            .finish()
+    pub fn alloc_wb_hold_arbiter(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Reserved."]
     #[inline(always)]
     pub fn alloc_wb_hold_arbiter(
         &mut self,
-    ) -> ALLOC_WB_HOLD_ARBITER_W<'_, CACHE_BRIDGE_ARBITER_CTRL_SPEC> {
-        ALLOC_WB_HOLD_ARBITER_W::new(self, 0)
+    ) -> crate::BitWriter<'_, CACHE_BRIDGE_ARBITER_CTRL_SPEC> {
+        <crate::BitWriter<'_, CACHE_BRIDGE_ARBITER_CTRL_SPEC>>::new(self, 0)
     }
 }
-#[doc = "register description\n\nYou can [`read`](crate::Reg::read) this register and get [`cache_bridge_arbiter_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`cache_bridge_arbiter_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`CACHE_BRIDGE_ARBITER_CTRL` register"]
 pub struct CACHE_BRIDGE_ARBITER_CTRL_SPEC;
-impl crate::RegisterSpec for CACHE_BRIDGE_ARBITER_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for CACHE_BRIDGE_ARBITER_CTRL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`cache_bridge_arbiter_ctrl::R`](R) reader structure"]
-impl crate::Readable for CACHE_BRIDGE_ARBITER_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`cache_bridge_arbiter_ctrl::W`](W) writer structure"]
-impl crate::Writable for CACHE_BRIDGE_ARBITER_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets CACHE_BRIDGE_ARBITER_CTRL to value 0"]
-impl crate::Resettable for CACHE_BRIDGE_ARBITER_CTRL_SPEC {}

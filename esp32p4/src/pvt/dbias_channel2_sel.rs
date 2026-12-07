@@ -1,43 +1,45 @@
 #[doc = "Register `DBIAS_CHANNEL2_SEL` reader"]
-pub type R = crate::R<DBIAS_CHANNEL2_SEL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `DBIAS_CHANNEL2_SEL` writer"]
-pub type W = crate::W<DBIAS_CHANNEL2_SEL_SPEC>;
-#[doc = "Field `DBIAS_CHANNEL2_CFG` reader - needs field desc"]
-pub type DBIAS_CHANNEL2_CFG_R = crate::FieldReader<u32>;
-#[doc = "Field `DBIAS_CHANNEL2_CFG` writer - needs field desc"]
-pub type DBIAS_CHANNEL2_CFG_W<'a, REG> = crate::FieldWriter<'a, REG, 17, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:16 - needs field desc"]
     #[inline(always)]
-    pub fn dbias_channel2_cfg(&self) -> DBIAS_CHANNEL2_CFG_R {
-        DBIAS_CHANNEL2_CFG_R::new(self.bits & 0x0001_ffff)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("DBIAS_CHANNEL2_SEL")
-            .field("dbias_channel2_cfg", &self.dbias_channel2_cfg())
-            .finish()
+    pub fn dbias_channel2_cfg(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x0001_ffff)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:16 - needs field desc"]
     #[inline(always)]
-    pub fn dbias_channel2_cfg(&mut self) -> DBIAS_CHANNEL2_CFG_W<'_, DBIAS_CHANNEL2_SEL_SPEC> {
-        DBIAS_CHANNEL2_CFG_W::new(self, 0)
+    pub fn dbias_channel2_cfg(
+        &mut self,
+    ) -> crate::FieldWriter<'_, DBIAS_CHANNEL2_SEL_SPEC, 17, u32> {
+        <crate::FieldWriter<'_, DBIAS_CHANNEL2_SEL_SPEC, 17, u32>>::new(self, 0)
     }
 }
-#[doc = "needs desc\n\nYou can [`read`](crate::Reg::read) this register and get [`dbias_channel2_sel::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dbias_channel2_sel::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`DBIAS_CHANNEL2_SEL` register"]
 pub struct DBIAS_CHANNEL2_SEL_SPEC;
-impl crate::RegisterSpec for DBIAS_CHANNEL2_SEL_SPEC {
+unsafe impl crate::RegisterSpec for DBIAS_CHANNEL2_SEL_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`dbias_channel2_sel::R`](R) reader structure"]
-impl crate::Readable for DBIAS_CHANNEL2_SEL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`dbias_channel2_sel::W`](W) writer structure"]
-impl crate::Writable for DBIAS_CHANNEL2_SEL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets DBIAS_CHANNEL2_SEL to value 0"]
-impl crate::Resettable for DBIAS_CHANNEL2_SEL_SPEC {}

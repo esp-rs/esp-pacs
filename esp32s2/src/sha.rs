@@ -1,157 +1,158 @@
-#[repr(C)]
-#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    mode: MODE,
-    t_string: T_STRING,
-    t_length: T_LENGTH,
-    dma_block_num: DMA_BLOCK_NUM,
-    start: START,
-    continue_: CONTINUE,
-    busy: BUSY,
-    dma_start: DMA_START,
-    dma_continue: DMA_CONTINUE,
-    int_clear: INT_CLEAR,
-    int_ena: INT_ENA,
-    date: DATE,
-    _reserved12: [u8; 0x10],
-    h_mem: [H_MEM; 16],
-    m_mem: [M_MEM; 32],
+    ptr: *mut u8,
 }
+unsafe impl Send for RegisterBlock {}
 impl RegisterBlock {
+    #[doc = "Creates a register block accessor for the given address.\n\n# Safety\n\n`ptr` must point to a register block of this type."]
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr.cast() }
+    }
+    #[doc = r" Returns the address of the register block."]
+    #[inline(always)]
+    pub const fn as_ptr(self) -> *mut () {
+        self.ptr.cast()
+    }
     #[doc = "0x00 - Defines the algorithm of SHA accelerator"]
     #[inline(always)]
-    pub const fn mode(&self) -> &MODE {
-        &self.mode
+    pub const fn mode(self) -> MODE {
+        unsafe { <MODE>::from_ptr(self.ptr.wrapping_add(0).cast()) }
     }
     #[doc = "0x04 - String content register for calculating initial Hash Value (only effective for SHA-512/t)"]
     #[inline(always)]
-    pub const fn t_string(&self) -> &T_STRING {
-        &self.t_string
+    pub const fn t_string(self) -> T_STRING {
+        unsafe { <T_STRING>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
     #[doc = "0x08 - String length register for calculating initial Hash Value (only effective for SHA-512/t)"]
     #[inline(always)]
-    pub const fn t_length(&self) -> &T_LENGTH {
-        &self.t_length
+    pub const fn t_length(self) -> T_LENGTH {
+        unsafe { <T_LENGTH>::from_ptr(self.ptr.wrapping_add(8).cast()) }
     }
     #[doc = "0x0c - Block number register (only effective for DMA-SHA)"]
     #[inline(always)]
-    pub const fn dma_block_num(&self) -> &DMA_BLOCK_NUM {
-        &self.dma_block_num
+    pub const fn dma_block_num(self) -> DMA_BLOCK_NUM {
+        unsafe { <DMA_BLOCK_NUM>::from_ptr(self.ptr.wrapping_add(12).cast()) }
     }
     #[doc = "0x10 - Starts the SHA accelerator for Typical SHA operation"]
     #[inline(always)]
-    pub const fn start(&self) -> &START {
-        &self.start
+    pub const fn start(self) -> START {
+        unsafe { <START>::from_ptr(self.ptr.wrapping_add(16).cast()) }
     }
     #[doc = "0x14 - Continues SHA operation (only effective in Typical SHA mode)"]
     #[inline(always)]
-    pub const fn continue_(&self) -> &CONTINUE {
-        &self.continue_
+    pub const fn continue_(self) -> CONTINUE {
+        unsafe { <CONTINUE>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - Indicates if SHA Accelerator is busy or not"]
     #[inline(always)]
-    pub const fn busy(&self) -> &BUSY {
-        &self.busy
+    pub const fn busy(self) -> BUSY {
+        unsafe { <BUSY>::from_ptr(self.ptr.wrapping_add(24).cast()) }
     }
     #[doc = "0x1c - Starts the SHA accelerator for DMA-SHA operation"]
     #[inline(always)]
-    pub const fn dma_start(&self) -> &DMA_START {
-        &self.dma_start
+    pub const fn dma_start(self) -> DMA_START {
+        unsafe { <DMA_START>::from_ptr(self.ptr.wrapping_add(28).cast()) }
     }
     #[doc = "0x20 - Continues SHA operation (only effective in DMA-SHA mode)"]
     #[inline(always)]
-    pub const fn dma_continue(&self) -> &DMA_CONTINUE {
-        &self.dma_continue
+    pub const fn dma_continue(self) -> DMA_CONTINUE {
+        unsafe { <DMA_CONTINUE>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - DMA-SHA interrupt clear register"]
     #[inline(always)]
-    pub const fn int_clear(&self) -> &INT_CLEAR {
-        &self.int_clear
+    pub const fn int_clear(self) -> INT_CLEAR {
+        unsafe { <INT_CLEAR>::from_ptr(self.ptr.wrapping_add(36).cast()) }
     }
     #[doc = "0x28 - DMA-SHA interrupt enable register"]
     #[inline(always)]
-    pub const fn int_ena(&self) -> &INT_ENA {
-        &self.int_ena
+    pub const fn int_ena(self) -> INT_ENA {
+        unsafe { <INT_ENA>::from_ptr(self.ptr.wrapping_add(40).cast()) }
     }
     #[doc = "0x2c - Version control register"]
     #[inline(always)]
-    pub const fn date(&self) -> &DATE {
-        &self.date
+    pub const fn date(self) -> DATE {
+        unsafe { <DATE>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x40..0x80 - Hash value"]
     #[inline(always)]
-    pub const fn h_mem(&self, n: usize) -> &H_MEM {
-        &self.h_mem[n]
+    pub const fn h_mem(self, n: usize) -> H_MEM {
+        #[allow(clippy::no_effect)]
+        [(); 16][n];
+        unsafe { <H_MEM>::from_ptr(self.ptr.wrapping_add(64 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x40..0x80 - Hash value"]
     #[inline(always)]
-    pub fn h_mem_iter(&self) -> impl Iterator<Item = &H_MEM> {
-        self.h_mem.iter()
+    pub fn h_mem_iter(self) -> crate::ArrayIter<H_MEM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(64), 4, 16) }
     }
     #[doc = "0x80..0x100 - Message"]
     #[inline(always)]
-    pub const fn m_mem(&self, n: usize) -> &M_MEM {
-        &self.m_mem[n]
+    pub const fn m_mem(self, n: usize) -> M_MEM {
+        #[allow(clippy::no_effect)]
+        [(); 32][n];
+        unsafe { <M_MEM>::from_ptr(self.ptr.wrapping_add(128 + n * 4).cast()) }
     }
     #[doc = "Iterator for array of:"]
     #[doc = "0x80..0x100 - Message"]
     #[inline(always)]
-    pub fn m_mem_iter(&self) -> impl Iterator<Item = &M_MEM> {
-        self.m_mem.iter()
+    pub fn m_mem_iter(self) -> crate::ArrayIter<M_MEM> {
+        unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(128), 4, 32) }
     }
 }
-#[doc = "MODE (rw) register accessor: Defines the algorithm of SHA accelerator\n\nYou can [`read`](crate::Reg::read) this register and get [`mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mode`] module"]
+#[doc = "Defines the algorithm of SHA accelerator\n\nRead-write, reset value `0`. Fields: [`R`](mode::R), [`W`](mode::W)."]
 pub type MODE = crate::Reg<mode::MODE_SPEC>;
 #[doc = "Defines the algorithm of SHA accelerator"]
 pub mod mode;
-#[doc = "T_STRING (rw) register accessor: String content register for calculating initial Hash Value (only effective for SHA-512/t)\n\nYou can [`read`](crate::Reg::read) this register and get [`t_string::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`t_string::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@t_string`] module"]
+#[doc = "String content register for calculating initial Hash Value (only effective for SHA-512/t)\n\nRead-write, reset value `0`. Fields: [`R`](t_string::R), [`W`](t_string::W)."]
 pub type T_STRING = crate::Reg<t_string::T_STRING_SPEC>;
 #[doc = "String content register for calculating initial Hash Value (only effective for SHA-512/t)"]
 pub mod t_string;
-#[doc = "T_LENGTH (rw) register accessor: String length register for calculating initial Hash Value (only effective for SHA-512/t)\n\nYou can [`read`](crate::Reg::read) this register and get [`t_length::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`t_length::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@t_length`] module"]
+#[doc = "String length register for calculating initial Hash Value (only effective for SHA-512/t)\n\nRead-write, reset value `0`. Fields: [`R`](t_length::R), [`W`](t_length::W)."]
 pub type T_LENGTH = crate::Reg<t_length::T_LENGTH_SPEC>;
 #[doc = "String length register for calculating initial Hash Value (only effective for SHA-512/t)"]
 pub mod t_length;
-#[doc = "DMA_BLOCK_NUM (rw) register accessor: Block number register (only effective for DMA-SHA)\n\nYou can [`read`](crate::Reg::read) this register and get [`dma_block_num::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dma_block_num::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dma_block_num`] module"]
+#[doc = "Block number register (only effective for DMA-SHA)\n\nRead-write, reset value `0`. Fields: [`R`](dma_block_num::R), [`W`](dma_block_num::W)."]
 pub type DMA_BLOCK_NUM = crate::Reg<dma_block_num::DMA_BLOCK_NUM_SPEC>;
 #[doc = "Block number register (only effective for DMA-SHA)"]
 pub mod dma_block_num;
-#[doc = "START (w) register accessor: Starts the SHA accelerator for Typical SHA operation\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`start::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@start`] module"]
+#[doc = "Starts the SHA accelerator for Typical SHA operation\n\nWrite-only, reset value `0`. Fields: [`W`](start::W)."]
 pub type START = crate::Reg<start::START_SPEC>;
 #[doc = "Starts the SHA accelerator for Typical SHA operation"]
 pub mod start;
-#[doc = "CONTINUE (w) register accessor: Continues SHA operation (only effective in Typical SHA mode)\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`continue_::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@continue_`] module"]
+#[doc = "Continues SHA operation (only effective in Typical SHA mode)\n\nWrite-only, reset value `0`. Fields: [`W`](continue_::W)."]
 pub type CONTINUE = crate::Reg<continue_::CONTINUE_SPEC>;
 #[doc = "Continues SHA operation (only effective in Typical SHA mode)"]
 pub mod continue_;
-#[doc = "BUSY (r) register accessor: Indicates if SHA Accelerator is busy or not\n\nYou can [`read`](crate::Reg::read) this register and get [`busy::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@busy`] module"]
+#[doc = "Indicates if SHA Accelerator is busy or not\n\nRead-only, reset value `0`. Fields: [`R`](busy::R)."]
 pub type BUSY = crate::Reg<busy::BUSY_SPEC>;
 #[doc = "Indicates if SHA Accelerator is busy or not"]
 pub mod busy;
-#[doc = "DMA_START (w) register accessor: Starts the SHA accelerator for DMA-SHA operation\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dma_start::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dma_start`] module"]
+#[doc = "Starts the SHA accelerator for DMA-SHA operation\n\nWrite-only, reset value `0`. Fields: [`W`](dma_start::W)."]
 pub type DMA_START = crate::Reg<dma_start::DMA_START_SPEC>;
 #[doc = "Starts the SHA accelerator for DMA-SHA operation"]
 pub mod dma_start;
-#[doc = "DMA_CONTINUE (w) register accessor: Continues SHA operation (only effective in DMA-SHA mode)\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`dma_continue::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@dma_continue`] module"]
+#[doc = "Continues SHA operation (only effective in DMA-SHA mode)\n\nWrite-only, reset value `0`. Fields: [`W`](dma_continue::W)."]
 pub type DMA_CONTINUE = crate::Reg<dma_continue::DMA_CONTINUE_SPEC>;
 #[doc = "Continues SHA operation (only effective in DMA-SHA mode)"]
 pub mod dma_continue;
-#[doc = "INT_CLEAR (w) register accessor: DMA-SHA interrupt clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_clear::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_clear`] module"]
+#[doc = "DMA-SHA interrupt clear register\n\nWrite-only, reset value `0`. Fields: [`W`](int_clear::W)."]
 pub type INT_CLEAR = crate::Reg<int_clear::INT_CLEAR_SPEC>;
 #[doc = "DMA-SHA interrupt clear register"]
 pub mod int_clear;
-#[doc = "INT_ENA (rw) register accessor: DMA-SHA interrupt enable register\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+#[doc = "DMA-SHA interrupt enable register\n\nRead-write, reset value `0`. Fields: [`R`](int_ena::R), [`W`](int_ena::W)."]
 pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
 #[doc = "DMA-SHA interrupt enable register"]
 pub mod int_ena;
 pub use crate::aes::{date, DATE};
-#[doc = "H_MEM (rw) register accessor: Hash value\n\nYou can [`read`](crate::Reg::read) this register and get [`h_mem::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`h_mem::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@h_mem`] module"]
+#[doc = "Hash value\n\nRead-write, reset value `0`. Fields: [`R`](h_mem::R), [`W`](h_mem::W)."]
 pub type H_MEM = crate::Reg<h_mem::H_MEM_SPEC>;
 #[doc = "Hash value"]
 pub mod h_mem;
-#[doc = "M_MEM (rw) register accessor: Message\n\nYou can [`read`](crate::Reg::read) this register and get [`m_mem::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`m_mem::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@m_mem`] module"]
+#[doc = "Message\n\nRead-write, reset value `0`. Fields: [`R`](m_mem::R), [`W`](m_mem::W)."]
 pub type M_MEM = crate::Reg<m_mem::M_MEM_SPEC>;
 #[doc = "Message"]
 pub mod m_mem;

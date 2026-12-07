@@ -1,28 +1,25 @@
 #[doc = "Register `AF_SUM_C` reader"]
-pub type R = crate::R<AF_SUM_C_SPEC>;
-#[doc = "Field `AF_SUMC` reader - this field represents the result of accumulation of pix grad of focus window c"]
-pub type AF_SUMC_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:29 - this field represents the result of accumulation of pix grad of focus window c"]
     #[inline(always)]
-    pub fn af_sumc(&self) -> AF_SUMC_R {
-        AF_SUMC_R::new(self.bits & 0x3fff_ffff)
+    pub fn af_sumc(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits & 0x3fff_ffff)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("AF_SUM_C")
-            .field("af_sumc", &self.af_sumc())
-            .finish()
-    }
-}
-#[doc = "result of sum of af window c\n\nYou can [`read`](crate::Reg::read) this register and get [`af_sum_c::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`AF_SUM_C` register"]
 pub struct AF_SUM_C_SPEC;
-impl crate::RegisterSpec for AF_SUM_C_SPEC {
+unsafe impl crate::RegisterSpec for AF_SUM_C_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`af_sum_c::R`](R) reader structure"]
-impl crate::Readable for AF_SUM_C_SPEC {}
-#[doc = "`reset()` method sets AF_SUM_C to value 0"]
-impl crate::Resettable for AF_SUM_C_SPEC {}

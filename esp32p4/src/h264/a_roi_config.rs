@@ -1,58 +1,53 @@
 #[doc = "Register `A_ROI_CONFIG` reader"]
-pub type R = crate::R<A_ROI_CONFIG_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `A_ROI_CONFIG` writer"]
-pub type W = crate::W<A_ROI_CONFIG_SPEC>;
-#[doc = "Field `A_ROI_EN` reader - Configure whether or not to enable ROI in video A.\\\\0:not enable ROI\\\\1:enable ROI."]
-pub type A_ROI_EN_R = crate::BitReader;
-#[doc = "Field `A_ROI_EN` writer - Configure whether or not to enable ROI in video A.\\\\0:not enable ROI\\\\1:enable ROI."]
-pub type A_ROI_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `A_ROI_MODE` reader - Configure the mode of ROI in video A.\\\\0:fixed qp\\\\1:delta qp."]
-pub type A_ROI_MODE_R = crate::BitReader;
-#[doc = "Field `A_ROI_MODE` writer - Configure the mode of ROI in video A.\\\\0:fixed qp\\\\1:delta qp."]
-pub type A_ROI_MODE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Configure whether or not to enable ROI in video A.\\\\0:not enable ROI\\\\1:enable ROI."]
     #[inline(always)]
-    pub fn a_roi_en(&self) -> A_ROI_EN_R {
-        A_ROI_EN_R::new((self.bits & 1) != 0)
+    pub fn a_roi_en(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Configure the mode of ROI in video A.\\\\0:fixed qp\\\\1:delta qp."]
     #[inline(always)]
-    pub fn a_roi_mode(&self) -> A_ROI_MODE_R {
-        A_ROI_MODE_R::new(((self.bits >> 1) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("A_ROI_CONFIG")
-            .field("a_roi_en", &self.a_roi_en())
-            .field("a_roi_mode", &self.a_roi_mode())
-            .finish()
+    pub fn a_roi_mode(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Configure whether or not to enable ROI in video A.\\\\0:not enable ROI\\\\1:enable ROI."]
     #[inline(always)]
-    pub fn a_roi_en(&mut self) -> A_ROI_EN_W<'_, A_ROI_CONFIG_SPEC> {
-        A_ROI_EN_W::new(self, 0)
+    pub fn a_roi_en(&mut self) -> crate::BitWriter<'_, A_ROI_CONFIG_SPEC> {
+        <crate::BitWriter<'_, A_ROI_CONFIG_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Configure the mode of ROI in video A.\\\\0:fixed qp\\\\1:delta qp."]
     #[inline(always)]
-    pub fn a_roi_mode(&mut self) -> A_ROI_MODE_W<'_, A_ROI_CONFIG_SPEC> {
-        A_ROI_MODE_W::new(self, 1)
+    pub fn a_roi_mode(&mut self) -> crate::BitWriter<'_, A_ROI_CONFIG_SPEC> {
+        <crate::BitWriter<'_, A_ROI_CONFIG_SPEC>>::new(self, 1)
     }
 }
-#[doc = "Video A H264 ROI configure register.\n\nYou can [`read`](crate::Reg::read) this register and get [`a_roi_config::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`a_roi_config::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`A_ROI_CONFIG` register"]
 pub struct A_ROI_CONFIG_SPEC;
-impl crate::RegisterSpec for A_ROI_CONFIG_SPEC {
+unsafe impl crate::RegisterSpec for A_ROI_CONFIG_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`a_roi_config::R`](R) reader structure"]
-impl crate::Readable for A_ROI_CONFIG_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`a_roi_config::W`](W) writer structure"]
-impl crate::Writable for A_ROI_CONFIG_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets A_ROI_CONFIG to value 0"]
-impl crate::Resettable for A_ROI_CONFIG_SPEC {}

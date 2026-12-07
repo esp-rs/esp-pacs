@@ -1,113 +1,58 @@
 #[doc = "Register `FUNC_CTRL` reader"]
-pub type R = crate::R<FUNC_CTRL_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `FUNC_CTRL` writer"]
-pub type W = crate::W<FUNC_CTRL_SPEC>;
-#[doc = "Field `M_FUNC_EN(0-4)` reader - PMS M%s function enable"]
-pub type M_FUNC_EN_R = crate::BitReader;
-#[doc = "Field `M_FUNC_EN(0-4)` writer - PMS M%s function enable"]
-pub type M_FUNC_EN_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "PMS M(0-4) function enable"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `M0_FUNC_EN` field.</div>"]
     #[inline(always)]
-    pub fn m_func_en(&self, n: u8) -> M_FUNC_EN_R {
+    pub fn m_func_en(&self, n: u8) -> crate::BitReader {
         #[allow(clippy::no_effect)]
         [(); 5][n as usize];
-        M_FUNC_EN_R::new(((self.bits >> n) & 1) != 0)
+        <crate::BitReader>::new(((self.bits >> n) & 1) != 0)
     }
     #[doc = "Iterator for array of:"]
     #[doc = "PMS M(0-4) function enable"]
     #[inline(always)]
-    pub fn m_func_en_iter(&self) -> impl Iterator<Item = M_FUNC_EN_R> + '_ {
-        (0..5).map(move |n| M_FUNC_EN_R::new(((self.bits >> n) & 1) != 0))
-    }
-    #[doc = "Bit 0 - PMS M0 function enable"]
-    #[inline(always)]
-    pub fn m0_func_en(&self) -> M_FUNC_EN_R {
-        M_FUNC_EN_R::new((self.bits & 1) != 0)
-    }
-    #[doc = "Bit 1 - PMS M1 function enable"]
-    #[inline(always)]
-    pub fn m1_func_en(&self) -> M_FUNC_EN_R {
-        M_FUNC_EN_R::new(((self.bits >> 1) & 1) != 0)
-    }
-    #[doc = "Bit 2 - PMS M2 function enable"]
-    #[inline(always)]
-    pub fn m2_func_en(&self) -> M_FUNC_EN_R {
-        M_FUNC_EN_R::new(((self.bits >> 2) & 1) != 0)
-    }
-    #[doc = "Bit 3 - PMS M3 function enable"]
-    #[inline(always)]
-    pub fn m3_func_en(&self) -> M_FUNC_EN_R {
-        M_FUNC_EN_R::new(((self.bits >> 3) & 1) != 0)
-    }
-    #[doc = "Bit 4 - PMS M4 function enable"]
-    #[inline(always)]
-    pub fn m4_func_en(&self) -> M_FUNC_EN_R {
-        M_FUNC_EN_R::new(((self.bits >> 4) & 1) != 0)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FUNC_CTRL")
-            .field("m0_func_en", &self.m0_func_en())
-            .field("m1_func_en", &self.m1_func_en())
-            .field("m2_func_en", &self.m2_func_en())
-            .field("m3_func_en", &self.m3_func_en())
-            .field("m4_func_en", &self.m4_func_en())
-            .finish()
+    pub fn m_func_en_iter(&self) -> crate::FieldArrayIter<u32, crate::BitReader> {
+        crate::FieldArrayIter::new(self.bits, 0, 1, 1, 5)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "PMS M(0-4) function enable"]
     #[doc = ""]
     #[doc = "<div class=\"warning\">`n` is number of field in register. `n == 0` corresponds to `M0_FUNC_EN` field.</div>"]
     #[inline(always)]
-    pub fn m_func_en(&mut self, n: u8) -> M_FUNC_EN_W<'_, FUNC_CTRL_SPEC> {
+    pub fn m_func_en(&mut self, n: u8) -> crate::BitWriter<'_, FUNC_CTRL_SPEC> {
         #[allow(clippy::no_effect)]
         [(); 5][n as usize];
-        M_FUNC_EN_W::new(self, n)
-    }
-    #[doc = "Bit 0 - PMS M0 function enable"]
-    #[inline(always)]
-    pub fn m0_func_en(&mut self) -> M_FUNC_EN_W<'_, FUNC_CTRL_SPEC> {
-        M_FUNC_EN_W::new(self, 0)
-    }
-    #[doc = "Bit 1 - PMS M1 function enable"]
-    #[inline(always)]
-    pub fn m1_func_en(&mut self) -> M_FUNC_EN_W<'_, FUNC_CTRL_SPEC> {
-        M_FUNC_EN_W::new(self, 1)
-    }
-    #[doc = "Bit 2 - PMS M2 function enable"]
-    #[inline(always)]
-    pub fn m2_func_en(&mut self) -> M_FUNC_EN_W<'_, FUNC_CTRL_SPEC> {
-        M_FUNC_EN_W::new(self, 2)
-    }
-    #[doc = "Bit 3 - PMS M3 function enable"]
-    #[inline(always)]
-    pub fn m3_func_en(&mut self) -> M_FUNC_EN_W<'_, FUNC_CTRL_SPEC> {
-        M_FUNC_EN_W::new(self, 3)
-    }
-    #[doc = "Bit 4 - PMS M4 function enable"]
-    #[inline(always)]
-    pub fn m4_func_en(&mut self) -> M_FUNC_EN_W<'_, FUNC_CTRL_SPEC> {
-        M_FUNC_EN_W::new(self, 4)
+        <crate::BitWriter<'_, FUNC_CTRL_SPEC>>::new(self, n)
     }
 }
-#[doc = "APM function control register\n\nYou can [`read`](crate::Reg::read) this register and get [`func_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`func_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`FUNC_CTRL` register"]
 pub struct FUNC_CTRL_SPEC;
-impl crate::RegisterSpec for FUNC_CTRL_SPEC {
+unsafe impl crate::RegisterSpec for FUNC_CTRL_SPEC {
     type Ux = u32;
-}
-#[doc = "`read()` method returns [`func_ctrl::R`](R) reader structure"]
-impl crate::Readable for FUNC_CTRL_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`func_ctrl::W`](W) writer structure"]
-impl crate::Writable for FUNC_CTRL_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets FUNC_CTRL to value 0x1f"]
-impl crate::Resettable for FUNC_CTRL_SPEC {
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
     const RESET_VALUE: u32 = 0x1f;
 }

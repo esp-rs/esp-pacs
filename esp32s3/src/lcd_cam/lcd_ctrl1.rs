@@ -1,73 +1,63 @@
 #[doc = "Register `LCD_CTRL1` reader"]
-pub type R = crate::R<LCD_CTRL1_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `LCD_CTRL1` writer"]
-pub type W = crate::W<LCD_CTRL1_SPEC>;
-#[doc = "Field `LCD_VB_FRONT` reader - It is the vertical blank front porch of a frame."]
-pub type LCD_VB_FRONT_R = crate::FieldReader;
-#[doc = "Field `LCD_VB_FRONT` writer - It is the vertical blank front porch of a frame."]
-pub type LCD_VB_FRONT_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `LCD_HA_WIDTH` reader - It is the horizontal active width of a frame."]
-pub type LCD_HA_WIDTH_R = crate::FieldReader<u16>;
-#[doc = "Field `LCD_HA_WIDTH` writer - It is the horizontal active width of a frame."]
-pub type LCD_HA_WIDTH_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
-#[doc = "Field `LCD_HT_WIDTH` reader - It is the horizontal total width of a frame."]
-pub type LCD_HT_WIDTH_R = crate::FieldReader<u16>;
-#[doc = "Field `LCD_HT_WIDTH` writer - It is the horizontal total width of a frame."]
-pub type LCD_HT_WIDTH_W<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:7 - It is the vertical blank front porch of a frame."]
     #[inline(always)]
-    pub fn lcd_vb_front(&self) -> LCD_VB_FRONT_R {
-        LCD_VB_FRONT_R::new((self.bits & 0xff) as u8)
+    pub fn lcd_vb_front(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
     #[doc = "Bits 8:19 - It is the horizontal active width of a frame."]
     #[inline(always)]
-    pub fn lcd_ha_width(&self) -> LCD_HA_WIDTH_R {
-        LCD_HA_WIDTH_R::new(((self.bits >> 8) & 0x0fff) as u16)
+    pub fn lcd_ha_width(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 8) & 0x0fff) as u16)
     }
     #[doc = "Bits 20:31 - It is the horizontal total width of a frame."]
     #[inline(always)]
-    pub fn lcd_ht_width(&self) -> LCD_HT_WIDTH_R {
-        LCD_HT_WIDTH_R::new(((self.bits >> 20) & 0x0fff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LCD_CTRL1")
-            .field("lcd_vb_front", &self.lcd_vb_front())
-            .field("lcd_ha_width", &self.lcd_ha_width())
-            .field("lcd_ht_width", &self.lcd_ht_width())
-            .finish()
+    pub fn lcd_ht_width(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 20) & 0x0fff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:7 - It is the vertical blank front porch of a frame."]
     #[inline(always)]
-    pub fn lcd_vb_front(&mut self) -> LCD_VB_FRONT_W<'_, LCD_CTRL1_SPEC> {
-        LCD_VB_FRONT_W::new(self, 0)
+    pub fn lcd_vb_front(&mut self) -> crate::FieldWriter<'_, LCD_CTRL1_SPEC, 8> {
+        <crate::FieldWriter<'_, LCD_CTRL1_SPEC, 8>>::new(self, 0)
     }
     #[doc = "Bits 8:19 - It is the horizontal active width of a frame."]
     #[inline(always)]
-    pub fn lcd_ha_width(&mut self) -> LCD_HA_WIDTH_W<'_, LCD_CTRL1_SPEC> {
-        LCD_HA_WIDTH_W::new(self, 8)
+    pub fn lcd_ha_width(&mut self) -> crate::FieldWriter<'_, LCD_CTRL1_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, LCD_CTRL1_SPEC, 12, u16>>::new(self, 8)
     }
     #[doc = "Bits 20:31 - It is the horizontal total width of a frame."]
     #[inline(always)]
-    pub fn lcd_ht_width(&mut self) -> LCD_HT_WIDTH_W<'_, LCD_CTRL1_SPEC> {
-        LCD_HT_WIDTH_W::new(self, 20)
+    pub fn lcd_ht_width(&mut self) -> crate::FieldWriter<'_, LCD_CTRL1_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, LCD_CTRL1_SPEC, 12, u16>>::new(self, 20)
     }
 }
-#[doc = "LCD signal configuration register 1\n\nYou can [`read`](crate::Reg::read) this register and get [`lcd_ctrl1::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`lcd_ctrl1::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`LCD_CTRL1` register"]
 pub struct LCD_CTRL1_SPEC;
-impl crate::RegisterSpec for LCD_CTRL1_SPEC {
+unsafe impl crate::RegisterSpec for LCD_CTRL1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`lcd_ctrl1::R`](R) reader structure"]
-impl crate::Readable for LCD_CTRL1_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`lcd_ctrl1::W`](W) writer structure"]
-impl crate::Writable for LCD_CTRL1_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets LCD_CTRL1 to value 0"]
-impl crate::Resettable for LCD_CTRL1_SPEC {}

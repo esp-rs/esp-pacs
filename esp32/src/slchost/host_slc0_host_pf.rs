@@ -1,28 +1,25 @@
 #[doc = "Register `HOST_SLC0_HOST_PF` reader"]
-pub type R = crate::R<HOST_SLC0_HOST_PF_SPEC>;
-#[doc = "Field `HOST_SLC0_PF_DATA` reader - "]
-pub type HOST_SLC0_PF_DATA_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31"]
     #[inline(always)]
-    pub fn host_slc0_pf_data(&self) -> HOST_SLC0_PF_DATA_R {
-        HOST_SLC0_PF_DATA_R::new(self.bits)
+    pub fn host_slc0_pf_data(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HOST_SLC0_HOST_PF")
-            .field("host_slc0_pf_data", &self.host_slc0_pf_data())
-            .finish()
-    }
-}
-#[doc = "\n\nYou can [`read`](crate::Reg::read) this register and get [`host_slc0_host_pf::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`HOST_SLC0_HOST_PF` register"]
 pub struct HOST_SLC0_HOST_PF_SPEC;
-impl crate::RegisterSpec for HOST_SLC0_HOST_PF_SPEC {
+unsafe impl crate::RegisterSpec for HOST_SLC0_HOST_PF_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`host_slc0_host_pf::R`](R) reader structure"]
-impl crate::Readable for HOST_SLC0_HOST_PF_SPEC {}
-#[doc = "`reset()` method sets HOST_SLC0_HOST_PF to value 0"]
-impl crate::Resettable for HOST_SLC0_HOST_PF_SPEC {}

@@ -1,45 +1,45 @@
 #[doc = "Register `L2_MEM_RDN_ECO_LOW` reader"]
-pub type R = crate::R<L2_MEM_RDN_ECO_LOW_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `L2_MEM_RDN_ECO_LOW` writer"]
-pub type W = crate::W<L2_MEM_RDN_ECO_LOW_SPEC>;
-#[doc = "Field `REG_L2_MEM_RDN_ECO_LOW` reader - NA"]
-pub type REG_L2_MEM_RDN_ECO_LOW_R = crate::FieldReader<u32>;
-#[doc = "Field `REG_L2_MEM_RDN_ECO_LOW` writer - NA"]
-pub type REG_L2_MEM_RDN_ECO_LOW_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - NA"]
     #[inline(always)]
-    pub fn reg_l2_mem_rdn_eco_low(&self) -> REG_L2_MEM_RDN_ECO_LOW_R {
-        REG_L2_MEM_RDN_ECO_LOW_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("L2_MEM_RDN_ECO_LOW")
-            .field("reg_l2_mem_rdn_eco_low", &self.reg_l2_mem_rdn_eco_low())
-            .finish()
+    pub fn reg_l2_mem_rdn_eco_low(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - NA"]
     #[inline(always)]
     pub fn reg_l2_mem_rdn_eco_low(
         &mut self,
-    ) -> REG_L2_MEM_RDN_ECO_LOW_W<'_, L2_MEM_RDN_ECO_LOW_SPEC> {
-        REG_L2_MEM_RDN_ECO_LOW_W::new(self, 0)
+    ) -> crate::FieldWriter<'_, L2_MEM_RDN_ECO_LOW_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, L2_MEM_RDN_ECO_LOW_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "NA\n\nYou can [`read`](crate::Reg::read) this register and get [`l2_mem_rdn_eco_low::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`l2_mem_rdn_eco_low::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`L2_MEM_RDN_ECO_LOW` register"]
 pub struct L2_MEM_RDN_ECO_LOW_SPEC;
-impl crate::RegisterSpec for L2_MEM_RDN_ECO_LOW_SPEC {
+unsafe impl crate::RegisterSpec for L2_MEM_RDN_ECO_LOW_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`l2_mem_rdn_eco_low::R`](R) reader structure"]
-impl crate::Readable for L2_MEM_RDN_ECO_LOW_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`l2_mem_rdn_eco_low::W`](W) writer structure"]
-impl crate::Writable for L2_MEM_RDN_ECO_LOW_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets L2_MEM_RDN_ECO_LOW to value 0"]
-impl crate::Resettable for L2_MEM_RDN_ECO_LOW_SPEC {}

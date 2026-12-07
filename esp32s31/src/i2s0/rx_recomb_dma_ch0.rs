@@ -1,88 +1,73 @@
 #[doc = "Register `RX_RECOMB_DMA_CH0` reader"]
-pub type R = crate::R<RX_RECOMB_DMA_CH0_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `RX_RECOMB_DMA_CH0` writer"]
-pub type W = crate::W<RX_RECOMB_DMA_CH0_SPEC>;
-#[doc = "Field `VALID` reader - Set this bit to enable the adc-dma-channel."]
-pub type VALID_R = crate::BitReader;
-#[doc = "Field `VALID` writer - Set this bit to enable the adc-dma-channel."]
-pub type VALID_W<'a, REG> = crate::BitWriter<'a, REG>;
-#[doc = "Field `STYLE` reader - Set this field to set the recombined-dma-channel style. If choose to use i2s extracted ch 1&3 in 4 channels, the style should be: 6'b1010."]
-pub type STYLE_R = crate::FieldReader;
-#[doc = "Field `STYLE` writer - Set this field to set the recombined-dma-channel style. If choose to use i2s extracted ch 1&3 in 4 channels, the style should be: 6'b1010."]
-pub type STYLE_W<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-#[doc = "Field `ORDER` reader - Set this field to set the recombined-dma-channel order. If choose to use the order ch3 -> ch1, the order should be: 8'd7 = {2'd0,2'd0,2'd1,2'd3}."]
-pub type ORDER_R = crate::FieldReader;
-#[doc = "Field `ORDER` writer - Set this field to set the recombined-dma-channel order. If choose to use the order ch3 -> ch1, the order should be: 8'd7 = {2'd0,2'd0,2'd1,2'd3}."]
-pub type ORDER_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
-#[doc = "Field `EOF_NUM` reader - Set this field to set the receive eof byte length of the recombined-dma-channel."]
-pub type EOF_NUM_R = crate::FieldReader<u16>;
-#[doc = "Field `EOF_NUM` writer - Set this field to set the receive eof byte length of the recombined-dma-channel."]
-pub type EOF_NUM_W<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bit 0 - Set this bit to enable the adc-dma-channel."]
     #[inline(always)]
-    pub fn valid(&self) -> VALID_R {
-        VALID_R::new((self.bits & 1) != 0)
+    pub fn valid(&self) -> crate::BitReader {
+        <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:4 - Set this field to set the recombined-dma-channel style. If choose to use i2s extracted ch 1&3 in 4 channels, the style should be: 6'b1010."]
     #[inline(always)]
-    pub fn style(&self) -> STYLE_R {
-        STYLE_R::new(((self.bits >> 1) & 0x0f) as u8)
+    pub fn style(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 1) & 0x0f) as u8)
     }
     #[doc = "Bits 5:12 - Set this field to set the recombined-dma-channel order. If choose to use the order ch3 -> ch1, the order should be: 8'd7 = {2'd0,2'd0,2'd1,2'd3}."]
     #[inline(always)]
-    pub fn order(&self) -> ORDER_R {
-        ORDER_R::new(((self.bits >> 5) & 0xff) as u8)
+    pub fn order(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 5) & 0xff) as u8)
     }
     #[doc = "Bits 13:28 - Set this field to set the receive eof byte length of the recombined-dma-channel."]
     #[inline(always)]
-    pub fn eof_num(&self) -> EOF_NUM_R {
-        EOF_NUM_R::new(((self.bits >> 13) & 0xffff) as u16)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("RX_RECOMB_DMA_CH0")
-            .field("valid", &self.valid())
-            .field("style", &self.style())
-            .field("order", &self.order())
-            .field("eof_num", &self.eof_num())
-            .finish()
+    pub fn eof_num(&self) -> crate::FieldReader<u16> {
+        <crate::FieldReader<u16>>::new(((self.bits >> 13) & 0xffff) as u16)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bit 0 - Set this bit to enable the adc-dma-channel."]
     #[inline(always)]
-    pub fn valid(&mut self) -> VALID_W<'_, RX_RECOMB_DMA_CH0_SPEC> {
-        VALID_W::new(self, 0)
+    pub fn valid(&mut self) -> crate::BitWriter<'_, RX_RECOMB_DMA_CH0_SPEC> {
+        <crate::BitWriter<'_, RX_RECOMB_DMA_CH0_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:4 - Set this field to set the recombined-dma-channel style. If choose to use i2s extracted ch 1&3 in 4 channels, the style should be: 6'b1010."]
     #[inline(always)]
-    pub fn style(&mut self) -> STYLE_W<'_, RX_RECOMB_DMA_CH0_SPEC> {
-        STYLE_W::new(self, 1)
+    pub fn style(&mut self) -> crate::FieldWriter<'_, RX_RECOMB_DMA_CH0_SPEC, 4> {
+        <crate::FieldWriter<'_, RX_RECOMB_DMA_CH0_SPEC, 4>>::new(self, 1)
     }
     #[doc = "Bits 5:12 - Set this field to set the recombined-dma-channel order. If choose to use the order ch3 -> ch1, the order should be: 8'd7 = {2'd0,2'd0,2'd1,2'd3}."]
     #[inline(always)]
-    pub fn order(&mut self) -> ORDER_W<'_, RX_RECOMB_DMA_CH0_SPEC> {
-        ORDER_W::new(self, 5)
+    pub fn order(&mut self) -> crate::FieldWriter<'_, RX_RECOMB_DMA_CH0_SPEC, 8> {
+        <crate::FieldWriter<'_, RX_RECOMB_DMA_CH0_SPEC, 8>>::new(self, 5)
     }
     #[doc = "Bits 13:28 - Set this field to set the receive eof byte length of the recombined-dma-channel."]
     #[inline(always)]
-    pub fn eof_num(&mut self) -> EOF_NUM_W<'_, RX_RECOMB_DMA_CH0_SPEC> {
-        EOF_NUM_W::new(self, 13)
+    pub fn eof_num(&mut self) -> crate::FieldWriter<'_, RX_RECOMB_DMA_CH0_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, RX_RECOMB_DMA_CH0_SPEC, 16, u16>>::new(self, 13)
     }
 }
-#[doc = "I2S RX recombined-dma-channel configuration register\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_recomb_dma_ch0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_recomb_dma_ch0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`RX_RECOMB_DMA_CH0` register"]
 pub struct RX_RECOMB_DMA_CH0_SPEC;
-impl crate::RegisterSpec for RX_RECOMB_DMA_CH0_SPEC {
+unsafe impl crate::RegisterSpec for RX_RECOMB_DMA_CH0_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`rx_recomb_dma_ch0::R`](R) reader structure"]
-impl crate::Readable for RX_RECOMB_DMA_CH0_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`rx_recomb_dma_ch0::W`](W) writer structure"]
-impl crate::Writable for RX_RECOMB_DMA_CH0_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets RX_RECOMB_DMA_CH0 to value 0"]
-impl crate::Resettable for RX_RECOMB_DMA_CH0_SPEC {}

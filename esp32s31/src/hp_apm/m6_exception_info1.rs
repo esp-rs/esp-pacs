@@ -1,28 +1,25 @@
 #[doc = "Register `M6_EXCEPTION_INFO1` reader"]
-pub type R = crate::R<M6_EXCEPTION_INFO1_SPEC>;
-#[doc = "Field `M6_EXCEPTION_ADDR` reader - Represents exception addr."]
-pub type M6_EXCEPTION_ADDR_R = crate::FieldReader<u32>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Represents exception addr."]
     #[inline(always)]
-    pub fn m6_exception_addr(&self) -> M6_EXCEPTION_ADDR_R {
-        M6_EXCEPTION_ADDR_R::new(self.bits)
+    pub fn m6_exception_addr(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("M6_EXCEPTION_INFO1")
-            .field("m6_exception_addr", &self.m6_exception_addr())
-            .finish()
-    }
-}
-#[doc = "M6 exception_info1 register\n\nYou can [`read`](crate::Reg::read) this register and get [`m6_exception_info1::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`M6_EXCEPTION_INFO1` register"]
 pub struct M6_EXCEPTION_INFO1_SPEC;
-impl crate::RegisterSpec for M6_EXCEPTION_INFO1_SPEC {
+unsafe impl crate::RegisterSpec for M6_EXCEPTION_INFO1_SPEC {
     type Ux = u32;
+    type Access = crate::ReadOnly;
+    type R = R;
+    type W = ();
 }
-#[doc = "`read()` method returns [`m6_exception_info1::R`](R) reader structure"]
-impl crate::Readable for M6_EXCEPTION_INFO1_SPEC {}
-#[doc = "`reset()` method sets M6_EXCEPTION_INFO1 to value 0"]
-impl crate::Resettable for M6_EXCEPTION_INFO1_SPEC {}

@@ -1,43 +1,43 @@
 #[doc = "Register `BACKUP_DMA_CFG2` reader"]
-pub type R = crate::R<BACKUP_DMA_CFG2_SPEC>;
+#[repr(transparent)]
+pub struct R {
+    bits: u32,
+}
 #[doc = "Register `BACKUP_DMA_CFG2` writer"]
-pub type W = crate::W<BACKUP_DMA_CFG2_SPEC>;
-#[doc = "Field `LINK_ADDR_AON` reader - Set this field to configure link address."]
-pub type LINK_ADDR_AON_R = crate::FieldReader<u32>;
-#[doc = "Field `LINK_ADDR_AON` writer - Set this field to configure link address."]
-pub type LINK_ADDR_AON_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
+    #[doc = r" Reads raw bits from register."]
+    #[inline(always)]
+    pub const fn bits(&self) -> u32 {
+        self.bits
+    }
     #[doc = "Bits 0:31 - Set this field to configure link address."]
     #[inline(always)]
-    pub fn link_addr_aon(&self) -> LINK_ADDR_AON_R {
-        LINK_ADDR_AON_R::new(self.bits)
-    }
-}
-#[cfg(feature = "impl-register-debug")]
-impl core::fmt::Debug for R {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("BACKUP_DMA_CFG2")
-            .field("link_addr_aon", &self.link_addr_aon())
-            .finish()
+    pub fn link_addr_aon(&self) -> crate::FieldReader<u32> {
+        <crate::FieldReader<u32>>::new(self.bits)
     }
 }
 impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
     #[doc = "Bits 0:31 - Set this field to configure link address."]
     #[inline(always)]
-    pub fn link_addr_aon(&mut self) -> LINK_ADDR_AON_W<'_, BACKUP_DMA_CFG2_SPEC> {
-        LINK_ADDR_AON_W::new(self, 0)
+    pub fn link_addr_aon(&mut self) -> crate::FieldWriter<'_, BACKUP_DMA_CFG2_SPEC, 32, u32> {
+        <crate::FieldWriter<'_, BACKUP_DMA_CFG2_SPEC, 32, u32>>::new(self, 0)
     }
 }
-#[doc = "configure regdma always on register\n\nYou can [`read`](crate::Reg::read) this register and get [`backup_dma_cfg2::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`backup_dma_cfg2::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+#[doc = "`BACKUP_DMA_CFG2` register"]
 pub struct BACKUP_DMA_CFG2_SPEC;
-impl crate::RegisterSpec for BACKUP_DMA_CFG2_SPEC {
+unsafe impl crate::RegisterSpec for BACKUP_DMA_CFG2_SPEC {
     type Ux = u32;
+    type Access = crate::ReadWrite;
+    type R = R;
+    type W = W;
 }
-#[doc = "`read()` method returns [`backup_dma_cfg2::R`](R) reader structure"]
-impl crate::Readable for BACKUP_DMA_CFG2_SPEC {}
-#[doc = "`write(|w| ..)` method takes [`backup_dma_cfg2::W`](W) writer structure"]
-impl crate::Writable for BACKUP_DMA_CFG2_SPEC {
-    type Safety = crate::Unsafe;
-}
-#[doc = "`reset()` method sets BACKUP_DMA_CFG2 to value 0"]
-impl crate::Resettable for BACKUP_DMA_CFG2_SPEC {}
