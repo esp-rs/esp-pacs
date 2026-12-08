@@ -21,7 +21,7 @@ impl R {
     }
     #[doc = "Bit 25 - Configures whether or not to enable LP UART RX clock.\\\\ 0: Disable\\\\ 1: Enable\\\\"]
     #[inline(always)]
-    pub fn sclk_en(&self) -> crate::BitReader {
+    pub fn rx_sclk_en(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 25) & 1) != 0)
     }
     #[doc = "Bit 26 - Write 1 and then write 0 to reset LP UART TX."]
@@ -31,7 +31,7 @@ impl R {
     }
     #[doc = "Bit 27 - Write 1 and then write 0 to reset LP UART RX."]
     #[inline(always)]
-    pub fn rst_core(&self) -> crate::BitReader {
+    pub fn rx_rst_core(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
 }
@@ -49,7 +49,7 @@ impl W {
     }
     #[doc = "Bit 25 - Configures whether or not to enable LP UART RX clock.\\\\ 0: Disable\\\\ 1: Enable\\\\"]
     #[inline(always)]
-    pub fn sclk_en(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
+    pub fn rx_sclk_en(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
         <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 25)
     }
     #[doc = "Bit 26 - Write 1 and then write 0 to reset LP UART TX."]
@@ -59,7 +59,7 @@ impl W {
     }
     #[doc = "Bit 27 - Write 1 and then write 0 to reset LP UART RX."]
     #[inline(always)]
-    pub fn rst_core(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
+    pub fn rx_rst_core(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
         <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 27)
     }
 }

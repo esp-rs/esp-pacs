@@ -1,9 +1,9 @@
-#[doc = "Register `TXBRK_CONF_SYNC` reader"]
+#[doc = "Register `TXBRK_CONF` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `TXBRK_CONF_SYNC` writer"]
+#[doc = "Register `TXBRK_CONF` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -29,13 +29,13 @@ impl W {
     }
     #[doc = "Bits 0:7 - Configures the number of NULL characters to be sent after finishing data transmission.\\\\Valid only when LP_UART_TXD_BRK is 1."]
     #[inline(always)]
-    pub fn tx_brk_num(&mut self) -> crate::FieldWriter<'_, TXBRK_CONF_SYNC_SPEC, 8> {
-        <crate::FieldWriter<'_, TXBRK_CONF_SYNC_SPEC, 8>>::new(self, 0)
+    pub fn tx_brk_num(&mut self) -> crate::FieldWriter<'_, TXBRK_CONF_SPEC, 8> {
+        <crate::FieldWriter<'_, TXBRK_CONF_SPEC, 8>>::new(self, 0)
     }
 }
-#[doc = "`TXBRK_CONF_SYNC` register"]
-pub struct TXBRK_CONF_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for TXBRK_CONF_SYNC_SPEC {
+#[doc = "`TXBRK_CONF` register"]
+pub struct TXBRK_CONF_SPEC;
+unsafe impl crate::RegisterSpec for TXBRK_CONF_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

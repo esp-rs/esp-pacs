@@ -1,9 +1,9 @@
-#[doc = "Register `DELAY_CONF_SYNC` reader"]
+#[doc = "Register `DELAY_CONF` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `DELAY_CONF_SYNC` writer"]
+#[doc = "Register `DELAY_CONF` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -34,18 +34,18 @@ impl W {
     }
     #[doc = "Bit 1 - Configures whether or not to add a turnaround delay of 1 bit before the start bit.\\\\ 0: Not add\\\\ 1: Add\\\\"]
     #[inline(always)]
-    pub fn dl0_en(&mut self) -> crate::BitWriter<'_, DELAY_CONF_SYNC_SPEC> {
-        <crate::BitWriter<'_, DELAY_CONF_SYNC_SPEC>>::new(self, 1)
+    pub fn dl0_en(&mut self) -> crate::BitWriter<'_, DELAY_CONF_SPEC> {
+        <crate::BitWriter<'_, DELAY_CONF_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - Configures whether or not to add a turnaround delay of 1 bit after the stop bit.\\\\ 0: Not add\\\\ 1: Add\\\\"]
     #[inline(always)]
-    pub fn dl1_en(&mut self) -> crate::BitWriter<'_, DELAY_CONF_SYNC_SPEC> {
-        <crate::BitWriter<'_, DELAY_CONF_SYNC_SPEC>>::new(self, 2)
+    pub fn dl1_en(&mut self) -> crate::BitWriter<'_, DELAY_CONF_SPEC> {
+        <crate::BitWriter<'_, DELAY_CONF_SPEC>>::new(self, 2)
     }
 }
-#[doc = "`DELAY_CONF_SYNC` register"]
-pub struct DELAY_CONF_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for DELAY_CONF_SYNC_SPEC {
+#[doc = "`DELAY_CONF` register"]
+pub struct DELAY_CONF_SPEC;
+unsafe impl crate::RegisterSpec for DELAY_CONF_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

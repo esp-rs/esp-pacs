@@ -43,8 +43,8 @@ impl RegisterBlock {
     }
     #[doc = "0x14 - Clock divider configuration"]
     #[inline(always)]
-    pub const fn clkdiv_sync(self) -> CLKDIV_SYNC {
-        unsafe { <CLKDIV_SYNC>::from_ptr(self.ptr.wrapping_add(20).cast()) }
+    pub const fn clkdiv(self) -> CLKDIV {
+        unsafe { <CLKDIV>::from_ptr(self.ptr.wrapping_add(20).cast()) }
     }
     #[doc = "0x18 - RX filter configuration"]
     #[inline(always)]
@@ -58,8 +58,8 @@ impl RegisterBlock {
     }
     #[doc = "0x20 - Configuration register 0"]
     #[inline(always)]
-    pub const fn conf0_sync(self) -> CONF0_SYNC {
-        unsafe { <CONF0_SYNC>::from_ptr(self.ptr.wrapping_add(32).cast()) }
+    pub const fn conf0(self) -> CONF0 {
+        unsafe { <CONF0>::from_ptr(self.ptr.wrapping_add(32).cast()) }
     }
     #[doc = "0x24 - Configuration register 1"]
     #[inline(always)]
@@ -68,8 +68,8 @@ impl RegisterBlock {
     }
     #[doc = "0x2c - Hardware flow control configuration"]
     #[inline(always)]
-    pub const fn hwfc_conf_sync(self) -> HWFC_CONF_SYNC {
-        unsafe { <HWFC_CONF_SYNC>::from_ptr(self.ptr.wrapping_add(44).cast()) }
+    pub const fn hwfc_conf(self) -> HWFC_CONF {
+        unsafe { <HWFC_CONF>::from_ptr(self.ptr.wrapping_add(44).cast()) }
     }
     #[doc = "0x30 - LP UART sleep configuration register 0"]
     #[inline(always)]
@@ -88,8 +88,8 @@ impl RegisterBlock {
     }
     #[doc = "0x3c - Software flow control character configuration"]
     #[inline(always)]
-    pub const fn swfc_conf0_sync(self) -> SWFC_CONF0_SYNC {
-        unsafe { <SWFC_CONF0_SYNC>::from_ptr(self.ptr.wrapping_add(60).cast()) }
+    pub const fn swfc_conf0(self) -> SWFC_CONF0 {
+        unsafe { <SWFC_CONF0>::from_ptr(self.ptr.wrapping_add(60).cast()) }
     }
     #[doc = "0x40 - Software flow control character configuration"]
     #[inline(always)]
@@ -98,38 +98,38 @@ impl RegisterBlock {
     }
     #[doc = "0x44 - TX break character configuration"]
     #[inline(always)]
-    pub const fn txbrk_conf_sync(self) -> TXBRK_CONF_SYNC {
-        unsafe { <TXBRK_CONF_SYNC>::from_ptr(self.ptr.wrapping_add(68).cast()) }
+    pub const fn txbrk_conf(self) -> TXBRK_CONF {
+        unsafe { <TXBRK_CONF>::from_ptr(self.ptr.wrapping_add(68).cast()) }
     }
     #[doc = "0x48 - Frame end idle time configuration"]
     #[inline(always)]
-    pub const fn idle_conf_sync(self) -> IDLE_CONF_SYNC {
-        unsafe { <IDLE_CONF_SYNC>::from_ptr(self.ptr.wrapping_add(72).cast()) }
+    pub const fn idle_conf(self) -> IDLE_CONF {
+        unsafe { <IDLE_CONF>::from_ptr(self.ptr.wrapping_add(72).cast()) }
     }
     #[doc = "0x4c - RS485 mode configuration"]
     #[inline(always)]
-    pub const fn delay_conf_sync(self) -> DELAY_CONF_SYNC {
-        unsafe { <DELAY_CONF_SYNC>::from_ptr(self.ptr.wrapping_add(76).cast()) }
+    pub const fn delay_conf(self) -> DELAY_CONF {
+        unsafe { <DELAY_CONF>::from_ptr(self.ptr.wrapping_add(76).cast()) }
     }
     #[doc = "0x50 - Pre-sequence timing configuration"]
     #[inline(always)]
-    pub const fn at_cmd_precnt_sync(self) -> AT_CMD_PRECNT_SYNC {
-        unsafe { <AT_CMD_PRECNT_SYNC>::from_ptr(self.ptr.wrapping_add(80).cast()) }
+    pub const fn at_cmd_precnt(self) -> AT_CMD_PRECNT {
+        unsafe { <AT_CMD_PRECNT>::from_ptr(self.ptr.wrapping_add(80).cast()) }
     }
     #[doc = "0x54 - Post-sequence timing configuration"]
     #[inline(always)]
-    pub const fn at_cmd_postcnt_sync(self) -> AT_CMD_POSTCNT_SYNC {
-        unsafe { <AT_CMD_POSTCNT_SYNC>::from_ptr(self.ptr.wrapping_add(84).cast()) }
+    pub const fn at_cmd_postcnt(self) -> AT_CMD_POSTCNT {
+        unsafe { <AT_CMD_POSTCNT>::from_ptr(self.ptr.wrapping_add(84).cast()) }
     }
     #[doc = "0x58 - Timeout configuration"]
     #[inline(always)]
-    pub const fn at_cmd_gaptout_sync(self) -> AT_CMD_GAPTOUT_SYNC {
-        unsafe { <AT_CMD_GAPTOUT_SYNC>::from_ptr(self.ptr.wrapping_add(88).cast()) }
+    pub const fn at_cmd_gaptout(self) -> AT_CMD_GAPTOUT {
+        unsafe { <AT_CMD_GAPTOUT>::from_ptr(self.ptr.wrapping_add(88).cast()) }
     }
     #[doc = "0x5c - AT escape sequence detection configuration"]
     #[inline(always)]
-    pub const fn at_cmd_char_sync(self) -> AT_CMD_CHAR_SYNC {
-        unsafe { <AT_CMD_CHAR_SYNC>::from_ptr(self.ptr.wrapping_add(92).cast()) }
+    pub const fn at_cmd_char(self) -> AT_CMD_CHAR {
+        unsafe { <AT_CMD_CHAR>::from_ptr(self.ptr.wrapping_add(92).cast()) }
     }
     #[doc = "0x60 - UART memory power configuration"]
     #[inline(always)]
@@ -138,8 +138,8 @@ impl RegisterBlock {
     }
     #[doc = "0x64 - LP UART threshold and allocation configuration"]
     #[inline(always)]
-    pub const fn tout_conf_sync(self) -> TOUT_CONF_SYNC {
-        unsafe { <TOUT_CONF_SYNC>::from_ptr(self.ptr.wrapping_add(100).cast()) }
+    pub const fn tout_conf(self) -> TOUT_CONF {
+        unsafe { <TOUT_CONF>::from_ptr(self.ptr.wrapping_add(100).cast()) }
     }
     #[doc = "0x68 - TX FIFO write and read offset address"]
     #[inline(always)]
@@ -182,7 +182,7 @@ impl RegisterBlock {
         unsafe { <ID>::from_ptr(self.ptr.wrapping_add(156).cast()) }
     }
 }
-#[doc = "FIFO data register\n\nRead-only, reset value `0`. Fields: [`R`](fifo::R)."]
+#[doc = "FIFO data register\n\nRead-write, reset value `0`. Fields: [`R`](fifo::R), [`W`](fifo::W)."]
 pub type FIFO = crate::Reg<fifo::FIFO_SPEC>;
 #[doc = "FIFO data register"]
 pub mod fifo;
@@ -202,10 +202,10 @@ pub mod int_ena;
 pub type INT_CLR = crate::Reg<int_clr::INT_CLR_SPEC>;
 #[doc = "Interrupt clear bits"]
 pub mod int_clr;
-#[doc = "Clock divider configuration\n\nRead-write, reset value `0x02b6`. Fields: [`R`](clkdiv_sync::R), [`W`](clkdiv_sync::W)."]
-pub type CLKDIV_SYNC = crate::Reg<clkdiv_sync::CLKDIV_SYNC_SPEC>;
+#[doc = "Clock divider configuration\n\nRead-write, reset value `0x02b6`. Fields: [`R`](clkdiv::R), [`W`](clkdiv::W)."]
+pub type CLKDIV = crate::Reg<clkdiv::CLKDIV_SPEC>;
 #[doc = "Clock divider configuration"]
-pub mod clkdiv_sync;
+pub mod clkdiv;
 #[doc = "RX filter configuration\n\nRead-write, reset value `0x08`. Fields: [`R`](rx_filt::R), [`W`](rx_filt::W)."]
 pub type RX_FILT = crate::Reg<rx_filt::RX_FILT_SPEC>;
 #[doc = "RX filter configuration"]
@@ -214,18 +214,18 @@ pub mod rx_filt;
 pub type STATUS = crate::Reg<status::STATUS_SPEC>;
 #[doc = "LP UART status register"]
 pub mod status;
-#[doc = "Configuration register 0\n\nRead-write, reset value `0x1c`. Fields: [`R`](conf0_sync::R), [`W`](conf0_sync::W)."]
-pub type CONF0_SYNC = crate::Reg<conf0_sync::CONF0_SYNC_SPEC>;
+#[doc = "Configuration register 0\n\nRead-write, reset value `0x1c`. Fields: [`R`](conf0::R), [`W`](conf0::W)."]
+pub type CONF0 = crate::Reg<conf0::CONF0_SPEC>;
 #[doc = "Configuration register 0"]
-pub mod conf0_sync;
+pub mod conf0;
 #[doc = "Configuration register 1\n\nRead-write, reset value `0x6060`. Fields: [`R`](conf1::R), [`W`](conf1::W)."]
 pub type CONF1 = crate::Reg<conf1::CONF1_SPEC>;
 #[doc = "Configuration register 1"]
 pub mod conf1;
-#[doc = "Hardware flow control configuration\n\nRead-write, reset value `0`. Fields: [`R`](hwfc_conf_sync::R), [`W`](hwfc_conf_sync::W)."]
-pub type HWFC_CONF_SYNC = crate::Reg<hwfc_conf_sync::HWFC_CONF_SYNC_SPEC>;
+#[doc = "Hardware flow control configuration\n\nRead-write, reset value `0`. Fields: [`R`](hwfc_conf::R), [`W`](hwfc_conf::W)."]
+pub type HWFC_CONF = crate::Reg<hwfc_conf::HWFC_CONF_SPEC>;
 #[doc = "Hardware flow control configuration"]
-pub mod hwfc_conf_sync;
+pub mod hwfc_conf;
 #[doc = "LP UART sleep configuration register 0\n\nRead-write, reset value `0`. Fields: [`R`](sleep_conf0::R), [`W`](sleep_conf0::W)."]
 pub type SLEEP_CONF0 = crate::Reg<sleep_conf0::SLEEP_CONF0_SPEC>;
 #[doc = "LP UART sleep configuration register 0"]
@@ -238,50 +238,50 @@ pub mod sleep_conf1;
 pub type SLEEP_CONF2 = crate::Reg<sleep_conf2::SLEEP_CONF2_SPEC>;
 #[doc = "LP UART sleep configuration register 2"]
 pub mod sleep_conf2;
-#[doc = "Software flow control character configuration\n\nRead-write, reset value `0x1311`. Fields: [`R`](swfc_conf0_sync::R), [`W`](swfc_conf0_sync::W)."]
-pub type SWFC_CONF0_SYNC = crate::Reg<swfc_conf0_sync::SWFC_CONF0_SYNC_SPEC>;
+#[doc = "Software flow control character configuration\n\nRead-write, reset value `0x1311`. Fields: [`R`](swfc_conf0::R), [`W`](swfc_conf0::W)."]
+pub type SWFC_CONF0 = crate::Reg<swfc_conf0::SWFC_CONF0_SPEC>;
 #[doc = "Software flow control character configuration"]
-pub mod swfc_conf0_sync;
+pub mod swfc_conf0;
 #[doc = "Software flow control character configuration\n\nRead-write, reset value `0x6000`. Fields: [`R`](swfc_conf1::R), [`W`](swfc_conf1::W)."]
 pub type SWFC_CONF1 = crate::Reg<swfc_conf1::SWFC_CONF1_SPEC>;
 #[doc = "Software flow control character configuration"]
 pub mod swfc_conf1;
-#[doc = "TX break character configuration\n\nRead-write, reset value `0x0a`. Fields: [`R`](txbrk_conf_sync::R), [`W`](txbrk_conf_sync::W)."]
-pub type TXBRK_CONF_SYNC = crate::Reg<txbrk_conf_sync::TXBRK_CONF_SYNC_SPEC>;
+#[doc = "TX break character configuration\n\nRead-write, reset value `0x0a`. Fields: [`R`](txbrk_conf::R), [`W`](txbrk_conf::W)."]
+pub type TXBRK_CONF = crate::Reg<txbrk_conf::TXBRK_CONF_SPEC>;
 #[doc = "TX break character configuration"]
-pub mod txbrk_conf_sync;
-#[doc = "Frame end idle time configuration\n\nRead-write, reset value `0x0004_0100`. Fields: [`R`](idle_conf_sync::R), [`W`](idle_conf_sync::W)."]
-pub type IDLE_CONF_SYNC = crate::Reg<idle_conf_sync::IDLE_CONF_SYNC_SPEC>;
+pub mod txbrk_conf;
+#[doc = "Frame end idle time configuration\n\nRead-write, reset value `0x0004_0100`. Fields: [`R`](idle_conf::R), [`W`](idle_conf::W)."]
+pub type IDLE_CONF = crate::Reg<idle_conf::IDLE_CONF_SPEC>;
 #[doc = "Frame end idle time configuration"]
-pub mod idle_conf_sync;
-#[doc = "RS485 mode configuration\n\nRead-write, reset value `0`. Fields: [`R`](delay_conf_sync::R), [`W`](delay_conf_sync::W)."]
-pub type DELAY_CONF_SYNC = crate::Reg<delay_conf_sync::DELAY_CONF_SYNC_SPEC>;
+pub mod idle_conf;
+#[doc = "RS485 mode configuration\n\nRead-write, reset value `0`. Fields: [`R`](delay_conf::R), [`W`](delay_conf::W)."]
+pub type DELAY_CONF = crate::Reg<delay_conf::DELAY_CONF_SPEC>;
 #[doc = "RS485 mode configuration"]
-pub mod delay_conf_sync;
-#[doc = "Pre-sequence timing configuration\n\nRead-write, reset value `0x0901`. Fields: [`R`](at_cmd_precnt_sync::R), [`W`](at_cmd_precnt_sync::W)."]
-pub type AT_CMD_PRECNT_SYNC = crate::Reg<at_cmd_precnt_sync::AT_CMD_PRECNT_SYNC_SPEC>;
+pub mod delay_conf;
+#[doc = "Pre-sequence timing configuration\n\nRead-write, reset value `0x0901`. Fields: [`R`](at_cmd_precnt::R), [`W`](at_cmd_precnt::W)."]
+pub type AT_CMD_PRECNT = crate::Reg<at_cmd_precnt::AT_CMD_PRECNT_SPEC>;
 #[doc = "Pre-sequence timing configuration"]
-pub mod at_cmd_precnt_sync;
-#[doc = "Post-sequence timing configuration\n\nRead-write, reset value `0x0901`. Fields: [`R`](at_cmd_postcnt_sync::R), [`W`](at_cmd_postcnt_sync::W)."]
-pub type AT_CMD_POSTCNT_SYNC = crate::Reg<at_cmd_postcnt_sync::AT_CMD_POSTCNT_SYNC_SPEC>;
+pub mod at_cmd_precnt;
+#[doc = "Post-sequence timing configuration\n\nRead-write, reset value `0x0901`. Fields: [`R`](at_cmd_postcnt::R), [`W`](at_cmd_postcnt::W)."]
+pub type AT_CMD_POSTCNT = crate::Reg<at_cmd_postcnt::AT_CMD_POSTCNT_SPEC>;
 #[doc = "Post-sequence timing configuration"]
-pub mod at_cmd_postcnt_sync;
-#[doc = "Timeout configuration\n\nRead-write, reset value `0x0b`. Fields: [`R`](at_cmd_gaptout_sync::R), [`W`](at_cmd_gaptout_sync::W)."]
-pub type AT_CMD_GAPTOUT_SYNC = crate::Reg<at_cmd_gaptout_sync::AT_CMD_GAPTOUT_SYNC_SPEC>;
+pub mod at_cmd_postcnt;
+#[doc = "Timeout configuration\n\nRead-write, reset value `0x0b`. Fields: [`R`](at_cmd_gaptout::R), [`W`](at_cmd_gaptout::W)."]
+pub type AT_CMD_GAPTOUT = crate::Reg<at_cmd_gaptout::AT_CMD_GAPTOUT_SPEC>;
 #[doc = "Timeout configuration"]
-pub mod at_cmd_gaptout_sync;
-#[doc = "AT escape sequence detection configuration\n\nRead-write, reset value `0x032b`. Fields: [`R`](at_cmd_char_sync::R), [`W`](at_cmd_char_sync::W)."]
-pub type AT_CMD_CHAR_SYNC = crate::Reg<at_cmd_char_sync::AT_CMD_CHAR_SYNC_SPEC>;
+pub mod at_cmd_gaptout;
+#[doc = "AT escape sequence detection configuration\n\nRead-write, reset value `0x032b`. Fields: [`R`](at_cmd_char::R), [`W`](at_cmd_char::W)."]
+pub type AT_CMD_CHAR = crate::Reg<at_cmd_char::AT_CMD_CHAR_SPEC>;
 #[doc = "AT escape sequence detection configuration"]
-pub mod at_cmd_char_sync;
+pub mod at_cmd_char;
 #[doc = "UART memory power configuration\n\nRead-write, reset value `0`. Fields: [`R`](mem_conf::R), [`W`](mem_conf::W)."]
 pub type MEM_CONF = crate::Reg<mem_conf::MEM_CONF_SPEC>;
 #[doc = "UART memory power configuration"]
 pub mod mem_conf;
-#[doc = "LP UART threshold and allocation configuration\n\nRead-write, reset value `0x28`. Fields: [`R`](tout_conf_sync::R), [`W`](tout_conf_sync::W)."]
-pub type TOUT_CONF_SYNC = crate::Reg<tout_conf_sync::TOUT_CONF_SYNC_SPEC>;
+#[doc = "LP UART threshold and allocation configuration\n\nRead-write, reset value `0x28`. Fields: [`R`](tout_conf::R), [`W`](tout_conf::W)."]
+pub type TOUT_CONF = crate::Reg<tout_conf::TOUT_CONF_SPEC>;
 #[doc = "LP UART threshold and allocation configuration"]
-pub mod tout_conf_sync;
+pub mod tout_conf;
 #[doc = "TX FIFO write and read offset address\n\nRead-only, reset value `0`. Fields: [`R`](mem_tx_status::R)."]
 pub type MEM_TX_STATUS = crate::Reg<mem_tx_status::MEM_TX_STATUS_SPEC>;
 #[doc = "TX FIFO write and read offset address"]
