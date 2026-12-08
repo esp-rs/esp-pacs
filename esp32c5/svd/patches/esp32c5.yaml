@@ -841,7 +841,7 @@ TIMG0:
       - "T1_"
   _include: ../../../common_patches/tim_collect.yaml
 
-UART0:
+"UART0,LP_UART":
   _strip_end: "_SYNC"
 
   CLKDIV:
@@ -853,6 +853,8 @@ UART0:
     _modify:
       RXFIFO_RD_BYTE:
         access: read-write
+
+UART0:
   _include: ../../../common_patches/int_strip.yaml
 
 _modify:
