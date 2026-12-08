@@ -476,12 +476,21 @@ impl<REG: RegisterSpec> Reg<REG> {
         self.ptr.cast()
     }
     #[inline(always)]
+    fn aligned_ptr(&self) -> *mut REG::Ux {
+        if cfg!(debug_assertions) {
+            let addr = self.ptr as usize & !(core::mem::align_of::<REG::Ux>() - 1);
+            addr as *mut REG::Ux
+        } else {
+            self.as_ptr()
+        }
+    }
+    #[inline(always)]
     fn get(&self) -> REG::Ux {
-        unsafe { self.as_ptr().read_volatile() }
+        unsafe { self.aligned_ptr().read_volatile() }
     }
     #[inline(always)]
     fn set(&self, bits: REG::Ux) {
-        unsafe { self.as_ptr().write_volatile(bits) }
+        unsafe { self.aligned_ptr().write_volatile(bits) }
     }
 }
 impl<REG: RegisterSpec> Reg<REG>
