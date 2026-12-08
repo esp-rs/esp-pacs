@@ -16,12 +16,12 @@ impl R {
     }
     #[doc = "Bits 26:28 - Factor of saradc filter1"]
     #[inline(always)]
-    pub fn apb_saradc_filter_factor1(&self) -> crate::FieldReader {
+    pub fn filter_factor1(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 26) & 7) as u8)
     }
     #[doc = "Bits 29:31 - Factor of saradc filter0"]
     #[inline(always)]
-    pub fn apb_saradc_filter_factor0(&self) -> crate::FieldReader {
+    pub fn filter_factor0(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 29) & 7) as u8)
     }
 }
@@ -34,12 +34,12 @@ impl W {
     }
     #[doc = "Bits 26:28 - Factor of saradc filter1"]
     #[inline(always)]
-    pub fn apb_saradc_filter_factor1(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3> {
+    pub fn filter_factor1(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3> {
         <crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3>>::new(self, 26)
     }
     #[doc = "Bits 29:31 - Factor of saradc filter0"]
     #[inline(always)]
-    pub fn apb_saradc_filter_factor0(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3> {
+    pub fn filter_factor0(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3> {
         <crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3>>::new(self, 29)
     }
 }

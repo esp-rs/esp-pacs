@@ -11,7 +11,7 @@ impl R {
     }
     #[doc = "Bits 0:31 - saradc1 status about data and channel"]
     #[inline(always)]
-    pub fn saradc_sar1_status(&self) -> crate::FieldReader<u32> {
+    pub fn sar1_status(&self) -> crate::FieldReader<u32> {
         <crate::FieldReader<u32>>::new(self.bits)
     }
 }

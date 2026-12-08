@@ -16,17 +16,17 @@ impl R {
     }
     #[doc = "Bits 18:21 - configure filter1 to adc channel"]
     #[inline(always)]
-    pub fn apb_saradc_filter_channel1(&self) -> crate::FieldReader {
+    pub fn filter_channel1(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 18) & 0x0f) as u8)
     }
     #[doc = "Bits 22:25 - configure filter0 to adc channel"]
     #[inline(always)]
-    pub fn apb_saradc_filter_channel0(&self) -> crate::FieldReader {
+    pub fn filter_channel0(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 22) & 0x0f) as u8)
     }
     #[doc = "Bit 31 - enable apb_adc1_filter"]
     #[inline(always)]
-    pub fn apb_saradc_filter_reset(&self) -> crate::BitReader {
+    pub fn filter_reset(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
@@ -39,17 +39,17 @@ impl W {
     }
     #[doc = "Bits 18:21 - configure filter1 to adc channel"]
     #[inline(always)]
-    pub fn apb_saradc_filter_channel1(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL0_SPEC, 4> {
+    pub fn filter_channel1(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL0_SPEC, 4> {
         <crate::FieldWriter<'_, FILTER_CTRL0_SPEC, 4>>::new(self, 18)
     }
     #[doc = "Bits 22:25 - configure filter0 to adc channel"]
     #[inline(always)]
-    pub fn apb_saradc_filter_channel0(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL0_SPEC, 4> {
+    pub fn filter_channel0(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL0_SPEC, 4> {
         <crate::FieldWriter<'_, FILTER_CTRL0_SPEC, 4>>::new(self, 22)
     }
     #[doc = "Bit 31 - enable apb_adc1_filter"]
     #[inline(always)]
-    pub fn apb_saradc_filter_reset(&mut self) -> crate::BitWriter<'_, FILTER_CTRL0_SPEC> {
+    pub fn filter_reset(&mut self) -> crate::BitWriter<'_, FILTER_CTRL0_SPEC> {
         <crate::BitWriter<'_, FILTER_CTRL0_SPEC>>::new(self, 31)
     }
 }

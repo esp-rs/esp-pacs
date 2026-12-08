@@ -16,22 +16,22 @@ impl R {
     }
     #[doc = "Bits 0:11 - the time that power up tsens need wait"]
     #[inline(always)]
-    pub fn tsens_xpd_wait(&self) -> crate::FieldReader<u16> {
+    pub fn xpd_wait(&self) -> crate::FieldReader<u16> {
         <crate::FieldReader<u16>>::new((self.bits & 0x0fff) as u16)
     }
     #[doc = "Bits 12:13 - force power up tsens"]
     #[inline(always)]
-    pub fn tsens_xpd_force(&self) -> crate::FieldReader {
+    pub fn xpd_force(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 12) & 3) as u8)
     }
     #[doc = "Bit 14 - inv tsens clk"]
     #[inline(always)]
-    pub fn tsens_clk_inv(&self) -> crate::BitReader {
+    pub fn clk_inv(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 14) & 1) != 0)
     }
     #[doc = "Bit 15 - tsens clk select"]
     #[inline(always)]
-    pub fn tsens_clk_sel(&self) -> crate::BitReader {
+    pub fn clk_sel(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 15) & 1) != 0)
     }
 }
@@ -44,22 +44,22 @@ impl W {
     }
     #[doc = "Bits 0:11 - the time that power up tsens need wait"]
     #[inline(always)]
-    pub fn tsens_xpd_wait(&mut self) -> crate::FieldWriter<'_, TSENS_CTRL2_SPEC, 12, u16> {
+    pub fn xpd_wait(&mut self) -> crate::FieldWriter<'_, TSENS_CTRL2_SPEC, 12, u16> {
         <crate::FieldWriter<'_, TSENS_CTRL2_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bits 12:13 - force power up tsens"]
     #[inline(always)]
-    pub fn tsens_xpd_force(&mut self) -> crate::FieldWriter<'_, TSENS_CTRL2_SPEC, 2> {
+    pub fn xpd_force(&mut self) -> crate::FieldWriter<'_, TSENS_CTRL2_SPEC, 2> {
         <crate::FieldWriter<'_, TSENS_CTRL2_SPEC, 2>>::new(self, 12)
     }
     #[doc = "Bit 14 - inv tsens clk"]
     #[inline(always)]
-    pub fn tsens_clk_inv(&mut self) -> crate::BitWriter<'_, TSENS_CTRL2_SPEC> {
+    pub fn clk_inv(&mut self) -> crate::BitWriter<'_, TSENS_CTRL2_SPEC> {
         <crate::BitWriter<'_, TSENS_CTRL2_SPEC>>::new(self, 14)
     }
     #[doc = "Bit 15 - tsens clk select"]
     #[inline(always)]
-    pub fn tsens_clk_sel(&mut self) -> crate::BitWriter<'_, TSENS_CTRL2_SPEC> {
+    pub fn clk_sel(&mut self) -> crate::BitWriter<'_, TSENS_CTRL2_SPEC> {
         <crate::BitWriter<'_, TSENS_CTRL2_SPEC>>::new(self, 15)
     }
 }

@@ -1,9 +1,9 @@
-#[doc = "Register `APB_TSENS_SAMPLE` reader"]
+#[doc = "Register `TSENS_SAMPLE` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `APB_TSENS_SAMPLE` writer"]
+#[doc = "Register `TSENS_SAMPLE` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -16,12 +16,12 @@ impl R {
     }
     #[doc = "Bits 0:15 - HW sample rate"]
     #[inline(always)]
-    pub fn tsens_sample_rate(&self) -> crate::FieldReader<u16> {
+    pub fn rate(&self) -> crate::FieldReader<u16> {
         <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bit 16 - HW sample en"]
     #[inline(always)]
-    pub fn tsens_sample_en(&self) -> crate::BitReader {
+    pub fn en(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
     }
 }
@@ -34,18 +34,18 @@ impl W {
     }
     #[doc = "Bits 0:15 - HW sample rate"]
     #[inline(always)]
-    pub fn tsens_sample_rate(&mut self) -> crate::FieldWriter<'_, APB_TSENS_SAMPLE_SPEC, 16, u16> {
-        <crate::FieldWriter<'_, APB_TSENS_SAMPLE_SPEC, 16, u16>>::new(self, 0)
+    pub fn rate(&mut self) -> crate::FieldWriter<'_, TSENS_SAMPLE_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, TSENS_SAMPLE_SPEC, 16, u16>>::new(self, 0)
     }
     #[doc = "Bit 16 - HW sample en"]
     #[inline(always)]
-    pub fn tsens_sample_en(&mut self) -> crate::BitWriter<'_, APB_TSENS_SAMPLE_SPEC> {
-        <crate::BitWriter<'_, APB_TSENS_SAMPLE_SPEC>>::new(self, 16)
+    pub fn en(&mut self) -> crate::BitWriter<'_, TSENS_SAMPLE_SPEC> {
+        <crate::BitWriter<'_, TSENS_SAMPLE_SPEC>>::new(self, 16)
     }
 }
-#[doc = "`APB_TSENS_SAMPLE` register"]
-pub struct APB_TSENS_SAMPLE_SPEC;
-unsafe impl crate::RegisterSpec for APB_TSENS_SAMPLE_SPEC {
+#[doc = "`TSENS_SAMPLE` register"]
+pub struct TSENS_SAMPLE_SPEC;
+unsafe impl crate::RegisterSpec for TSENS_SAMPLE_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

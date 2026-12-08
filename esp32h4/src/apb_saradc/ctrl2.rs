@@ -16,32 +16,32 @@ impl R {
     }
     #[doc = "Bit 0 - enable max meas num"]
     #[inline(always)]
-    pub fn saradc_meas_num_limit(&self) -> crate::BitReader {
+    pub fn meas_num_limit(&self) -> crate::BitReader {
         <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bits 1:8 - max conversion number"]
     #[inline(always)]
-    pub fn saradc_max_meas_num(&self) -> crate::FieldReader {
+    pub fn max_meas_num(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 1) & 0xff) as u8)
     }
     #[doc = "Bit 9 - 1: data to DIG ADC1 CTRL is inverted, otherwise not"]
     #[inline(always)]
-    pub fn saradc_sar1_inv(&self) -> crate::BitReader {
+    pub fn sar1_inv(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - 1: data to DIG ADC2 CTRL is inverted, otherwise not"]
     #[inline(always)]
-    pub fn saradc_sar2_inv(&self) -> crate::BitReader {
+    pub fn sar2_inv(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bits 12:23 - to set saradc timer target"]
     #[inline(always)]
-    pub fn saradc_timer_target(&self) -> crate::FieldReader<u16> {
+    pub fn timer_target(&self) -> crate::FieldReader<u16> {
         <crate::FieldReader<u16>>::new(((self.bits >> 12) & 0x0fff) as u16)
     }
     #[doc = "Bit 24 - to enable saradc timer trigger"]
     #[inline(always)]
-    pub fn saradc_timer_en(&self) -> crate::BitReader {
+    pub fn timer_en(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 24) & 1) != 0)
     }
 }
@@ -54,32 +54,32 @@ impl W {
     }
     #[doc = "Bit 0 - enable max meas num"]
     #[inline(always)]
-    pub fn saradc_meas_num_limit(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
+    pub fn meas_num_limit(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
         <crate::BitWriter<'_, CTRL2_SPEC>>::new(self, 0)
     }
     #[doc = "Bits 1:8 - max conversion number"]
     #[inline(always)]
-    pub fn saradc_max_meas_num(&mut self) -> crate::FieldWriter<'_, CTRL2_SPEC, 8> {
+    pub fn max_meas_num(&mut self) -> crate::FieldWriter<'_, CTRL2_SPEC, 8> {
         <crate::FieldWriter<'_, CTRL2_SPEC, 8>>::new(self, 1)
     }
     #[doc = "Bit 9 - 1: data to DIG ADC1 CTRL is inverted, otherwise not"]
     #[inline(always)]
-    pub fn saradc_sar1_inv(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
+    pub fn sar1_inv(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
         <crate::BitWriter<'_, CTRL2_SPEC>>::new(self, 9)
     }
     #[doc = "Bit 10 - 1: data to DIG ADC2 CTRL is inverted, otherwise not"]
     #[inline(always)]
-    pub fn saradc_sar2_inv(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
+    pub fn sar2_inv(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
         <crate::BitWriter<'_, CTRL2_SPEC>>::new(self, 10)
     }
     #[doc = "Bits 12:23 - to set saradc timer target"]
     #[inline(always)]
-    pub fn saradc_timer_target(&mut self) -> crate::FieldWriter<'_, CTRL2_SPEC, 12, u16> {
+    pub fn timer_target(&mut self) -> crate::FieldWriter<'_, CTRL2_SPEC, 12, u16> {
         <crate::FieldWriter<'_, CTRL2_SPEC, 12, u16>>::new(self, 12)
     }
     #[doc = "Bit 24 - to enable saradc timer trigger"]
     #[inline(always)]
-    pub fn saradc_timer_en(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
+    pub fn timer_en(&mut self) -> crate::BitWriter<'_, CTRL2_SPEC> {
         <crate::BitWriter<'_, CTRL2_SPEC>>::new(self, 24)
     }
 }

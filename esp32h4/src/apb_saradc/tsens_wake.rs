@@ -1,9 +1,9 @@
-#[doc = "Register `APB_TSENS_WAKE` reader"]
+#[doc = "Register `TSENS_WAKE` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `APB_TSENS_WAKE` writer"]
+#[doc = "Register `TSENS_WAKE` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -49,28 +49,28 @@ impl W {
     }
     #[doc = "Bits 0:7 - reg_wakeup_th_low"]
     #[inline(always)]
-    pub fn wakeup_th_low(&mut self) -> crate::FieldWriter<'_, APB_TSENS_WAKE_SPEC, 8> {
-        <crate::FieldWriter<'_, APB_TSENS_WAKE_SPEC, 8>>::new(self, 0)
+    pub fn wakeup_th_low(&mut self) -> crate::FieldWriter<'_, TSENS_WAKE_SPEC, 8> {
+        <crate::FieldWriter<'_, TSENS_WAKE_SPEC, 8>>::new(self, 0)
     }
     #[doc = "Bits 8:15 - reg_wakeup_th_high"]
     #[inline(always)]
-    pub fn wakeup_th_high(&mut self) -> crate::FieldWriter<'_, APB_TSENS_WAKE_SPEC, 8> {
-        <crate::FieldWriter<'_, APB_TSENS_WAKE_SPEC, 8>>::new(self, 8)
+    pub fn wakeup_th_high(&mut self) -> crate::FieldWriter<'_, TSENS_WAKE_SPEC, 8> {
+        <crate::FieldWriter<'_, TSENS_WAKE_SPEC, 8>>::new(self, 8)
     }
     #[doc = "Bit 17 - reg_wakeup_mode"]
     #[inline(always)]
-    pub fn wakeup_mode(&mut self) -> crate::BitWriter<'_, APB_TSENS_WAKE_SPEC> {
-        <crate::BitWriter<'_, APB_TSENS_WAKE_SPEC>>::new(self, 17)
+    pub fn wakeup_mode(&mut self) -> crate::BitWriter<'_, TSENS_WAKE_SPEC> {
+        <crate::BitWriter<'_, TSENS_WAKE_SPEC>>::new(self, 17)
     }
     #[doc = "Bit 18 - reg_wakeup_en"]
     #[inline(always)]
-    pub fn wakeup_en(&mut self) -> crate::BitWriter<'_, APB_TSENS_WAKE_SPEC> {
-        <crate::BitWriter<'_, APB_TSENS_WAKE_SPEC>>::new(self, 18)
+    pub fn wakeup_en(&mut self) -> crate::BitWriter<'_, TSENS_WAKE_SPEC> {
+        <crate::BitWriter<'_, TSENS_WAKE_SPEC>>::new(self, 18)
     }
 }
-#[doc = "`APB_TSENS_WAKE` register"]
-pub struct APB_TSENS_WAKE_SPEC;
-unsafe impl crate::RegisterSpec for APB_TSENS_WAKE_SPEC {
+#[doc = "`TSENS_WAKE` register"]
+pub struct TSENS_WAKE_SPEC;
+unsafe impl crate::RegisterSpec for TSENS_WAKE_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

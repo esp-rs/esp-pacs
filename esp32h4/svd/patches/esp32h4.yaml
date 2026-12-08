@@ -36,6 +36,18 @@ _modify:
     groupName: MCPWM
     description: Motor Control Pulse Width Modulator (MCPWM) Peripheral
 
+APB_SARADC:
+  _modify:
+    APB_TSENS_WAKE:
+      name: TSENS_WAKE
+    APB_TSENS_SAMPLE:
+      name: TSENS_SAMPLE
+  TSENS_SAMPLE:
+    _strip: TSENS_SAMPLE_
+  _include:
+    - ../../../common_patches/int_strip.yaml
+    - ../../../common_patches/adc.yaml
+
 TIMG0:
   _include: "_timg.yml"
 
