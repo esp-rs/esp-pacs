@@ -1149,7 +1149,7 @@ dependencies = [
 [[package]]
 name = "svd2rust"
 version = "0.37.1"
-source = "git+https://github.com/bugadani/svd2rust?branch=chiptool-style#28dd4806cebb3fac3b0fd1f5c8bac40930e56be5"
+source = "git+https://github.com/bugadani/svd2rust?branch=chiptool-style#1b6253c8ff93e09f1da9a27e18dd2f9e931e73c5"
 dependencies = [
  "anyhow",
  "inflections",
