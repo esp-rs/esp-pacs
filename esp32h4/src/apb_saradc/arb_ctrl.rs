@@ -16,42 +16,42 @@ impl R {
     }
     #[doc = "Bit 2 - adc2 arbiter force to enableapb controller"]
     #[inline(always)]
-    pub fn adc_arb_apb_force(&self) -> crate::BitReader {
+    pub fn apb_force(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - adc2 arbiter force to enable rtc controller"]
     #[inline(always)]
-    pub fn adc_arb_rtc_force(&self) -> crate::BitReader {
+    pub fn rtc_force(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - adc2 arbiter force to enable wifi controller"]
     #[inline(always)]
-    pub fn adc_arb_wifi_force(&self) -> crate::BitReader {
+    pub fn wifi_force(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - adc2 arbiter force grant"]
     #[inline(always)]
-    pub fn adc_arb_grant_force(&self) -> crate::BitReader {
+    pub fn grant_force(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bits 6:7 - Set adc2 arbiterapb priority"]
     #[inline(always)]
-    pub fn adc_arb_apb_priority(&self) -> crate::FieldReader {
+    pub fn apb_priority(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 6) & 3) as u8)
     }
     #[doc = "Bits 8:9 - Set adc2 arbiter rtc priority"]
     #[inline(always)]
-    pub fn adc_arb_rtc_priority(&self) -> crate::FieldReader {
+    pub fn rtc_priority(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 8) & 3) as u8)
     }
     #[doc = "Bits 10:11 - Set adc2 arbiter wifi priority"]
     #[inline(always)]
-    pub fn adc_arb_wifi_priority(&self) -> crate::FieldReader {
+    pub fn wifi_priority(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 10) & 3) as u8)
     }
     #[doc = "Bit 12 - adc2 arbiter uses fixed priority"]
     #[inline(always)]
-    pub fn adc_arb_fix_priority(&self) -> crate::BitReader {
+    pub fn fix_priority(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
     }
 }
@@ -64,42 +64,42 @@ impl W {
     }
     #[doc = "Bit 2 - adc2 arbiter force to enableapb controller"]
     #[inline(always)]
-    pub fn adc_arb_apb_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
+    pub fn apb_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
         <crate::BitWriter<'_, ARB_CTRL_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - adc2 arbiter force to enable rtc controller"]
     #[inline(always)]
-    pub fn adc_arb_rtc_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
+    pub fn rtc_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
         <crate::BitWriter<'_, ARB_CTRL_SPEC>>::new(self, 3)
     }
     #[doc = "Bit 4 - adc2 arbiter force to enable wifi controller"]
     #[inline(always)]
-    pub fn adc_arb_wifi_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
+    pub fn wifi_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
         <crate::BitWriter<'_, ARB_CTRL_SPEC>>::new(self, 4)
     }
     #[doc = "Bit 5 - adc2 arbiter force grant"]
     #[inline(always)]
-    pub fn adc_arb_grant_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
+    pub fn grant_force(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
         <crate::BitWriter<'_, ARB_CTRL_SPEC>>::new(self, 5)
     }
     #[doc = "Bits 6:7 - Set adc2 arbiterapb priority"]
     #[inline(always)]
-    pub fn adc_arb_apb_priority(&mut self) -> crate::FieldWriter<'_, ARB_CTRL_SPEC, 2> {
+    pub fn apb_priority(&mut self) -> crate::FieldWriter<'_, ARB_CTRL_SPEC, 2> {
         <crate::FieldWriter<'_, ARB_CTRL_SPEC, 2>>::new(self, 6)
     }
     #[doc = "Bits 8:9 - Set adc2 arbiter rtc priority"]
     #[inline(always)]
-    pub fn adc_arb_rtc_priority(&mut self) -> crate::FieldWriter<'_, ARB_CTRL_SPEC, 2> {
+    pub fn rtc_priority(&mut self) -> crate::FieldWriter<'_, ARB_CTRL_SPEC, 2> {
         <crate::FieldWriter<'_, ARB_CTRL_SPEC, 2>>::new(self, 8)
     }
     #[doc = "Bits 10:11 - Set adc2 arbiter wifi priority"]
     #[inline(always)]
-    pub fn adc_arb_wifi_priority(&mut self) -> crate::FieldWriter<'_, ARB_CTRL_SPEC, 2> {
+    pub fn wifi_priority(&mut self) -> crate::FieldWriter<'_, ARB_CTRL_SPEC, 2> {
         <crate::FieldWriter<'_, ARB_CTRL_SPEC, 2>>::new(self, 10)
     }
     #[doc = "Bit 12 - adc2 arbiter uses fixed priority"]
     #[inline(always)]
-    pub fn adc_arb_fix_priority(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
+    pub fn fix_priority(&mut self) -> crate::BitWriter<'_, ARB_CTRL_SPEC> {
         <crate::BitWriter<'_, ARB_CTRL_SPEC>>::new(self, 12)
     }
 }

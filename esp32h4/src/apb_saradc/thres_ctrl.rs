@@ -16,17 +16,17 @@ impl R {
     }
     #[doc = "Bit 27 - enable thres to all channel"]
     #[inline(always)]
-    pub fn apb_saradc_thres_all_en(&self) -> crate::BitReader {
+    pub fn thres_all_en(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bit 30 - enable thres1"]
     #[inline(always)]
-    pub fn apb_saradc_thres1_en(&self) -> crate::BitReader {
+    pub fn thres1_en(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - enable thres0"]
     #[inline(always)]
-    pub fn apb_saradc_thres0_en(&self) -> crate::BitReader {
+    pub fn thres0_en(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
@@ -39,17 +39,17 @@ impl W {
     }
     #[doc = "Bit 27 - enable thres to all channel"]
     #[inline(always)]
-    pub fn apb_saradc_thres_all_en(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
+    pub fn thres_all_en(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
         <crate::BitWriter<'_, THRES_CTRL_SPEC>>::new(self, 27)
     }
     #[doc = "Bit 30 - enable thres1"]
     #[inline(always)]
-    pub fn apb_saradc_thres1_en(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
+    pub fn thres1_en(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
         <crate::BitWriter<'_, THRES_CTRL_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - enable thres0"]
     #[inline(always)]
-    pub fn apb_saradc_thres0_en(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
+    pub fn thres0_en(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
         <crate::BitWriter<'_, THRES_CTRL_SPEC>>::new(self, 31)
     }
 }

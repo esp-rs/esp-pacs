@@ -11,37 +11,37 @@ impl R {
     }
     #[doc = "Bit 25 - saradc tsens interrupt state"]
     #[inline(always)]
-    pub fn apb_saradc_tsens_int_st(&self) -> crate::BitReader {
+    pub fn tsens(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 25) & 1) != 0)
     }
     #[doc = "Bit 26 - saradc thres1 low interrupt state"]
     #[inline(always)]
-    pub fn apb_saradc_thres1_low_int_st(&self) -> crate::BitReader {
+    pub fn thres1_low(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - saradc thres0 low interrupt state"]
     #[inline(always)]
-    pub fn apb_saradc_thres0_low_int_st(&self) -> crate::BitReader {
+    pub fn thres0_low(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bit 28 - saradc thres1 high interrupt state"]
     #[inline(always)]
-    pub fn apb_saradc_thres1_high_int_st(&self) -> crate::BitReader {
+    pub fn thres1_high(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bit 29 - saradc thres0 high interrupt state"]
     #[inline(always)]
-    pub fn apb_saradc_thres0_high_int_st(&self) -> crate::BitReader {
+    pub fn thres0_high(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - saradc2 done interrupt state"]
     #[inline(always)]
-    pub fn apb_saradc2_done_int_st(&self) -> crate::BitReader {
+    pub fn adc2_done(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - saradc1 done interrupt state"]
     #[inline(always)]
-    pub fn apb_saradc1_done_int_st(&self) -> crate::BitReader {
+    pub fn adc1_done(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }

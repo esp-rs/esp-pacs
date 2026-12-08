@@ -16,17 +16,17 @@ impl R {
     }
     #[doc = "Bits 23:24 - configure onetime atten"]
     #[inline(always)]
-    pub fn saradc_onetime_atten(&self) -> crate::FieldReader {
+    pub fn onetime_atten(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 23) & 3) as u8)
     }
     #[doc = "Bits 25:28 - configure onetime channel"]
     #[inline(always)]
-    pub fn saradc_onetime_channel(&self) -> crate::FieldReader {
+    pub fn onetime_channel(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 25) & 0x0f) as u8)
     }
     #[doc = "Bit 29 - trigger adc onetime sample"]
     #[inline(always)]
-    pub fn saradc_onetime_start(&self) -> crate::BitReader {
+    pub fn onetime_start(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - enable adc2 onetime sample"]
@@ -49,17 +49,17 @@ impl W {
     }
     #[doc = "Bits 23:24 - configure onetime atten"]
     #[inline(always)]
-    pub fn saradc_onetime_atten(&mut self) -> crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 2> {
+    pub fn onetime_atten(&mut self) -> crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 2> {
         <crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 2>>::new(self, 23)
     }
     #[doc = "Bits 25:28 - configure onetime channel"]
     #[inline(always)]
-    pub fn saradc_onetime_channel(&mut self) -> crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 4> {
+    pub fn onetime_channel(&mut self) -> crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 4> {
         <crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 4>>::new(self, 25)
     }
     #[doc = "Bit 29 - trigger adc onetime sample"]
     #[inline(always)]
-    pub fn saradc_onetime_start(&mut self) -> crate::BitWriter<'_, ONETIME_SAMPLE_SPEC> {
+    pub fn onetime_start(&mut self) -> crate::BitWriter<'_, ONETIME_SAMPLE_SPEC> {
         <crate::BitWriter<'_, ONETIME_SAMPLE_SPEC>>::new(self, 29)
     }
     #[doc = "Bit 30 - enable adc2 onetime sample"]

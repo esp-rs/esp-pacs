@@ -16,7 +16,7 @@ impl R {
     }
     #[doc = "Bits 0:16 - saradc cali factor"]
     #[inline(always)]
-    pub fn apb_saradc_cali_cfg(&self) -> crate::FieldReader<u32> {
+    pub fn cfg(&self) -> crate::FieldReader<u32> {
         <crate::FieldReader<u32>>::new(self.bits & 0x0001_ffff)
     }
 }
@@ -29,7 +29,7 @@ impl W {
     }
     #[doc = "Bits 0:16 - saradc cali factor"]
     #[inline(always)]
-    pub fn apb_saradc_cali_cfg(&mut self) -> crate::FieldWriter<'_, CALI_SPEC, 17, u32> {
+    pub fn cfg(&mut self) -> crate::FieldWriter<'_, CALI_SPEC, 17, u32> {
         <crate::FieldWriter<'_, CALI_SPEC, 17, u32>>::new(self, 0)
     }
 }

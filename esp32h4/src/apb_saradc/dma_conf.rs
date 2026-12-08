@@ -16,17 +16,17 @@ impl R {
     }
     #[doc = "Bits 0:15 - the dma_in_suc_eof gen when sample cnt = spi_eof_num"]
     #[inline(always)]
-    pub fn apb_adc_eof_num(&self) -> crate::FieldReader<u16> {
+    pub fn adc_eof_num(&self) -> crate::FieldReader<u16> {
         <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
     #[doc = "Bit 30 - reset_apb_adc_state"]
     #[inline(always)]
-    pub fn apb_adc_reset_fsm(&self) -> crate::BitReader {
+    pub fn adc_reset_fsm(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - enable apb_adc use spi_dma"]
     #[inline(always)]
-    pub fn apb_adc_trans(&self) -> crate::BitReader {
+    pub fn adc_trans(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
     }
 }
@@ -39,17 +39,17 @@ impl W {
     }
     #[doc = "Bits 0:15 - the dma_in_suc_eof gen when sample cnt = spi_eof_num"]
     #[inline(always)]
-    pub fn apb_adc_eof_num(&mut self) -> crate::FieldWriter<'_, DMA_CONF_SPEC, 16, u16> {
+    pub fn adc_eof_num(&mut self) -> crate::FieldWriter<'_, DMA_CONF_SPEC, 16, u16> {
         <crate::FieldWriter<'_, DMA_CONF_SPEC, 16, u16>>::new(self, 0)
     }
     #[doc = "Bit 30 - reset_apb_adc_state"]
     #[inline(always)]
-    pub fn apb_adc_reset_fsm(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC> {
+    pub fn adc_reset_fsm(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC> {
         <crate::BitWriter<'_, DMA_CONF_SPEC>>::new(self, 30)
     }
     #[doc = "Bit 31 - enable apb_adc use spi_dma"]
     #[inline(always)]
-    pub fn apb_adc_trans(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC> {
+    pub fn adc_trans(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC> {
         <crate::BitWriter<'_, DMA_CONF_SPEC>>::new(self, 31)
     }
 }

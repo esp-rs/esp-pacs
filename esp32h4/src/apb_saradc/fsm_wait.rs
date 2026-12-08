@@ -16,17 +16,17 @@ impl R {
     }
     #[doc = "Bits 0:7 - saradc_xpd_wait"]
     #[inline(always)]
-    pub fn saradc_xpd_wait(&self) -> crate::FieldReader {
+    pub fn xpd_wait(&self) -> crate::FieldReader {
         <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
     #[doc = "Bits 8:15 - saradc_rstb_wait"]
     #[inline(always)]
-    pub fn saradc_rstb_wait(&self) -> crate::FieldReader {
+    pub fn rstb_wait(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 8) & 0xff) as u8)
     }
     #[doc = "Bits 16:23 - saradc_standby_wait"]
     #[inline(always)]
-    pub fn saradc_standby_wait(&self) -> crate::FieldReader {
+    pub fn standby_wait(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 16) & 0xff) as u8)
     }
 }
@@ -39,17 +39,17 @@ impl W {
     }
     #[doc = "Bits 0:7 - saradc_xpd_wait"]
     #[inline(always)]
-    pub fn saradc_xpd_wait(&mut self) -> crate::FieldWriter<'_, FSM_WAIT_SPEC, 8> {
+    pub fn xpd_wait(&mut self) -> crate::FieldWriter<'_, FSM_WAIT_SPEC, 8> {
         <crate::FieldWriter<'_, FSM_WAIT_SPEC, 8>>::new(self, 0)
     }
     #[doc = "Bits 8:15 - saradc_rstb_wait"]
     #[inline(always)]
-    pub fn saradc_rstb_wait(&mut self) -> crate::FieldWriter<'_, FSM_WAIT_SPEC, 8> {
+    pub fn rstb_wait(&mut self) -> crate::FieldWriter<'_, FSM_WAIT_SPEC, 8> {
         <crate::FieldWriter<'_, FSM_WAIT_SPEC, 8>>::new(self, 8)
     }
     #[doc = "Bits 16:23 - saradc_standby_wait"]
     #[inline(always)]
-    pub fn saradc_standby_wait(&mut self) -> crate::FieldWriter<'_, FSM_WAIT_SPEC, 8> {
+    pub fn standby_wait(&mut self) -> crate::FieldWriter<'_, FSM_WAIT_SPEC, 8> {
         <crate::FieldWriter<'_, FSM_WAIT_SPEC, 8>>::new(self, 16)
     }
 }

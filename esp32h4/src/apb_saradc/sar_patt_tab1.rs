@@ -16,7 +16,7 @@ impl R {
     }
     #[doc = "Bits 0:23 - item 0 ~ 3 for pattern table 1 (each item one byte)"]
     #[inline(always)]
-    pub fn saradc_sar_patt_tab1(&self) -> crate::FieldReader<u32> {
+    pub fn sar_patt_tab1(&self) -> crate::FieldReader<u32> {
         <crate::FieldReader<u32>>::new(self.bits & 0x00ff_ffff)
     }
 }
@@ -29,7 +29,7 @@ impl W {
     }
     #[doc = "Bits 0:23 - item 0 ~ 3 for pattern table 1 (each item one byte)"]
     #[inline(always)]
-    pub fn saradc_sar_patt_tab1(&mut self) -> crate::FieldWriter<'_, SAR_PATT_TAB1_SPEC, 24, u32> {
+    pub fn sar_patt_tab1(&mut self) -> crate::FieldWriter<'_, SAR_PATT_TAB1_SPEC, 24, u32> {
         <crate::FieldWriter<'_, SAR_PATT_TAB1_SPEC, 24, u32>>::new(self, 0)
     }
 }

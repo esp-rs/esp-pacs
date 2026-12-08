@@ -11,7 +11,7 @@ impl R {
     }
     #[doc = "Bits 0:16 - saradc1 data"]
     #[inline(always)]
-    pub fn apb_saradc1_data(&self) -> crate::FieldReader<u32> {
+    pub fn saradc1_data(&self) -> crate::FieldReader<u32> {
         <crate::FieldReader<u32>>::new(self.bits & 0x0001_ffff)
     }
 }

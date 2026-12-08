@@ -128,8 +128,8 @@ impl RegisterBlock {
     }
     #[doc = "0x58 - digital tsens configure register"]
     #[inline(always)]
-    pub const fn apb_tsens_ctrl(self) -> APB_TSENS_CTRL {
-        unsafe { <APB_TSENS_CTRL>::from_ptr(self.ptr.wrapping_add(88).cast()) }
+    pub const fn tsens_ctrl(self) -> TSENS_CTRL {
+        unsafe { <TSENS_CTRL>::from_ptr(self.ptr.wrapping_add(88).cast()) }
     }
     #[doc = "0x5c - digital tsens configure register"]
     #[inline(always)]
@@ -143,13 +143,13 @@ impl RegisterBlock {
     }
     #[doc = "0x64 - digital tsens configure register"]
     #[inline(always)]
-    pub const fn apb_tsens_wake(self) -> APB_TSENS_WAKE {
-        unsafe { <APB_TSENS_WAKE>::from_ptr(self.ptr.wrapping_add(100).cast()) }
+    pub const fn tsens_wake(self) -> TSENS_WAKE {
+        unsafe { <TSENS_WAKE>::from_ptr(self.ptr.wrapping_add(100).cast()) }
     }
     #[doc = "0x68 - digital tsens configure register"]
     #[inline(always)]
-    pub const fn apb_tsens_sample(self) -> APB_TSENS_SAMPLE {
-        unsafe { <APB_TSENS_SAMPLE>::from_ptr(self.ptr.wrapping_add(104).cast()) }
+    pub const fn tsens_sample(self) -> TSENS_SAMPLE {
+        unsafe { <TSENS_SAMPLE>::from_ptr(self.ptr.wrapping_add(104).cast()) }
     }
     #[doc = "0x3fc - version"]
     #[inline(always)]
@@ -245,10 +245,10 @@ pub mod dma_conf;
 pub type CLKM_CONF = crate::Reg<clkm_conf::CLKM_CONF_SPEC>;
 #[doc = "digital saradc configure register"]
 pub mod clkm_conf;
-#[doc = "digital tsens configure register\n\nRead-write, reset value `0x0001_8080`. Fields: [`R`](apb_tsens_ctrl::R), [`W`](apb_tsens_ctrl::W)."]
-pub type APB_TSENS_CTRL = crate::Reg<apb_tsens_ctrl::APB_TSENS_CTRL_SPEC>;
+#[doc = "digital tsens configure register\n\nRead-write, reset value `0x0001_8080`. Fields: [`R`](tsens_ctrl::R), [`W`](tsens_ctrl::W)."]
+pub type TSENS_CTRL = crate::Reg<tsens_ctrl::TSENS_CTRL_SPEC>;
 #[doc = "digital tsens configure register"]
-pub mod apb_tsens_ctrl;
+pub mod tsens_ctrl;
 #[doc = "digital tsens configure register\n\nRead-write, reset value `0x4002`. Fields: [`R`](tsens_ctrl2::R), [`W`](tsens_ctrl2::W)."]
 pub type TSENS_CTRL2 = crate::Reg<tsens_ctrl2::TSENS_CTRL2_SPEC>;
 #[doc = "digital tsens configure register"]
@@ -257,12 +257,12 @@ pub mod tsens_ctrl2;
 pub type CALI = crate::Reg<cali::CALI_SPEC>;
 #[doc = "digital saradc configure register"]
 pub mod cali;
-#[doc = "digital tsens configure register\n\nRead-write, reset value `0xff00`. Fields: [`R`](apb_tsens_wake::R), [`W`](apb_tsens_wake::W)."]
-pub type APB_TSENS_WAKE = crate::Reg<apb_tsens_wake::APB_TSENS_WAKE_SPEC>;
+#[doc = "digital tsens configure register\n\nRead-write, reset value `0xff00`. Fields: [`R`](tsens_wake::R), [`W`](tsens_wake::W)."]
+pub type TSENS_WAKE = crate::Reg<tsens_wake::TSENS_WAKE_SPEC>;
 #[doc = "digital tsens configure register"]
-pub mod apb_tsens_wake;
-#[doc = "digital tsens configure register\n\nRead-write, reset value `0x14`. Fields: [`R`](apb_tsens_sample::R), [`W`](apb_tsens_sample::W)."]
-pub type APB_TSENS_SAMPLE = crate::Reg<apb_tsens_sample::APB_TSENS_SAMPLE_SPEC>;
+pub mod tsens_wake;
+#[doc = "digital tsens configure register\n\nRead-write, reset value `0x14`. Fields: [`R`](tsens_sample::R), [`W`](tsens_sample::W)."]
+pub type TSENS_SAMPLE = crate::Reg<tsens_sample::TSENS_SAMPLE_SPEC>;
 #[doc = "digital tsens configure register"]
-pub mod apb_tsens_sample;
+pub mod tsens_sample;
 pub use crate::dma::{date as ctrl_date, DATE as CTRL_DATE};
