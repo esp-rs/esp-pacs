@@ -14,15 +14,15 @@ impl R {
     pub const fn bits(&self) -> u32 {
         self.bits
     }
-    #[doc = "Bit 29 - get force download mode status"]
+    #[doc = "Bits 27:28 - Force download mode status. bit1: download boot1, bit0: download boot0."]
     #[inline(always)]
-    pub fn force_download_boot_status(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
+    pub fn force_download_boot_status(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 27) & 3) as u8)
     }
-    #[doc = "Bit 30 - enable chip entry download mode or not 1: enable 0: no operation"]
+    #[doc = "Bits 29:30 - Forces the chip into the download mode. 0b00: no operation, 0b01: download boot0 (UART/USB), 0b10: download boot1 (UART/SDIO), 0b11: no operation."]
     #[inline(always)]
-    pub fn force_download_boot(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
+    pub fn force_download_boot(&self) -> crate::FieldReader {
+        <crate::FieldReader>::new(((self.bits >> 29) & 3) as u8)
     }
 }
 impl W {
@@ -32,10 +32,12 @@ impl W {
         self.bits = bits;
         self
     }
-    #[doc = "Bit 30 - enable chip entry download mode or not 1: enable 0: no operation"]
+    #[doc = "Bits 29:30 - Forces the chip into the download mode. 0b00: no operation, 0b01: download boot0 (UART/USB), 0b10: download boot1 (UART/SDIO), 0b11: no operation."]
     #[inline(always)]
-    pub fn force_download_boot(&mut self) -> crate::BitWriter<'_, SYS_CFG_SPEC> {
-        <crate::BitWriter<'_, SYS_CFG_SPEC>>::new(self, 30)
+    pub fn force_download_boot(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SYS_CFG_SPEC, 2, u8, crate::Safe> {
+        <crate::FieldWriter<'_, SYS_CFG_SPEC, 2, u8, crate::Safe>>::new(self, 29)
     }
     #[doc = "Bit 31 - enable hp system reset by software or not 1: reset 0: no operation"]
     #[inline(always)]

@@ -891,6 +891,17 @@ LP_AON:
   _derive:
     STORE[1-9]:
       _from: STORE0
+  SYS_CFG:
+    _modify:
+      FORCE_DOWNLOAD_BOOT_STATUS:
+        description: "Force download mode status. bit1: download boot1, bit0: download boot0."
+        bitOffset: 27
+        bitWidth: 2
+      FORCE_DOWNLOAD_BOOT:
+        description: "Forces the chip into the download mode. 0b00: no operation, 0b01: download boot0 (UART/USB), 0b10: download boot1 (UART/SDIO), 0b11: no operation."
+        bitOffset: 29
+        bitWidth: 2
+    FORCE_DOWNLOAD_BOOT: [0, 3]
 
 BITSCRAMBLER:
   _include: ../../../common_patches/bitscrambler.yaml
