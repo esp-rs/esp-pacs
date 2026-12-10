@@ -5,3 +5,17 @@ UART0:
     _modify:
       RXFIFO_RD_BYTE:
         access: read-write
+
+# Same register names as the C6 LP UART.
+LP_UART:
+  _strip_end: "_SYNC"
+
+  CLKDIV:
+    _modify:
+      CLKDIV_FRAG:
+        name: FRAG
+
+  FIFO:
+    _modify:
+      RXFIFO_RD_BYTE:
+        access: read-write
