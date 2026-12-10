@@ -1,9 +1,9 @@
-#[doc = "Register `HWFC_CONF_SYNC` reader"]
+#[doc = "Register `HWFC_CONF` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `HWFC_CONF_SYNC` writer"]
+#[doc = "Register `HWFC_CONF` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -34,18 +34,18 @@ impl W {
     }
     #[doc = "Bits 3:7 - This register is used to configure the maximum amount of data that can be received when hardware flow control works."]
     #[inline(always)]
-    pub fn rx_flow_thrhd(&mut self) -> crate::FieldWriter<'_, HWFC_CONF_SYNC_SPEC, 5> {
-        <crate::FieldWriter<'_, HWFC_CONF_SYNC_SPEC, 5>>::new(self, 3)
+    pub fn rx_flow_thrhd(&mut self) -> crate::FieldWriter<'_, HWFC_CONF_SPEC, 5> {
+        <crate::FieldWriter<'_, HWFC_CONF_SPEC, 5>>::new(self, 3)
     }
     #[doc = "Bit 8 - This is the flow enable bit for UART receiver."]
     #[inline(always)]
-    pub fn rx_flow_en(&mut self) -> crate::BitWriter<'_, HWFC_CONF_SYNC_SPEC> {
-        <crate::BitWriter<'_, HWFC_CONF_SYNC_SPEC>>::new(self, 8)
+    pub fn rx_flow_en(&mut self) -> crate::BitWriter<'_, HWFC_CONF_SPEC> {
+        <crate::BitWriter<'_, HWFC_CONF_SPEC>>::new(self, 8)
     }
 }
-#[doc = "`HWFC_CONF_SYNC` register"]
-pub struct HWFC_CONF_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for HWFC_CONF_SYNC_SPEC {
+#[doc = "`HWFC_CONF` register"]
+pub struct HWFC_CONF_SPEC;
+unsafe impl crate::RegisterSpec for HWFC_CONF_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

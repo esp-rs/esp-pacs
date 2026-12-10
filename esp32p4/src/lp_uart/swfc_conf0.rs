@@ -1,9 +1,9 @@
-#[doc = "Register `SWFC_CONF0_SYNC` reader"]
+#[doc = "Register `SWFC_CONF0` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `SWFC_CONF0_SYNC` writer"]
+#[doc = "Register `SWFC_CONF0` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -69,53 +69,53 @@ impl W {
     }
     #[doc = "Bits 0:7 - This register stores the Xon flow control char."]
     #[inline(always)]
-    pub fn xon_char(&mut self) -> crate::FieldWriter<'_, SWFC_CONF0_SYNC_SPEC, 8> {
-        <crate::FieldWriter<'_, SWFC_CONF0_SYNC_SPEC, 8>>::new(self, 0)
+    pub fn xon_char(&mut self) -> crate::FieldWriter<'_, SWFC_CONF0_SPEC, 8> {
+        <crate::FieldWriter<'_, SWFC_CONF0_SPEC, 8>>::new(self, 0)
     }
     #[doc = "Bits 8:15 - This register stores the Xoff flow control char."]
     #[inline(always)]
-    pub fn xoff_char(&mut self) -> crate::FieldWriter<'_, SWFC_CONF0_SYNC_SPEC, 8> {
-        <crate::FieldWriter<'_, SWFC_CONF0_SYNC_SPEC, 8>>::new(self, 8)
+    pub fn xoff_char(&mut self) -> crate::FieldWriter<'_, SWFC_CONF0_SPEC, 8> {
+        <crate::FieldWriter<'_, SWFC_CONF0_SPEC, 8>>::new(self, 8)
     }
     #[doc = "Bit 16 - In software flow control mode, UART Tx is disabled once UART Rx receives XOFF. In this status, UART Tx can not transmit XOFF even the received data number is larger than UART_XOFF_THRESHOLD. Set this bit to enable UART Tx can transmit XON/XOFF when UART Tx is disabled."]
     #[inline(always)]
-    pub fn xon_xoff_still_send(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC>>::new(self, 16)
+    pub fn xon_xoff_still_send(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SPEC> {
+        <crate::BitWriter<'_, SWFC_CONF0_SPEC>>::new(self, 16)
     }
     #[doc = "Bit 17 - Set this bit to enable software flow control. It is used with register sw_xon or sw_xoff."]
     #[inline(always)]
-    pub fn sw_flow_con_en(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC>>::new(self, 17)
+    pub fn sw_flow_con_en(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SPEC> {
+        <crate::BitWriter<'_, SWFC_CONF0_SPEC>>::new(self, 17)
     }
     #[doc = "Bit 18 - Set this bit to remove flow control char from the received data."]
     #[inline(always)]
-    pub fn xonoff_del(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC>>::new(self, 18)
+    pub fn xonoff_del(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SPEC> {
+        <crate::BitWriter<'_, SWFC_CONF0_SPEC>>::new(self, 18)
     }
     #[doc = "Bit 19 - Set this bit to enable the transmitter to go on sending data."]
     #[inline(always)]
-    pub fn force_xon(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC>>::new(self, 19)
+    pub fn force_xon(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SPEC> {
+        <crate::BitWriter<'_, SWFC_CONF0_SPEC>>::new(self, 19)
     }
     #[doc = "Bit 20 - Set this bit to stop the transmitter from sending data."]
     #[inline(always)]
-    pub fn force_xoff(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC>>::new(self, 20)
+    pub fn force_xoff(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SPEC> {
+        <crate::BitWriter<'_, SWFC_CONF0_SPEC>>::new(self, 20)
     }
     #[doc = "Bit 21 - Set this bit to send Xon char. It is cleared by hardware automatically."]
     #[inline(always)]
-    pub fn send_xon(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC>>::new(self, 21)
+    pub fn send_xon(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SPEC> {
+        <crate::BitWriter<'_, SWFC_CONF0_SPEC>>::new(self, 21)
     }
     #[doc = "Bit 22 - Set this bit to send Xoff char. It is cleared by hardware automatically."]
     #[inline(always)]
-    pub fn send_xoff(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, SWFC_CONF0_SYNC_SPEC>>::new(self, 22)
+    pub fn send_xoff(&mut self) -> crate::BitWriter<'_, SWFC_CONF0_SPEC> {
+        <crate::BitWriter<'_, SWFC_CONF0_SPEC>>::new(self, 22)
     }
 }
-#[doc = "`SWFC_CONF0_SYNC` register"]
-pub struct SWFC_CONF0_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for SWFC_CONF0_SYNC_SPEC {
+#[doc = "`SWFC_CONF0` register"]
+pub struct SWFC_CONF0_SPEC;
+unsafe impl crate::RegisterSpec for SWFC_CONF0_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

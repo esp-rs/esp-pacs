@@ -1,9 +1,9 @@
-#[doc = "Register `AT_CMD_PRECNT_SYNC` reader"]
+#[doc = "Register `AT_CMD_PRECNT` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `AT_CMD_PRECNT_SYNC` writer"]
+#[doc = "Register `AT_CMD_PRECNT` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -29,13 +29,13 @@ impl W {
     }
     #[doc = "Bits 0:15 - Configures the idle time before the receiver receives the first AT_CMD.\\\\Measurement unit: bit time (the time to transmit 1 bit)."]
     #[inline(always)]
-    pub fn pre_idle_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_PRECNT_SYNC_SPEC, 16, u16> {
-        <crate::FieldWriter<'_, AT_CMD_PRECNT_SYNC_SPEC, 16, u16>>::new(self, 0)
+    pub fn pre_idle_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_PRECNT_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, AT_CMD_PRECNT_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "`AT_CMD_PRECNT_SYNC` register"]
-pub struct AT_CMD_PRECNT_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for AT_CMD_PRECNT_SYNC_SPEC {
+#[doc = "`AT_CMD_PRECNT` register"]
+pub struct AT_CMD_PRECNT_SPEC;
+unsafe impl crate::RegisterSpec for AT_CMD_PRECNT_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

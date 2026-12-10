@@ -1,9 +1,9 @@
-#[doc = "Register `AT_CMD_POSTCNT_SYNC` reader"]
+#[doc = "Register `AT_CMD_POSTCNT` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `AT_CMD_POSTCNT_SYNC` writer"]
+#[doc = "Register `AT_CMD_POSTCNT` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -29,13 +29,13 @@ impl W {
     }
     #[doc = "Bits 0:15 - Configures the interval between the last AT_CMD and subsequent data.\\\\Measurement unit: bit time (the time to transmit 1 bit)."]
     #[inline(always)]
-    pub fn post_idle_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_POSTCNT_SYNC_SPEC, 16, u16> {
-        <crate::FieldWriter<'_, AT_CMD_POSTCNT_SYNC_SPEC, 16, u16>>::new(self, 0)
+    pub fn post_idle_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_POSTCNT_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, AT_CMD_POSTCNT_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "`AT_CMD_POSTCNT_SYNC` register"]
-pub struct AT_CMD_POSTCNT_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for AT_CMD_POSTCNT_SYNC_SPEC {
+#[doc = "`AT_CMD_POSTCNT` register"]
+pub struct AT_CMD_POSTCNT_SPEC;
+unsafe impl crate::RegisterSpec for AT_CMD_POSTCNT_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

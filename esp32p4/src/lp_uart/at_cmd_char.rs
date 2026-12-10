@@ -1,9 +1,9 @@
-#[doc = "Register `AT_CMD_CHAR_SYNC` reader"]
+#[doc = "Register `AT_CMD_CHAR` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `AT_CMD_CHAR_SYNC` writer"]
+#[doc = "Register `AT_CMD_CHAR` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -14,12 +14,12 @@ impl R {
     pub const fn bits(&self) -> u32 {
         self.bits
     }
-    #[doc = "Bits 0:7 - Configures the AT_CMD character."]
+    #[doc = "Bits 0:7 - This register is used to configure the content of at_cmd char."]
     #[inline(always)]
     pub fn at_cmd_char(&self) -> crate::FieldReader {
         <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
-    #[doc = "Bits 8:15 - Configures the number of continuous AT_CMD characters a receiver can receive."]
+    #[doc = "Bits 8:15 - This register is used to configure the num of continuous at_cmd chars received by receiver."]
     #[inline(always)]
     pub fn char_num(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 8) & 0xff) as u8)
@@ -32,20 +32,20 @@ impl W {
         self.bits = bits;
         self
     }
-    #[doc = "Bits 0:7 - Configures the AT_CMD character."]
+    #[doc = "Bits 0:7 - This register is used to configure the content of at_cmd char."]
     #[inline(always)]
-    pub fn at_cmd_char(&mut self) -> crate::FieldWriter<'_, AT_CMD_CHAR_SYNC_SPEC, 8> {
-        <crate::FieldWriter<'_, AT_CMD_CHAR_SYNC_SPEC, 8>>::new(self, 0)
+    pub fn at_cmd_char(&mut self) -> crate::FieldWriter<'_, AT_CMD_CHAR_SPEC, 8> {
+        <crate::FieldWriter<'_, AT_CMD_CHAR_SPEC, 8>>::new(self, 0)
     }
-    #[doc = "Bits 8:15 - Configures the number of continuous AT_CMD characters a receiver can receive."]
+    #[doc = "Bits 8:15 - This register is used to configure the num of continuous at_cmd chars received by receiver."]
     #[inline(always)]
-    pub fn char_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_CHAR_SYNC_SPEC, 8> {
-        <crate::FieldWriter<'_, AT_CMD_CHAR_SYNC_SPEC, 8>>::new(self, 8)
+    pub fn char_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_CHAR_SPEC, 8> {
+        <crate::FieldWriter<'_, AT_CMD_CHAR_SPEC, 8>>::new(self, 8)
     }
 }
-#[doc = "`AT_CMD_CHAR_SYNC` register"]
-pub struct AT_CMD_CHAR_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for AT_CMD_CHAR_SYNC_SPEC {
+#[doc = "`AT_CMD_CHAR` register"]
+pub struct AT_CMD_CHAR_SPEC;
+unsafe impl crate::RegisterSpec for AT_CMD_CHAR_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

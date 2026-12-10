@@ -1,9 +1,9 @@
-#[doc = "Register `AT_CMD_GAPTOUT_SYNC` reader"]
+#[doc = "Register `AT_CMD_POSTCNT` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `AT_CMD_GAPTOUT_SYNC` writer"]
+#[doc = "Register `AT_CMD_POSTCNT` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -14,9 +14,9 @@ impl R {
     pub const fn bits(&self) -> u32 {
         self.bits
     }
-    #[doc = "Bits 0:15 - This register is used to configure the duration time between the at_cmd chars."]
+    #[doc = "Bits 0:15 - This register is used to configure the duration time between the last at_cmd and the next data."]
     #[inline(always)]
-    pub fn rx_gap_tout(&self) -> crate::FieldReader<u16> {
+    pub fn post_idle_num(&self) -> crate::FieldReader<u16> {
         <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
@@ -27,18 +27,18 @@ impl W {
         self.bits = bits;
         self
     }
-    #[doc = "Bits 0:15 - This register is used to configure the duration time between the at_cmd chars."]
+    #[doc = "Bits 0:15 - This register is used to configure the duration time between the last at_cmd and the next data."]
     #[inline(always)]
-    pub fn rx_gap_tout(&mut self) -> crate::FieldWriter<'_, AT_CMD_GAPTOUT_SYNC_SPEC, 16, u16> {
-        <crate::FieldWriter<'_, AT_CMD_GAPTOUT_SYNC_SPEC, 16, u16>>::new(self, 0)
+    pub fn post_idle_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_POSTCNT_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, AT_CMD_POSTCNT_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "`AT_CMD_GAPTOUT_SYNC` register"]
-pub struct AT_CMD_GAPTOUT_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for AT_CMD_GAPTOUT_SYNC_SPEC {
+#[doc = "`AT_CMD_POSTCNT` register"]
+pub struct AT_CMD_POSTCNT_SPEC;
+unsafe impl crate::RegisterSpec for AT_CMD_POSTCNT_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;
     type W = W;
-    const RESET_VALUE: u32 = 0x0b;
+    const RESET_VALUE: u32 = 0x0901;
 }

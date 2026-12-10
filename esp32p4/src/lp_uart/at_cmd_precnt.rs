@@ -1,9 +1,9 @@
-#[doc = "Register `AT_CMD_POSTCNT_SYNC` reader"]
+#[doc = "Register `AT_CMD_PRECNT` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `AT_CMD_POSTCNT_SYNC` writer"]
+#[doc = "Register `AT_CMD_PRECNT` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -14,9 +14,9 @@ impl R {
     pub const fn bits(&self) -> u32 {
         self.bits
     }
-    #[doc = "Bits 0:15 - This register is used to configure the duration time between the last at_cmd and the next data."]
+    #[doc = "Bits 0:15 - This register is used to configure the idle duration time before the first at_cmd is received by receiver."]
     #[inline(always)]
-    pub fn post_idle_num(&self) -> crate::FieldReader<u16> {
+    pub fn pre_idle_num(&self) -> crate::FieldReader<u16> {
         <crate::FieldReader<u16>>::new((self.bits & 0xffff) as u16)
     }
 }
@@ -27,15 +27,15 @@ impl W {
         self.bits = bits;
         self
     }
-    #[doc = "Bits 0:15 - This register is used to configure the duration time between the last at_cmd and the next data."]
+    #[doc = "Bits 0:15 - This register is used to configure the idle duration time before the first at_cmd is received by receiver."]
     #[inline(always)]
-    pub fn post_idle_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_POSTCNT_SYNC_SPEC, 16, u16> {
-        <crate::FieldWriter<'_, AT_CMD_POSTCNT_SYNC_SPEC, 16, u16>>::new(self, 0)
+    pub fn pre_idle_num(&mut self) -> crate::FieldWriter<'_, AT_CMD_PRECNT_SPEC, 16, u16> {
+        <crate::FieldWriter<'_, AT_CMD_PRECNT_SPEC, 16, u16>>::new(self, 0)
     }
 }
-#[doc = "`AT_CMD_POSTCNT_SYNC` register"]
-pub struct AT_CMD_POSTCNT_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for AT_CMD_POSTCNT_SYNC_SPEC {
+#[doc = "`AT_CMD_PRECNT` register"]
+pub struct AT_CMD_PRECNT_SPEC;
+unsafe impl crate::RegisterSpec for AT_CMD_PRECNT_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

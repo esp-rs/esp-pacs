@@ -3,6 +3,11 @@
 pub struct R {
     bits: u32,
 }
+#[doc = "Register `FIFO` writer"]
+#[repr(transparent)]
+pub struct W {
+    bits: u32,
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -15,11 +20,24 @@ impl R {
         <crate::FieldReader>::new((self.bits & 0xff) as u8)
     }
 }
+impl W {
+    #[doc = "Writes raw bits to the register.\n\n# Safety\n\nPassing incorrect value can cause undefined behaviour. See reference manual"]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.bits = bits;
+        self
+    }
+    #[doc = "Bits 0:7 - UART 0 accesses FIFO via this register."]
+    #[inline(always)]
+    pub fn rxfifo_rd_byte(&mut self) -> crate::FieldWriter<'_, FIFO_SPEC, 8> {
+        <crate::FieldWriter<'_, FIFO_SPEC, 8>>::new(self, 0)
+    }
+}
 #[doc = "`FIFO` register"]
 pub struct FIFO_SPEC;
 unsafe impl crate::RegisterSpec for FIFO_SPEC {
     type Ux = u32;
-    type Access = crate::ReadOnly;
+    type Access = crate::ReadWrite;
     type R = R;
-    type W = ();
+    type W = W;
 }
