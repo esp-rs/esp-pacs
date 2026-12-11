@@ -1,9 +1,9 @@
-#[doc = "Register `CONF0_SYNC` reader"]
+#[doc = "Register `CONF0` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `CONF0_SYNC` writer"]
+#[doc = "Register `CONF0` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -99,83 +99,83 @@ impl W {
     }
     #[doc = "Bit 0 - This register is used to configure the parity check mode."]
     #[inline(always)]
-    pub fn parity(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 0)
+    pub fn parity(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Set this bit to enable uart parity check."]
     #[inline(always)]
-    pub fn parity_en(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 1)
+    pub fn parity_en(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 1)
     }
     #[doc = "Bits 2:3 - This register is used to set the length of data."]
     #[inline(always)]
-    pub fn bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SYNC_SPEC, 2> {
-        <crate::FieldWriter<'_, CONF0_SYNC_SPEC, 2>>::new(self, 2)
+    pub fn bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 2> {
+        <crate::FieldWriter<'_, CONF0_SPEC, 2>>::new(self, 2)
     }
     #[doc = "Bits 4:5 - This register is used to set the length of stop bit."]
     #[inline(always)]
-    pub fn stop_bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SYNC_SPEC, 2> {
-        <crate::FieldWriter<'_, CONF0_SYNC_SPEC, 2>>::new(self, 4)
+    pub fn stop_bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 2> {
+        <crate::FieldWriter<'_, CONF0_SPEC, 2>>::new(self, 4)
     }
     #[doc = "Bit 6 - Set this bit to enbale transmitter to send NULL when the process of sending data is done."]
     #[inline(always)]
-    pub fn txd_brk(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 6)
+    pub fn txd_brk(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 12 - Set this bit to enable uart loopback test mode."]
     #[inline(always)]
-    pub fn loopback(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 12)
+    pub fn loopback(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 12)
     }
     #[doc = "Bit 13 - Set this bit to enable flow control function for transmitter."]
     #[inline(always)]
-    pub fn tx_flow_en(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 13)
+    pub fn tx_flow_en(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 13)
     }
     #[doc = "Bit 15 - Set this bit to inverse the level value of uart rxd signal."]
     #[inline(always)]
-    pub fn rxd_inv(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 15)
+    pub fn rxd_inv(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 15)
     }
     #[doc = "Bit 16 - Set this bit to inverse the level value of uart txd signal."]
     #[inline(always)]
-    pub fn txd_inv(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 16)
+    pub fn txd_inv(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 16)
     }
     #[doc = "Bit 17 - Disable UART Rx data overflow detect."]
     #[inline(always)]
-    pub fn dis_rx_dat_ovf(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 17)
+    pub fn dis_rx_dat_ovf(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 17)
     }
     #[doc = "Bit 18 - 1'h1: Receiver stops storing data into FIFO when data is wrong. 1'h0: Receiver stores the data even if the received data is wrong."]
     #[inline(always)]
-    pub fn err_wr_mask(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 18)
+    pub fn err_wr_mask(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 18)
     }
     #[doc = "Bit 20 - UART memory clock gate enable signal."]
     #[inline(always)]
-    pub fn mem_clk_en(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 20)
+    pub fn mem_clk_en(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 20)
     }
     #[doc = "Bit 21 - This register is used to configure the software rts signal which is used in software flow control."]
     #[inline(always)]
-    pub fn sw_rts(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 21)
+    pub fn sw_rts(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 21)
     }
     #[doc = "Bit 22 - Set this bit to reset the uart receive-FIFO."]
     #[inline(always)]
-    pub fn rxfifo_rst(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 22)
+    pub fn rxfifo_rst(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 22)
     }
     #[doc = "Bit 23 - Set this bit to reset the uart transmit-FIFO."]
     #[inline(always)]
-    pub fn txfifo_rst(&mut self) -> crate::BitWriter<'_, CONF0_SYNC_SPEC> {
-        <crate::BitWriter<'_, CONF0_SYNC_SPEC>>::new(self, 23)
+    pub fn txfifo_rst(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
+        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 23)
     }
 }
-#[doc = "`CONF0_SYNC` register"]
-pub struct CONF0_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for CONF0_SYNC_SPEC {
+#[doc = "`CONF0` register"]
+pub struct CONF0_SPEC;
+unsafe impl crate::RegisterSpec for CONF0_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

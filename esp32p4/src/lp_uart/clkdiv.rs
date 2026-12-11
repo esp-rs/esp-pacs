@@ -1,9 +1,9 @@
-#[doc = "Register `CLKDIV_SYNC` reader"]
+#[doc = "Register `CLKDIV` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `CLKDIV_SYNC` writer"]
+#[doc = "Register `CLKDIV` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -21,7 +21,7 @@ impl R {
     }
     #[doc = "Bits 20:23 - The decimal part of the frequency divider factor."]
     #[inline(always)]
-    pub fn clkdiv_frag(&self) -> crate::FieldReader {
+    pub fn frag(&self) -> crate::FieldReader {
         <crate::FieldReader>::new(((self.bits >> 20) & 0x0f) as u8)
     }
 }
@@ -34,18 +34,18 @@ impl W {
     }
     #[doc = "Bits 0:11 - The integral part of the frequency divider factor."]
     #[inline(always)]
-    pub fn clkdiv(&mut self) -> crate::FieldWriter<'_, CLKDIV_SYNC_SPEC, 12, u16> {
-        <crate::FieldWriter<'_, CLKDIV_SYNC_SPEC, 12, u16>>::new(self, 0)
+    pub fn clkdiv(&mut self) -> crate::FieldWriter<'_, CLKDIV_SPEC, 12, u16> {
+        <crate::FieldWriter<'_, CLKDIV_SPEC, 12, u16>>::new(self, 0)
     }
     #[doc = "Bits 20:23 - The decimal part of the frequency divider factor."]
     #[inline(always)]
-    pub fn clkdiv_frag(&mut self) -> crate::FieldWriter<'_, CLKDIV_SYNC_SPEC, 4> {
-        <crate::FieldWriter<'_, CLKDIV_SYNC_SPEC, 4>>::new(self, 20)
+    pub fn frag(&mut self) -> crate::FieldWriter<'_, CLKDIV_SPEC, 4> {
+        <crate::FieldWriter<'_, CLKDIV_SPEC, 4>>::new(self, 20)
     }
 }
-#[doc = "`CLKDIV_SYNC` register"]
-pub struct CLKDIV_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for CLKDIV_SYNC_SPEC {
+#[doc = "`CLKDIV` register"]
+pub struct CLKDIV_SPEC;
+unsafe impl crate::RegisterSpec for CLKDIV_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

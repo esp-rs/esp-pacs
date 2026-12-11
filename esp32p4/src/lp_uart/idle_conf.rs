@@ -1,9 +1,9 @@
-#[doc = "Register `IDLE_CONF_SYNC` reader"]
+#[doc = "Register `IDLE_CONF` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `IDLE_CONF_SYNC` writer"]
+#[doc = "Register `IDLE_CONF` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -34,18 +34,18 @@ impl W {
     }
     #[doc = "Bits 0:9 - It will produce frame end signal when receiver takes more time to receive one byte data than this register value."]
     #[inline(always)]
-    pub fn rx_idle_thrhd(&mut self) -> crate::FieldWriter<'_, IDLE_CONF_SYNC_SPEC, 10, u16> {
-        <crate::FieldWriter<'_, IDLE_CONF_SYNC_SPEC, 10, u16>>::new(self, 0)
+    pub fn rx_idle_thrhd(&mut self) -> crate::FieldWriter<'_, IDLE_CONF_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, IDLE_CONF_SPEC, 10, u16>>::new(self, 0)
     }
     #[doc = "Bits 10:19 - This register is used to configure the duration time between transfers."]
     #[inline(always)]
-    pub fn tx_idle_num(&mut self) -> crate::FieldWriter<'_, IDLE_CONF_SYNC_SPEC, 10, u16> {
-        <crate::FieldWriter<'_, IDLE_CONF_SYNC_SPEC, 10, u16>>::new(self, 10)
+    pub fn tx_idle_num(&mut self) -> crate::FieldWriter<'_, IDLE_CONF_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, IDLE_CONF_SPEC, 10, u16>>::new(self, 10)
     }
 }
-#[doc = "`IDLE_CONF_SYNC` register"]
-pub struct IDLE_CONF_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for IDLE_CONF_SYNC_SPEC {
+#[doc = "`IDLE_CONF` register"]
+pub struct IDLE_CONF_SPEC;
+unsafe impl crate::RegisterSpec for IDLE_CONF_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;

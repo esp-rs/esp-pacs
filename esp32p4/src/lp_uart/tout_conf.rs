@@ -1,9 +1,9 @@
-#[doc = "Register `TOUT_CONF_SYNC` reader"]
+#[doc = "Register `TOUT_CONF` reader"]
 #[repr(transparent)]
 pub struct R {
     bits: u32,
 }
-#[doc = "Register `TOUT_CONF_SYNC` writer"]
+#[doc = "Register `TOUT_CONF` writer"]
 #[repr(transparent)]
 pub struct W {
     bits: u32,
@@ -39,23 +39,23 @@ impl W {
     }
     #[doc = "Bit 0 - This is the enble bit for uart receiver's timeout function."]
     #[inline(always)]
-    pub fn rx_tout_en(&mut self) -> crate::BitWriter<'_, TOUT_CONF_SYNC_SPEC> {
-        <crate::BitWriter<'_, TOUT_CONF_SYNC_SPEC>>::new(self, 0)
+    pub fn rx_tout_en(&mut self) -> crate::BitWriter<'_, TOUT_CONF_SPEC> {
+        <crate::BitWriter<'_, TOUT_CONF_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - Set this bit to stop accumulating idle_cnt when hardware flow control works."]
     #[inline(always)]
-    pub fn rx_tout_flow_dis(&mut self) -> crate::BitWriter<'_, TOUT_CONF_SYNC_SPEC> {
-        <crate::BitWriter<'_, TOUT_CONF_SYNC_SPEC>>::new(self, 1)
+    pub fn rx_tout_flow_dis(&mut self) -> crate::BitWriter<'_, TOUT_CONF_SPEC> {
+        <crate::BitWriter<'_, TOUT_CONF_SPEC>>::new(self, 1)
     }
     #[doc = "Bits 2:11 - This register is used to configure the threshold time that receiver takes to receive one byte. The rxfifo_tout_int interrupt will be trigger when the receiver takes more time to receive one byte with rx_tout_en set to 1."]
     #[inline(always)]
-    pub fn rx_tout_thrhd(&mut self) -> crate::FieldWriter<'_, TOUT_CONF_SYNC_SPEC, 10, u16> {
-        <crate::FieldWriter<'_, TOUT_CONF_SYNC_SPEC, 10, u16>>::new(self, 2)
+    pub fn rx_tout_thrhd(&mut self) -> crate::FieldWriter<'_, TOUT_CONF_SPEC, 10, u16> {
+        <crate::FieldWriter<'_, TOUT_CONF_SPEC, 10, u16>>::new(self, 2)
     }
 }
-#[doc = "`TOUT_CONF_SYNC` register"]
-pub struct TOUT_CONF_SYNC_SPEC;
-unsafe impl crate::RegisterSpec for TOUT_CONF_SYNC_SPEC {
+#[doc = "`TOUT_CONF` register"]
+pub struct TOUT_CONF_SPEC;
+unsafe impl crate::RegisterSpec for TOUT_CONF_SPEC {
     type Ux = u32;
     type Access = crate::ReadWrite;
     type R = R;
