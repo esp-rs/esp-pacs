@@ -26,6 +26,11 @@ impl RegisterBlock {
     pub const fn int_info(self) -> INT_INFO {
         unsafe { <INT_INFO>::from_ptr(self.ptr.wrapping_add(4).cast()) }
     }
+    #[doc = "0x08 - "]
+    #[inline(always)]
+    pub const fn int_thresh(self) -> INT_THRESH {
+        unsafe { <INT_THRESH>::from_ptr(self.ptr.wrapping_add(8).cast()) }
+    }
     #[doc = "0x1000..0x1030 - Interrupt pending register."]
     #[inline(always)]
     pub const fn int_ip(self, n: usize) -> INT_IP {
@@ -87,6 +92,10 @@ pub mod int_config;
 pub type INT_INFO = crate::Reg<int_info::INT_INFO_SPEC>;
 #[doc = ""]
 pub mod int_info;
+#[doc = "Read-write, reset value `0`. Fields: [`R`](int_thresh::R), [`W`](int_thresh::W)."]
+pub type INT_THRESH = crate::Reg<int_thresh::INT_THRESH_SPEC>;
+#[doc = ""]
+pub mod int_thresh;
 #[doc = "Interrupt pending register.\n\nRead-write, reset value `0`. Fields: [`R`](int_ip::R), [`W`](int_ip::W)."]
 pub type INT_IP = crate::Reg<int_ip::INT_IP_SPEC>;
 #[doc = "Interrupt pending register."]
