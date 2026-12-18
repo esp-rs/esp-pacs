@@ -53,6 +53,16 @@ _add:
             bitOffset: 0
             bitWidth: 13
             access: read-only
+      INT_THRESH:
+        addressOffset: 8
+        size: 0x20
+        resetValue: 0x0
+        fields:
+          CPU_INT_THRESH:
+            description: Threshold for machine mode interruption.
+            bitOffset: 24
+            bitWidth: 8
+            access: read-write
 
       INT_IP%s:
         description: Interrupt pending register.
