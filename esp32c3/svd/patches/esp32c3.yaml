@@ -247,16 +247,62 @@ APB_CTRL:
   WIFI_RST_EN:
     _delete: WIFI_RST
     _add:
+      WIFIBB_RST:
+        description: "Reset the Wi-Fi baseband."
+        bitOffset: 0
+        bitWidth: 1
+      FE_RST:
+        description: "Reset the RF front end."
+        bitOffset: 1
+        bitWidth: 1
       MAC_RST:
         description: "Set this bit to reset MAC module. Clear the bit to release MAC module."
         bitOffset: 2
         bitWidth: 1
+      BTBB_RST:
+        description: "Reset the Bluetooth baseband."
+        bitOffset: 3
+        bitWidth: 1
+      BTMAC_RST:
+        description: "Reset the Bluetooth MAC."
+        bitOffset: 4
+        bitWidth: 1
+      RW_BTMAC_RST:
+        description: "Reset the Bluetooth MAC controller."
+        bitOffset: 9
+        bitWidth: 1
+      RW_BTMAC_REG_RST:
+        description: "Reset the Bluetooth MAC registers."
+        bitOffset: 11
+        bitWidth: 1
+      BTBB_REG_RST:
+        description: "Reset the Bluetooth baseband registers."
+        bitOffset: 13
+        bitWidth: 1
   WIFI_CLK_EN:
     _delete: WIFI_CLK_EN
     _add:
+      WIFI_BT_COMMON_CLK_EN0:
+        description: "Clock enables shared by Wi-Fi and Bluetooth (low group)."
+        bitOffset: 0
+        bitWidth: 4
+        writeConstraint: [0, 15]
       I2C_CLK_EN:
         description: "Set this bit to enable the I2C clock. Clear the bit to disable it."
         bitOffset: 5
+        bitWidth: 1
+      WIFI_CLK_EN:
+        description: "Wi-Fi clock enable."
+        bitOffset: 6
+        bitWidth: 1
+      WIFI_BT_COMMON_CLK_EN1:
+        description: "Clock enables shared by Wi-Fi and Bluetooth (middle group)."
+        bitOffset: 7
+        bitWidth: 4
+        writeConstraint: [0, 15]
+      BT_BASEBAND_EN:
+        description: "Bluetooth baseband clock enable."
+        bitOffset: 11
         bitWidth: 1
       UNUSED_BIT12:
         description: "Unused clock enable bit. ESP-IDF clears it during peripheral clock initialization."
@@ -265,6 +311,20 @@ APB_CTRL:
       RNG_CLK_EN:
         description: "Set this bit to enable the RNG clock. Clear the bit to disable it."
         bitOffset: 15
+        bitWidth: 1
+      BT_LC_EN:
+        description: "Bluetooth link controller clock enables."
+        bitOffset: 16
+        bitWidth: 2
+        writeConstraint: [0, 3]
+      WIFI_BT_COMMON_CLK_EN2:
+        description: "Clock enables shared by Wi-Fi and Bluetooth (high group)."
+        bitOffset: 19
+        bitWidth: 4
+        writeConstraint: [0, 15]
+      MODEM_CLK_EN23:
+        description: "Modem clock enabled during peripheral initialization."
+        bitOffset: 23
         bitWidth: 1
 
 EXTMEM:
