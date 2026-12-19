@@ -190,6 +190,10 @@ _add:
         access: read-write
         resetValue: 0x00
         fields:
+          BBPLL_MST0:
+            description: Route the baseband PLL to analog I2C master 0
+            bitOffset: 14
+            bitWidth: 1
           SAR_FORCE_PD:
             description: "?"
             bitOffset: 18
