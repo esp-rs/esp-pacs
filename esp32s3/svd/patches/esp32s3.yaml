@@ -29,6 +29,7 @@ _include:
   - _uart.yml
   - _wcl.yml
   - _mmu_table.yml
+  - wifi.yaml
 
 _add:
   NRX:

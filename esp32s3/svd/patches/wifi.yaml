@@ -1,0 +1,302 @@
+# ESP32-S3 Wi-Fi MAC register block.
+_add:
+    WIFI:
+        description: MAC controller for Wi-Fi peripheral
+        groupName: WIFI
+        baseAddress: 0x60033000
+        size: 32
+        addressBlock:
+            offset: 0x0
+            size: 0x2200
+            usage: registers
+        registers:
+            RX_CTRL:
+                addressOffset: 0x84
+            FILTER_CONTROL%s:
+                dim: 4
+                dimIncrement: 4
+                addressOffset: 0xd8
+            RX_CTRL_FILTER%s:
+                dim: 4
+                dimIncrement: 4
+                addressOffset: 0x100
+                access: read-write
+
+            HW_STAT_ACK_INT:
+                addressOffset: 0x2e8
+                access: read
+            HW_STAT_RTS_INT:
+                addressOffset: 0x2ec
+                access: read
+            HW_STAT_CTS_INT:
+                addressOffset: 0x2f0
+                access: read
+            HW_STAT_RIFS_INT:
+                addressOffset: 0x2f4
+                access: read
+
+            MAC_TIME:
+                addressOffset: 0x2000
+                access: read
+                description: Current value of the MAC timer
+            CTRL:
+                addressOffset: 0xca0
+                access: read-write
+                description: MAC state control
+
+            PLCP1%s:
+                dim: 5
+                dimIncrement: 0x4c
+                addressOffset: 0x11c8
+                description: PHY rate, length, key slot and HT flag of a TX slot
+                access: read-write
+                fields:
+                    LEN:
+                        description: Frame length
+                        bitOffset: 0x0
+                        bitWidth: 0xc
+                    RATE:
+                        description: PHY rate
+                        bitOffset: 0xc
+                        bitWidth: 0x5
+                    KEY_SLOT_ID:
+                        description: Key slot used for encryption
+                        bitOffset: 0x11
+                        bitWidth: 0x5
+                    IS_80211_N:
+                        description: Set for HT rates
+                        bitOffset: 0x19
+                        bitWidth: 0x1
+
+            HT_SIG%s:
+                dim: 5
+                dimIncrement: 0x4c
+                addressOffset: 0x11d0
+                description: HT-SIG word of the HT preamble for a TX slot
+                access: read-write
+                fields:
+                    MCS:
+                        description: MCS index
+                        bitOffset: 0x0
+                        bitWidth: 0x3
+                    SHORT_GI:
+                        description: Short guard interval
+                        bitOffset: 0x1f
+                        bitWidth: 0x1
+
+            HT_UNKNOWN%s:
+                dim: 5
+                dimIncrement: 0x4c
+                addressOffset: 0x11e0
+                description: Length and rate word of a TX slot
+                access: read-write
+                fields:
+                    LENGTH:
+                        description: Length
+                        bitOffset: 0x0
+                        bitWidth: 0x10
+                    MCS:
+                        description: Rate index low 3 bits
+                        bitOffset: 0x1c
+                        bitWidth: 0x3
+
+            PLCP2%s:
+                dim: 5
+                dimIncrement: 0x4c
+                addressOffset: 0x11e4
+                description: Per-slot PLCP2 word
+                access: read-write
+                fields:
+                    UNKNOWN:
+                        description: Bit 4
+                        bitOffset: 0x4
+                        bitWidth: 0x1
+
+            DURATION%s:
+                dim: 5
+                dimIncrement: 0x4c
+                addressOffset: 0x11e8
+                description: Duration of the frame exchange
+                access: read-write
+                fields:
+                    DURATION:
+                        description: Duration, low half
+                        bitOffset: 0x0
+                        bitWidth: 0x10
+                    DURATION_COPY:
+                        description: Duplicate of DURATION
+                        bitOffset: 0x10
+                        bitWidth: 0x10
+
+            PMD%s:
+                dim: 5
+                dimIncrement: 0x4c
+                addressOffset: 0x11f0
+                description: MAC protocol result of a TX slot
+                access: read-only
+                fields:
+                    SUB_ERROR:
+                        description: Sub error code
+                        bitOffset: 0x0
+                        bitWidth: 0x8
+                    ERROR:
+                        description: Error class
+                        bitOffset: 0xc
+                        bitWidth: 0x4
+                    TXOP_ERROR:
+                        description: TXOP error
+                        bitOffset: 0x1c
+                        bitWidth: 0x4
+
+WIFI:
+    _add:
+        _clusters:
+            FILTER_BANK%s:
+                dim: 2
+                dimIncrement: 0x40
+                addressOffset: 0x0
+                description: "
+                    Filter banks for frame reception. Bank zero is for the BSSID and bank one for the RA.
+                    Each filter bank has registers for four interfaces.
+                    "
+                registers:
+                    DUMMY:
+                        addressOffset: 0x0
+            RX_DMA_LIST:
+                addressOffset: 0x88
+                registers:
+                    DUMMY:
+                        addressOffset: 0x0
+            MAC_INTERRUPT:
+                addressOffset: 0xc3c
+                description: Status and clear for the WIFI_MAC interrupt
+                registers:
+                    DUMMY:
+                        addressOffset: 0x0
+            PWR_INTERRUPT:
+                addressOffset: 0x2118
+                description: Status and clear for the WIFI_PWR interrupt
+                registers:
+                    DUMMY:
+                        addressOffset: 0x0
+            TXQ_STATE:
+                addressOffset: 0xca4
+                description: State of transmission queues
+                registers:
+                    TX_ERROR_CLEAR:
+                        addressOffset: 0x0
+                        description: Clear collision and timeout status of a slot
+                        access: read-write
+                        fields:
+                            SLOT_COLLISION%s:
+                                dim: 5
+                                dimIncrement: 1
+                                bitOffset: 0x0
+                                bitWidth: 0x1
+                                description: Collision clear bit for slot index j
+                            SLOT_TIMEOUT%s:
+                                dim: 5
+                                dimIncrement: 1
+                                bitOffset: 0x10
+                                bitWidth: 0x1
+                                description: Timeout clear bit for slot index j
+                    TX_ERROR_STATUS:
+                        addressOffset: 0x4
+                        description: Error status of a slot
+                        access: read-only
+                        fields:
+                            SLOT_COLLISION%s:
+                                dim: 5
+                                dimIncrement: 1
+                                bitOffset: 0x0
+                                bitWidth: 0x1
+                                description: Collision status bit for slot index j
+                            SLOT_TIMEOUT%s:
+                                dim: 5
+                                dimIncrement: 1
+                                bitOffset: 0x10
+                                bitWidth: 0x1
+                                description: Timeout status bit for slot index j
+                    TX_COMPLETE_CLEAR:
+                        addressOffset: 0x8
+                        description: Clear completion status of a slot
+                        access: read-write
+                        fields:
+                            SLOT%s:
+                                dim: 4
+                                dimIncrement: 1
+                                bitOffset: 0x0
+                                bitWidth: 0x1
+                                description: Clear bit for slot index j
+                    TX_COMPLETE_STATUS:
+                        addressOffset: 0xc
+                        description: Completion status of a slot
+                        access: read-only
+                        fields:
+                            SLOT%s:
+                                dim: 4
+                                dimIncrement: 1
+                                bitOffset: 0x0
+                                bitWidth: 0x1
+                                description: Completion status bit for slot index j
+            TX_SLOT_CONFIG%s:
+                dim: 5
+                dimIncrement: 0x8
+                addressOffset: 0xce4
+                description: Configuration and DMA descriptor of a TX slot
+                registers:
+                    CONFIG:
+                        addressOffset: 0x0
+                        description: Channel access parameters of a slot
+                        access: read-write
+                        fields:
+                            TIMEOUT:
+                                bitOffset: 0x0
+                                bitWidth: 0xc
+                                description: ACK/CTS timeout
+                            BACKOFF_TIME:
+                                bitOffset: 0xc
+                                bitWidth: 0xa
+                                description: Backoff slots
+                            AIFSN:
+                                bitOffset: 0x18
+                                bitWidth: 0x4
+                                description: Arbitration interframe space number
+                    PLCP0:
+                        addressOffset: 0x4
+                        description: DMA descriptor address and slot state
+                        access: read-write
+                        fields:
+                            DMA_ADDR:
+                                bitOffset: 0x0
+                                bitWidth: 0x14
+                                description: Lower 20 bits of the DMA descriptor address
+                            SLOT_VALID:
+                                bitOffset: 0x1e
+                                bitWidth: 0x1
+                                description: Marks this slot as valid
+                            SLOT_ENABLED:
+                                bitOffset: 0x1f
+                                bitWidth: 0x1
+                                description: Marks this slot as ready for transmission
+            CRYPTO_KEY_SLOT%s:
+                dim: 25
+                dimIncrement: 40
+                addressOffset: 0x1400
+                description: Cryptographic keys for MPDU encapsulation and decapsulation
+                registers:
+                    DUMMY:
+                        addressOffset: 0x0
+            CRYPTO_CONTROL:
+                addressOffset: 0x800
+                description: Control registers for hardware crypto
+                registers:
+                    DUMMY:
+                        addressOffset: 0x0
+
+_include:
+    - "../../../common_patches/wifi/mac/rx.yaml"
+    - "../../../common_patches/wifi/mac/rx_filter_masked.yaml"
+    - "../../../common_patches/wifi/mac/mac_interrupt.yaml"
+    - "../../../common_patches/wifi/mac/pwr_interrupt.yaml"
+    - "../../../common_patches/wifi/mac/crypto.yaml"
