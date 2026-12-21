@@ -65,25 +65,20 @@ impl RegisterBlock {
     pub fn rx_ctrl_filter_iter(self) -> crate::ArrayIter<RX_CTRL_FILTER> {
         unsafe { crate::ArrayIter::new(self.ptr.wrapping_add(256), 4, 4) }
     }
-    #[doc = "0x2e8 - "]
-    #[inline(always)]
-    pub const fn hw_stat_ack_int(self) -> HW_STAT_ACK_INT {
-        unsafe { <HW_STAT_ACK_INT>::from_ptr(self.ptr.wrapping_add(744).cast()) }
-    }
     #[doc = "0x2ec - "]
     #[inline(always)]
-    pub const fn hw_stat_rts_int(self) -> HW_STAT_RTS_INT {
-        unsafe { <HW_STAT_RTS_INT>::from_ptr(self.ptr.wrapping_add(748).cast()) }
+    pub const fn hw_stat_ack_int(self) -> HW_STAT_ACK_INT {
+        unsafe { <HW_STAT_ACK_INT>::from_ptr(self.ptr.wrapping_add(748).cast()) }
     }
     #[doc = "0x2f0 - "]
     #[inline(always)]
-    pub const fn hw_stat_cts_int(self) -> HW_STAT_CTS_INT {
-        unsafe { <HW_STAT_CTS_INT>::from_ptr(self.ptr.wrapping_add(752).cast()) }
+    pub const fn hw_stat_rts_int(self) -> HW_STAT_RTS_INT {
+        unsafe { <HW_STAT_RTS_INT>::from_ptr(self.ptr.wrapping_add(752).cast()) }
     }
     #[doc = "0x2f4 - "]
     #[inline(always)]
-    pub const fn hw_stat_rifs_int(self) -> HW_STAT_RIFS_INT {
-        unsafe { <HW_STAT_RIFS_INT>::from_ptr(self.ptr.wrapping_add(756).cast()) }
+    pub const fn hw_stat_cts_int(self) -> HW_STAT_CTS_INT {
+        unsafe { <HW_STAT_CTS_INT>::from_ptr(self.ptr.wrapping_add(756).cast()) }
     }
     #[doc = "0x800..0x818 - Control registers for hardware crypto"]
     #[inline(always)]
@@ -254,10 +249,6 @@ pub mod hw_stat_rts_int;
 pub type HW_STAT_CTS_INT = crate::Reg<hw_stat_cts_int::HW_STAT_CTS_INT_SPEC>;
 #[doc = ""]
 pub mod hw_stat_cts_int;
-#[doc = "Read-write, reset value `0`. Fields: [`R`](hw_stat_rifs_int::R), [`W`](hw_stat_rifs_int::W)."]
-pub type HW_STAT_RIFS_INT = crate::Reg<hw_stat_rifs_int::HW_STAT_RIFS_INT_SPEC>;
-#[doc = ""]
-pub mod hw_stat_rifs_int;
 #[doc = "Control registers for hardware crypto"]
 pub use self::crypto_control::CRYPTO_CONTROL;
 #[doc = r"Cluster"]

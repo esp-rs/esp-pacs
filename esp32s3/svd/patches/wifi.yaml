@@ -22,16 +22,15 @@ _add:
                 addressOffset: 0x100
                 access: read-write
 
+            # S3 dbg_lmac_hw_statis_dump reads ack_int, rts_int and cts_int at
+            # 0x2ec/0x2f0/0x2f4; rifs_int is logged as constant 0 (no MMIO read).
             HW_STAT_ACK_INT:
-                addressOffset: 0x2e8
-                access: read
-            HW_STAT_RTS_INT:
                 addressOffset: 0x2ec
                 access: read
-            HW_STAT_CTS_INT:
+            HW_STAT_RTS_INT:
                 addressOffset: 0x2f0
                 access: read
-            HW_STAT_RIFS_INT:
+            HW_STAT_CTS_INT:
                 addressOffset: 0x2f4
                 access: read
 
