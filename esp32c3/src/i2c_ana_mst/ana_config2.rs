@@ -14,6 +14,11 @@ impl R {
     pub const fn bits(&self) -> u32 {
         self.bits
     }
+    #[doc = "Bit 14 - Route the baseband PLL to analog I2C master 0"]
+    #[inline(always)]
+    pub fn bbpll_mst0(&self) -> crate::BitReader {
+        <crate::BitReader>::new(((self.bits >> 14) & 1) != 0)
+    }
     #[doc = "Bit 16 - ?"]
     #[inline(always)]
     pub fn sar_force_pu(&self) -> crate::BitReader {
@@ -31,6 +36,11 @@ impl W {
     pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
         self.bits = bits;
         self
+    }
+    #[doc = "Bit 14 - Route the baseband PLL to analog I2C master 0"]
+    #[inline(always)]
+    pub fn bbpll_mst0(&mut self) -> crate::BitWriter<'_, ANA_CONFIG2_SPEC> {
+        <crate::BitWriter<'_, ANA_CONFIG2_SPEC>>::new(self, 14)
     }
     #[doc = "Bit 16 - ?"]
     #[inline(always)]
