@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "set this field to select clock-source. 0(default): XTAL, 1: 240MHz, 2: FOSC, 3: user clock from pad.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum PARL_CLK_TX_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal     = 0,
+    #[doc = "1: PLL_F240M_CLK."]
+    PllF240m = 1,
+    #[doc = "2: RC_FAST_CLK."]
+    RcFast   = 2,
+    #[doc = "3: External clock from chip pin."]
+    Pad      = 3,
+}
+impl From<PARL_CLK_TX_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: PARL_CLK_TX_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for PARL_CLK_TX_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for PARL_CLK_TX_SEL {}
+impl crate::FieldReader<PARL_CLK_TX_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PARL_CLK_TX_SEL {
+        match self.bits {
+            0 => PARL_CLK_TX_SEL::Xtal,
+            1 => PARL_CLK_TX_SEL::PllF240m,
+            2 => PARL_CLK_TX_SEL::RcFast,
+            3 => PARL_CLK_TX_SEL::Pad,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == PARL_CLK_TX_SEL::Xtal
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f240m(&self) -> bool {
+        *self == PARL_CLK_TX_SEL::PllF240m
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == PARL_CLK_TX_SEL::RcFast
+    }
+    #[doc = "External clock from chip pin."]
+    #[inline(always)]
+    pub fn is_pad(&self) -> bool {
+        *self == PARL_CLK_TX_SEL::Pad
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, PARL_CLK_TX_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(PARL_CLK_TX_SEL::Xtal)
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn pll_f240m(self) -> &'a mut REG::W {
+        self.variant(PARL_CLK_TX_SEL::PllF240m)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(PARL_CLK_TX_SEL::RcFast)
+    }
+    #[doc = "External clock from chip pin."]
+    #[inline(always)]
+    pub fn pad(self) -> &'a mut REG::W {
+        self.variant(PARL_CLK_TX_SEL::Pad)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +104,8 @@ impl R {
     }
     #[doc = "Bits 16:17 - set this field to select clock-source. 0(default): XTAL, 1: 240MHz, 2: FOSC, 3: user clock from pad."]
     #[inline(always)]
-    pub fn parl_clk_tx_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 16) & 3) as u8)
+    pub fn parl_clk_tx_sel(&self) -> crate::FieldReader<PARL_CLK_TX_SEL> {
+        <crate::FieldReader<PARL_CLK_TX_SEL>>::new(((self.bits >> 16) & 3) as u8)
     }
     #[doc = "Bit 18 - Set 1 to enable parl tx clock"]
     #[inline(always)]
@@ -51,8 +134,12 @@ impl W {
     }
     #[doc = "Bits 16:17 - set this field to select clock-source. 0(default): XTAL, 1: 240MHz, 2: FOSC, 3: user clock from pad."]
     #[inline(always)]
-    pub fn parl_clk_tx_sel(&mut self) -> crate::FieldWriter<'_, PARL_CLK_TX_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, PARL_CLK_TX_CONF_SPEC, 2>>::new(self, 16)
+    pub fn parl_clk_tx_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PARL_CLK_TX_CONF_SPEC, 2, PARL_CLK_TX_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, PARL_CLK_TX_CONF_SPEC, 2, PARL_CLK_TX_SEL, crate::Safe>>::new(
+            self, 16,
+        )
     }
     #[doc = "Bit 18 - Set 1 to enable parl tx clock"]
     #[inline(always)]

@@ -30,6 +30,7 @@ _include:
   - "_wdt.yml"
   - "_mmu_item_content.yml"
   - "_mmu_item_index.yml"
+  - "enumerated_values.yml"
 
 _delete: RNG
 

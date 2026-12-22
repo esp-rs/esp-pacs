@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "PWM timer0 sync_out selection, 0: sync_in, 1: TEZ, 2: TEP, and sync out will always generate when toggling the reg_timer0_sync_sw bit\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum SYNCO_SEL {
+    #[doc = "0: Forward sync input."]
+    SyncIn = 0,
+    #[doc = "1: Generate sync out on TEZ."]
+    Tez    = 1,
+    #[doc = "2: Generate sync out on TEP."]
+    Tep    = 2,
+    #[doc = "3: Disable sync out."]
+    None   = 3,
+}
+impl From<SYNCO_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: SYNCO_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for SYNCO_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for SYNCO_SEL {}
+impl crate::FieldReader<SYNCO_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SYNCO_SEL {
+        match self.bits {
+            0 => SYNCO_SEL::SyncIn,
+            1 => SYNCO_SEL::Tez,
+            2 => SYNCO_SEL::Tep,
+            3 => SYNCO_SEL::None,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Forward sync input."]
+    #[inline(always)]
+    pub fn is_sync_in(&self) -> bool {
+        *self == SYNCO_SEL::SyncIn
+    }
+    #[doc = "Generate sync out on TEZ."]
+    #[inline(always)]
+    pub fn is_tez(&self) -> bool {
+        *self == SYNCO_SEL::Tez
+    }
+    #[doc = "Generate sync out on TEP."]
+    #[inline(always)]
+    pub fn is_tep(&self) -> bool {
+        *self == SYNCO_SEL::Tep
+    }
+    #[doc = "Disable sync out."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == SYNCO_SEL::None
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, SYNCO_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Forward sync input."]
+    #[inline(always)]
+    pub fn sync_in(self) -> &'a mut REG::W {
+        self.variant(SYNCO_SEL::SyncIn)
+    }
+    #[doc = "Generate sync out on TEZ."]
+    #[inline(always)]
+    pub fn tez(self) -> &'a mut REG::W {
+        self.variant(SYNCO_SEL::Tez)
+    }
+    #[doc = "Generate sync out on TEP."]
+    #[inline(always)]
+    pub fn tep(self) -> &'a mut REG::W {
+        self.variant(SYNCO_SEL::Tep)
+    }
+    #[doc = "Disable sync out."]
+    #[inline(always)]
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(SYNCO_SEL::None)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +109,8 @@ impl R {
     }
     #[doc = "Bits 2:3 - PWM timer0 sync_out selection, 0: sync_in, 1: TEZ, 2: TEP, and sync out will always generate when toggling the reg_timer0_sync_sw bit"]
     #[inline(always)]
-    pub fn synco_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 2) & 3) as u8)
+    pub fn synco_sel(&self) -> crate::FieldReader<SYNCO_SEL> {
+        <crate::FieldReader<SYNCO_SEL>>::new(((self.bits >> 2) & 3) as u8)
     }
     #[doc = "Bits 4:19 - phase for timer reload on sync event"]
     #[inline(always)]
@@ -59,8 +142,8 @@ impl W {
     }
     #[doc = "Bits 2:3 - PWM timer0 sync_out selection, 0: sync_in, 1: TEZ, 2: TEP, and sync out will always generate when toggling the reg_timer0_sync_sw bit"]
     #[inline(always)]
-    pub fn synco_sel(&mut self) -> crate::FieldWriter<'_, SYNC_SPEC, 2> {
-        <crate::FieldWriter<'_, SYNC_SPEC, 2>>::new(self, 2)
+    pub fn synco_sel(&mut self) -> crate::FieldWriter<'_, SYNC_SPEC, 2, SYNCO_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, SYNC_SPEC, 2, SYNCO_SEL, crate::Safe>>::new(self, 2)
     }
     #[doc = "Bits 4:19 - phase for timer reload on sync event"]
     #[inline(always)]

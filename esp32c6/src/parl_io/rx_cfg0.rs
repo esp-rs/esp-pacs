@@ -8,6 +8,322 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Write 0 to select eof generated manchnism by configured data byte length. Write 1 to select eof generated manchnism by external enable signal.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RX_EOF_GEN_SEL {
+    #[doc = "0: Generate EOF by configured data byte length."]
+    DataLen        = 0,
+    #[doc = "1: Generate EOF by external enable signal."]
+    ExternalEnable = 1,
+}
+impl From<RX_EOF_GEN_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: RX_EOF_GEN_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RX_EOF_GEN_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RX_EOF_GEN_SEL {
+        match self.bits {
+            false => RX_EOF_GEN_SEL::DataLen,
+            true => RX_EOF_GEN_SEL::ExternalEnable,
+        }
+    }
+    #[doc = "Generate EOF by configured data byte length."]
+    #[inline(always)]
+    pub fn is_data_len(&self) -> bool {
+        *self == RX_EOF_GEN_SEL::DataLen
+    }
+    #[doc = "Generate EOF by external enable signal."]
+    #[inline(always)]
+    pub fn is_external_enable(&self) -> bool {
+        *self == RX_EOF_GEN_SEL::ExternalEnable
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RX_EOF_GEN_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Generate EOF by configured data byte length."]
+    #[inline(always)]
+    pub fn data_len(self) -> &'a mut REG::W {
+        self.variant(RX_EOF_GEN_SEL::DataLen)
+    }
+    #[doc = "Generate EOF by external enable signal."]
+    #[inline(always)]
+    pub fn external_enable(self) -> &'a mut REG::W {
+        self.variant(RX_EOF_GEN_SEL::ExternalEnable)
+    }
+}
+#[doc = "Write 0 to sample data at high level of external enable signal. Write 1 to sample data at low level of external enable signal.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RX_LEVEL_SUBMODE_SEL {
+    #[doc = "0: Sample data when external enable is high."]
+    High = 0,
+    #[doc = "1: Sample data when external enable is low."]
+    Low  = 1,
+}
+impl From<RX_LEVEL_SUBMODE_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: RX_LEVEL_SUBMODE_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RX_LEVEL_SUBMODE_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RX_LEVEL_SUBMODE_SEL {
+        match self.bits {
+            false => RX_LEVEL_SUBMODE_SEL::High,
+            true => RX_LEVEL_SUBMODE_SEL::Low,
+        }
+    }
+    #[doc = "Sample data when external enable is high."]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == RX_LEVEL_SUBMODE_SEL::High
+    }
+    #[doc = "Sample data when external enable is low."]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == RX_LEVEL_SUBMODE_SEL::Low
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RX_LEVEL_SUBMODE_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Sample data when external enable is high."]
+    #[inline(always)]
+    pub fn high(self) -> &'a mut REG::W {
+        self.variant(RX_LEVEL_SUBMODE_SEL::High)
+    }
+    #[doc = "Sample data when external enable is low."]
+    #[inline(always)]
+    pub fn low(self) -> &'a mut REG::W {
+        self.variant(RX_LEVEL_SUBMODE_SEL::Low)
+    }
+}
+#[doc = "Rx data sampling mode selection. 000: external level enable mode 001: external pulse enable mode 010: internal software enable mode\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum RX_SMP_MODE_SEL {
+    #[doc = "0: External level enable mode."]
+    ExternalLevel = 0,
+    #[doc = "1: External pulse enable mode."]
+    ExternalPulse = 1,
+    #[doc = "2: Internal software enable mode."]
+    Software      = 2,
+}
+impl From<RX_SMP_MODE_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: RX_SMP_MODE_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for RX_SMP_MODE_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for RX_SMP_MODE_SEL {}
+impl crate::FieldReader<RX_SMP_MODE_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<RX_SMP_MODE_SEL> {
+        match self.bits {
+            0 => Some(RX_SMP_MODE_SEL::ExternalLevel),
+            1 => Some(RX_SMP_MODE_SEL::ExternalPulse),
+            2 => Some(RX_SMP_MODE_SEL::Software),
+            _ => None,
+        }
+    }
+    #[doc = "External level enable mode."]
+    #[inline(always)]
+    pub fn is_external_level(&self) -> bool {
+        *self == RX_SMP_MODE_SEL::ExternalLevel
+    }
+    #[doc = "External pulse enable mode."]
+    #[inline(always)]
+    pub fn is_external_pulse(&self) -> bool {
+        *self == RX_SMP_MODE_SEL::ExternalPulse
+    }
+    #[doc = "Internal software enable mode."]
+    #[inline(always)]
+    pub fn is_software(&self) -> bool {
+        *self == RX_SMP_MODE_SEL::Software
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, RX_SMP_MODE_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "External level enable mode."]
+    #[inline(always)]
+    pub fn external_level(self) -> &'a mut REG::W {
+        self.variant(RX_SMP_MODE_SEL::ExternalLevel)
+    }
+    #[doc = "External pulse enable mode."]
+    #[inline(always)]
+    pub fn external_pulse(self) -> &'a mut REG::W {
+        self.variant(RX_SMP_MODE_SEL::ExternalPulse)
+    }
+    #[doc = "Internal software enable mode."]
+    #[inline(always)]
+    pub fn software(self) -> &'a mut REG::W {
+        self.variant(RX_SMP_MODE_SEL::Software)
+    }
+}
+#[doc = "Write 0 to enable sampling data on the rising edge of rx clock. Write 0 to enable sampling data on the falling edge of rx clock.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RX_CLK_EDGE_SEL {
+    #[doc = "0: Do not invert RX input clock."]
+    Normal = 0,
+    #[doc = "1: Invert RX input clock."]
+    Invert = 1,
+}
+impl From<RX_CLK_EDGE_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: RX_CLK_EDGE_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RX_CLK_EDGE_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RX_CLK_EDGE_SEL {
+        match self.bits {
+            false => RX_CLK_EDGE_SEL::Normal,
+            true => RX_CLK_EDGE_SEL::Invert,
+        }
+    }
+    #[doc = "Do not invert RX input clock."]
+    #[inline(always)]
+    pub fn is_normal(&self) -> bool {
+        *self == RX_CLK_EDGE_SEL::Normal
+    }
+    #[doc = "Invert RX input clock."]
+    #[inline(always)]
+    pub fn is_invert(&self) -> bool {
+        *self == RX_CLK_EDGE_SEL::Invert
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RX_CLK_EDGE_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Do not invert RX input clock."]
+    #[inline(always)]
+    pub fn normal(self) -> &'a mut REG::W {
+        self.variant(RX_CLK_EDGE_SEL::Normal)
+    }
+    #[doc = "Invert RX input clock."]
+    #[inline(always)]
+    pub fn invert(self) -> &'a mut REG::W {
+        self.variant(RX_CLK_EDGE_SEL::Invert)
+    }
+}
+#[doc = "Rx data bus width selection. 100: bus width is 1 bit 011: bus width is 2 bits 010: bus width is 4 bits 001: bus width is 8 bits 000: bus width is 16 bits\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum RX_BUS_WID_SEL {
+    #[doc = "0: 16-bit data bus."]
+    Bits16 = 0,
+    #[doc = "1: 8-bit data bus."]
+    Bits8  = 1,
+    #[doc = "2: 4-bit data bus."]
+    Bits4  = 2,
+    #[doc = "3: 2-bit data bus."]
+    Bits2  = 3,
+    #[doc = "4: 1-bit data bus."]
+    Bits1  = 4,
+}
+impl From<RX_BUS_WID_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: RX_BUS_WID_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for RX_BUS_WID_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for RX_BUS_WID_SEL {}
+impl crate::FieldReader<RX_BUS_WID_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<RX_BUS_WID_SEL> {
+        match self.bits {
+            0 => Some(RX_BUS_WID_SEL::Bits16),
+            1 => Some(RX_BUS_WID_SEL::Bits8),
+            2 => Some(RX_BUS_WID_SEL::Bits4),
+            3 => Some(RX_BUS_WID_SEL::Bits2),
+            4 => Some(RX_BUS_WID_SEL::Bits1),
+            _ => None,
+        }
+    }
+    #[doc = "16-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits16(&self) -> bool {
+        *self == RX_BUS_WID_SEL::Bits16
+    }
+    #[doc = "8-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits8(&self) -> bool {
+        *self == RX_BUS_WID_SEL::Bits8
+    }
+    #[doc = "4-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits4(&self) -> bool {
+        *self == RX_BUS_WID_SEL::Bits4
+    }
+    #[doc = "2-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits2(&self) -> bool {
+        *self == RX_BUS_WID_SEL::Bits2
+    }
+    #[doc = "1-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits1(&self) -> bool {
+        *self == RX_BUS_WID_SEL::Bits1
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, RX_BUS_WID_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "16-bit data bus."]
+    #[inline(always)]
+    pub fn bits16(self) -> &'a mut REG::W {
+        self.variant(RX_BUS_WID_SEL::Bits16)
+    }
+    #[doc = "8-bit data bus."]
+    #[inline(always)]
+    pub fn bits8(self) -> &'a mut REG::W {
+        self.variant(RX_BUS_WID_SEL::Bits8)
+    }
+    #[doc = "4-bit data bus."]
+    #[inline(always)]
+    pub fn bits4(self) -> &'a mut REG::W {
+        self.variant(RX_BUS_WID_SEL::Bits4)
+    }
+    #[doc = "2-bit data bus."]
+    #[inline(always)]
+    pub fn bits2(self) -> &'a mut REG::W {
+        self.variant(RX_BUS_WID_SEL::Bits2)
+    }
+    #[doc = "1-bit data bus."]
+    #[inline(always)]
+    pub fn bits1(self) -> &'a mut REG::W {
+        self.variant(RX_BUS_WID_SEL::Bits1)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +332,8 @@ impl R {
     }
     #[doc = "Bit 0 - Write 0 to select eof generated manchnism by configured data byte length. Write 1 to select eof generated manchnism by external enable signal."]
     #[inline(always)]
-    pub fn rx_eof_gen_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new((self.bits & 1) != 0)
+    pub fn rx_eof_gen_sel(&self) -> crate::BitReader<RX_EOF_GEN_SEL> {
+        <crate::BitReader<RX_EOF_GEN_SEL>>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Write 1 to start rx global data sampling."]
     #[inline(always)]
@@ -41,18 +357,18 @@ impl R {
     }
     #[doc = "Bit 23 - Write 0 to sample data at high level of external enable signal. Write 1 to sample data at low level of external enable signal."]
     #[inline(always)]
-    pub fn rx_level_submode_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 23) & 1) != 0)
+    pub fn rx_level_submode_sel(&self) -> crate::BitReader<RX_LEVEL_SUBMODE_SEL> {
+        <crate::BitReader<RX_LEVEL_SUBMODE_SEL>>::new(((self.bits >> 23) & 1) != 0)
     }
     #[doc = "Bits 24:25 - Rx data sampling mode selection. 000: external level enable mode 001: external pulse enable mode 010: internal software enable mode"]
     #[inline(always)]
-    pub fn rx_smp_mode_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 24) & 3) as u8)
+    pub fn rx_smp_mode_sel(&self) -> crate::FieldReader<RX_SMP_MODE_SEL> {
+        <crate::FieldReader<RX_SMP_MODE_SEL>>::new(((self.bits >> 24) & 3) as u8)
     }
     #[doc = "Bit 26 - Write 0 to enable sampling data on the rising edge of rx clock. Write 0 to enable sampling data on the falling edge of rx clock."]
     #[inline(always)]
-    pub fn rx_clk_edge_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
+    pub fn rx_clk_edge_sel(&self) -> crate::BitReader<RX_CLK_EDGE_SEL> {
+        <crate::BitReader<RX_CLK_EDGE_SEL>>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - Write 0 to pack bits into 1byte from MSB when data bus width is 4/2/1 bits. Write 0 to pack bits into 1byte from LSB when data bus width is 4/2/1 bits."]
     #[inline(always)]
@@ -61,8 +377,8 @@ impl R {
     }
     #[doc = "Bits 28:30 - Rx data bus width selection. 100: bus width is 1 bit 011: bus width is 2 bits 010: bus width is 4 bits 001: bus width is 8 bits 000: bus width is 16 bits"]
     #[inline(always)]
-    pub fn rx_bus_wid_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 28) & 7) as u8)
+    pub fn rx_bus_wid_sel(&self) -> crate::FieldReader<RX_BUS_WID_SEL> {
+        <crate::FieldReader<RX_BUS_WID_SEL>>::new(((self.bits >> 28) & 7) as u8)
     }
     #[doc = "Bit 31 - Write 1 to enable soft reset of async fifo in rx module."]
     #[inline(always)]
@@ -79,8 +395,8 @@ impl W {
     }
     #[doc = "Bit 0 - Write 0 to select eof generated manchnism by configured data byte length. Write 1 to select eof generated manchnism by external enable signal."]
     #[inline(always)]
-    pub fn rx_eof_gen_sel(&mut self) -> crate::BitWriter<'_, RX_CFG0_SPEC> {
-        <crate::BitWriter<'_, RX_CFG0_SPEC>>::new(self, 0)
+    pub fn rx_eof_gen_sel(&mut self) -> crate::BitWriter<'_, RX_CFG0_SPEC, RX_EOF_GEN_SEL> {
+        <crate::BitWriter<'_, RX_CFG0_SPEC, RX_EOF_GEN_SEL>>::new(self, 0)
     }
     #[doc = "Bit 1 - Write 1 to start rx global data sampling."]
     #[inline(always)]
@@ -104,18 +420,20 @@ impl W {
     }
     #[doc = "Bit 23 - Write 0 to sample data at high level of external enable signal. Write 1 to sample data at low level of external enable signal."]
     #[inline(always)]
-    pub fn rx_level_submode_sel(&mut self) -> crate::BitWriter<'_, RX_CFG0_SPEC> {
-        <crate::BitWriter<'_, RX_CFG0_SPEC>>::new(self, 23)
+    pub fn rx_level_submode_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, RX_CFG0_SPEC, RX_LEVEL_SUBMODE_SEL> {
+        <crate::BitWriter<'_, RX_CFG0_SPEC, RX_LEVEL_SUBMODE_SEL>>::new(self, 23)
     }
     #[doc = "Bits 24:25 - Rx data sampling mode selection. 000: external level enable mode 001: external pulse enable mode 010: internal software enable mode"]
     #[inline(always)]
-    pub fn rx_smp_mode_sel(&mut self) -> crate::FieldWriter<'_, RX_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, RX_CFG0_SPEC, 2>>::new(self, 24)
+    pub fn rx_smp_mode_sel(&mut self) -> crate::FieldWriter<'_, RX_CFG0_SPEC, 2, RX_SMP_MODE_SEL> {
+        <crate::FieldWriter<'_, RX_CFG0_SPEC, 2, RX_SMP_MODE_SEL>>::new(self, 24)
     }
     #[doc = "Bit 26 - Write 0 to enable sampling data on the rising edge of rx clock. Write 0 to enable sampling data on the falling edge of rx clock."]
     #[inline(always)]
-    pub fn rx_clk_edge_sel(&mut self) -> crate::BitWriter<'_, RX_CFG0_SPEC> {
-        <crate::BitWriter<'_, RX_CFG0_SPEC>>::new(self, 26)
+    pub fn rx_clk_edge_sel(&mut self) -> crate::BitWriter<'_, RX_CFG0_SPEC, RX_CLK_EDGE_SEL> {
+        <crate::BitWriter<'_, RX_CFG0_SPEC, RX_CLK_EDGE_SEL>>::new(self, 26)
     }
     #[doc = "Bit 27 - Write 0 to pack bits into 1byte from MSB when data bus width is 4/2/1 bits. Write 0 to pack bits into 1byte from LSB when data bus width is 4/2/1 bits."]
     #[inline(always)]
@@ -124,8 +442,8 @@ impl W {
     }
     #[doc = "Bits 28:30 - Rx data bus width selection. 100: bus width is 1 bit 011: bus width is 2 bits 010: bus width is 4 bits 001: bus width is 8 bits 000: bus width is 16 bits"]
     #[inline(always)]
-    pub fn rx_bus_wid_sel(&mut self) -> crate::FieldWriter<'_, RX_CFG0_SPEC, 3> {
-        <crate::FieldWriter<'_, RX_CFG0_SPEC, 3>>::new(self, 28)
+    pub fn rx_bus_wid_sel(&mut self) -> crate::FieldWriter<'_, RX_CFG0_SPEC, 3, RX_BUS_WID_SEL> {
+        <crate::FieldWriter<'_, RX_CFG0_SPEC, 3, RX_BUS_WID_SEL>>::new(self, 28)
     }
     #[doc = "Bit 31 - Write 1 to enable soft reset of async fifo in rx module."]
     #[inline(always)]
