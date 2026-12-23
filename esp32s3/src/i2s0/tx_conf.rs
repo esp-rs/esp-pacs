@@ -8,6 +8,106 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Set this bit to enable slave transmitter mode\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TX_SLAVE_MOD {
+    #[doc = "0: Master mode."]
+    Master = 0,
+    #[doc = "1: Slave mode."]
+    Slave  = 1,
+}
+impl From<TX_SLAVE_MOD> for bool {
+    #[inline(always)]
+    fn from(variant: TX_SLAVE_MOD) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TX_SLAVE_MOD> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TX_SLAVE_MOD {
+        match self.bits {
+            false => TX_SLAVE_MOD::Master,
+            true => TX_SLAVE_MOD::Slave,
+        }
+    }
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn is_master(&self) -> bool {
+        *self == TX_SLAVE_MOD::Master
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn is_slave(&self) -> bool {
+        *self == TX_SLAVE_MOD::Slave
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TX_SLAVE_MOD>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn master(self) -> &'a mut REG::W {
+        self.variant(TX_SLAVE_MOD::Master)
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn slave(self) -> &'a mut REG::W {
+        self.variant(TX_SLAVE_MOD::Slave)
+    }
+}
+#[doc = "I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TX_BIT_ORDER {
+    #[doc = "0: MSB first."]
+    MsbFirst = 0,
+    #[doc = "1: LSB first."]
+    LsbFirst = 1,
+}
+impl From<TX_BIT_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: TX_BIT_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TX_BIT_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TX_BIT_ORDER {
+        match self.bits {
+            false => TX_BIT_ORDER::MsbFirst,
+            true => TX_BIT_ORDER::LsbFirst,
+        }
+    }
+    #[doc = "MSB first."]
+    #[inline(always)]
+    pub fn is_msb_first(&self) -> bool {
+        *self == TX_BIT_ORDER::MsbFirst
+    }
+    #[doc = "LSB first."]
+    #[inline(always)]
+    pub fn is_lsb_first(&self) -> bool {
+        *self == TX_BIT_ORDER::LsbFirst
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TX_BIT_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "MSB first."]
+    #[inline(always)]
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(TX_BIT_ORDER::MsbFirst)
+    }
+    #[doc = "LSB first."]
+    #[inline(always)]
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(TX_BIT_ORDER::LsbFirst)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +121,8 @@ impl R {
     }
     #[doc = "Bit 3 - Set this bit to enable slave transmitter mode"]
     #[inline(always)]
-    pub fn tx_slave_mod(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
+    pub fn tx_slave_mod(&self) -> crate::BitReader<TX_SLAVE_MOD> {
+        <crate::BitReader<TX_SLAVE_MOD>>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 5 - Set this bit to enable transmitter in mono mode"]
     #[inline(always)]
@@ -81,8 +181,8 @@ impl R {
     }
     #[doc = "Bit 18 - I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first."]
     #[inline(always)]
-    pub fn tx_bit_order(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
+    pub fn tx_bit_order(&self) -> crate::BitReader<TX_BIT_ORDER> {
+        <crate::BitReader<TX_BIT_ORDER>>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - 1: Enable I2S TDM Tx mode . 0: Disable."]
     #[inline(always)]
@@ -129,8 +229,8 @@ impl W {
     }
     #[doc = "Bit 3 - Set this bit to enable slave transmitter mode"]
     #[inline(always)]
-    pub fn tx_slave_mod(&mut self) -> crate::BitWriter<'_, TX_CONF_SPEC> {
-        <crate::BitWriter<'_, TX_CONF_SPEC>>::new(self, 3)
+    pub fn tx_slave_mod(&mut self) -> crate::BitWriter<'_, TX_CONF_SPEC, TX_SLAVE_MOD> {
+        <crate::BitWriter<'_, TX_CONF_SPEC, TX_SLAVE_MOD>>::new(self, 3)
     }
     #[doc = "Bit 5 - Set this bit to enable transmitter in mono mode"]
     #[inline(always)]
@@ -189,8 +289,8 @@ impl W {
     }
     #[doc = "Bit 18 - I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first."]
     #[inline(always)]
-    pub fn tx_bit_order(&mut self) -> crate::BitWriter<'_, TX_CONF_SPEC> {
-        <crate::BitWriter<'_, TX_CONF_SPEC>>::new(self, 18)
+    pub fn tx_bit_order(&mut self) -> crate::BitWriter<'_, TX_CONF_SPEC, TX_BIT_ORDER> {
+        <crate::BitWriter<'_, TX_CONF_SPEC, TX_BIT_ORDER>>::new(self, 18)
     }
     #[doc = "Bit 19 - 1: Enable I2S TDM Tx mode . 0: Disable."]
     #[inline(always)]

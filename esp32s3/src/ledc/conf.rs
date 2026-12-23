@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit is used to select clock source for the 4 timers . 2'd1: APB_CLK 2'd2: RTC8M_CLK 2'd3: XTAL_CLK\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum APB_CLK_SEL {
+    #[doc = "0: No clock selected."]
+    None   = 0,
+    #[doc = "1: APB_CLK."]
+    Apb    = 1,
+    #[doc = "2: RC_FAST_CLK."]
+    RcFast = 2,
+    #[doc = "3: XTAL_CLK."]
+    Xtal   = 3,
+}
+impl From<APB_CLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: APB_CLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for APB_CLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for APB_CLK_SEL {}
+impl crate::FieldReader<APB_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> APB_CLK_SEL {
+        match self.bits {
+            0 => APB_CLK_SEL::None,
+            1 => APB_CLK_SEL::Apb,
+            2 => APB_CLK_SEL::RcFast,
+            3 => APB_CLK_SEL::Xtal,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "No clock selected."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == APB_CLK_SEL::None
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn is_apb(&self) -> bool {
+        *self == APB_CLK_SEL::Apb
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == APB_CLK_SEL::RcFast
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == APB_CLK_SEL::Xtal
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, APB_CLK_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "No clock selected."]
+    #[inline(always)]
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(APB_CLK_SEL::None)
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn apb(self) -> &'a mut REG::W {
+        self.variant(APB_CLK_SEL::Apb)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(APB_CLK_SEL::RcFast)
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(APB_CLK_SEL::Xtal)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +99,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - This bit is used to select clock source for the 4 timers . 2'd1: APB_CLK 2'd2: RTC8M_CLK 2'd3: XTAL_CLK"]
     #[inline(always)]
-    pub fn apb_clk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn apb_clk_sel(&self) -> crate::FieldReader<APB_CLK_SEL> {
+        <crate::FieldReader<APB_CLK_SEL>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 31 - This bit is used to control clock. 1'b1: Force clock on for register. 1'h0: Support clock only when application writes registers."]
     #[inline(always)]
@@ -34,8 +117,10 @@ impl W {
     }
     #[doc = "Bits 0:1 - This bit is used to select clock source for the 4 timers . 2'd1: APB_CLK 2'd2: RTC8M_CLK 2'd3: XTAL_CLK"]
     #[inline(always)]
-    pub fn apb_clk_sel(&mut self) -> crate::FieldWriter<'_, CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, CONF_SPEC, 2>>::new(self, 0)
+    pub fn apb_clk_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, CONF_SPEC, 2, APB_CLK_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, CONF_SPEC, 2, APB_CLK_SEL, crate::Safe>>::new(self, 0)
     }
     #[doc = "Bit 31 - This bit is used to control clock. 1'b1: Force clock on for register. 1'h0: Support clock only when application writes registers."]
     #[inline(always)]

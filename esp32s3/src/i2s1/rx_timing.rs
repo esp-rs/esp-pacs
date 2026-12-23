@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "The delay mode of I2S Rx SD input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum DELAY_MODE {
+    #[doc = "0: Bypass (no delay)."]
+    Bypass  = 0,
+    #[doc = "1: Delay on rising edge."]
+    PosEdge = 1,
+    #[doc = "2: Delay on falling edge."]
+    NegEdge = 2,
+}
+impl From<DELAY_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: DELAY_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for DELAY_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for DELAY_MODE {}
+impl crate::FieldReader<DELAY_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<DELAY_MODE> {
+        match self.bits {
+            0 => Some(DELAY_MODE::Bypass),
+            1 => Some(DELAY_MODE::PosEdge),
+            2 => Some(DELAY_MODE::NegEdge),
+            _ => None,
+        }
+    }
+    #[doc = "Bypass (no delay)."]
+    #[inline(always)]
+    pub fn is_bypass(&self) -> bool {
+        *self == DELAY_MODE::Bypass
+    }
+    #[doc = "Delay on rising edge."]
+    #[inline(always)]
+    pub fn is_pos_edge(&self) -> bool {
+        *self == DELAY_MODE::PosEdge
+    }
+    #[doc = "Delay on falling edge."]
+    #[inline(always)]
+    pub fn is_neg_edge(&self) -> bool {
+        *self == DELAY_MODE::NegEdge
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, DELAY_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Bypass (no delay)."]
+    #[inline(always)]
+    pub fn bypass(self) -> &'a mut REG::W {
+        self.variant(DELAY_MODE::Bypass)
+    }
+    #[doc = "Delay on rising edge."]
+    #[inline(always)]
+    pub fn pos_edge(self) -> &'a mut REG::W {
+        self.variant(DELAY_MODE::PosEdge)
+    }
+    #[doc = "Delay on falling edge."]
+    #[inline(always)]
+    pub fn neg_edge(self) -> &'a mut REG::W {
+        self.variant(DELAY_MODE::NegEdge)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,28 +86,28 @@ impl R {
     }
     #[doc = "Bits 0:1 - The delay mode of I2S Rx SD input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_sd_in_dm(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn rx_sd_in_dm(&self) -> crate::FieldReader<DELAY_MODE> {
+        <crate::FieldReader<DELAY_MODE>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bits 16:17 - The delay mode of I2S Rx WS output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_ws_out_dm(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 16) & 3) as u8)
+    pub fn rx_ws_out_dm(&self) -> crate::FieldReader<DELAY_MODE> {
+        <crate::FieldReader<DELAY_MODE>>::new(((self.bits >> 16) & 3) as u8)
     }
     #[doc = "Bits 20:21 - The delay mode of I2S Rx BCK output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_bck_out_dm(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
+    pub fn rx_bck_out_dm(&self) -> crate::FieldReader<DELAY_MODE> {
+        <crate::FieldReader<DELAY_MODE>>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bits 24:25 - The delay mode of I2S Rx WS input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_ws_in_dm(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 24) & 3) as u8)
+    pub fn rx_ws_in_dm(&self) -> crate::FieldReader<DELAY_MODE> {
+        <crate::FieldReader<DELAY_MODE>>::new(((self.bits >> 24) & 3) as u8)
     }
     #[doc = "Bits 28:29 - The delay mode of I2S Rx BCK input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_bck_in_dm(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 28) & 3) as u8)
+    pub fn rx_bck_in_dm(&self) -> crate::FieldReader<DELAY_MODE> {
+        <crate::FieldReader<DELAY_MODE>>::new(((self.bits >> 28) & 3) as u8)
     }
 }
 impl W {
@@ -49,28 +119,28 @@ impl W {
     }
     #[doc = "Bits 0:1 - The delay mode of I2S Rx SD input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_sd_in_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2> {
-        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2>>::new(self, 0)
+    pub fn rx_sd_in_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE> {
+        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE>>::new(self, 0)
     }
     #[doc = "Bits 16:17 - The delay mode of I2S Rx WS output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_ws_out_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2> {
-        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2>>::new(self, 16)
+    pub fn rx_ws_out_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE> {
+        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE>>::new(self, 16)
     }
     #[doc = "Bits 20:21 - The delay mode of I2S Rx BCK output signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_bck_out_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2> {
-        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2>>::new(self, 20)
+    pub fn rx_bck_out_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE> {
+        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE>>::new(self, 20)
     }
     #[doc = "Bits 24:25 - The delay mode of I2S Rx WS input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_ws_in_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2> {
-        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2>>::new(self, 24)
+    pub fn rx_ws_in_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE> {
+        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE>>::new(self, 24)
     }
     #[doc = "Bits 28:29 - The delay mode of I2S Rx BCK input signal. 0: bypass. 1: delay by pos edge. 2: delay by neg edge. 3: not used."]
     #[inline(always)]
-    pub fn rx_bck_in_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2> {
-        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2>>::new(self, 28)
+    pub fn rx_bck_in_dm(&mut self) -> crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE> {
+        <crate::FieldWriter<'_, RX_TIMING_SPEC, 2, DELAY_MODE>>::new(self, 28)
     }
 }
 #[doc = "`RX_TIMING` register"]

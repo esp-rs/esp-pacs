@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "enable start saradc by sw\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum START_FORCE {
+    #[doc = "0: Select FSM to start SAR ADC."]
+    Fsm      = 0,
+    #[doc = "1: Select software to start SAR ADC."]
+    Software = 1,
+}
+impl From<START_FORCE> for bool {
+    #[inline(always)]
+    fn from(variant: START_FORCE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<START_FORCE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> START_FORCE {
+        match self.bits {
+            false => START_FORCE::Fsm,
+            true => START_FORCE::Software,
+        }
+    }
+    #[doc = "Select FSM to start SAR ADC."]
+    #[inline(always)]
+    pub fn is_fsm(&self) -> bool {
+        *self == START_FORCE::Fsm
+    }
+    #[doc = "Select software to start SAR ADC."]
+    #[inline(always)]
+    pub fn is_software(&self) -> bool {
+        *self == START_FORCE::Software
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, START_FORCE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Select FSM to start SAR ADC."]
+    #[inline(always)]
+    pub fn fsm(self) -> &'a mut REG::W {
+        self.variant(START_FORCE::Fsm)
+    }
+    #[doc = "Select software to start SAR ADC."]
+    #[inline(always)]
+    pub fn software(self) -> &'a mut REG::W {
+        self.variant(START_FORCE::Software)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +66,8 @@ impl R {
     }
     #[doc = "Bit 0 - enable start saradc by sw"]
     #[inline(always)]
-    pub fn start_force(&self) -> crate::BitReader {
-        <crate::BitReader>::new((self.bits & 1) != 0)
+    pub fn start_force(&self) -> crate::BitReader<START_FORCE> {
+        <crate::BitReader<START_FORCE>>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - start saradc by sw"]
     #[inline(always)]
@@ -94,8 +144,8 @@ impl W {
     }
     #[doc = "Bit 0 - enable start saradc by sw"]
     #[inline(always)]
-    pub fn start_force(&mut self) -> crate::BitWriter<'_, CTRL_SPEC> {
-        <crate::BitWriter<'_, CTRL_SPEC>>::new(self, 0)
+    pub fn start_force(&mut self) -> crate::BitWriter<'_, CTRL_SPEC, START_FORCE> {
+        <crate::BitWriter<'_, CTRL_SPEC, START_FORCE>>::new(self, 0)
     }
     #[doc = "Bit 1 - start saradc by sw"]
     #[inline(always)]

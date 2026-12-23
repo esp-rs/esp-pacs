@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Select LCD module source clock. 0: clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum LCD_CLK_SEL {
+    #[doc = "0: LCD clock source disabled."]
+    Disabled = 0,
+    #[doc = "1: XTAL_CLK."]
+    Xtal     = 1,
+    #[doc = "2: PLL_D2_CLK."]
+    PllD2    = 2,
+    #[doc = "3: PLL_F160M_CLK."]
+    PllF160m = 3,
+}
+impl From<LCD_CLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: LCD_CLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for LCD_CLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for LCD_CLK_SEL {}
+impl crate::FieldReader<LCD_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> LCD_CLK_SEL {
+        match self.bits {
+            0 => LCD_CLK_SEL::Disabled,
+            1 => LCD_CLK_SEL::Xtal,
+            2 => LCD_CLK_SEL::PllD2,
+            3 => LCD_CLK_SEL::PllF160m,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "LCD clock source disabled."]
+    #[inline(always)]
+    pub fn is_disabled(&self) -> bool {
+        *self == LCD_CLK_SEL::Disabled
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == LCD_CLK_SEL::Xtal
+    }
+    #[doc = "PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn is_pll_d2(&self) -> bool {
+        *self == LCD_CLK_SEL::PllD2
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == LCD_CLK_SEL::PllF160m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, LCD_CLK_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "LCD clock source disabled."]
+    #[inline(always)]
+    pub fn disabled(self) -> &'a mut REG::W {
+        self.variant(LCD_CLK_SEL::Disabled)
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(LCD_CLK_SEL::Xtal)
+    }
+    #[doc = "PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn pll_d2(self) -> &'a mut REG::W {
+        self.variant(LCD_CLK_SEL::PllD2)
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(LCD_CLK_SEL::PllF160m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -51,8 +134,8 @@ impl R {
     }
     #[doc = "Bits 29:30 - Select LCD module source clock. 0: clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK."]
     #[inline(always)]
-    pub fn lcd_clk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 29) & 3) as u8)
+    pub fn lcd_clk_sel(&self) -> crate::FieldReader<LCD_CLK_SEL> {
+        <crate::FieldReader<LCD_CLK_SEL>>::new(((self.bits >> 29) & 3) as u8)
     }
     #[doc = "Bit 31 - Set this bit to force enable the clock for all configuration registers. Clock gate is not used."]
     #[inline(always)]
@@ -104,8 +187,10 @@ impl W {
     }
     #[doc = "Bits 29:30 - Select LCD module source clock. 0: clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK."]
     #[inline(always)]
-    pub fn lcd_clk_sel(&mut self) -> crate::FieldWriter<'_, LCD_CLOCK_SPEC, 2> {
-        <crate::FieldWriter<'_, LCD_CLOCK_SPEC, 2>>::new(self, 29)
+    pub fn lcd_clk_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, LCD_CLOCK_SPEC, 2, LCD_CLK_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, LCD_CLOCK_SPEC, 2, LCD_CLK_SEL, crate::Safe>>::new(self, 29)
     }
     #[doc = "Bit 31 - Set this bit to force enable the clock for all configuration registers. Clock gate is not used."]
     #[inline(always)]
