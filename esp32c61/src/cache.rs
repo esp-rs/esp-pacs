@@ -203,23 +203,23 @@ impl RegisterBlock {
     }
     #[doc = "0x94 - Sync-class operation control register"]
     #[inline(always)]
-    pub const fn cache_sync_ctrl(self) -> CACHE_SYNC_CTRL {
-        unsafe { <CACHE_SYNC_CTRL>::from_ptr(self.ptr.wrapping_add(148).cast()) }
+    pub const fn sync_ctrl(self) -> SYNC_CTRL {
+        unsafe { <SYNC_CTRL>::from_ptr(self.ptr.wrapping_add(148).cast()) }
     }
     #[doc = "0x98 - Sync map configure register"]
     #[inline(always)]
-    pub const fn cache_sync_map(self) -> CACHE_SYNC_MAP {
-        unsafe { <CACHE_SYNC_MAP>::from_ptr(self.ptr.wrapping_add(152).cast()) }
+    pub const fn sync_map(self) -> SYNC_MAP {
+        unsafe { <SYNC_MAP>::from_ptr(self.ptr.wrapping_add(152).cast()) }
     }
     #[doc = "0x9c - Sync address configure register"]
     #[inline(always)]
-    pub const fn cache_sync_addr(self) -> CACHE_SYNC_ADDR {
-        unsafe { <CACHE_SYNC_ADDR>::from_ptr(self.ptr.wrapping_add(156).cast()) }
+    pub const fn sync_addr(self) -> SYNC_ADDR {
+        unsafe { <SYNC_ADDR>::from_ptr(self.ptr.wrapping_add(156).cast()) }
     }
     #[doc = "0xa0 - Sync size configure register"]
     #[inline(always)]
-    pub const fn cache_sync_size(self) -> CACHE_SYNC_SIZE {
-        unsafe { <CACHE_SYNC_SIZE>::from_ptr(self.ptr.wrapping_add(160).cast()) }
+    pub const fn sync_size(self) -> SYNC_SIZE {
+        unsafe { <SYNC_SIZE>::from_ptr(self.ptr.wrapping_add(160).cast()) }
     }
     #[doc = "0xa4 - L1 instruction Cache 0 preload-operation control register"]
     #[inline(always)]
@@ -1450,22 +1450,22 @@ pub mod cache_lock_addr;
 pub type CACHE_LOCK_SIZE = crate::Reg<cache_lock_size::CACHE_LOCK_SIZE_SPEC>;
 #[doc = "Lock (manual lock) size configure register"]
 pub mod cache_lock_size;
-#[doc = "Sync-class operation control register\n\nRead-write, reset value `0x01`. Fields: [`R`](cache_sync_ctrl::R), [`W`](cache_sync_ctrl::W)."]
-pub type CACHE_SYNC_CTRL = crate::Reg<cache_sync_ctrl::CACHE_SYNC_CTRL_SPEC>;
+#[doc = "Sync-class operation control register\n\nRead-write, reset value `0x01`. Fields: [`R`](sync_ctrl::R), [`W`](sync_ctrl::W)."]
+pub type SYNC_CTRL = crate::Reg<sync_ctrl::SYNC_CTRL_SPEC>;
 #[doc = "Sync-class operation control register"]
-pub mod cache_sync_ctrl;
-#[doc = "Sync map configure register\n\nRead-write, reset value `0x3f`. Fields: [`R`](cache_sync_map::R), [`W`](cache_sync_map::W)."]
-pub type CACHE_SYNC_MAP = crate::Reg<cache_sync_map::CACHE_SYNC_MAP_SPEC>;
+pub mod sync_ctrl;
+#[doc = "Sync map configure register\n\nRead-write, reset value `0x3f`. Fields: [`R`](sync_map::R), [`W`](sync_map::W)."]
+pub type SYNC_MAP = crate::Reg<sync_map::SYNC_MAP_SPEC>;
 #[doc = "Sync map configure register"]
-pub mod cache_sync_map;
-#[doc = "Sync address configure register\n\nRead-write, reset value `0`. Fields: [`R`](cache_sync_addr::R), [`W`](cache_sync_addr::W)."]
-pub type CACHE_SYNC_ADDR = crate::Reg<cache_sync_addr::CACHE_SYNC_ADDR_SPEC>;
+pub mod sync_map;
+#[doc = "Sync address configure register\n\nRead-write, reset value `0`. Fields: [`R`](sync_addr::R), [`W`](sync_addr::W)."]
+pub type SYNC_ADDR = crate::Reg<sync_addr::SYNC_ADDR_SPEC>;
 #[doc = "Sync address configure register"]
-pub mod cache_sync_addr;
-#[doc = "Sync size configure register\n\nRead-write, reset value `0`. Fields: [`R`](cache_sync_size::R), [`W`](cache_sync_size::W)."]
-pub type CACHE_SYNC_SIZE = crate::Reg<cache_sync_size::CACHE_SYNC_SIZE_SPEC>;
+pub mod sync_addr;
+#[doc = "Sync size configure register\n\nRead-write, reset value `0`. Fields: [`R`](sync_size::R), [`W`](sync_size::W)."]
+pub type SYNC_SIZE = crate::Reg<sync_size::SYNC_SIZE_SPEC>;
 #[doc = "Sync size configure register"]
-pub mod cache_sync_size;
+pub mod sync_size;
 #[doc = "L1 instruction Cache 0 preload-operation control register\n\nRead-write, reset value `0x02`. Fields: [`R`](icache0_preload_ctrl::R), [`W`](icache0_preload_ctrl::W)."]
 pub type ICACHE0_PRELOAD_CTRL = crate::Reg<icache0_preload_ctrl::ICACHE0_PRELOAD_CTRL_SPEC>;
 #[doc = "L1 instruction Cache 0 preload-operation control register"]
