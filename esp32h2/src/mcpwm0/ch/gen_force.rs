@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Continuous software force mode for PWM0A. 0: disabled, 1: low, 2: high, 3: disabled\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum FORCE_MODE {
+    #[doc = "0: Force disabled."]
+    Disabled = 0,
+    #[doc = "1: Force low."]
+    Low      = 1,
+    #[doc = "2: Force high."]
+    High     = 2,
+}
+impl From<FORCE_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: FORCE_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for FORCE_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for FORCE_MODE {}
+impl crate::FieldReader<FORCE_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<FORCE_MODE> {
+        match self.bits {
+            0 => Some(FORCE_MODE::Disabled),
+            1 => Some(FORCE_MODE::Low),
+            2 => Some(FORCE_MODE::High),
+            _ => None,
+        }
+    }
+    #[doc = "Force disabled."]
+    #[inline(always)]
+    pub fn is_disabled(&self) -> bool {
+        *self == FORCE_MODE::Disabled
+    }
+    #[doc = "Force low."]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == FORCE_MODE::Low
+    }
+    #[doc = "Force high."]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == FORCE_MODE::High
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, FORCE_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Force disabled."]
+    #[inline(always)]
+    pub fn disabled(self) -> &'a mut REG::W {
+        self.variant(FORCE_MODE::Disabled)
+    }
+    #[doc = "Force low."]
+    #[inline(always)]
+    pub fn low(self) -> &'a mut REG::W {
+        self.variant(FORCE_MODE::Low)
+    }
+    #[doc = "Force high."]
+    #[inline(always)]
+    pub fn high(self) -> &'a mut REG::W {
+        self.variant(FORCE_MODE::High)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,13 +91,13 @@ impl R {
     }
     #[doc = "Bits 6:7 - Continuous software force mode for PWM0A. 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn a_cntuforce_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 6) & 3) as u8)
+    pub fn a_cntuforce_mode(&self) -> crate::FieldReader<FORCE_MODE> {
+        <crate::FieldReader<FORCE_MODE>>::new(((self.bits >> 6) & 3) as u8)
     }
     #[doc = "Bits 8:9 - Continuous software force mode for PWM0B. 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn b_cntuforce_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 8) & 3) as u8)
+    pub fn b_cntuforce_mode(&self) -> crate::FieldReader<FORCE_MODE> {
+        <crate::FieldReader<FORCE_MODE>>::new(((self.bits >> 8) & 3) as u8)
     }
     #[doc = "Bit 10 - Trigger of non-continuous immediate software-force event for PWM0A, a toggle will trigger a force event."]
     #[inline(always)]
@@ -36,8 +106,8 @@ impl R {
     }
     #[doc = "Bits 11:12 - non-continuous immediate software force mode for PWM0A, 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn a_nciforce_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 11) & 3) as u8)
+    pub fn a_nciforce_mode(&self) -> crate::FieldReader<FORCE_MODE> {
+        <crate::FieldReader<FORCE_MODE>>::new(((self.bits >> 11) & 3) as u8)
     }
     #[doc = "Bit 13 - Trigger of non-continuous immediate software-force event for PWM0B, a toggle will trigger a force event."]
     #[inline(always)]
@@ -46,8 +116,8 @@ impl R {
     }
     #[doc = "Bits 14:15 - non-continuous immediate software force mode for PWM0B, 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn b_nciforce_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 14) & 3) as u8)
+    pub fn b_nciforce_mode(&self) -> crate::FieldReader<FORCE_MODE> {
+        <crate::FieldReader<FORCE_MODE>>::new(((self.bits >> 14) & 3) as u8)
     }
 }
 impl W {
@@ -64,13 +134,13 @@ impl W {
     }
     #[doc = "Bits 6:7 - Continuous software force mode for PWM0A. 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn a_cntuforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2> {
-        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2>>::new(self, 6)
+    pub fn a_cntuforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE> {
+        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE>>::new(self, 6)
     }
     #[doc = "Bits 8:9 - Continuous software force mode for PWM0B. 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn b_cntuforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2> {
-        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2>>::new(self, 8)
+    pub fn b_cntuforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE> {
+        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE>>::new(self, 8)
     }
     #[doc = "Bit 10 - Trigger of non-continuous immediate software-force event for PWM0A, a toggle will trigger a force event."]
     #[inline(always)]
@@ -79,8 +149,8 @@ impl W {
     }
     #[doc = "Bits 11:12 - non-continuous immediate software force mode for PWM0A, 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn a_nciforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2> {
-        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2>>::new(self, 11)
+    pub fn a_nciforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE> {
+        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE>>::new(self, 11)
     }
     #[doc = "Bit 13 - Trigger of non-continuous immediate software-force event for PWM0B, a toggle will trigger a force event."]
     #[inline(always)]
@@ -89,8 +159,8 @@ impl W {
     }
     #[doc = "Bits 14:15 - non-continuous immediate software force mode for PWM0B, 0: disabled, 1: low, 2: high, 3: disabled"]
     #[inline(always)]
-    pub fn b_nciforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2> {
-        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2>>::new(self, 14)
+    pub fn b_nciforce_mode(&mut self) -> crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE> {
+        <crate::FieldWriter<'_, GEN_FORCE_SPEC, 2, FORCE_MODE>>::new(self, 14)
     }
 }
 #[doc = "`GEN_FORCE` register"]
