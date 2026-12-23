@@ -58,6 +58,193 @@ where
         self.variant(RX_EOF_GEN_SEL::ExternalEnable)
     }
 }
+#[doc = "Pulse submode selection. 0000: positive pulse start(data bit included) && positive pulse end(data bit included) 0001: positive pulse start(data bit included) && positive pulse end (data bit excluded) 0010: positive pulse start(data bit excluded) && positive pulse end (data bit included) 0011: positive pulse start(data bit excluded) && positive pulse end (data bit excluded) 0100: positive pulse start(data bit included) && length end 0101: positive pulse start(data bit excluded) && length end 0110: negative pulse start(data bit included) && negative pulse end(data bit included) 0111: negative pulse start(data bit included) && negative pulse end (data bit excluded) 1000: negative pulse start(data bit excluded) && negative pulse end (data bit included) 1001: negative pulse start(data bit excluded) && negative pulse end (data bit excluded) 1010: negative pulse start(data bit included) && length end 1011: negative pulse start(data bit excluded) && length end\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum RX_PULSE_SUBMODE_SEL {
+    #[doc = "0: Positive pulse start (data included) and positive pulse end (data included)."]
+    PosStartIncEndInc = 0,
+    #[doc = "1: Positive pulse start (data included) and positive pulse end (data excluded)."]
+    PosStartIncEndExc = 1,
+    #[doc = "2: Positive pulse start (data excluded) and positive pulse end (data included)."]
+    PosStartExcEndInc = 2,
+    #[doc = "3: Positive pulse start (data excluded) and positive pulse end (data excluded)."]
+    PosStartExcEndExc = 3,
+    #[doc = "4: Positive pulse start (data included) and length end."]
+    PosStartIncLenEnd = 4,
+    #[doc = "5: Positive pulse start (data excluded) and length end."]
+    PosStartExcLenEnd = 5,
+    #[doc = "6: Negative pulse start (data included) and negative pulse end (data included)."]
+    NegStartIncEndInc = 6,
+    #[doc = "7: Negative pulse start (data included) and negative pulse end (data excluded)."]
+    NegStartIncEndExc = 7,
+    #[doc = "8: Negative pulse start (data excluded) and negative pulse end (data included)."]
+    NegStartExcEndInc = 8,
+    #[doc = "9: Negative pulse start (data excluded) and negative pulse end (data excluded)."]
+    NegStartExcEndExc = 9,
+    #[doc = "10: Negative pulse start (data included) and length end."]
+    NegStartIncLenEnd = 10,
+    #[doc = "11: Negative pulse start (data excluded) and length end."]
+    NegStartExcLenEnd = 11,
+}
+impl From<RX_PULSE_SUBMODE_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: RX_PULSE_SUBMODE_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for RX_PULSE_SUBMODE_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for RX_PULSE_SUBMODE_SEL {}
+impl crate::FieldReader<RX_PULSE_SUBMODE_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<RX_PULSE_SUBMODE_SEL> {
+        match self.bits {
+            0 => Some(RX_PULSE_SUBMODE_SEL::PosStartIncEndInc),
+            1 => Some(RX_PULSE_SUBMODE_SEL::PosStartIncEndExc),
+            2 => Some(RX_PULSE_SUBMODE_SEL::PosStartExcEndInc),
+            3 => Some(RX_PULSE_SUBMODE_SEL::PosStartExcEndExc),
+            4 => Some(RX_PULSE_SUBMODE_SEL::PosStartIncLenEnd),
+            5 => Some(RX_PULSE_SUBMODE_SEL::PosStartExcLenEnd),
+            6 => Some(RX_PULSE_SUBMODE_SEL::NegStartIncEndInc),
+            7 => Some(RX_PULSE_SUBMODE_SEL::NegStartIncEndExc),
+            8 => Some(RX_PULSE_SUBMODE_SEL::NegStartExcEndInc),
+            9 => Some(RX_PULSE_SUBMODE_SEL::NegStartExcEndExc),
+            10 => Some(RX_PULSE_SUBMODE_SEL::NegStartIncLenEnd),
+            11 => Some(RX_PULSE_SUBMODE_SEL::NegStartExcLenEnd),
+            _ => None,
+        }
+    }
+    #[doc = "Positive pulse start (data included) and positive pulse end (data included)."]
+    #[inline(always)]
+    pub fn is_pos_start_inc_end_inc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::PosStartIncEndInc
+    }
+    #[doc = "Positive pulse start (data included) and positive pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn is_pos_start_inc_end_exc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::PosStartIncEndExc
+    }
+    #[doc = "Positive pulse start (data excluded) and positive pulse end (data included)."]
+    #[inline(always)]
+    pub fn is_pos_start_exc_end_inc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::PosStartExcEndInc
+    }
+    #[doc = "Positive pulse start (data excluded) and positive pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn is_pos_start_exc_end_exc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::PosStartExcEndExc
+    }
+    #[doc = "Positive pulse start (data included) and length end."]
+    #[inline(always)]
+    pub fn is_pos_start_inc_len_end(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::PosStartIncLenEnd
+    }
+    #[doc = "Positive pulse start (data excluded) and length end."]
+    #[inline(always)]
+    pub fn is_pos_start_exc_len_end(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::PosStartExcLenEnd
+    }
+    #[doc = "Negative pulse start (data included) and negative pulse end (data included)."]
+    #[inline(always)]
+    pub fn is_neg_start_inc_end_inc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::NegStartIncEndInc
+    }
+    #[doc = "Negative pulse start (data included) and negative pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn is_neg_start_inc_end_exc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::NegStartIncEndExc
+    }
+    #[doc = "Negative pulse start (data excluded) and negative pulse end (data included)."]
+    #[inline(always)]
+    pub fn is_neg_start_exc_end_inc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::NegStartExcEndInc
+    }
+    #[doc = "Negative pulse start (data excluded) and negative pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn is_neg_start_exc_end_exc(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::NegStartExcEndExc
+    }
+    #[doc = "Negative pulse start (data included) and length end."]
+    #[inline(always)]
+    pub fn is_neg_start_inc_len_end(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::NegStartIncLenEnd
+    }
+    #[doc = "Negative pulse start (data excluded) and length end."]
+    #[inline(always)]
+    pub fn is_neg_start_exc_len_end(&self) -> bool {
+        *self == RX_PULSE_SUBMODE_SEL::NegStartExcLenEnd
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 4, RX_PULSE_SUBMODE_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Positive pulse start (data included) and positive pulse end (data included)."]
+    #[inline(always)]
+    pub fn pos_start_inc_end_inc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::PosStartIncEndInc)
+    }
+    #[doc = "Positive pulse start (data included) and positive pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn pos_start_inc_end_exc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::PosStartIncEndExc)
+    }
+    #[doc = "Positive pulse start (data excluded) and positive pulse end (data included)."]
+    #[inline(always)]
+    pub fn pos_start_exc_end_inc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::PosStartExcEndInc)
+    }
+    #[doc = "Positive pulse start (data excluded) and positive pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn pos_start_exc_end_exc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::PosStartExcEndExc)
+    }
+    #[doc = "Positive pulse start (data included) and length end."]
+    #[inline(always)]
+    pub fn pos_start_inc_len_end(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::PosStartIncLenEnd)
+    }
+    #[doc = "Positive pulse start (data excluded) and length end."]
+    #[inline(always)]
+    pub fn pos_start_exc_len_end(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::PosStartExcLenEnd)
+    }
+    #[doc = "Negative pulse start (data included) and negative pulse end (data included)."]
+    #[inline(always)]
+    pub fn neg_start_inc_end_inc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::NegStartIncEndInc)
+    }
+    #[doc = "Negative pulse start (data included) and negative pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn neg_start_inc_end_exc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::NegStartIncEndExc)
+    }
+    #[doc = "Negative pulse start (data excluded) and negative pulse end (data included)."]
+    #[inline(always)]
+    pub fn neg_start_exc_end_inc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::NegStartExcEndInc)
+    }
+    #[doc = "Negative pulse start (data excluded) and negative pulse end (data excluded)."]
+    #[inline(always)]
+    pub fn neg_start_exc_end_exc(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::NegStartExcEndExc)
+    }
+    #[doc = "Negative pulse start (data included) and length end."]
+    #[inline(always)]
+    pub fn neg_start_inc_len_end(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::NegStartIncLenEnd)
+    }
+    #[doc = "Negative pulse start (data excluded) and length end."]
+    #[inline(always)]
+    pub fn neg_start_exc_len_end(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE_SEL::NegStartExcLenEnd)
+    }
+}
 #[doc = "Write 0 to sample data at high level of external enable signal. Write 1 to sample data at low level of external enable signal.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -352,8 +539,8 @@ impl R {
     }
     #[doc = "Bits 19:22 - Pulse submode selection. 0000: positive pulse start(data bit included) && positive pulse end(data bit included) 0001: positive pulse start(data bit included) && positive pulse end (data bit excluded) 0010: positive pulse start(data bit excluded) && positive pulse end (data bit included) 0011: positive pulse start(data bit excluded) && positive pulse end (data bit excluded) 0100: positive pulse start(data bit included) && length end 0101: positive pulse start(data bit excluded) && length end 0110: negative pulse start(data bit included) && negative pulse end(data bit included) 0111: negative pulse start(data bit included) && negative pulse end (data bit excluded) 1000: negative pulse start(data bit excluded) && negative pulse end (data bit included) 1001: negative pulse start(data bit excluded) && negative pulse end (data bit excluded) 1010: negative pulse start(data bit included) && length end 1011: negative pulse start(data bit excluded) && length end"]
     #[inline(always)]
-    pub fn rx_pulse_submode_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 19) & 0x0f) as u8)
+    pub fn rx_pulse_submode_sel(&self) -> crate::FieldReader<RX_PULSE_SUBMODE_SEL> {
+        <crate::FieldReader<RX_PULSE_SUBMODE_SEL>>::new(((self.bits >> 19) & 0x0f) as u8)
     }
     #[doc = "Bit 23 - Write 0 to sample data at high level of external enable signal. Write 1 to sample data at low level of external enable signal."]
     #[inline(always)]
@@ -415,8 +602,10 @@ impl W {
     }
     #[doc = "Bits 19:22 - Pulse submode selection. 0000: positive pulse start(data bit included) && positive pulse end(data bit included) 0001: positive pulse start(data bit included) && positive pulse end (data bit excluded) 0010: positive pulse start(data bit excluded) && positive pulse end (data bit included) 0011: positive pulse start(data bit excluded) && positive pulse end (data bit excluded) 0100: positive pulse start(data bit included) && length end 0101: positive pulse start(data bit excluded) && length end 0110: negative pulse start(data bit included) && negative pulse end(data bit included) 0111: negative pulse start(data bit included) && negative pulse end (data bit excluded) 1000: negative pulse start(data bit excluded) && negative pulse end (data bit included) 1001: negative pulse start(data bit excluded) && negative pulse end (data bit excluded) 1010: negative pulse start(data bit included) && length end 1011: negative pulse start(data bit excluded) && length end"]
     #[inline(always)]
-    pub fn rx_pulse_submode_sel(&mut self) -> crate::FieldWriter<'_, RX_CFG0_SPEC, 4> {
-        <crate::FieldWriter<'_, RX_CFG0_SPEC, 4>>::new(self, 19)
+    pub fn rx_pulse_submode_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, RX_CFG0_SPEC, 4, RX_PULSE_SUBMODE_SEL> {
+        <crate::FieldWriter<'_, RX_CFG0_SPEC, 4, RX_PULSE_SUBMODE_SEL>>::new(self, 19)
     }
     #[doc = "Bit 23 - Write 0 to sample data at high level of external enable signal. Write 1 to sample data at low level of external enable signal."]
     #[inline(always)]

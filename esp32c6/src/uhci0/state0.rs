@@ -8,6 +8,8 @@ pub struct R {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum RX_ERR_CAUSE {
+    #[doc = "0: No error (reset default)."]
+    None             = 0,
     #[doc = "1: Checksum error in HCI packet."]
     ChecksumErr      = 1,
     #[doc = "2: Sequence number error in HCI packet."]
@@ -36,6 +38,7 @@ impl crate::FieldReader<RX_ERR_CAUSE> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<RX_ERR_CAUSE> {
         match self.bits {
+            0 => Some(RX_ERR_CAUSE::None),
             1 => Some(RX_ERR_CAUSE::ChecksumErr),
             2 => Some(RX_ERR_CAUSE::SeqNumErr),
             3 => Some(RX_ERR_CAUSE::CrcBitErr),
@@ -44,6 +47,11 @@ impl crate::FieldReader<RX_ERR_CAUSE> {
             6 => Some(RX_ERR_CAUSE::CrcCheckErr),
             _ => None,
         }
+    }
+    #[doc = "No error (reset default)."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == RX_ERR_CAUSE::None
     }
     #[doc = "Checksum error in HCI packet."]
     #[inline(always)]

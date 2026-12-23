@@ -91,6 +91,56 @@ where
         self.variant(SYNCO_SEL::None)
     }
 }
+#[doc = "Configure the PWM timer0's direction when timer0 mode is up-down mode: 0-increase,1-decrease\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PHASE_DIRECTION {
+    #[doc = "0: Increase direction on sync reload."]
+    Increase = 0,
+    #[doc = "1: Decrease direction on sync reload."]
+    Decrease = 1,
+}
+impl From<PHASE_DIRECTION> for bool {
+    #[inline(always)]
+    fn from(variant: PHASE_DIRECTION) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PHASE_DIRECTION> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PHASE_DIRECTION {
+        match self.bits {
+            false => PHASE_DIRECTION::Increase,
+            true => PHASE_DIRECTION::Decrease,
+        }
+    }
+    #[doc = "Increase direction on sync reload."]
+    #[inline(always)]
+    pub fn is_increase(&self) -> bool {
+        *self == PHASE_DIRECTION::Increase
+    }
+    #[doc = "Decrease direction on sync reload."]
+    #[inline(always)]
+    pub fn is_decrease(&self) -> bool {
+        *self == PHASE_DIRECTION::Decrease
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PHASE_DIRECTION>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Increase direction on sync reload."]
+    #[inline(always)]
+    pub fn increase(self) -> &'a mut REG::W {
+        self.variant(PHASE_DIRECTION::Increase)
+    }
+    #[doc = "Decrease direction on sync reload."]
+    #[inline(always)]
+    pub fn decrease(self) -> &'a mut REG::W {
+        self.variant(PHASE_DIRECTION::Decrease)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -119,8 +169,8 @@ impl R {
     }
     #[doc = "Bit 20 - Configure the PWM timer0's direction when timer0 mode is up-down mode: 0-increase,1-decrease"]
     #[inline(always)]
-    pub fn phase_direction(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
+    pub fn phase_direction(&self) -> crate::BitReader<PHASE_DIRECTION> {
+        <crate::BitReader<PHASE_DIRECTION>>::new(((self.bits >> 20) & 1) != 0)
     }
 }
 impl W {
@@ -152,8 +202,8 @@ impl W {
     }
     #[doc = "Bit 20 - Configure the PWM timer0's direction when timer0 mode is up-down mode: 0-increase,1-decrease"]
     #[inline(always)]
-    pub fn phase_direction(&mut self) -> crate::BitWriter<'_, SYNC_SPEC> {
-        <crate::BitWriter<'_, SYNC_SPEC>>::new(self, 20)
+    pub fn phase_direction(&mut self) -> crate::BitWriter<'_, SYNC_SPEC, PHASE_DIRECTION> {
+        <crate::BitWriter<'_, SYNC_SPEC, PHASE_DIRECTION>>::new(self, 20)
     }
 }
 #[doc = "`SYNC` register"]
