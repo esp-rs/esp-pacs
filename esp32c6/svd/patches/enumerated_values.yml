@@ -36,8 +36,19 @@ APB_SARADC:
       Coeff8: [3, "IIR filter coefficient 8."]
       Coeff16: [4, "IIR filter coefficient 16."]
       Coeff64: [6, "IIR filter coefficient 64."]
+  ONETIME_SAMPLE:
+    ONETIME_ATTEN:
+      Db0: [0, "0 dB attenuation."]
+      Db2_5: [1, "2.5 dB attenuation."]
+      Db6: [2, "6 dB attenuation."]
+      Db12: [3, "12 dB attenuation."]
 
 DMA:
+  "OUT_CONF0_CH%s":
+    OUT_EOF_MODE:
+      PushToFifo: [0, "Generate EOF flag when data is pushed into TX FIFO."]
+      PopFromFifo: [1, "Generate EOF flag when data is popped from TX FIFO."]
+
   "IN_PERI_SEL_CH%s":
     PERI_IN_SEL:
       Spi2: [0, "SPI2."]
@@ -112,6 +123,14 @@ HMAC:
       Up: [8, "Upstream mode for user HMAC calculation."]
 
 I2C0:
+  CTR:
+    MS_MODE:
+      Slave: [0, "Slave mode."]
+      Master: [1, "Master mode."]
+    "TX_LSB_FIRST,RX_LSB_FIRST":
+      _name: BitOrder
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
   SR:
     STRETCH_CAUSE:
       AddressMatch: [0, "Stretching SCL low at the beginning of I2C read data state (address match)."]
@@ -136,6 +155,11 @@ I2C0:
       Stop: [6, "Stop."]
 
 LP_I2C0:
+  CTR:
+    "TX_LSB_FIRST,RX_LSB_FIRST":
+      _name: BitOrder
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
   SR:
     SCL_MAIN_STATE_LAST:
       Idle: [0, "Idle."]
@@ -271,6 +295,15 @@ MCPWM0:
       Tez: [1, "Generate sync out on TEZ."]
       Tep: [2, "Generate sync out on TEP."]
       None: [3, "Disable sync out."]
+    "TIMER?_PHASE_DIRECTION":
+      _name: PhaseDirection
+      Increase: [0, "Increase direction on sync reload."]
+      Decrease: [1, "Decrease direction on sync reload."]
+  "TIMER?_STATUS":
+    "TIMER?_DIRECTION":
+      _name: Direction
+      Increase: [0, "Timer is counting up."]
+      Decrease: [1, "Timer is counting down."]
   OPERATOR_TIMERSEL:
     "OPERATOR?_TIMERSEL":
       _name: OperatorTimersel
@@ -317,6 +350,11 @@ MCPWM0:
       Low: [1, "Force low."]
       High: [2, "Force high."]
       Toggle: [3, "Toggle output."]
+  "DT?_CFG":
+    "DB?_CLK_SEL":
+      _name: ClkSel
+      PwmClk: [0, "PWM_CLK."]
+      PtClk: [1, "PT_CLK."]
   "FH?_CFG0":
     "TZ?_A_CBC_D,TZ?_A_CBC_U,TZ?_A_OST_D,TZ?_A_OST_U,TZ?_B_CBC_D,TZ?_B_CBC_U,TZ?_B_OST_D,TZ?_B_OST_U":
       _name: TripAction
@@ -337,6 +375,19 @@ PARL_IO:
       ExternalLevel: [0, "External level enable mode."]
       ExternalPulse: [1, "External pulse enable mode."]
       Software: [2, "Internal software enable mode."]
+    RX_PULSE_SUBMODE_SEL:
+      PosStartIncEndInc: [0, "Positive pulse start (data included) and positive pulse end (data included)."]
+      PosStartIncEndExc: [1, "Positive pulse start (data included) and positive pulse end (data excluded)."]
+      PosStartExcEndInc: [2, "Positive pulse start (data excluded) and positive pulse end (data included)."]
+      PosStartExcEndExc: [3, "Positive pulse start (data excluded) and positive pulse end (data excluded)."]
+      PosStartIncLenEnd: [4, "Positive pulse start (data included) and length end."]
+      PosStartExcLenEnd: [5, "Positive pulse start (data excluded) and length end."]
+      NegStartIncEndInc: [6, "Negative pulse start (data included) and negative pulse end (data included)."]
+      NegStartIncEndExc: [7, "Negative pulse start (data included) and negative pulse end (data excluded)."]
+      NegStartExcEndInc: [8, "Negative pulse start (data excluded) and negative pulse end (data included)."]
+      NegStartExcEndExc: [9, "Negative pulse start (data excluded) and negative pulse end (data excluded)."]
+      NegStartIncLenEnd: [10, "Negative pulse start (data included) and length end."]
+      NegStartExcLenEnd: [11, "Negative pulse start (data excluded) and length end."]
     RX_CLK_EDGE_SEL:
       Normal: [0, "Do not invert RX input clock."]
       Invert: [1, "Invert RX input clock."]
@@ -456,6 +507,10 @@ RMT:
     CARRIER_OUT_LV:
       Low: [0, "Add carrier wave on low level."]
       High: [1, "Add carrier wave on high level."]
+  "CH*CONF1":
+    MEM_OWNER:
+      Sw: [0, "APB bus (software) owns the channel RAM block."]
+      Hw: [1, "RMT receiver (hardware) owns the channel RAM block."]
 
 SHA:
   MODE:
@@ -550,9 +605,20 @@ TWAI*:
 UHCI0:
   STATE0:
     RX_ERR_CAUSE:
+      None: [0, "No error (reset default)."]
       ChecksumErr: [1, "Checksum error in HCI packet."]
       SeqNumErr: [2, "Sequence number error in HCI packet."]
       CrcBitErr: [3, "CRC bit error in HCI packet."]
       IncompletePacket: [4, "0xC0 delimiter found before packet completed."]
       MissingDelimiter: [5, "0xC0 delimiter not found at end of packet."]
       CrcCheckErr: [6, "CRC check error."]
+  QUICK_SENT:
+    "SINGLE_SEND_NUM,ALWAYS_SEND_NUM":
+      _name: QuickSendQueue
+      Q0: [0, "Q0 register."]
+      Q1: [1, "Q1 register."]
+      Q2: [2, "Q2 register."]
+      Q3: [3, "Q3 register."]
+      Q4: [4, "Q4 register."]
+      Q5: [5, "Q5 register."]
+      Q6: [6, "Q6 register."]
