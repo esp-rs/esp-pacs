@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "usb otg20 hs phy src sel. 2'd0: 12m, 2'd1: 25m, 2'd2: pad_hsphy_refclk.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum USB_PHY_REF_CLK_SRC {
+    #[doc = "0: PLL_F12M_CLK."]
+    PllF12m = 0,
+    #[doc = "1: PLL_F25M_CLK."]
+    PllF25m = 1,
+    #[doc = "2: PAD_USB_HSPHY_REFCLK."]
+    Pad     = 2,
+}
+impl From<USB_PHY_REF_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: USB_PHY_REF_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for USB_PHY_REF_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for USB_PHY_REF_CLK_SRC {}
+impl crate::FieldReader<USB_PHY_REF_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<USB_PHY_REF_CLK_SRC> {
+        match self.bits {
+            0 => Some(USB_PHY_REF_CLK_SRC::PllF12m),
+            1 => Some(USB_PHY_REF_CLK_SRC::PllF25m),
+            2 => Some(USB_PHY_REF_CLK_SRC::Pad),
+            _ => None,
+        }
+    }
+    #[doc = "PLL_F12M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f12m(&self) -> bool {
+        *self == USB_PHY_REF_CLK_SRC::PllF12m
+    }
+    #[doc = "PLL_F25M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f25m(&self) -> bool {
+        *self == USB_PHY_REF_CLK_SRC::PllF25m
+    }
+    #[doc = "PAD_USB_HSPHY_REFCLK."]
+    #[inline(always)]
+    pub fn is_pad(&self) -> bool {
+        *self == USB_PHY_REF_CLK_SRC::Pad
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, USB_PHY_REF_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "PLL_F12M_CLK."]
+    #[inline(always)]
+    pub fn pll_f12m(self) -> &'a mut REG::W {
+        self.variant(USB_PHY_REF_CLK_SRC::PllF12m)
+    }
+    #[doc = "PLL_F25M_CLK."]
+    #[inline(always)]
+    pub fn pll_f25m(self) -> &'a mut REG::W {
+        self.variant(USB_PHY_REF_CLK_SRC::PllF25m)
+    }
+    #[doc = "PAD_USB_HSPHY_REFCLK."]
+    #[inline(always)]
+    pub fn pad(self) -> &'a mut REG::W {
+        self.variant(USB_PHY_REF_CLK_SRC::Pad)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -41,8 +111,10 @@ impl R {
     }
     #[doc = "Bits 28:29 - usb otg20 hs phy src sel. 2'd0: 12m, 2'd1: 25m, 2'd2: pad_hsphy_refclk."]
     #[inline(always)]
-    pub fn lp_aonclkrst_usb_otg20_phyref_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 28) & 3) as u8)
+    pub fn lp_aonclkrst_usb_otg20_phyref_clk_src_sel(
+        &self,
+    ) -> crate::FieldReader<USB_PHY_REF_CLK_SRC> {
+        <crate::FieldReader<USB_PHY_REF_CLK_SRC>>::new(((self.bits >> 28) & 3) as u8)
     }
     #[doc = "Bit 30 - usb otg20 hs phy refclk enable."]
     #[inline(always)]
@@ -101,8 +173,10 @@ impl W {
     #[inline(always)]
     pub fn lp_aonclkrst_usb_otg20_phyref_clk_src_sel(
         &mut self,
-    ) -> crate::FieldWriter<'_, LP_AONCLKRST_HP_USB_CLKRST_CTRL1_SPEC, 2> {
-        <crate::FieldWriter<'_, LP_AONCLKRST_HP_USB_CLKRST_CTRL1_SPEC, 2>>::new(self, 28)
+    ) -> crate::FieldWriter<'_, LP_AONCLKRST_HP_USB_CLKRST_CTRL1_SPEC, 2, USB_PHY_REF_CLK_SRC> {
+        <crate::FieldWriter<'_, LP_AONCLKRST_HP_USB_CLKRST_CTRL1_SPEC, 2, USB_PHY_REF_CLK_SRC>>::new(
+            self, 28,
+        )
     }
     #[doc = "Bit 30 - usb otg20 hs phy refclk enable."]
     #[inline(always)]

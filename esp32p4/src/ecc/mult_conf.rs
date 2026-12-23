@@ -78,6 +78,230 @@ where
         self.variant(KEY_LENGTH::P384)
     }
 }
+#[doc = "Configures the mod base of mod operation, only valid in work_mode 8-11. \\\\ 0: n(order of curve)\\\\ 1: p(mod base of curve)\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MOD_BASE {
+    #[doc = "0: Curve order n."]
+    OrderN = 0,
+    #[doc = "1: Prime modulus p."]
+    PrimeP = 1,
+}
+impl From<MOD_BASE> for bool {
+    #[inline(always)]
+    fn from(variant: MOD_BASE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MOD_BASE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MOD_BASE {
+        match self.bits {
+            false => MOD_BASE::OrderN,
+            true => MOD_BASE::PrimeP,
+        }
+    }
+    #[doc = "Curve order n."]
+    #[inline(always)]
+    pub fn is_order_n(&self) -> bool {
+        *self == MOD_BASE::OrderN
+    }
+    #[doc = "Prime modulus p."]
+    #[inline(always)]
+    pub fn is_prime_p(&self) -> bool {
+        *self == MOD_BASE::PrimeP
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MOD_BASE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Curve order n."]
+    #[inline(always)]
+    pub fn order_n(self) -> &'a mut REG::W {
+        self.variant(MOD_BASE::OrderN)
+    }
+    #[doc = "Prime modulus p."]
+    #[inline(always)]
+    pub fn prime_p(self) -> &'a mut REG::W {
+        self.variant(MOD_BASE::PrimeP)
+    }
+}
+#[doc = "Configures the work mode of ECC Accelerator.\\\\ 0: Point Multi mode\\\\ 1: Reserved\\\\ 2: Point Verif mode\\\\ 3: Point Verif + Multi mode\\\\ 4: Jacobian Point Multi mode\\\\ 5: Reserved\\\\ 6: Jacobian Point Verif mode\\\\ 7: Point Verif + Jacobian Point Multi mode\\\\ 8: Mod Add mode\\\\ 9. Mod Sub mode\\\\ 10: Mod Multi mode\\\\ 11: Mod Div mode\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum WORK_MODE {
+    #[doc = "0: Affine point multiplication."]
+    AffinePointMul                  = 0,
+    #[doc = "2: Affine point verification."]
+    AffinePointVerify               = 2,
+    #[doc = "3: Affine point verification and multiplication."]
+    AffinePointVerifyAndMul         = 3,
+    #[doc = "4: Jacobian point multiplication."]
+    JacobianPointMul                = 4,
+    #[doc = "5: Point addition."]
+    PointAdd                        = 5,
+    #[doc = "6: Jacobian point verification."]
+    JacobianPointVerify             = 6,
+    #[doc = "7: Affine point verification and Jacobian point multiplication."]
+    AffinePointVerifyAndJacobianMul = 7,
+    #[doc = "8: Finite field modular addition."]
+    ModAdd                          = 8,
+    #[doc = "9: Finite field modular subtraction."]
+    ModSub                          = 9,
+    #[doc = "10: Finite field modular multiplication."]
+    ModMul                          = 10,
+    #[doc = "11: Finite field modular division."]
+    ModDiv                          = 11,
+}
+impl From<WORK_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: WORK_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for WORK_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for WORK_MODE {}
+impl crate::FieldReader<WORK_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<WORK_MODE> {
+        match self.bits {
+            0 => Some(WORK_MODE::AffinePointMul),
+            2 => Some(WORK_MODE::AffinePointVerify),
+            3 => Some(WORK_MODE::AffinePointVerifyAndMul),
+            4 => Some(WORK_MODE::JacobianPointMul),
+            5 => Some(WORK_MODE::PointAdd),
+            6 => Some(WORK_MODE::JacobianPointVerify),
+            7 => Some(WORK_MODE::AffinePointVerifyAndJacobianMul),
+            8 => Some(WORK_MODE::ModAdd),
+            9 => Some(WORK_MODE::ModSub),
+            10 => Some(WORK_MODE::ModMul),
+            11 => Some(WORK_MODE::ModDiv),
+            _ => None,
+        }
+    }
+    #[doc = "Affine point multiplication."]
+    #[inline(always)]
+    pub fn is_affine_point_mul(&self) -> bool {
+        *self == WORK_MODE::AffinePointMul
+    }
+    #[doc = "Affine point verification."]
+    #[inline(always)]
+    pub fn is_affine_point_verify(&self) -> bool {
+        *self == WORK_MODE::AffinePointVerify
+    }
+    #[doc = "Affine point verification and multiplication."]
+    #[inline(always)]
+    pub fn is_affine_point_verify_and_mul(&self) -> bool {
+        *self == WORK_MODE::AffinePointVerifyAndMul
+    }
+    #[doc = "Jacobian point multiplication."]
+    #[inline(always)]
+    pub fn is_jacobian_point_mul(&self) -> bool {
+        *self == WORK_MODE::JacobianPointMul
+    }
+    #[doc = "Point addition."]
+    #[inline(always)]
+    pub fn is_point_add(&self) -> bool {
+        *self == WORK_MODE::PointAdd
+    }
+    #[doc = "Jacobian point verification."]
+    #[inline(always)]
+    pub fn is_jacobian_point_verify(&self) -> bool {
+        *self == WORK_MODE::JacobianPointVerify
+    }
+    #[doc = "Affine point verification and Jacobian point multiplication."]
+    #[inline(always)]
+    pub fn is_affine_point_verify_and_jacobian_mul(&self) -> bool {
+        *self == WORK_MODE::AffinePointVerifyAndJacobianMul
+    }
+    #[doc = "Finite field modular addition."]
+    #[inline(always)]
+    pub fn is_mod_add(&self) -> bool {
+        *self == WORK_MODE::ModAdd
+    }
+    #[doc = "Finite field modular subtraction."]
+    #[inline(always)]
+    pub fn is_mod_sub(&self) -> bool {
+        *self == WORK_MODE::ModSub
+    }
+    #[doc = "Finite field modular multiplication."]
+    #[inline(always)]
+    pub fn is_mod_mul(&self) -> bool {
+        *self == WORK_MODE::ModMul
+    }
+    #[doc = "Finite field modular division."]
+    #[inline(always)]
+    pub fn is_mod_div(&self) -> bool {
+        *self == WORK_MODE::ModDiv
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 4, WORK_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Affine point multiplication."]
+    #[inline(always)]
+    pub fn affine_point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::AffinePointMul)
+    }
+    #[doc = "Affine point verification."]
+    #[inline(always)]
+    pub fn affine_point_verify(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::AffinePointVerify)
+    }
+    #[doc = "Affine point verification and multiplication."]
+    #[inline(always)]
+    pub fn affine_point_verify_and_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::AffinePointVerifyAndMul)
+    }
+    #[doc = "Jacobian point multiplication."]
+    #[inline(always)]
+    pub fn jacobian_point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::JacobianPointMul)
+    }
+    #[doc = "Point addition."]
+    #[inline(always)]
+    pub fn point_add(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::PointAdd)
+    }
+    #[doc = "Jacobian point verification."]
+    #[inline(always)]
+    pub fn jacobian_point_verify(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::JacobianPointVerify)
+    }
+    #[doc = "Affine point verification and Jacobian point multiplication."]
+    #[inline(always)]
+    pub fn affine_point_verify_and_jacobian_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::AffinePointVerifyAndJacobianMul)
+    }
+    #[doc = "Finite field modular addition."]
+    #[inline(always)]
+    pub fn mod_add(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::ModAdd)
+    }
+    #[doc = "Finite field modular subtraction."]
+    #[inline(always)]
+    pub fn mod_sub(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::ModSub)
+    }
+    #[doc = "Finite field modular multiplication."]
+    #[inline(always)]
+    pub fn mod_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::ModMul)
+    }
+    #[doc = "Finite field modular division."]
+    #[inline(always)]
+    pub fn mod_div(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::ModDiv)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -96,13 +320,13 @@ impl R {
     }
     #[doc = "Bit 4 - Configures the mod base of mod operation, only valid in work_mode 8-11. \\\\ 0: n(order of curve)\\\\ 1: p(mod base of curve)\\\\"]
     #[inline(always)]
-    pub fn mod_base(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
+    pub fn mod_base(&self) -> crate::BitReader<MOD_BASE> {
+        <crate::BitReader<MOD_BASE>>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bits 5:8 - Configures the work mode of ECC Accelerator.\\\\ 0: Point Multi mode\\\\ 1: Reserved\\\\ 2: Point Verif mode\\\\ 3: Point Verif + Multi mode\\\\ 4: Jacobian Point Multi mode\\\\ 5: Reserved\\\\ 6: Jacobian Point Verif mode\\\\ 7: Point Verif + Jacobian Point Multi mode\\\\ 8: Mod Add mode\\\\ 9. Mod Sub mode\\\\ 10: Mod Multi mode\\\\ 11: Mod Div mode\\\\"]
     #[inline(always)]
-    pub fn work_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 5) & 0x0f) as u8)
+    pub fn work_mode(&self) -> crate::FieldReader<WORK_MODE> {
+        <crate::FieldReader<WORK_MODE>>::new(((self.bits >> 5) & 0x0f) as u8)
     }
     #[doc = "Bit 9 - Configures the security mode of ECC Accelerator.\\\\ 0: no secure function enabled.\\\\ 1: enable constant-time calculation in all point multiplication modes.\\\\"]
     #[inline(always)]
@@ -149,13 +373,13 @@ impl W {
     }
     #[doc = "Bit 4 - Configures the mod base of mod operation, only valid in work_mode 8-11. \\\\ 0: n(order of curve)\\\\ 1: p(mod base of curve)\\\\"]
     #[inline(always)]
-    pub fn mod_base(&mut self) -> crate::BitWriter<'_, MULT_CONF_SPEC> {
-        <crate::BitWriter<'_, MULT_CONF_SPEC>>::new(self, 4)
+    pub fn mod_base(&mut self) -> crate::BitWriter<'_, MULT_CONF_SPEC, MOD_BASE> {
+        <crate::BitWriter<'_, MULT_CONF_SPEC, MOD_BASE>>::new(self, 4)
     }
     #[doc = "Bits 5:8 - Configures the work mode of ECC Accelerator.\\\\ 0: Point Multi mode\\\\ 1: Reserved\\\\ 2: Point Verif mode\\\\ 3: Point Verif + Multi mode\\\\ 4: Jacobian Point Multi mode\\\\ 5: Reserved\\\\ 6: Jacobian Point Verif mode\\\\ 7: Point Verif + Jacobian Point Multi mode\\\\ 8: Mod Add mode\\\\ 9. Mod Sub mode\\\\ 10: Mod Multi mode\\\\ 11: Mod Div mode\\\\"]
     #[inline(always)]
-    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, MULT_CONF_SPEC, 4> {
-        <crate::FieldWriter<'_, MULT_CONF_SPEC, 4>>::new(self, 5)
+    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, MULT_CONF_SPEC, 4, WORK_MODE> {
+        <crate::FieldWriter<'_, MULT_CONF_SPEC, 4, WORK_MODE>>::new(self, 5)
     }
     #[doc = "Bit 9 - Configures the security mode of ECC Accelerator.\\\\ 0: no secure function enabled.\\\\ 1: enable constant-time calculation in all point multiplication modes.\\\\"]
     #[inline(always)]

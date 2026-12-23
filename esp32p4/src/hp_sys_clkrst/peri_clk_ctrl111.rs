@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum UART_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F80M_CLK."]
+    PllF80m = 2,
+}
+impl From<UART_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: UART_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for UART_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for UART_CLK_SRC {}
+impl crate::FieldReader<UART_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<UART_CLK_SRC> {
+        match self.bits {
+            0 => Some(UART_CLK_SRC::Xtal),
+            1 => Some(UART_CLK_SRC::RcFast),
+            2 => Some(UART_CLK_SRC::PllF80m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == UART_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == UART_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == UART_CLK_SRC::PllF80m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, UART_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(UART_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(UART_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(UART_CLK_SRC::PllF80m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +101,8 @@ impl R {
     }
     #[doc = "Bits 24:25 - Reserved"]
     #[inline(always)]
-    pub fn uart1_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 24) & 3) as u8)
+    pub fn uart1_clk_src_sel(&self) -> crate::FieldReader<UART_CLK_SRC> {
+        <crate::FieldReader<UART_CLK_SRC>>::new(((self.bits >> 24) & 3) as u8)
     }
     #[doc = "Bit 26 - Reserved"]
     #[inline(always)]
@@ -66,8 +136,10 @@ impl W {
     }
     #[doc = "Bits 24:25 - Reserved"]
     #[inline(always)]
-    pub fn uart1_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL111_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL111_SPEC, 2>>::new(self, 24)
+    pub fn uart1_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL111_SPEC, 2, UART_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL111_SPEC, 2, UART_CLK_SRC>>::new(self, 24)
     }
     #[doc = "Bit 26 - Reserved"]
     #[inline(always)]

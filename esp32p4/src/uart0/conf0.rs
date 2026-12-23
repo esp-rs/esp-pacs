@@ -8,6 +8,209 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This register is used to configure the parity check mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PARITY {
+    #[doc = "0: Even parity."]
+    Even = 0,
+    #[doc = "1: Odd parity."]
+    Odd  = 1,
+}
+impl From<PARITY> for bool {
+    #[inline(always)]
+    fn from(variant: PARITY) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PARITY> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PARITY {
+        match self.bits {
+            false => PARITY::Even,
+            true => PARITY::Odd,
+        }
+    }
+    #[doc = "Even parity."]
+    #[inline(always)]
+    pub fn is_even(&self) -> bool {
+        *self == PARITY::Even
+    }
+    #[doc = "Odd parity."]
+    #[inline(always)]
+    pub fn is_odd(&self) -> bool {
+        *self == PARITY::Odd
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PARITY>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Even parity."]
+    #[inline(always)]
+    pub fn even(self) -> &'a mut REG::W {
+        self.variant(PARITY::Even)
+    }
+    #[doc = "Odd parity."]
+    #[inline(always)]
+    pub fn odd(self) -> &'a mut REG::W {
+        self.variant(PARITY::Odd)
+    }
+}
+#[doc = "This register is used to set the length of data.\n\nValue on reset: 3"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum BIT_NUM {
+    #[doc = "0: 5 data bits."]
+    Bits5 = 0,
+    #[doc = "1: 6 data bits."]
+    Bits6 = 1,
+    #[doc = "2: 7 data bits."]
+    Bits7 = 2,
+    #[doc = "3: 8 data bits."]
+    Bits8 = 3,
+}
+impl From<BIT_NUM> for u8 {
+    #[inline(always)]
+    fn from(variant: BIT_NUM) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for BIT_NUM {
+    type Ux = u8;
+}
+impl crate::IsEnum for BIT_NUM {}
+impl crate::FieldReader<BIT_NUM> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BIT_NUM {
+        match self.bits {
+            0 => BIT_NUM::Bits5,
+            1 => BIT_NUM::Bits6,
+            2 => BIT_NUM::Bits7,
+            3 => BIT_NUM::Bits8,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "5 data bits."]
+    #[inline(always)]
+    pub fn is_bits5(&self) -> bool {
+        *self == BIT_NUM::Bits5
+    }
+    #[doc = "6 data bits."]
+    #[inline(always)]
+    pub fn is_bits6(&self) -> bool {
+        *self == BIT_NUM::Bits6
+    }
+    #[doc = "7 data bits."]
+    #[inline(always)]
+    pub fn is_bits7(&self) -> bool {
+        *self == BIT_NUM::Bits7
+    }
+    #[doc = "8 data bits."]
+    #[inline(always)]
+    pub fn is_bits8(&self) -> bool {
+        *self == BIT_NUM::Bits8
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, BIT_NUM, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "5 data bits."]
+    #[inline(always)]
+    pub fn bits5(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits5)
+    }
+    #[doc = "6 data bits."]
+    #[inline(always)]
+    pub fn bits6(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits6)
+    }
+    #[doc = "7 data bits."]
+    #[inline(always)]
+    pub fn bits7(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits7)
+    }
+    #[doc = "8 data bits."]
+    #[inline(always)]
+    pub fn bits8(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits8)
+    }
+}
+#[doc = "This register is used to set the length of stop bit.\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum STOP_BIT_NUM {
+    #[doc = "1: 1 stop bit."]
+    Bits1   = 1,
+    #[doc = "2: 1.5 stop bits."]
+    Bits1_5 = 2,
+    #[doc = "3: 2 stop bits."]
+    Bits2   = 3,
+}
+impl From<STOP_BIT_NUM> for u8 {
+    #[inline(always)]
+    fn from(variant: STOP_BIT_NUM) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for STOP_BIT_NUM {
+    type Ux = u8;
+}
+impl crate::IsEnum for STOP_BIT_NUM {}
+impl crate::FieldReader<STOP_BIT_NUM> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<STOP_BIT_NUM> {
+        match self.bits {
+            1 => Some(STOP_BIT_NUM::Bits1),
+            2 => Some(STOP_BIT_NUM::Bits1_5),
+            3 => Some(STOP_BIT_NUM::Bits2),
+            _ => None,
+        }
+    }
+    #[doc = "1 stop bit."]
+    #[inline(always)]
+    pub fn is_bits1(&self) -> bool {
+        *self == STOP_BIT_NUM::Bits1
+    }
+    #[doc = "1.5 stop bits."]
+    #[inline(always)]
+    pub fn is_bits1_5(&self) -> bool {
+        *self == STOP_BIT_NUM::Bits1_5
+    }
+    #[doc = "2 stop bits."]
+    #[inline(always)]
+    pub fn is_bits2(&self) -> bool {
+        *self == STOP_BIT_NUM::Bits2
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, STOP_BIT_NUM>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "1 stop bit."]
+    #[inline(always)]
+    pub fn bits1(self) -> &'a mut REG::W {
+        self.variant(STOP_BIT_NUM::Bits1)
+    }
+    #[doc = "1.5 stop bits."]
+    #[inline(always)]
+    pub fn bits1_5(self) -> &'a mut REG::W {
+        self.variant(STOP_BIT_NUM::Bits1_5)
+    }
+    #[doc = "2 stop bits."]
+    #[inline(always)]
+    pub fn bits2(self) -> &'a mut REG::W {
+        self.variant(STOP_BIT_NUM::Bits2)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +219,8 @@ impl R {
     }
     #[doc = "Bit 0 - This register is used to configure the parity check mode."]
     #[inline(always)]
-    pub fn parity(&self) -> crate::BitReader {
-        <crate::BitReader>::new((self.bits & 1) != 0)
+    pub fn parity(&self) -> crate::BitReader<PARITY> {
+        <crate::BitReader<PARITY>>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Set this bit to enable uart parity check."]
     #[inline(always)]
@@ -26,13 +229,13 @@ impl R {
     }
     #[doc = "Bits 2:3 - This register is used to set the length of data."]
     #[inline(always)]
-    pub fn bit_num(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 2) & 3) as u8)
+    pub fn bit_num(&self) -> crate::FieldReader<BIT_NUM> {
+        <crate::FieldReader<BIT_NUM>>::new(((self.bits >> 2) & 3) as u8)
     }
     #[doc = "Bits 4:5 - This register is used to set the length of stop bit."]
     #[inline(always)]
-    pub fn stop_bit_num(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
+    pub fn stop_bit_num(&self) -> crate::FieldReader<STOP_BIT_NUM> {
+        <crate::FieldReader<STOP_BIT_NUM>>::new(((self.bits >> 4) & 3) as u8)
     }
     #[doc = "Bit 6 - Set this bit to enbale transmitter to send NULL when the process of sending data is done."]
     #[inline(always)]
@@ -134,8 +337,8 @@ impl W {
     }
     #[doc = "Bit 0 - This register is used to configure the parity check mode."]
     #[inline(always)]
-    pub fn parity(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
-        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 0)
+    pub fn parity(&mut self) -> crate::BitWriter<'_, CONF0_SPEC, PARITY> {
+        <crate::BitWriter<'_, CONF0_SPEC, PARITY>>::new(self, 0)
     }
     #[doc = "Bit 1 - Set this bit to enable uart parity check."]
     #[inline(always)]
@@ -144,13 +347,13 @@ impl W {
     }
     #[doc = "Bits 2:3 - This register is used to set the length of data."]
     #[inline(always)]
-    pub fn bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 2> {
-        <crate::FieldWriter<'_, CONF0_SPEC, 2>>::new(self, 2)
+    pub fn bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 2, BIT_NUM, crate::Safe> {
+        <crate::FieldWriter<'_, CONF0_SPEC, 2, BIT_NUM, crate::Safe>>::new(self, 2)
     }
     #[doc = "Bits 4:5 - This register is used to set the length of stop bit."]
     #[inline(always)]
-    pub fn stop_bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 2> {
-        <crate::FieldWriter<'_, CONF0_SPEC, 2>>::new(self, 4)
+    pub fn stop_bit_num(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 2, STOP_BIT_NUM> {
+        <crate::FieldWriter<'_, CONF0_SPEC, 2, STOP_BIT_NUM>>::new(self, 4)
     }
     #[doc = "Bit 6 - Set this bit to enbale transmitter to send NULL when the process of sending data is done."]
     #[inline(always)]

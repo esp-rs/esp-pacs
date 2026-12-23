@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "The rotate angle. 0: 0 degree. 1: 90 degree. 2: 180 degree. 3: 270 degree.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum ROTATE_ANGLE {
+    #[doc = "0: 0 degrees (no rotation)."]
+    Deg0   = 0,
+    #[doc = "1: 90 degrees counterclockwise."]
+    Deg90  = 1,
+    #[doc = "2: 180 degrees counterclockwise."]
+    Deg180 = 2,
+    #[doc = "3: 270 degrees counterclockwise."]
+    Deg270 = 3,
+}
+impl From<ROTATE_ANGLE> for u8 {
+    #[inline(always)]
+    fn from(variant: ROTATE_ANGLE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for ROTATE_ANGLE {
+    type Ux = u8;
+}
+impl crate::IsEnum for ROTATE_ANGLE {}
+impl crate::FieldReader<ROTATE_ANGLE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> ROTATE_ANGLE {
+        match self.bits {
+            0 => ROTATE_ANGLE::Deg0,
+            1 => ROTATE_ANGLE::Deg90,
+            2 => ROTATE_ANGLE::Deg180,
+            3 => ROTATE_ANGLE::Deg270,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "0 degrees (no rotation)."]
+    #[inline(always)]
+    pub fn is_deg0(&self) -> bool {
+        *self == ROTATE_ANGLE::Deg0
+    }
+    #[doc = "90 degrees counterclockwise."]
+    #[inline(always)]
+    pub fn is_deg90(&self) -> bool {
+        *self == ROTATE_ANGLE::Deg90
+    }
+    #[doc = "180 degrees counterclockwise."]
+    #[inline(always)]
+    pub fn is_deg180(&self) -> bool {
+        *self == ROTATE_ANGLE::Deg180
+    }
+    #[doc = "270 degrees counterclockwise."]
+    #[inline(always)]
+    pub fn is_deg270(&self) -> bool {
+        *self == ROTATE_ANGLE::Deg270
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, ROTATE_ANGLE, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "0 degrees (no rotation)."]
+    #[inline(always)]
+    pub fn deg0(self) -> &'a mut REG::W {
+        self.variant(ROTATE_ANGLE::Deg0)
+    }
+    #[doc = "90 degrees counterclockwise."]
+    #[inline(always)]
+    pub fn deg90(self) -> &'a mut REG::W {
+        self.variant(ROTATE_ANGLE::Deg90)
+    }
+    #[doc = "180 degrees counterclockwise."]
+    #[inline(always)]
+    pub fn deg180(self) -> &'a mut REG::W {
+        self.variant(ROTATE_ANGLE::Deg180)
+    }
+    #[doc = "270 degrees counterclockwise."]
+    #[inline(always)]
+    pub fn deg270(self) -> &'a mut REG::W {
+        self.variant(ROTATE_ANGLE::Deg270)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +119,8 @@ impl R {
     }
     #[doc = "Bits 24:25 - The rotate angle. 0: 0 degree. 1: 90 degree. 2: 180 degree. 3: 270 degree."]
     #[inline(always)]
-    pub fn srm_rotate_angle(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 24) & 3) as u8)
+    pub fn srm_rotate_angle(&self) -> crate::FieldReader<ROTATE_ANGLE> {
+        <crate::FieldReader<ROTATE_ANGLE>>::new(((self.bits >> 24) & 3) as u8)
     }
     #[doc = "Bit 26 - Write 1 then write 0 to this bit to reset scaling and rotating engine."]
     #[inline(always)]
@@ -84,8 +167,10 @@ impl W {
     }
     #[doc = "Bits 24:25 - The rotate angle. 0: 0 degree. 1: 90 degree. 2: 180 degree. 3: 270 degree."]
     #[inline(always)]
-    pub fn srm_rotate_angle(&mut self) -> crate::FieldWriter<'_, SRM_SCAL_ROTATE_SPEC, 2> {
-        <crate::FieldWriter<'_, SRM_SCAL_ROTATE_SPEC, 2>>::new(self, 24)
+    pub fn srm_rotate_angle(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SRM_SCAL_ROTATE_SPEC, 2, ROTATE_ANGLE, crate::Safe> {
+        <crate::FieldWriter<'_, SRM_SCAL_ROTATE_SPEC, 2, ROTATE_ANGLE, crate::Safe>>::new(self, 24)
     }
     #[doc = "Bit 26 - Write 1 then write 0 to this bit to reset scaling and rotating engine."]
     #[inline(always)]

@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum PARLIO_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal     = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast   = 1,
+    #[doc = "2: PLL_F160M_CLK."]
+    PllF160m = 2,
+    #[doc = "3: External clock from PAD_PARLIO_TX_CLK."]
+    External = 3,
+}
+impl From<PARLIO_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: PARLIO_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for PARLIO_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for PARLIO_CLK_SRC {}
+impl crate::FieldReader<PARLIO_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PARLIO_CLK_SRC {
+        match self.bits {
+            0 => PARLIO_CLK_SRC::Xtal,
+            1 => PARLIO_CLK_SRC::RcFast,
+            2 => PARLIO_CLK_SRC::PllF160m,
+            3 => PARLIO_CLK_SRC::External,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == PARLIO_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == PARLIO_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == PARLIO_CLK_SRC::PllF160m
+    }
+    #[doc = "External clock from PAD_PARLIO_TX_CLK."]
+    #[inline(always)]
+    pub fn is_external(&self) -> bool {
+        *self == PARLIO_CLK_SRC::External
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, PARLIO_CLK_SRC, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(PARLIO_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(PARLIO_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(PARLIO_CLK_SRC::PllF160m)
+    }
+    #[doc = "External clock from PAD_PARLIO_TX_CLK."]
+    #[inline(always)]
+    pub fn external(self) -> &'a mut REG::W {
+        self.variant(PARLIO_CLK_SRC::External)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +109,8 @@ impl R {
     }
     #[doc = "Bits 16:17 - Reserved"]
     #[inline(always)]
-    pub fn parlio_tx_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 16) & 3) as u8)
+    pub fn parlio_tx_clk_src_sel(&self) -> crate::FieldReader<PARLIO_CLK_SRC> {
+        <crate::FieldReader<PARLIO_CLK_SRC>>::new(((self.bits >> 16) & 3) as u8)
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]
@@ -63,8 +146,12 @@ impl W {
     }
     #[doc = "Bits 16:17 - Reserved"]
     #[inline(always)]
-    pub fn parlio_tx_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL118_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL118_SPEC, 2>>::new(self, 16)
+    pub fn parlio_tx_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL118_SPEC, 2, PARLIO_CLK_SRC, crate::Safe> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL118_SPEC, 2, PARLIO_CLK_SRC, crate::Safe>>::new(
+            self, 16,
+        )
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]

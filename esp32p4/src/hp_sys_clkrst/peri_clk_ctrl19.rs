@@ -8,6 +8,126 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum I2S_MST_CLK_SEL {
+    #[doc = "0: Bind MCLK output to I2S RX clock."]
+    RxClk = 0,
+    #[doc = "1: Bind MCLK output to I2S TX clock."]
+    TxClk = 1,
+}
+impl From<I2S_MST_CLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: I2S_MST_CLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<I2S_MST_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> I2S_MST_CLK_SEL {
+        match self.bits {
+            false => I2S_MST_CLK_SEL::RxClk,
+            true => I2S_MST_CLK_SEL::TxClk,
+        }
+    }
+    #[doc = "Bind MCLK output to I2S RX clock."]
+    #[inline(always)]
+    pub fn is_rx_clk(&self) -> bool {
+        *self == I2S_MST_CLK_SEL::RxClk
+    }
+    #[doc = "Bind MCLK output to I2S TX clock."]
+    #[inline(always)]
+    pub fn is_tx_clk(&self) -> bool {
+        *self == I2S_MST_CLK_SEL::TxClk
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, I2S_MST_CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Bind MCLK output to I2S RX clock."]
+    #[inline(always)]
+    pub fn rx_clk(self) -> &'a mut REG::W {
+        self.variant(I2S_MST_CLK_SEL::RxClk)
+    }
+    #[doc = "Bind MCLK output to I2S TX clock."]
+    #[inline(always)]
+    pub fn tx_clk(self) -> &'a mut REG::W {
+        self.variant(I2S_MST_CLK_SEL::TxClk)
+    }
+}
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum LCD_CAM_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal     = 0,
+    #[doc = "1: PLL_F160M_CLK."]
+    PllF160m = 1,
+    #[doc = "2: APLL_CLK."]
+    Apll     = 2,
+}
+impl From<LCD_CAM_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: LCD_CAM_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for LCD_CAM_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for LCD_CAM_CLK_SRC {}
+impl crate::FieldReader<LCD_CAM_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<LCD_CAM_CLK_SRC> {
+        match self.bits {
+            0 => Some(LCD_CAM_CLK_SRC::Xtal),
+            1 => Some(LCD_CAM_CLK_SRC::PllF160m),
+            2 => Some(LCD_CAM_CLK_SRC::Apll),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == LCD_CAM_CLK_SRC::Xtal
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == LCD_CAM_CLK_SRC::PllF160m
+    }
+    #[doc = "APLL_CLK."]
+    #[inline(always)]
+    pub fn is_apll(&self) -> bool {
+        *self == LCD_CAM_CLK_SRC::Apll
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, LCD_CAM_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(LCD_CAM_CLK_SRC::Xtal)
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(LCD_CAM_CLK_SRC::PllF160m)
+    }
+    #[doc = "APLL_CLK."]
+    #[inline(always)]
+    pub fn apll(self) -> &'a mut REG::W {
+        self.variant(LCD_CAM_CLK_SRC::Apll)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,13 +156,13 @@ impl R {
     }
     #[doc = "Bit 28 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_mst_clk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
+    pub fn i2s2_mst_clk_sel(&self) -> crate::BitReader<I2S_MST_CLK_SEL> {
+        <crate::BitReader<I2S_MST_CLK_SEL>>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bits 29:30 - Reserved"]
     #[inline(always)]
-    pub fn lcd_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 29) & 3) as u8)
+    pub fn lcd_clk_src_sel(&self) -> crate::FieldReader<LCD_CAM_CLK_SRC> {
+        <crate::FieldReader<LCD_CAM_CLK_SRC>>::new(((self.bits >> 29) & 3) as u8)
     }
     #[doc = "Bit 31 - Reserved"]
     #[inline(always)]
@@ -79,13 +199,17 @@ impl W {
     }
     #[doc = "Bit 28 - Reserved"]
     #[inline(always)]
-    pub fn i2s2_mst_clk_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL19_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL19_SPEC>>::new(self, 28)
+    pub fn i2s2_mst_clk_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, PERI_CLK_CTRL19_SPEC, I2S_MST_CLK_SEL> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL19_SPEC, I2S_MST_CLK_SEL>>::new(self, 28)
     }
     #[doc = "Bits 29:30 - Reserved"]
     #[inline(always)]
-    pub fn lcd_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL19_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL19_SPEC, 2>>::new(self, 29)
+    pub fn lcd_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL19_SPEC, 2, LCD_CAM_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL19_SPEC, 2, LCD_CAM_CLK_SRC>>::new(self, 29)
     }
     #[doc = "Bit 31 - Reserved"]
     #[inline(always)]

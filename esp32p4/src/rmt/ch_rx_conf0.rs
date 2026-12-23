@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit is used to configure the position of carrier wave for CHANNEL%s.\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CARRIER_LEVEL {
+    #[doc = "0: Demodulate carrier wave on low level."]
+    Low  = 0,
+    #[doc = "1: Demodulate carrier wave on high level."]
+    High = 1,
+}
+impl From<CARRIER_LEVEL> for bool {
+    #[inline(always)]
+    fn from(variant: CARRIER_LEVEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<CARRIER_LEVEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CARRIER_LEVEL {
+        match self.bits {
+            false => CARRIER_LEVEL::Low,
+            true => CARRIER_LEVEL::High,
+        }
+    }
+    #[doc = "Demodulate carrier wave on low level."]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == CARRIER_LEVEL::Low
+    }
+    #[doc = "Demodulate carrier wave on high level."]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == CARRIER_LEVEL::High
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, CARRIER_LEVEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Demodulate carrier wave on low level."]
+    #[inline(always)]
+    pub fn low(self) -> &'a mut REG::W {
+        self.variant(CARRIER_LEVEL::Low)
+    }
+    #[doc = "Demodulate carrier wave on high level."]
+    #[inline(always)]
+    pub fn high(self) -> &'a mut REG::W {
+        self.variant(CARRIER_LEVEL::High)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 29 - This bit is used to configure the position of carrier wave for CHANNEL%s."]
     #[inline(always)]
-    pub fn carrier_out_lv(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 29) & 1) != 0)
+    pub fn carrier_out_lv(&self) -> crate::BitReader<CARRIER_LEVEL> {
+        <crate::BitReader<CARRIER_LEVEL>>::new(((self.bits >> 29) & 1) != 0)
     }
 }
 impl W {
@@ -69,8 +119,8 @@ impl W {
     }
     #[doc = "Bit 29 - This bit is used to configure the position of carrier wave for CHANNEL%s."]
     #[inline(always)]
-    pub fn carrier_out_lv(&mut self) -> crate::BitWriter<'_, CH_RX_CONF0_SPEC> {
-        <crate::BitWriter<'_, CH_RX_CONF0_SPEC>>::new(self, 29)
+    pub fn carrier_out_lv(&mut self) -> crate::BitWriter<'_, CH_RX_CONF0_SPEC, CARRIER_LEVEL> {
+        <crate::BitWriter<'_, CH_RX_CONF0_SPEC, CARRIER_LEVEL>>::new(self, 29)
     }
 }
 #[doc = "`CH%s_RX_CONF0` register"]
