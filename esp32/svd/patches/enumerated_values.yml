@@ -1,0 +1,623 @@
+# Verified enumeratedValues patches for ESP32.
+# Every encoding is verified against the ESP32 Technical Reference Manual (v5.7),
+# ESP32 SoC Errata & Advisories, ESP-IDF HAL/LL headers, and esp-hal.
+
+AES:
+  MODE:
+    MODE:
+      _name: Mode
+      Encrypt128: [0, "AES-128 encryption."]
+      Encrypt192: [1, "AES-192 encryption."]
+      Encrypt256: [2, "AES-256 encryption."]
+      Decrypt128: [4, "AES-128 decryption."]
+      Decrypt192: [5, "AES-192 decryption."]
+      Decrypt256: [6, "AES-256 decryption."]
+
+APB_CTRL:
+  APB_SARADC_CTRL:
+    SARADC_WORK_MODE:
+      Single: [0, "Single mode (one SAR ADC)."]
+      Double: [1, "Double mode (both SAR ADCs simultaneously)."]
+      Alternate: [2, "Alternate mode (SAR ADCs alternate)."]
+    SARADC_SAR_SEL:
+      Sar1: [0, "Select SAR ADC1."]
+      Sar2: [1, "Select SAR ADC2."]
+
+DPORT:
+  CPU_PER_CONF:
+    CPUPERIOD_SEL:
+      Mhz80: [0, "80 MHz with PLL (PLL/4), or APLL/4."]
+      Mhz160: [1, "160 MHz with PLL (PLL/2), or APLL/2."]
+      Mhz240: [2, "240 MHz with 480 MHz PLL (PLL/2)."]
+
+EMAC_EXT:
+  EX_OSCCLK_CONF:
+    CLK_SEL:
+      Internal: [0, "Internal APLL clock."]
+      External: [1, "External PHY output clock."]
+  EX_PHYINF_CONF:
+    PHY_INTF_SEL:
+      Mii: [0, "MII PHY interface."]
+      Rmii: [4, "RMII PHY interface."]
+
+GMAC:
+  CONFIG:
+    PLTF:
+      Bytes7: [0, "7-byte preamble."]
+      Bytes5: [1, "5-byte preamble."]
+      Bytes3: [2, "3-byte preamble."]
+    BACKOFFLIMIT:
+      Min10: [0, "k = min(n, 10)."]
+      Min8: [1, "k = min(n, 8)."]
+      Min4: [2, "k = min(n, 4)."]
+      Min1: [3, "k = min(n, 1)."]
+    DUPLEX:
+      Half: [0, "Half-duplex mode."]
+      Full: [1, "Full-duplex mode."]
+    FESPEED:
+      Mbps10: [0, "10 Mbps."]
+      Mbps100: [1, "100 Mbps."]
+  FF:
+    PCF:
+      BlockAll: [0, "Block all control frames."]
+      ForwardAllExceptPause: [1, "Forward all control frames except pause control frames."]
+      ForwardAll: [2, "Forward all control frames regardless of address filter."]
+      ForwardFiltered: [3, "Forward control frames that pass the address filter."]
+  FC:
+    PLT:
+      Minus4: [0, "Pause time minus 4 slot times."]
+      Minus28: [1, "Pause time minus 28 slot times."]
+      Minus144: [2, "Pause time minus 144 slot times."]
+      Minus256: [3, "Pause time minus 256 slot times."]
+  GMIIADDR:
+    MIIWRITE:
+      Read: [0, "PHY read operation."]
+      Write: [1, "PHY write operation."]
+  DEBUG:
+    MTLTFRCS:
+      Idle: [0, "Idle state."]
+      Read: [1, "Read state (transferring data to MAC transmitter)."]
+      WaitTxStatus: [2, "Waiting for TX status from MAC transmitter."]
+      WriteStatusOrFlush: [3, "Writing received TX status or flushing TX FIFO."]
+    MACTFCS:
+      Idle: [0, "Idle state."]
+      WaitStatusOrIfg: [1, "Waiting for status of previous frame or IFG/backoff period."]
+      TransmitPause: [2, "Generating and transmitting a pause control frame."]
+      TransmitFrame: [3, "Transferring input frame for transmission."]
+    MTLRFFLS:
+      Empty: [0, "RX FIFO empty."]
+      BelowDeactivateThreshold: [1, "RX FIFO fill-level below flow-control deactivate threshold."]
+      AboveActivateThreshold: [2, "RX FIFO fill-level above flow-control activate threshold."]
+      Full: [3, "RX FIFO full."]
+    MTLRFRCS:
+      Idle: [0, "Idle state."]
+      ReadingFrame: [1, "Reading frame data."]
+      Flushing: [3, "Flushing frame data and status."]
+
+GMAC_DMA:
+  DMABUSMODE:
+    DMA_ARB_SCH:
+      RoundRobin: [0, "Round-robin arbitration between RX and TX."]
+      FixedPriority: [1, "Fixed priority arbitration (RX has priority over TX)."]
+  DMAOPERATION_MODE:
+    RX_THRESH_CTRL:
+      Bytes64: [0, "64-byte receive threshold."]
+      Bytes32: [1, "32-byte receive threshold."]
+      Bytes96: [2, "96-byte receive threshold."]
+      Bytes128: [3, "128-byte receive threshold."]
+    TX_THRESH_CTRL:
+      Bytes64: [0, "64-byte transmit threshold."]
+      Bytes128: [1, "128-byte transmit threshold."]
+      Bytes192: [2, "192-byte transmit threshold."]
+      Bytes256: [3, "256-byte transmit threshold."]
+      Bytes40: [4, "40-byte transmit threshold."]
+      Bytes32: [5, "32-byte transmit threshold."]
+      Bytes24: [6, "24-byte transmit threshold."]
+      Bytes16: [7, "16-byte transmit threshold."]
+
+GPIO:
+  "PIN*":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
+    INT_TYPE:
+      Disable: [0, "Disable GPIO interrupt."]
+      PosEdge: [1, "Trigger on rising edge."]
+      NegEdge: [2, "Trigger on falling edge."]
+      AnyEdge: [3, "Trigger on any edge."]
+      LowLevel: [4, "Trigger on low level."]
+      HighLevel: [5, "Trigger on high level."]
+
+I2C0:
+  CTR:
+    SAMPLE_SCL_LEVEL:
+      High: [0, "Sample SDA data on SCL high level."]
+      Low: [1, "Sample SDA data on SCL low level."]
+    MS_MODE:
+      Slave: [0, "Slave mode."]
+      Master: [1, "Master mode."]
+    "TX_LSB_FIRST,RX_LSB_FIRST":
+      _name: BitOrder
+      MsbFirst: [0, "Most significant bit first."]
+      LsbFirst: [1, "Least significant bit first."]
+  SR:
+    SCL_MAIN_STATE_LAST:
+      Idle: [0, "Idle."]
+      AddressShift: [1, "Address shift."]
+      AckAddress: [2, "ACK address."]
+      RxData: [3, "Receive data."]
+      TxData: [4, "Transmit data."]
+      SendAck: [5, "Send ACK."]
+      WaitAck: [6, "Wait for ACK."]
+    SCL_STATE_LAST:
+      Idle: [0, "Idle."]
+      Start: [1, "Start condition."]
+      NegEdge: [2, "Negative edge."]
+      Low: [3, "Low level."]
+      PosEdge: [4, "Positive edge."]
+      High: [5, "High level."]
+      Stop: [6, "Stop condition."]
+
+I2S0:
+  CONF:
+    "TX_SLAVE_MOD,RX_SLAVE_MOD":
+      _name: Mode
+      Master: [0, "Master mode."]
+      Slave: [1, "Slave mode."]
+  FIFO_CONF:
+    "TX_FIFO_MOD,RX_FIFO_MOD":
+      _name: FifoMode
+      Dual16Bit: [0, "16-bit dual-channel data."]
+      Single16Bit: [1, "16-bit single-channel data."]
+      Dual32Bit: [2, "32-bit dual-channel data."]
+      Single32Bit: [3, "32-bit single-channel data."]
+  LC_CONF:
+    OUT_EOF_MODE:
+      Push: [0, "Generate out-EOF when DMA pushes all data to FIFO."]
+      Pop: [1, "Generate out-EOF when DMA pops all data from FIFO."]
+  CLKM_CONF:
+    CLKA_ENA:
+      PllF160m: [0, "160 MHz PLL_D2_CLK."]
+      Apll: [1, "APLL_CLK."]
+  PDM_CONF:
+    "TX_PDM_HP_IN_SHIFT,TX_PDM_LP_IN_SHIFT,TX_PDM_SINC_IN_SHIFT,TX_PDM_SIGMADELTA_IN_SHIFT":
+      _name: PdmScale
+      Div2: [0, "Divide by 2."]
+      Mul1: [1, "Multiply by 1."]
+      Mul2: [2, "Multiply by 2."]
+      Mul4: [3, "Multiply by 4."]
+    RX_PDM_SINC_DSR_16_EN:
+      Dsr64: [0, "Downsampling rate 64 (8S)."]
+      Dsr128: [1, "Downsampling rate 128 (16S)."]
+
+IO_MUX:
+  GPIO0:
+    "MCU_DRV,FUN_DRV":
+      _name: DriveStrength
+      Ma5: [0, "Weakest drive strength (~5 mA)."]
+      Ma10: [1, "Low drive strength (~10 mA)."]
+      Ma20: [2, "Default drive strength (~20 mA)."]
+      Ma40: [3, "Strongest drive strength (~40 mA)."]
+
+LEDC:
+  "HSCH?_CONF0,LSCH?_CONF0":
+    TIMER_SEL:
+      _name: TimerSel
+      Timer0: [0, "Select timer 0."]
+      Timer1: [1, "Select timer 1."]
+      Timer2: [2, "Select timer 2."]
+      Timer3: [3, "Select timer 3."]
+  "HSTIMER?_CONF":
+    "TICK_SEL*":
+      _name: TickSel
+      RefTick: [0, "REF_TICK."]
+      Apb: [1, "APB_CLK."]
+  "LSTIMER?_CONF":
+    "TICK_SEL*":
+      _name: TickSel
+      RefTick: [0, "REF_TICK."]
+      SlowClk: [1, "Slow clock selected by LEDC_APB_CLK_SEL."]
+  CONF:
+    APB_CLK_SEL:
+      RcFast: [0, "8 MHz RC_FAST_CLK (CK8M)."]
+      Apb: [1, "80 MHz APB_CLK."]
+
+MCPWM0:
+  "TIMER?_CFG0":
+    "TIMER?_PERIOD_UPMETHOD":
+      _name: PeriodUpmethod
+      Immediate: [0, "Update immediately."]
+      Tez: [1, "Update at TEZ."]
+      Sync: [2, "Update at sync."]
+      TezOrSync: [3, "Update at TEZ or sync."]
+  "TIMER?_CFG1":
+    "TIMER?_START":
+      _name: Start
+      StopAtTez: [0, "Stop at TEZ."]
+      StopAtTep: [1, "Stop at TEP."]
+      StartRun: [2, "Start and run continuously."]
+      StartStopAtTez: [3, "Start and stop at next TEZ."]
+      StartStopAtTep: [4, "Start and stop at next TEP."]
+    "TIMER?_MOD":
+      _name: Mode
+      Freeze: [0, "Freeze timer."]
+      Increase: [1, "Increase mode."]
+      Decrease: [2, "Decrease mode."]
+      UpDown: [3, "Up-down mode."]
+  "TIMER?_SYNC":
+    "TIMER?_SYNCO_SEL":
+      _name: SyncOutSel
+      SyncIn: [0, "Sync input."]
+      Tez: [1, "Timer equals zero (TEZ)."]
+      Tep: [2, "Timer equals period (TEP)."]
+      Disable: [3, "Disable sync output (always 0)."]
+    "TIMER?_PHASE_DIRECTION":
+      _name: PhaseDirection
+      Increase: [0, "Increase direction."]
+      Decrease: [1, "Decrease direction."]
+  "TIMER?_STATUS":
+    "TIMER?_DIRECTION":
+      _name: Direction
+      Increment: [0, "Counting up."]
+      Decrement: [1, "Counting down."]
+  TIMER_SYNCI_CFG:
+    "TIMER?_SYNCISEL":
+      _name: TimerSyncInSel
+      None: [0, "No sync input selected."]
+      Timer0: [1, "PWM timer 0 sync output."]
+      Timer1: [2, "PWM timer 1 sync output."]
+      Timer2: [3, "PWM timer 2 sync output."]
+      Sync0: [4, "SYNC0 from GPIO matrix."]
+      Sync1: [5, "SYNC1 from GPIO matrix."]
+      Sync2: [6, "SYNC2 from GPIO matrix."]
+  OPERATOR_TIMERSEL:
+    "OPERATOR?_TIMERSEL":
+      _name: OperatorTimerSel
+      Timer0: [0, "Select timer 0."]
+      Timer1: [1, "Select timer 1."]
+      Timer2: [2, "Select timer 2."]
+  "GEN?_CFG0":
+    "GEN?_T0_SEL,GEN?_T1_SEL":
+      _name: TriggerSel
+      Fault0: [0, "Fault event 0."]
+      Fault1: [1, "Fault event 1."]
+      Fault2: [2, "Fault event 2."]
+      SyncTaken: [3, "Sync taken event."]
+      None: [4, "No trigger selected."]
+  "GEN?_FORCE":
+    "GEN?_A_CNTUFORCE_MODE,GEN?_B_CNTUFORCE_MODE,GEN?_A_NCIFORCE_MODE,GEN?_B_NCIFORCE_MODE":
+      _name: ForceMode
+      Disable: [0, "Disabled."]
+      Low: [1, "Force low."]
+      High: [2, "Force high."]
+  "GEN?_A,GEN?_B":
+    "UTEZ,UTEP,UTEA,UTEB,UT0,UT1,DTEZ,DTEP,DTEA,DTEB,DT0,DT1":
+      _name: GenAction
+      NoChange: [0, "No change."]
+      Low: [1, "Set output low."]
+      High: [2, "Set output high."]
+      Toggle: [3, "Toggle output."]
+  "DT?_CFG":
+    "DT?_CLK_SEL":
+      _name: ClkSel
+      Group: [0, "PWM group clock (PWM_clk)."]
+      Timer: [1, "PWM timer clock (PT_clk)."]
+  "FH?_CFG0":
+    "FH?_A_CBC_D,FH?_A_CBC_U,FH?_A_OST_D,FH?_A_OST_U,FH?_B_CBC_D,FH?_B_CBC_U,FH?_B_OST_D,FH?_B_OST_U":
+      _name: FaultAction
+      DoNothing: [0, "Do nothing."]
+      ForceLow: [1, "Force low."]
+      ForceHigh: [2, "Force high."]
+      Toggle: [3, "Toggle."]
+  CAP_TIMER_CFG:
+    SYNCI_SEL:
+      _name: SyncInSel
+      None: [0, "No sync input selected."]
+      Timer0: [1, "PWM timer 0 sync output."]
+      Timer1: [2, "PWM timer 1 sync output."]
+      Timer2: [3, "PWM timer 2 sync output."]
+      Sync0: [4, "SYNC0 from GPIO matrix."]
+      Sync1: [5, "SYNC1 from GPIO matrix."]
+      Sync2: [6, "SYNC2 from GPIO matrix."]
+  FAULT_DETECT:
+    "F?_POLE":
+      _name: Pole
+      Low: [0, "Active low fault trigger."]
+      High: [1, "Active high fault trigger."]
+
+PCNT:
+  U0_STATUS:
+    STATUS_CNT_MODE:
+      _name: ZeroMode
+      PosToZero: [0, "Counter decreased from positive to 0."]
+      NegToZero: [1, "Counter increased from negative to 0."]
+      NegToPos: [2, "Counter crossed 0 from negative to positive."]
+      PosToNeg: [3, "Counter crossed 0 from positive to negative."]
+
+RMT:
+  "CH?CONF0":
+    CARRIER_OUT_LV:
+      Low: [0, "Modulate carrier on low output level."]
+      High: [1, "Modulate carrier on high output level."]
+  "CH?CONF1":
+    MEM_OWNER:
+      Tx: [0, "Transmitter owns RAM (software write)."]
+      Rx: [1, "Receiver owns RAM (hardware write)."]
+    REF_ALWAYS_ON:
+      RefTick: [0, "REF_TICK."]
+      Apb: [1, "APB_CLK."]
+
+RTC_CNTL:
+  WDTCONFIG0:
+    "WDT_STG0,WDT_STG1,WDT_STG2,WDT_STG3":
+      _name: WdtStageAction
+      Off: [0, "Stage disabled."]
+      Interrupt: [1, "Trigger interrupt."]
+      ResetCpu: [2, "Reset CPU."]
+      ResetSystem: [3, "Reset main system."]
+      ResetRtc: [4, "Reset main system and RTC."]
+
+RTC_I2C:
+  CTRL:
+    "SDA_FORCE_OUT,SCL_FORCE_OUT":
+      _name: ForceOut
+      OpenDrain: [0, "Open-drain output."]
+      PushPull: [1, "Push-pull output."]
+    MS_MODE:
+      Slave: [0, "Slave mode."]
+      Master: [1, "Master mode."]
+    "TX_LSB_FIRST,RX_LSB_FIRST":
+      _name: BitOrder
+      MsbFirst: [0, "Most significant bit first."]
+      LsbFirst: [1, "Least significant bit first."]
+
+RTC_IO:
+  "PIN*":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
+    INT_TYPE:
+      Disable: [0, "Disable GPIO interrupt."]
+      PosEdge: [1, "Trigger on rising edge."]
+      NegEdge: [2, "Trigger on falling edge."]
+      AnyEdge: [3, "Trigger on any edge."]
+      LowLevel: [4, "Trigger on low level."]
+      HighLevel: [5, "Trigger on high level."]
+  "PAD_DAC*":
+    "*DRV":
+      _name: DriveStrength
+      Ma5: [0, "Weakest drive strength (~5 mA)."]
+      Ma10: [1, "Low drive strength (~10 mA)."]
+      Ma20: [2, "Default drive strength (~20 mA)."]
+      Ma40: [3, "Strongest drive strength (~40 mA)."]
+  TOUCH_PAD0:
+    TIE_OPT:
+      Low: [0, "Tie low (start charging from low level)."]
+      High: [1, "Tie high (start charging from high level)."]
+    DRV:
+      _name: DriveStrength
+      Ma5: [0, "Weakest drive strength (~5 mA)."]
+      Ma10: [1, "Low drive strength (~10 mA)."]
+      Ma20: [2, "Default drive strength (~20 mA)."]
+      Ma40: [3, "Strongest drive strength (~40 mA)."]
+  TOUCH_PAD8:
+    TIE_OPT:
+      Low: [0, "Tie low (start charging from low level)."]
+      High: [1, "Tie high (start charging from high level)."]
+  XTAL_32K_PAD:
+    "X32P_DRV,X32N_DRV":
+      _name: DriveStrength
+      Ma5: [0, "Weakest drive strength (~5 mA)."]
+      Ma10: [1, "Low drive strength (~10 mA)."]
+      Ma20: [2, "Default drive strength (~20 mA)."]
+      Ma40: [3, "Strongest drive strength (~40 mA)."]
+
+SDHOST:
+  CMD:
+    RESPONSE_LENGTH:
+      Short: [0, "Short response expected from card."]
+      Long: [1, "Long response expected from card."]
+    READ_WRITE:
+      Read: [0, "Read from card."]
+      Write: [1, "Write to card."]
+    TRANSFER_MODE:
+      Block: [0, "Block data transfer command."]
+      Stream: [1, "Stream data transfer command."]
+  STATUS:
+    COMMAND_FSM_STATES:
+      Idle: [0, "Idle."]
+      SendInitSequence: [1, "Send init sequence."]
+      SendCmdStartBit: [2, "Send command start bit."]
+      SendCmdTxBit: [3, "Send command TX bit."]
+      SendCmdIndexArg: [4, "Send command index and argument."]
+      SendCmdCrc7: [5, "Send command CRC7."]
+      SendCmdEndBit: [6, "Send command end bit."]
+      ReceiveRespStartBit: [7, "Receive response start bit."]
+      ReceiveRespIrq: [8, "Receive IRQ response."]
+      ReceiveRespTxBit: [9, "Receive response TX bit."]
+      ReceiveRespCmdIdx: [10, "Receive response command index."]
+      ReceiveRespData: [11, "Receive response data."]
+      ReceiveRespCrc7: [12, "Receive response CRC7."]
+      ReceiveRespEndBit: [13, "Receive response end bit."]
+      CmdPathWaitNcc: [14, "Command path wait NCC."]
+      WaitTurnaround: [15, "Wait command-to-response turnaround."]
+  FIFOTH:
+    DMA_MULTIPLE_TRANSACTION_SIZE:
+      _name: BurstSize
+      Bytes1: [0, "1-byte transfer."]
+      Bytes4: [1, "4-byte transfer."]
+      Bytes8: [2, "8-byte transfer."]
+      Bytes16: [3, "16-byte transfer."]
+      Bytes32: [4, "32-byte transfer."]
+      Bytes64: [5, "64-byte transfer."]
+      Bytes128: [6, "128-byte transfer."]
+      Bytes256: [7, "256-byte transfer."]
+  BMOD:
+    PBL:
+      _name: BurstSize
+      Bytes1: [0, "1-byte transfer."]
+      Bytes4: [1, "4-byte transfer."]
+      Bytes8: [2, "8-byte transfer."]
+      Bytes16: [3, "16-byte transfer."]
+      Bytes32: [4, "32-byte transfer."]
+      Bytes64: [5, "64-byte transfer."]
+      Bytes128: [6, "128-byte transfer."]
+      Bytes256: [7, "256-byte transfer."]
+  IDSTS:
+    FSM:
+      DmaIdle: [0, "DMA idle state."]
+      DmaSuspend: [1, "DMA suspend state."]
+      DescRd: [2, "Descriptor reading state."]
+      DescChk: [3, "Descriptor checking state."]
+      DmaRdReqWait: [4, "Read-data request waiting state."]
+      DmaWrReqWait: [5, "Write-data request waiting state."]
+      DmaRd: [6, "Data-read state."]
+      DmaWr: [7, "Data-write state."]
+      DescClose: [8, "Descriptor close state."]
+
+SENS:
+  SAR_READ_CTRL:
+    SAR1_SAMPLE_BIT:
+      _name: SampleBitWidth
+      Bits9: [0, "9-bit resolution."]
+      Bits10: [1, "10-bit resolution."]
+      Bits11: [2, "11-bit resolution."]
+      Bits12: [3, "12-bit resolution."]
+  SAR_READ_CTRL2:
+    SAR2_SAMPLE_BIT:
+      _name: SampleBitWidth
+      Bits9: [0, "9-bit resolution."]
+      Bits10: [1, "10-bit resolution."]
+      Bits11: [2, "11-bit resolution."]
+      Bits12: [3, "12-bit resolution."]
+  SAR_START_FORCE:
+    "SAR1_BIT_WIDTH,SAR2_BIT_WIDTH":
+      _name: SampleBitWidth
+      Bits9: [0, "9-bit resolution."]
+      Bits10: [1, "10-bit resolution."]
+      Bits11: [2, "11-bit resolution."]
+      Bits12: [3, "12-bit resolution."]
+  SAR_DAC_CTRL2:
+    "DAC_SCALE1,DAC_SCALE2":
+      _name: DacScale
+      Div1: [0, "No scaling (1x)."]
+      Div2: [1, "Divide by 2 (1/2x)."]
+      Div4: [2, "Divide by 4 (1/4x)."]
+      Div8: [3, "Divide by 8 (1/8x)."]
+    "DAC_INV1,DAC_INV2":
+      _name: DacInvert
+      None: [0, "Do not invert any bits."]
+      All: [1, "Invert all bits."]
+      Msb: [2, "Invert MSB."]
+      AllExceptMsb: [3, "Invert all bits except MSB."]
+    "DAC_CW_EN[12]":
+      _name: DacCwEn
+      Register: [0, "Select RTCIO_PDACn_DAC register as DAC data source."]
+      CwGenerator: [1, "Select cosine wave generator as DAC data source."]
+  SAR_TOUCH_CTRL1:
+    TOUCH_OUT_SEL:
+      BelowThreshold: [0, "Trigger touch interrupt when counter is below threshold."]
+      AboveThreshold: [1, "Trigger touch interrupt when counter is above threshold."]
+    TOUCH_OUT_1EN:
+      BothSets: [0, "Generate wakeup interrupt only if both set 1 and set 2 are touched."]
+      Set1Only: [1, "Generate wakeup interrupt if set 1 is touched."]
+  SAR_TOUCH_CTRL2:
+    TOUCH_START_FORCE:
+      Timer: [0, "Start touch FSM via timer."]
+      Software: [1, "Start touch FSM via software."]
+
+SPI0:
+  CTRL:
+    "RD_BIT_ORDER,WR_BIT_ORDER":
+      _name: BitOrder
+      MsbFirst: [0, "Most significant bit first."]
+      LsbFirst: [1, "Least significant bit first."]
+  USER:
+    "RD_BYTE_ORDER,WR_BYTE_ORDER":
+      _name: ByteOrder
+      LittleEndian: [0, "Little-endian byte order."]
+      BigEndian: [1, "Big-endian byte order."]
+  SLAVE:
+    MODE:
+      Master: [0, "Master mode."]
+      Slave: [1, "Slave mode."]
+  DMA_CONF:
+    OUT_EOF_MODE:
+      Push: [0, "Generate out-EOF when DMA pushes all data to FIFO."]
+      Pop: [1, "Generate out-EOF when DMA pops all data from FIFO."]
+
+TIMG0:
+  RTCCALICFG:
+    RTC_CALI_CLK_SEL:
+      RcSlow: [0, "RC_SLOW_CLK."]
+      RcFastDiv: [1, "RC_FAST_DIV_CLK (8M/256)."]
+      Xtal32k: [2, "XTAL32K_CLK."]
+
+TWAI0:
+  MODE:
+    RX_FILTER_MODE:
+      Dual: [0, "Dual acceptance filter mode."]
+      Single: [1, "Single acceptance filter mode."]
+  BUS_TIMING_1:
+    TIME_SAMP:
+      Single: [0, "Sample bus once per bit."]
+      Triple: [1, "Sample bus three times per bit."]
+  ERR_CODE_CAP:
+    ECC_DIRECTION:
+      Tx: [0, "Error occurred during transmission."]
+      Rx: [1, "Error occurred during reception."]
+    ECC_TYPE:
+      BitError: [0, "Bit error."]
+      FormError: [1, "Form error."]
+      StuffError: [2, "Stuff error."]
+      OtherError: [3, "Other error."]
+
+UART0:
+  CONF0:
+    PARITY:
+      Even: [0, "Even parity."]
+      Odd: [1, "Odd parity."]
+    BIT_NUM:
+      Bits5: [0, "5 data bits."]
+      Bits6: [1, "6 data bits."]
+      Bits7: [2, "7 data bits."]
+      Bits8: [3, "8 data bits."]
+    STOP_BIT_NUM:
+      Bits1: [1, "1 stop bit."]
+      Bits1_5: [2, "1.5 stop bits."]
+      Bits2: [3, "2 stop bits."]
+    TICK_REF_ALWAYS_ON:
+      RefTick: [0, "REF_TICK."]
+      Apb: [1, "APB_CLK."]
+  STATUS:
+    ST_URX_OUT:
+      Idle: [0, "RX_IDLE."]
+      Start: [1, "RX_STRT."]
+      Data0: [2, "RX_DAT0."]
+      Data1: [3, "RX_DAT1."]
+      Data2: [4, "RX_DAT2."]
+      Data3: [5, "RX_DAT3."]
+      Data4: [6, "RX_DAT4."]
+      Data5: [7, "RX_DAT5."]
+      Data6: [8, "RX_DAT6."]
+      Data7: [9, "RX_DAT7."]
+      Parity: [10, "RX_PRTY."]
+      Stop1: [11, "RX_STP1."]
+      Stop2: [12, "RX_STP2."]
+      Delay1: [13, "RX_DL1."]
+    ST_UTX_OUT:
+      Idle: [0, "TX_IDLE."]
+      Start: [1, "TX_STRT."]
+      Data0: [2, "TX_DAT0."]
+      Data1: [3, "TX_DAT1."]
+      Data2: [4, "TX_DAT2."]
+      Data3: [5, "TX_DAT3."]
+      Data4: [6, "TX_DAT4."]
+      Data5: [7, "TX_DAT5."]
+      Data6: [8, "TX_DAT6."]
+      Data7: [9, "TX_DAT7."]
+      Parity: [10, "TX_PRTY."]
+      Stop1: [11, "TX_STP1."]
+      Stop2: [12, "TX_STP2."]
+      Delay0: [13, "TX_DL0."]
+      Delay1: [14, "TX_DL1."]
