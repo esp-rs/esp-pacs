@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "reg_rtc_cali_clk_sel.0:rtcslowclock.1:clk_80m.2:xtal_32k\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum RTC_CALI_CLK_SEL {
+    #[doc = "0: RC_SLOW_CLK."]
+    RcSlow    = 0,
+    #[doc = "1: RC_FAST_D256_CLK."]
+    RcFastDiv = 1,
+    #[doc = "2: XTAL32K_CLK."]
+    Xtal32k   = 2,
+}
+impl From<RTC_CALI_CLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: RTC_CALI_CLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for RTC_CALI_CLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for RTC_CALI_CLK_SEL {}
+impl crate::FieldReader<RTC_CALI_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<RTC_CALI_CLK_SEL> {
+        match self.bits {
+            0 => Some(RTC_CALI_CLK_SEL::RcSlow),
+            1 => Some(RTC_CALI_CLK_SEL::RcFastDiv),
+            2 => Some(RTC_CALI_CLK_SEL::Xtal32k),
+            _ => None,
+        }
+    }
+    #[doc = "RC_SLOW_CLK."]
+    #[inline(always)]
+    pub fn is_rc_slow(&self) -> bool {
+        *self == RTC_CALI_CLK_SEL::RcSlow
+    }
+    #[doc = "RC_FAST_D256_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast_div(&self) -> bool {
+        *self == RTC_CALI_CLK_SEL::RcFastDiv
+    }
+    #[doc = "XTAL32K_CLK."]
+    #[inline(always)]
+    pub fn is_xtal32k(&self) -> bool {
+        *self == RTC_CALI_CLK_SEL::Xtal32k
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, RTC_CALI_CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "RC_SLOW_CLK."]
+    #[inline(always)]
+    pub fn rc_slow(self) -> &'a mut REG::W {
+        self.variant(RTC_CALI_CLK_SEL::RcSlow)
+    }
+    #[doc = "RC_FAST_D256_CLK."]
+    #[inline(always)]
+    pub fn rc_fast_div(self) -> &'a mut REG::W {
+        self.variant(RTC_CALI_CLK_SEL::RcFastDiv)
+    }
+    #[doc = "XTAL32K_CLK."]
+    #[inline(always)]
+    pub fn xtal32k(self) -> &'a mut REG::W {
+        self.variant(RTC_CALI_CLK_SEL::Xtal32k)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +91,8 @@ impl R {
     }
     #[doc = "Bits 13:14 - reg_rtc_cali_clk_sel.0:rtcslowclock.1:clk_80m.2:xtal_32k"]
     #[inline(always)]
-    pub fn rtc_cali_clk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 13) & 3) as u8)
+    pub fn rtc_cali_clk_sel(&self) -> crate::FieldReader<RTC_CALI_CLK_SEL> {
+        <crate::FieldReader<RTC_CALI_CLK_SEL>>::new(((self.bits >> 13) & 3) as u8)
     }
     #[doc = "Bit 15 - rtc_cali_rdy"]
     #[inline(always)]
@@ -54,8 +124,10 @@ impl W {
     }
     #[doc = "Bits 13:14 - reg_rtc_cali_clk_sel.0:rtcslowclock.1:clk_80m.2:xtal_32k"]
     #[inline(always)]
-    pub fn rtc_cali_clk_sel(&mut self) -> crate::FieldWriter<'_, RTCCALICFG_SPEC, 2> {
-        <crate::FieldWriter<'_, RTCCALICFG_SPEC, 2>>::new(self, 13)
+    pub fn rtc_cali_clk_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, RTCCALICFG_SPEC, 2, RTC_CALI_CLK_SEL> {
+        <crate::FieldWriter<'_, RTCCALICFG_SPEC, 2, RTC_CALI_CLK_SEL>>::new(self, 13)
     }
     #[doc = "Bits 16:30 - reg_rtc_cali_max."]
     #[inline(always)]
