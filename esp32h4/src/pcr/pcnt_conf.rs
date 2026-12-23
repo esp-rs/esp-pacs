@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the clock source of the pcnt.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\ 2: PLL_F32M_CLK\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CLK_SEL {
+    #[doc = "0: XTAL_CLK (32 MHz)."]
+    Xtal    = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F32M_CLK (32 MHz)."]
+    PllF32m = 2,
+}
+impl From<CLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: CLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for CLK_SEL {}
+impl crate::FieldReader<CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<CLK_SEL> {
+        match self.bits {
+            0 => Some(CLK_SEL::Xtal),
+            1 => Some(CLK_SEL::RcFast),
+            2 => Some(CLK_SEL::PllF32m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == CLK_SEL::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == CLK_SEL::RcFast
+    }
+    #[doc = "PLL_F32M_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn is_pll_f32m(&self) -> bool {
+        *self == CLK_SEL::PllF32m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::RcFast)
+    }
+    #[doc = "PLL_F32M_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn pll_f32m(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::PllF32m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -41,8 +111,8 @@ impl R {
     }
     #[doc = "Bits 5:6 - Configures the clock source of the pcnt.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\ 2: PLL_F32M_CLK\\\\"]
     #[inline(always)]
-    pub fn pcnt_clk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 5) & 3) as u8)
+    pub fn pcnt_clk_sel(&self) -> crate::FieldReader<CLK_SEL> {
+        <crate::FieldReader<CLK_SEL>>::new(((self.bits >> 5) & 3) as u8)
     }
     #[doc = "Bits 7:10 - The integral part of the frequency divider factor of the pcnt function clock."]
     #[inline(always)]
@@ -79,8 +149,8 @@ impl W {
     }
     #[doc = "Bits 5:6 - Configures the clock source of the pcnt.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\ 2: PLL_F32M_CLK\\\\"]
     #[inline(always)]
-    pub fn pcnt_clk_sel(&mut self) -> crate::FieldWriter<'_, PCNT_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, PCNT_CONF_SPEC, 2>>::new(self, 5)
+    pub fn pcnt_clk_sel(&mut self) -> crate::FieldWriter<'_, PCNT_CONF_SPEC, 2, CLK_SEL> {
+        <crate::FieldWriter<'_, PCNT_CONF_SPEC, 2, CLK_SEL>>::new(self, 5)
     }
     #[doc = "Bits 7:10 - The integral part of the frequency divider factor of the pcnt function clock."]
     #[inline(always)]

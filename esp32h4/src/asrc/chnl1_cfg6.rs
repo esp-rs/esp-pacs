@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Write the bits to specify the which eof will be written to DMA. 0: counter eof, 1: DMA ineof, 2: both counter eof and DMA ineof, 3 none.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum OUT_EOF_GEN_MODE {
+    #[doc = "0: Generate EOF from the output sample counter."]
+    CounterEof = 0,
+    #[doc = "1: Generate EOF from the DMA input EOF signal."]
+    DmaInEof   = 1,
+    #[doc = "2: Generate EOF from both the output sample counter and DMA input EOF."]
+    Both       = 2,
+    #[doc = "3: Do not generate EOF."]
+    None       = 3,
+}
+impl From<OUT_EOF_GEN_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: OUT_EOF_GEN_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for OUT_EOF_GEN_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for OUT_EOF_GEN_MODE {}
+impl crate::FieldReader<OUT_EOF_GEN_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> OUT_EOF_GEN_MODE {
+        match self.bits {
+            0 => OUT_EOF_GEN_MODE::CounterEof,
+            1 => OUT_EOF_GEN_MODE::DmaInEof,
+            2 => OUT_EOF_GEN_MODE::Both,
+            3 => OUT_EOF_GEN_MODE::None,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Generate EOF from the output sample counter."]
+    #[inline(always)]
+    pub fn is_counter_eof(&self) -> bool {
+        *self == OUT_EOF_GEN_MODE::CounterEof
+    }
+    #[doc = "Generate EOF from the DMA input EOF signal."]
+    #[inline(always)]
+    pub fn is_dma_in_eof(&self) -> bool {
+        *self == OUT_EOF_GEN_MODE::DmaInEof
+    }
+    #[doc = "Generate EOF from both the output sample counter and DMA input EOF."]
+    #[inline(always)]
+    pub fn is_both(&self) -> bool {
+        *self == OUT_EOF_GEN_MODE::Both
+    }
+    #[doc = "Do not generate EOF."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == OUT_EOF_GEN_MODE::None
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, OUT_EOF_GEN_MODE, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Generate EOF from the output sample counter."]
+    #[inline(always)]
+    pub fn counter_eof(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_GEN_MODE::CounterEof)
+    }
+    #[doc = "Generate EOF from the DMA input EOF signal."]
+    #[inline(always)]
+    pub fn dma_in_eof(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_GEN_MODE::DmaInEof)
+    }
+    #[doc = "Generate EOF from both the output sample counter and DMA input EOF."]
+    #[inline(always)]
+    pub fn both(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_GEN_MODE::Both)
+    }
+    #[doc = "Do not generate EOF."]
+    #[inline(always)]
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_GEN_MODE::None)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +99,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - Write the bits to specify the which eof will be written to DMA. 0: counter eof, 1: DMA ineof, 2: both counter eof and DMA ineof, 3 none."]
     #[inline(always)]
-    pub fn chnl1_out_eof_gen_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn chnl1_out_eof_gen_mode(&self) -> crate::FieldReader<OUT_EOF_GEN_MODE> {
+        <crate::FieldReader<OUT_EOF_GEN_MODE>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - Set this bit to enable out data byte counter."]
     #[inline(always)]
@@ -44,8 +127,10 @@ impl W {
     }
     #[doc = "Bits 0:1 - Write the bits to specify the which eof will be written to DMA. 0: counter eof, 1: DMA ineof, 2: both counter eof and DMA ineof, 3 none."]
     #[inline(always)]
-    pub fn chnl1_out_eof_gen_mode(&mut self) -> crate::FieldWriter<'_, CHNL1_CFG6_SPEC, 2> {
-        <crate::FieldWriter<'_, CHNL1_CFG6_SPEC, 2>>::new(self, 0)
+    pub fn chnl1_out_eof_gen_mode(
+        &mut self,
+    ) -> crate::FieldWriter<'_, CHNL1_CFG6_SPEC, 2, OUT_EOF_GEN_MODE, crate::Safe> {
+        <crate::FieldWriter<'_, CHNL1_CFG6_SPEC, 2, OUT_EOF_GEN_MODE, crate::Safe>>::new(self, 0)
     }
     #[doc = "Bit 2 - Set this bit to enable out data byte counter."]
     #[inline(always)]

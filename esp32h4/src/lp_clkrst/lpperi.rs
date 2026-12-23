@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the source clk of HUK 0: 0: RC_FAST_CLK 1: XTAL_D2_CLK\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HUK_CLK_SEL {
+    #[doc = "0: RC_FAST_CLK."]
+    RcFast = 0,
+    #[doc = "1: XTAL_D2_CLK."]
+    XtalD2 = 1,
+}
+impl From<HUK_CLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: HUK_CLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<HUK_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> HUK_CLK_SEL {
+        match self.bits {
+            false => HUK_CLK_SEL::RcFast,
+            true => HUK_CLK_SEL::XtalD2,
+        }
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == HUK_CLK_SEL::RcFast
+    }
+    #[doc = "XTAL_D2_CLK."]
+    #[inline(always)]
+    pub fn is_xtal_d2(&self) -> bool {
+        *self == HUK_CLK_SEL::XtalD2
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, HUK_CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(HUK_CLK_SEL::RcFast)
+    }
+    #[doc = "XTAL_D2_CLK."]
+    #[inline(always)]
+    pub fn xtal_d2(self) -> &'a mut REG::W {
+        self.variant(HUK_CLK_SEL::XtalD2)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +66,8 @@ impl R {
     }
     #[doc = "Bit 11 - Configures the source clk of HUK 0: 0: RC_FAST_CLK 1: XTAL_D2_CLK"]
     #[inline(always)]
-    pub fn huk_clk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
+    pub fn huk_clk_sel(&self) -> crate::BitReader<HUK_CLK_SEL> {
+        <crate::BitReader<HUK_CLK_SEL>>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bits 12:23 - need_des"]
     #[inline(always)]
@@ -59,8 +109,8 @@ impl W {
     }
     #[doc = "Bit 11 - Configures the source clk of HUK 0: 0: RC_FAST_CLK 1: XTAL_D2_CLK"]
     #[inline(always)]
-    pub fn huk_clk_sel(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC> {
-        <crate::BitWriter<'_, LPPERI_SPEC>>::new(self, 11)
+    pub fn huk_clk_sel(&mut self) -> crate::BitWriter<'_, LPPERI_SPEC, HUK_CLK_SEL> {
+        <crate::BitWriter<'_, LPPERI_SPEC, HUK_CLK_SEL>>::new(self, 11)
     }
     #[doc = "Bits 12:23 - need_des"]
     #[inline(always)]
