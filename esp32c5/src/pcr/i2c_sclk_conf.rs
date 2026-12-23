@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the clock source of I2C.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum I2C_SCLK_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal   = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast = 1,
+}
+impl From<I2C_SCLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: I2C_SCLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<I2C_SCLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> I2C_SCLK_SEL {
+        match self.bits {
+            false => I2C_SCLK_SEL::Xtal,
+            true => I2C_SCLK_SEL::RcFast,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == I2C_SCLK_SEL::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == I2C_SCLK_SEL::RcFast
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, I2C_SCLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(I2C_SCLK_SEL::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(I2C_SCLK_SEL::RcFast)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +81,8 @@ impl R {
     }
     #[doc = "Bit 20 - Configures the clock source of I2C.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn i2c_sclk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
+    pub fn i2c_sclk_sel(&self) -> crate::BitReader<I2C_SCLK_SEL> {
+        <crate::BitReader<I2C_SCLK_SEL>>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 22 - Set 1 to enable i2c function clock"]
     #[inline(always)]
@@ -64,8 +114,8 @@ impl W {
     }
     #[doc = "Bit 20 - Configures the clock source of I2C.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn i2c_sclk_sel(&mut self) -> crate::BitWriter<'_, I2C_SCLK_CONF_SPEC> {
-        <crate::BitWriter<'_, I2C_SCLK_CONF_SPEC>>::new(self, 20)
+    pub fn i2c_sclk_sel(&mut self) -> crate::BitWriter<'_, I2C_SCLK_CONF_SPEC, I2C_SCLK_SEL> {
+        <crate::BitWriter<'_, I2C_SCLK_CONF_SPEC, I2C_SCLK_SEL>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable i2c function clock"]
     #[inline(always)]
