@@ -16,22 +16,22 @@ impl R {
     }
     #[doc = "Bit 0 - The raw interrupt bit turns to high level when scaling and rotating engine calculate one frame image."]
     #[inline(always)]
-    pub fn srm_eof_int_raw(&self) -> crate::BitReader {
+    pub fn srm_eof(&self) -> crate::BitReader {
         <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - The raw interrupt bit turns to high level when blending engine calculate one frame image."]
     #[inline(always)]
-    pub fn blend_eof_int_raw(&self) -> crate::BitReader {
+    pub fn blend_eof(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - The raw interrupt bit turns to high level when the configured scaling and rotating coefficient is wrong. User can check the reasons through register PPA_SRM_PARAM_ERR_ST_REG."]
     #[inline(always)]
-    pub fn srm_param_cfg_err_int_raw(&self) -> crate::BitReader {
+    pub fn srm_param_cfg_err(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - The raw interrupt bit turns to high level when the configured blending coefficient is wrong. User can check the reasons through register PPA_BLEND_ST_REG."]
     #[inline(always)]
-    pub fn blend_param_cfg_err_int_raw(&self) -> crate::BitReader {
+    pub fn blend_param_cfg_err(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }
@@ -44,22 +44,22 @@ impl W {
     }
     #[doc = "Bit 0 - The raw interrupt bit turns to high level when scaling and rotating engine calculate one frame image."]
     #[inline(always)]
-    pub fn srm_eof_int_raw(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
+    pub fn srm_eof(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
         <crate::BitWriter<'_, INT_RAW_SPEC>>::new(self, 0)
     }
     #[doc = "Bit 1 - The raw interrupt bit turns to high level when blending engine calculate one frame image."]
     #[inline(always)]
-    pub fn blend_eof_int_raw(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
+    pub fn blend_eof(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
         <crate::BitWriter<'_, INT_RAW_SPEC>>::new(self, 1)
     }
     #[doc = "Bit 2 - The raw interrupt bit turns to high level when the configured scaling and rotating coefficient is wrong. User can check the reasons through register PPA_SRM_PARAM_ERR_ST_REG."]
     #[inline(always)]
-    pub fn srm_param_cfg_err_int_raw(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
+    pub fn srm_param_cfg_err(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
         <crate::BitWriter<'_, INT_RAW_SPEC>>::new(self, 2)
     }
     #[doc = "Bit 3 - The raw interrupt bit turns to high level when the configured blending coefficient is wrong. User can check the reasons through register PPA_BLEND_ST_REG."]
     #[inline(always)]
-    pub fn blend_param_cfg_err_int_raw(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
+    pub fn blend_param_cfg_err(&mut self) -> crate::BitWriter<'_, INT_RAW_SPEC> {
         <crate::BitWriter<'_, INT_RAW_SPEC>>::new(self, 3)
     }
 }
