@@ -530,3 +530,16 @@ I2C_ANA_MST:
   _array:
     I2C?_CTRL: {}
     I2C?_CTRL1: {}
+
+CACHE:
+  _modify:
+    CACHE_SYNC_CTRL:
+      name: SYNC_CTRL
+    CACHE_SYNC_MAP:
+      name: SYNC_MAP
+    CACHE_SYNC_ADDR:
+      name: SYNC_ADDR
+    CACHE_SYNC_SIZE:
+      name: SYNC_SIZE
+  "SYNC_CTRL,SYNC_MAP,SYNC_ADDR,SYNC_SIZE":
+    _strip: CACHE_
