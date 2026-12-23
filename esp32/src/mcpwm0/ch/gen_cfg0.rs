@@ -8,6 +8,102 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum TRIGGER_SEL {
+    #[doc = "0: Fault event 0."]
+    Fault0    = 0,
+    #[doc = "1: Fault event 1."]
+    Fault1    = 1,
+    #[doc = "2: Fault event 2."]
+    Fault2    = 2,
+    #[doc = "3: Sync taken event."]
+    SyncTaken = 3,
+    #[doc = "4: No trigger selected."]
+    None      = 4,
+}
+impl From<TRIGGER_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: TRIGGER_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for TRIGGER_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for TRIGGER_SEL {}
+impl crate::FieldReader<TRIGGER_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<TRIGGER_SEL> {
+        match self.bits {
+            0 => Some(TRIGGER_SEL::Fault0),
+            1 => Some(TRIGGER_SEL::Fault1),
+            2 => Some(TRIGGER_SEL::Fault2),
+            3 => Some(TRIGGER_SEL::SyncTaken),
+            4 => Some(TRIGGER_SEL::None),
+            _ => None,
+        }
+    }
+    #[doc = "Fault event 0."]
+    #[inline(always)]
+    pub fn is_fault0(&self) -> bool {
+        *self == TRIGGER_SEL::Fault0
+    }
+    #[doc = "Fault event 1."]
+    #[inline(always)]
+    pub fn is_fault1(&self) -> bool {
+        *self == TRIGGER_SEL::Fault1
+    }
+    #[doc = "Fault event 2."]
+    #[inline(always)]
+    pub fn is_fault2(&self) -> bool {
+        *self == TRIGGER_SEL::Fault2
+    }
+    #[doc = "Sync taken event."]
+    #[inline(always)]
+    pub fn is_sync_taken(&self) -> bool {
+        *self == TRIGGER_SEL::SyncTaken
+    }
+    #[doc = "No trigger selected."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == TRIGGER_SEL::None
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, TRIGGER_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Fault event 0."]
+    #[inline(always)]
+    pub fn fault0(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_SEL::Fault0)
+    }
+    #[doc = "Fault event 1."]
+    #[inline(always)]
+    pub fn fault1(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_SEL::Fault1)
+    }
+    #[doc = "Fault event 2."]
+    #[inline(always)]
+    pub fn fault2(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_SEL::Fault2)
+    }
+    #[doc = "Sync taken event."]
+    #[inline(always)]
+    pub fn sync_taken(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_SEL::SyncTaken)
+    }
+    #[doc = "No trigger selected."]
+    #[inline(always)]
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_SEL::None)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,13 +117,13 @@ impl R {
     }
     #[doc = "Bits 4:6"]
     #[inline(always)]
-    pub fn t0_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 4) & 7) as u8)
+    pub fn t0_sel(&self) -> crate::FieldReader<TRIGGER_SEL> {
+        <crate::FieldReader<TRIGGER_SEL>>::new(((self.bits >> 4) & 7) as u8)
     }
     #[doc = "Bits 7:9"]
     #[inline(always)]
-    pub fn t1_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 7) & 7) as u8)
+    pub fn t1_sel(&self) -> crate::FieldReader<TRIGGER_SEL> {
+        <crate::FieldReader<TRIGGER_SEL>>::new(((self.bits >> 7) & 7) as u8)
     }
 }
 impl W {
@@ -44,13 +140,13 @@ impl W {
     }
     #[doc = "Bits 4:6"]
     #[inline(always)]
-    pub fn t0_sel(&mut self) -> crate::FieldWriter<'_, GEN_CFG0_SPEC, 3> {
-        <crate::FieldWriter<'_, GEN_CFG0_SPEC, 3>>::new(self, 4)
+    pub fn t0_sel(&mut self) -> crate::FieldWriter<'_, GEN_CFG0_SPEC, 3, TRIGGER_SEL> {
+        <crate::FieldWriter<'_, GEN_CFG0_SPEC, 3, TRIGGER_SEL>>::new(self, 4)
     }
     #[doc = "Bits 7:9"]
     #[inline(always)]
-    pub fn t1_sel(&mut self) -> crate::FieldWriter<'_, GEN_CFG0_SPEC, 3> {
-        <crate::FieldWriter<'_, GEN_CFG0_SPEC, 3>>::new(self, 7)
+    pub fn t1_sel(&mut self) -> crate::FieldWriter<'_, GEN_CFG0_SPEC, 3, TRIGGER_SEL> {
+        <crate::FieldWriter<'_, GEN_CFG0_SPEC, 3, TRIGGER_SEL>>::new(self, 7)
     }
 }
 #[doc = "`GEN_CFG0` register"]

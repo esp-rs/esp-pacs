@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "1: slave mode 0: master mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MODE {
+    #[doc = "0: Master mode."]
+    Master = 0,
+    #[doc = "1: Slave mode."]
+    Slave  = 1,
+}
+impl From<MODE> for bool {
+    #[inline(always)]
+    fn from(variant: MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MODE {
+        match self.bits {
+            false => MODE::Master,
+            true => MODE::Slave,
+        }
+    }
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn is_master(&self) -> bool {
+        *self == MODE::Master
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn is_slave(&self) -> bool {
+        *self == MODE::Slave
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn master(self) -> &'a mut REG::W {
+        self.variant(MODE::Master)
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn slave(self) -> &'a mut REG::W {
+        self.variant(MODE::Slave)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -101,8 +151,8 @@ impl R {
     }
     #[doc = "Bit 30 - 1: slave mode 0: master mode."]
     #[inline(always)]
-    pub fn mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
+    pub fn mode(&self) -> crate::BitReader<MODE> {
+        <crate::BitReader<MODE>>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - Software reset enable, reset the spi clock line cs line and data lines."]
     #[inline(always)]
@@ -189,8 +239,8 @@ impl W {
     }
     #[doc = "Bit 30 - 1: slave mode 0: master mode."]
     #[inline(always)]
-    pub fn mode(&mut self) -> crate::BitWriter<'_, SLAVE_SPEC> {
-        <crate::BitWriter<'_, SLAVE_SPEC>>::new(self, 30)
+    pub fn mode(&mut self) -> crate::BitWriter<'_, SLAVE_SPEC, MODE> {
+        <crate::BitWriter<'_, SLAVE_SPEC, MODE>>::new(self, 30)
     }
     #[doc = "Bit 31 - Software reset enable, reset the spi clock line cs line and data lines."]
     #[inline(always)]

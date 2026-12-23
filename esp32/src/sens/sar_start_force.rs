@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "00: 9 bit 01: 10 bits 10: 11bits 11: 12bits\n\nValue on reset: 3"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum SAMPLE_BIT_WIDTH {
+    #[doc = "0: 9-bit resolution."]
+    Bits9  = 0,
+    #[doc = "1: 10-bit resolution."]
+    Bits10 = 1,
+    #[doc = "2: 11-bit resolution."]
+    Bits11 = 2,
+    #[doc = "3: 12-bit resolution."]
+    Bits12 = 3,
+}
+impl From<SAMPLE_BIT_WIDTH> for u8 {
+    #[inline(always)]
+    fn from(variant: SAMPLE_BIT_WIDTH) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for SAMPLE_BIT_WIDTH {
+    type Ux = u8;
+}
+impl crate::IsEnum for SAMPLE_BIT_WIDTH {}
+impl crate::FieldReader<SAMPLE_BIT_WIDTH> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SAMPLE_BIT_WIDTH {
+        match self.bits {
+            0 => SAMPLE_BIT_WIDTH::Bits9,
+            1 => SAMPLE_BIT_WIDTH::Bits10,
+            2 => SAMPLE_BIT_WIDTH::Bits11,
+            3 => SAMPLE_BIT_WIDTH::Bits12,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "9-bit resolution."]
+    #[inline(always)]
+    pub fn is_bits9(&self) -> bool {
+        *self == SAMPLE_BIT_WIDTH::Bits9
+    }
+    #[doc = "10-bit resolution."]
+    #[inline(always)]
+    pub fn is_bits10(&self) -> bool {
+        *self == SAMPLE_BIT_WIDTH::Bits10
+    }
+    #[doc = "11-bit resolution."]
+    #[inline(always)]
+    pub fn is_bits11(&self) -> bool {
+        *self == SAMPLE_BIT_WIDTH::Bits11
+    }
+    #[doc = "12-bit resolution."]
+    #[inline(always)]
+    pub fn is_bits12(&self) -> bool {
+        *self == SAMPLE_BIT_WIDTH::Bits12
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, SAMPLE_BIT_WIDTH, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "9-bit resolution."]
+    #[inline(always)]
+    pub fn bits9(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_BIT_WIDTH::Bits9)
+    }
+    #[doc = "10-bit resolution."]
+    #[inline(always)]
+    pub fn bits10(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_BIT_WIDTH::Bits10)
+    }
+    #[doc = "11-bit resolution."]
+    #[inline(always)]
+    pub fn bits11(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_BIT_WIDTH::Bits11)
+    }
+    #[doc = "12-bit resolution."]
+    #[inline(always)]
+    pub fn bits12(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_BIT_WIDTH::Bits12)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,13 +99,13 @@ impl R {
     }
     #[doc = "Bits 0:1 - 00: 9 bit 01: 10 bits 10: 11bits 11: 12bits"]
     #[inline(always)]
-    pub fn sar1_bit_width(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn sar1_bit_width(&self) -> crate::FieldReader<SAMPLE_BIT_WIDTH> {
+        <crate::FieldReader<SAMPLE_BIT_WIDTH>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bits 2:3 - 00: 9 bit 01: 10 bits 10: 11bits 11: 12bits"]
     #[inline(always)]
-    pub fn sar2_bit_width(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 2) & 3) as u8)
+    pub fn sar2_bit_width(&self) -> crate::FieldReader<SAMPLE_BIT_WIDTH> {
+        <crate::FieldReader<SAMPLE_BIT_WIDTH>>::new(((self.bits >> 2) & 3) as u8)
     }
     #[doc = "Bit 4 - SAR2_EN_TEST only active when reg_sar2_dig_force = 0"]
     #[inline(always)]
@@ -79,13 +162,21 @@ impl W {
     }
     #[doc = "Bits 0:1 - 00: 9 bit 01: 10 bits 10: 11bits 11: 12bits"]
     #[inline(always)]
-    pub fn sar1_bit_width(&mut self) -> crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2> {
-        <crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2>>::new(self, 0)
+    pub fn sar1_bit_width(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2, SAMPLE_BIT_WIDTH, crate::Safe> {
+        <crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2, SAMPLE_BIT_WIDTH, crate::Safe>>::new(
+            self, 0,
+        )
     }
     #[doc = "Bits 2:3 - 00: 9 bit 01: 10 bits 10: 11bits 11: 12bits"]
     #[inline(always)]
-    pub fn sar2_bit_width(&mut self) -> crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2> {
-        <crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2>>::new(self, 2)
+    pub fn sar2_bit_width(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2, SAMPLE_BIT_WIDTH, crate::Safe> {
+        <crate::FieldWriter<'_, SAR_START_FORCE_SPEC, 2, SAMPLE_BIT_WIDTH, crate::Safe>>::new(
+            self, 2,
+        )
     }
     #[doc = "Bit 4 - SAR2_EN_TEST only active when reg_sar2_dig_force = 0"]
     #[inline(always)]

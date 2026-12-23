@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "out eof flag generation mode . 1: when dma pop all data from fifo 0:when ahb push all data to fifo.\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OUT_EOF_MODE {
+    #[doc = "0: Generate out-EOF when DMA pushes all data to FIFO."]
+    Push = 0,
+    #[doc = "1: Generate out-EOF when DMA pops all data from FIFO."]
+    Pop  = 1,
+}
+impl From<OUT_EOF_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: OUT_EOF_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<OUT_EOF_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> OUT_EOF_MODE {
+        match self.bits {
+            false => OUT_EOF_MODE::Push,
+            true => OUT_EOF_MODE::Pop,
+        }
+    }
+    #[doc = "Generate out-EOF when DMA pushes all data to FIFO."]
+    #[inline(always)]
+    pub fn is_push(&self) -> bool {
+        *self == OUT_EOF_MODE::Push
+    }
+    #[doc = "Generate out-EOF when DMA pops all data from FIFO."]
+    #[inline(always)]
+    pub fn is_pop(&self) -> bool {
+        *self == OUT_EOF_MODE::Pop
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, OUT_EOF_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Generate out-EOF when DMA pushes all data to FIFO."]
+    #[inline(always)]
+    pub fn push(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::Push)
+    }
+    #[doc = "Generate out-EOF when DMA pops all data from FIFO."]
+    #[inline(always)]
+    pub fn pop(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::Pop)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -51,8 +101,8 @@ impl R {
     }
     #[doc = "Bit 9 - out eof flag generation mode . 1: when dma pop all data from fifo 0:when ahb push all data to fifo."]
     #[inline(always)]
-    pub fn out_eof_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
+    pub fn out_eof_mode(&self) -> crate::BitReader<OUT_EOF_MODE> {
+        <crate::BitReader<OUT_EOF_MODE>>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - read descriptor use burst mode when read data for memory."]
     #[inline(always)]
@@ -129,8 +179,8 @@ impl W {
     }
     #[doc = "Bit 9 - out eof flag generation mode . 1: when dma pop all data from fifo 0:when ahb push all data to fifo."]
     #[inline(always)]
-    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC> {
-        <crate::BitWriter<'_, DMA_CONF_SPEC>>::new(self, 9)
+    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC, OUT_EOF_MODE> {
+        <crate::BitWriter<'_, DMA_CONF_SPEC, OUT_EOF_MODE>>::new(self, 9)
     }
     #[doc = "Bit 10 - read descriptor use burst mode when read data for memory."]
     #[inline(always)]

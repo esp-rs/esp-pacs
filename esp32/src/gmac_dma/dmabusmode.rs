@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit specifies the arbitration scheme between the transmit and receive paths.1'b0: weighted round-robin with RX:TX or TX:RX priority specified in PR (bit\\[15:14\\]). 1'b1 Fixed priority (Rx priority to Tx).\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DMA_ARB_SCH {
+    #[doc = "0: Round-robin arbitration between RX and TX."]
+    RoundRobin    = 0,
+    #[doc = "1: Fixed priority arbitration (RX has priority over TX)."]
+    FixedPriority = 1,
+}
+impl From<DMA_ARB_SCH> for bool {
+    #[inline(always)]
+    fn from(variant: DMA_ARB_SCH) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<DMA_ARB_SCH> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> DMA_ARB_SCH {
+        match self.bits {
+            false => DMA_ARB_SCH::RoundRobin,
+            true => DMA_ARB_SCH::FixedPriority,
+        }
+    }
+    #[doc = "Round-robin arbitration between RX and TX."]
+    #[inline(always)]
+    pub fn is_round_robin(&self) -> bool {
+        *self == DMA_ARB_SCH::RoundRobin
+    }
+    #[doc = "Fixed priority arbitration (RX has priority over TX)."]
+    #[inline(always)]
+    pub fn is_fixed_priority(&self) -> bool {
+        *self == DMA_ARB_SCH::FixedPriority
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, DMA_ARB_SCH>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Round-robin arbitration between RX and TX."]
+    #[inline(always)]
+    pub fn round_robin(self) -> &'a mut REG::W {
+        self.variant(DMA_ARB_SCH::RoundRobin)
+    }
+    #[doc = "Fixed priority arbitration (RX has priority over TX)."]
+    #[inline(always)]
+    pub fn fixed_priority(self) -> &'a mut REG::W {
+        self.variant(DMA_ARB_SCH::FixedPriority)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +71,8 @@ impl R {
     }
     #[doc = "Bit 1 - This bit specifies the arbitration scheme between the transmit and receive paths.1'b0: weighted round-robin with RX:TX or TX:RX priority specified in PR (bit\\[15:14\\]). 1'b1 Fixed priority (Rx priority to Tx)."]
     #[inline(always)]
-    pub fn dma_arb_sch(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
+    pub fn dma_arb_sch(&self) -> crate::BitReader<DMA_ARB_SCH> {
+        <crate::BitReader<DMA_ARB_SCH>>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bits 2:6 - This bit specifies the number of Word to skip between two unchained descriptors.The address skipping starts from the end of current descriptor to the start of next descriptor. When the DSL(DESC_SKIP_LEN) value is equal to zero the descriptor table is taken as contiguous by the DMA in Ring mode."]
     #[inline(always)]
@@ -89,8 +139,8 @@ impl W {
     }
     #[doc = "Bit 1 - This bit specifies the arbitration scheme between the transmit and receive paths.1'b0: weighted round-robin with RX:TX or TX:RX priority specified in PR (bit\\[15:14\\]). 1'b1 Fixed priority (Rx priority to Tx)."]
     #[inline(always)]
-    pub fn dma_arb_sch(&mut self) -> crate::BitWriter<'_, DMABUSMODE_SPEC> {
-        <crate::BitWriter<'_, DMABUSMODE_SPEC>>::new(self, 1)
+    pub fn dma_arb_sch(&mut self) -> crate::BitWriter<'_, DMABUSMODE_SPEC, DMA_ARB_SCH> {
+        <crate::BitWriter<'_, DMABUSMODE_SPEC, DMA_ARB_SCH>>::new(self, 1)
     }
     #[doc = "Bits 2:6 - This bit specifies the number of Word to skip between two unchained descriptors.The address skipping starts from the end of current descriptor to the start of next descriptor. When the DSL(DESC_SKIP_LEN) value is equal to zero the descriptor table is taken as contiguous by the DMA in Ring mode."]
     #[inline(always)]

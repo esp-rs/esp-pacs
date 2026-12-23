@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "the driver strength of the pad\n\nValue on reset: 2"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum DRIVE_STRENGTH {
+    #[doc = "0: Weakest drive strength (~5 mA)."]
+    Ma5  = 0,
+    #[doc = "1: Low drive strength (~10 mA)."]
+    Ma10 = 1,
+    #[doc = "2: Default drive strength (~20 mA)."]
+    Ma20 = 2,
+    #[doc = "3: Strongest drive strength (~40 mA)."]
+    Ma40 = 3,
+}
+impl From<DRIVE_STRENGTH> for u8 {
+    #[inline(always)]
+    fn from(variant: DRIVE_STRENGTH) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for DRIVE_STRENGTH {
+    type Ux = u8;
+}
+impl crate::IsEnum for DRIVE_STRENGTH {}
+impl crate::FieldReader<DRIVE_STRENGTH> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> DRIVE_STRENGTH {
+        match self.bits {
+            0 => DRIVE_STRENGTH::Ma5,
+            1 => DRIVE_STRENGTH::Ma10,
+            2 => DRIVE_STRENGTH::Ma20,
+            3 => DRIVE_STRENGTH::Ma40,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Weakest drive strength (~5 mA)."]
+    #[inline(always)]
+    pub fn is_ma5(&self) -> bool {
+        *self == DRIVE_STRENGTH::Ma5
+    }
+    #[doc = "Low drive strength (~10 mA)."]
+    #[inline(always)]
+    pub fn is_ma10(&self) -> bool {
+        *self == DRIVE_STRENGTH::Ma10
+    }
+    #[doc = "Default drive strength (~20 mA)."]
+    #[inline(always)]
+    pub fn is_ma20(&self) -> bool {
+        *self == DRIVE_STRENGTH::Ma20
+    }
+    #[doc = "Strongest drive strength (~40 mA)."]
+    #[inline(always)]
+    pub fn is_ma40(&self) -> bool {
+        *self == DRIVE_STRENGTH::Ma40
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, DRIVE_STRENGTH, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Weakest drive strength (~5 mA)."]
+    #[inline(always)]
+    pub fn ma5(self) -> &'a mut REG::W {
+        self.variant(DRIVE_STRENGTH::Ma5)
+    }
+    #[doc = "Low drive strength (~10 mA)."]
+    #[inline(always)]
+    pub fn ma10(self) -> &'a mut REG::W {
+        self.variant(DRIVE_STRENGTH::Ma10)
+    }
+    #[doc = "Default drive strength (~20 mA)."]
+    #[inline(always)]
+    pub fn ma20(self) -> &'a mut REG::W {
+        self.variant(DRIVE_STRENGTH::Ma20)
+    }
+    #[doc = "Strongest drive strength (~40 mA)."]
+    #[inline(always)]
+    pub fn ma40(self) -> &'a mut REG::W {
+        self.variant(DRIVE_STRENGTH::Ma40)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -76,8 +159,8 @@ impl R {
     }
     #[doc = "Bits 30:31 - the driver strength of the pad"]
     #[inline(always)]
-    pub fn drv(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 30) & 3) as u8)
+    pub fn drv(&self) -> crate::FieldReader<DRIVE_STRENGTH> {
+        <crate::FieldReader<DRIVE_STRENGTH>>::new(((self.bits >> 30) & 3) as u8)
     }
 }
 impl W {
@@ -149,8 +232,8 @@ impl W {
     }
     #[doc = "Bits 30:31 - the driver strength of the pad"]
     #[inline(always)]
-    pub fn drv(&mut self) -> crate::FieldWriter<'_, PAD_DAC_SPEC, 2> {
-        <crate::FieldWriter<'_, PAD_DAC_SPEC, 2>>::new(self, 30)
+    pub fn drv(&mut self) -> crate::FieldWriter<'_, PAD_DAC_SPEC, 2, DRIVE_STRENGTH, crate::Safe> {
+        <crate::FieldWriter<'_, PAD_DAC_SPEC, 2, DRIVE_STRENGTH, crate::Safe>>::new(self, 30)
     }
 }
 #[doc = "`PAD_DAC%s` register"]

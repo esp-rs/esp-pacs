@@ -8,6 +8,63 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum PHY_INTF_SEL {
+    #[doc = "0: MII PHY interface."]
+    Mii  = 0,
+    #[doc = "4: RMII PHY interface."]
+    Rmii = 4,
+}
+impl From<PHY_INTF_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: PHY_INTF_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for PHY_INTF_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for PHY_INTF_SEL {}
+impl crate::FieldReader<PHY_INTF_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<PHY_INTF_SEL> {
+        match self.bits {
+            0 => Some(PHY_INTF_SEL::Mii),
+            4 => Some(PHY_INTF_SEL::Rmii),
+            _ => None,
+        }
+    }
+    #[doc = "MII PHY interface."]
+    #[inline(always)]
+    pub fn is_mii(&self) -> bool {
+        *self == PHY_INTF_SEL::Mii
+    }
+    #[doc = "RMII PHY interface."]
+    #[inline(always)]
+    pub fn is_rmii(&self) -> bool {
+        *self == PHY_INTF_SEL::Rmii
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, PHY_INTF_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "MII PHY interface."]
+    #[inline(always)]
+    pub fn mii(self) -> &'a mut REG::W {
+        self.variant(PHY_INTF_SEL::Mii)
+    }
+    #[doc = "RMII PHY interface."]
+    #[inline(always)]
+    pub fn rmii(self) -> &'a mut REG::W {
+        self.variant(PHY_INTF_SEL::Rmii)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -41,8 +98,8 @@ impl R {
     }
     #[doc = "Bits 13:15"]
     #[inline(always)]
-    pub fn phy_intf_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 13) & 7) as u8)
+    pub fn phy_intf_sel(&self) -> crate::FieldReader<PHY_INTF_SEL> {
+        <crate::FieldReader<PHY_INTF_SEL>>::new(((self.bits >> 13) & 7) as u8)
     }
     #[doc = "Bit 16"]
     #[inline(always)]
@@ -104,8 +161,8 @@ impl W {
     }
     #[doc = "Bits 13:15"]
     #[inline(always)]
-    pub fn phy_intf_sel(&mut self) -> crate::FieldWriter<'_, EX_PHYINF_CONF_SPEC, 3> {
-        <crate::FieldWriter<'_, EX_PHYINF_CONF_SPEC, 3>>::new(self, 13)
+    pub fn phy_intf_sel(&mut self) -> crate::FieldWriter<'_, EX_PHYINF_CONF_SPEC, 3, PHY_INTF_SEL> {
+        <crate::FieldWriter<'_, EX_PHYINF_CONF_SPEC, 3, PHY_INTF_SEL>>::new(self, 13)
     }
     #[doc = "Bit 16"]
     #[inline(always)]
