@@ -108,6 +108,106 @@ where
         self.variant(SCL_FORCE_OUT::DirectOutput)
     }
 }
+#[doc = "Configures the module as an I2C Master or Slave.\\\\ 0: Slave \\\\ 1: Master \\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MS_MODE {
+    #[doc = "0: Slave mode."]
+    Slave  = 0,
+    #[doc = "1: Master mode."]
+    Master = 1,
+}
+impl From<MS_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: MS_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MS_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MS_MODE {
+        match self.bits {
+            false => MS_MODE::Slave,
+            true => MS_MODE::Master,
+        }
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn is_slave(&self) -> bool {
+        *self == MS_MODE::Slave
+    }
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn is_master(&self) -> bool {
+        *self == MS_MODE::Master
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MS_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn slave(self) -> &'a mut REG::W {
+        self.variant(MS_MODE::Slave)
+    }
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn master(self) -> &'a mut REG::W {
+        self.variant(MS_MODE::Master)
+    }
+}
+#[doc = "Configures to control the sending order for data needing to be sent.\\\\ 0: send data from the most significant bit \\\\ 1: send data from the least significant bit \\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BIT_ORDER {
+    #[doc = "0: MSB first."]
+    MsbFirst = 0,
+    #[doc = "1: LSB first."]
+    LsbFirst = 1,
+}
+impl From<BIT_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: BIT_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<BIT_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BIT_ORDER {
+        match self.bits {
+            false => BIT_ORDER::MsbFirst,
+            true => BIT_ORDER::LsbFirst,
+        }
+    }
+    #[doc = "MSB first."]
+    #[inline(always)]
+    pub fn is_msb_first(&self) -> bool {
+        *self == BIT_ORDER::MsbFirst
+    }
+    #[doc = "LSB first."]
+    #[inline(always)]
+    pub fn is_lsb_first(&self) -> bool {
+        *self == BIT_ORDER::LsbFirst
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, BIT_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "MSB first."]
+    #[inline(always)]
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::MsbFirst)
+    }
+    #[doc = "LSB first."]
+    #[inline(always)]
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::LsbFirst)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -136,18 +236,18 @@ impl R {
     }
     #[doc = "Bit 4 - Configures the module as an I2C Master or Slave.\\\\ 0: Slave \\\\ 1: Master \\\\"]
     #[inline(always)]
-    pub fn ms_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
+    pub fn ms_mode(&self) -> crate::BitReader<MS_MODE> {
+        <crate::BitReader<MS_MODE>>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 6 - Configures to control the sending order for data needing to be sent.\\\\ 0: send data from the most significant bit \\\\ 1: send data from the least significant bit \\\\"]
     #[inline(always)]
-    pub fn tx_lsb_first(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
+    pub fn tx_lsb_first(&self) -> crate::BitReader<BIT_ORDER> {
+        <crate::BitReader<BIT_ORDER>>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - Configures to control the storage order for received data.\\\\ 0: receive data from the most significant bit \\\\ 1: receive data from the least significant bit \\\\"]
     #[inline(always)]
-    pub fn rx_lsb_first(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
+    pub fn rx_lsb_first(&self) -> crate::BitReader<BIT_ORDER> {
+        <crate::BitReader<BIT_ORDER>>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - Configures whether to gate clock signal for registers.\\\\ 0: Support clock only when registers are read or written to by software \\\\ 1: Force clock on for registers \\\\"]
     #[inline(always)]
@@ -204,8 +304,8 @@ impl W {
     }
     #[doc = "Bit 4 - Configures the module as an I2C Master or Slave.\\\\ 0: Slave \\\\ 1: Master \\\\"]
     #[inline(always)]
-    pub fn ms_mode(&mut self) -> crate::BitWriter<'_, CTR_SPEC> {
-        <crate::BitWriter<'_, CTR_SPEC>>::new(self, 4)
+    pub fn ms_mode(&mut self) -> crate::BitWriter<'_, CTR_SPEC, MS_MODE> {
+        <crate::BitWriter<'_, CTR_SPEC, MS_MODE>>::new(self, 4)
     }
     #[doc = "Bit 5 - Configures whether the slave starts sending the data in txfifo.\\\\ 0: No effect \\\\ 1: Start"]
     #[inline(always)]
@@ -214,13 +314,13 @@ impl W {
     }
     #[doc = "Bit 6 - Configures to control the sending order for data needing to be sent.\\\\ 0: send data from the most significant bit \\\\ 1: send data from the least significant bit \\\\"]
     #[inline(always)]
-    pub fn tx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC> {
-        <crate::BitWriter<'_, CTR_SPEC>>::new(self, 6)
+    pub fn tx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC, BIT_ORDER> {
+        <crate::BitWriter<'_, CTR_SPEC, BIT_ORDER>>::new(self, 6)
     }
     #[doc = "Bit 7 - Configures to control the storage order for received data.\\\\ 0: receive data from the most significant bit \\\\ 1: receive data from the least significant bit \\\\"]
     #[inline(always)]
-    pub fn rx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC> {
-        <crate::BitWriter<'_, CTR_SPEC>>::new(self, 7)
+    pub fn rx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC, BIT_ORDER> {
+        <crate::BitWriter<'_, CTR_SPEC, BIT_ORDER>>::new(self, 7)
     }
     #[doc = "Bit 8 - Configures whether to gate clock signal for registers.\\\\ 0: Support clock only when registers are read or written to by software \\\\ 1: Force clock on for registers \\\\"]
     #[inline(always)]

@@ -8,6 +8,159 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CRYPTO_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal     = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast   = 1,
+    #[doc = "2: PLL_F240M_CLK."]
+    PllF240m = 2,
+    #[doc = "3: PLL_F160M_CLK."]
+    PllF160m = 3,
+}
+impl From<CRYPTO_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: CRYPTO_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CRYPTO_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for CRYPTO_CLK_SRC {}
+impl crate::FieldReader<CRYPTO_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CRYPTO_CLK_SRC {
+        match self.bits {
+            0 => CRYPTO_CLK_SRC::Xtal,
+            1 => CRYPTO_CLK_SRC::RcFast,
+            2 => CRYPTO_CLK_SRC::PllF240m,
+            3 => CRYPTO_CLK_SRC::PllF160m,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == CRYPTO_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == CRYPTO_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f240m(&self) -> bool {
+        *self == CRYPTO_CLK_SRC::PllF240m
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == CRYPTO_CLK_SRC::PllF160m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CRYPTO_CLK_SRC, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(CRYPTO_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(CRYPTO_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn pll_f240m(self) -> &'a mut REG::W {
+        self.variant(CRYPTO_CLK_SRC::PllF240m)
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(CRYPTO_CLK_SRC::PllF160m)
+    }
+}
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum ISP_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal     = 0,
+    #[doc = "1: PLL_F240M_CLK."]
+    PllF240m = 1,
+    #[doc = "2: PLL_F160M_CLK."]
+    PllF160m = 2,
+}
+impl From<ISP_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: ISP_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for ISP_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for ISP_CLK_SRC {}
+impl crate::FieldReader<ISP_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<ISP_CLK_SRC> {
+        match self.bits {
+            0 => Some(ISP_CLK_SRC::Xtal),
+            1 => Some(ISP_CLK_SRC::PllF240m),
+            2 => Some(ISP_CLK_SRC::PllF160m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == ISP_CLK_SRC::Xtal
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f240m(&self) -> bool {
+        *self == ISP_CLK_SRC::PllF240m
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == ISP_CLK_SRC::PllF160m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, ISP_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(ISP_CLK_SRC::Xtal)
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn pll_f240m(self) -> &'a mut REG::W {
+        self.variant(ISP_CLK_SRC::PllF240m)
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(ISP_CLK_SRC::PllF160m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -41,8 +194,8 @@ impl R {
     }
     #[doc = "Bits 12:13 - Reserved"]
     #[inline(always)]
-    pub fn crypto_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 12) & 3) as u8)
+    pub fn crypto_clk_src_sel(&self) -> crate::FieldReader<CRYPTO_CLK_SRC> {
+        <crate::FieldReader<CRYPTO_CLK_SRC>>::new(((self.bits >> 12) & 3) as u8)
     }
     #[doc = "Bit 14 - Reserved"]
     #[inline(always)]
@@ -91,8 +244,8 @@ impl R {
     }
     #[doc = "Bits 23:24 - Reserved"]
     #[inline(always)]
-    pub fn isp_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 23) & 3) as u8)
+    pub fn isp_clk_src_sel(&self) -> crate::FieldReader<ISP_CLK_SRC> {
+        <crate::FieldReader<ISP_CLK_SRC>>::new(((self.bits >> 23) & 3) as u8)
     }
     #[doc = "Bit 25 - Reserved"]
     #[inline(always)]
@@ -136,8 +289,12 @@ impl W {
     }
     #[doc = "Bits 12:13 - Reserved"]
     #[inline(always)]
-    pub fn crypto_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2>>::new(self, 12)
+    pub fn crypto_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2, CRYPTO_CLK_SRC, crate::Safe> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2, CRYPTO_CLK_SRC, crate::Safe>>::new(
+            self, 12,
+        )
     }
     #[doc = "Bit 14 - Reserved"]
     #[inline(always)]
@@ -186,8 +343,10 @@ impl W {
     }
     #[doc = "Bits 23:24 - Reserved"]
     #[inline(always)]
-    pub fn isp_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2>>::new(self, 23)
+    pub fn isp_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2, ISP_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL25_SPEC, 2, ISP_CLK_SRC>>::new(self, 23)
     }
     #[doc = "Bit 25 - Reserved"]
     #[inline(always)]

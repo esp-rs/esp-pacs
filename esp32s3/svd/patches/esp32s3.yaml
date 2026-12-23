@@ -30,6 +30,7 @@ _include:
   - _wcl.yml
   - _mmu_table.yml
   - wifi.yaml
+  - enumerated_values.yml
 
 _add:
   NRX:

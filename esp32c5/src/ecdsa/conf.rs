@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "The work mode bits of ECDSA Accelerator. 0: Signature Verify Mode. 1: Signature Generate Mode. 2: Export Public Key Mode. 3: invalid.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum WORK_MODE {
+    #[doc = "0: Signature verification mode."]
+    SignVerify   = 0,
+    #[doc = "1: Signature generation mode."]
+    SignGen      = 1,
+    #[doc = "2: Public key export mode."]
+    ExportPubkey = 2,
+}
+impl From<WORK_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: WORK_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for WORK_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for WORK_MODE {}
+impl crate::FieldReader<WORK_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<WORK_MODE> {
+        match self.bits {
+            0 => Some(WORK_MODE::SignVerify),
+            1 => Some(WORK_MODE::SignGen),
+            2 => Some(WORK_MODE::ExportPubkey),
+            _ => None,
+        }
+    }
+    #[doc = "Signature verification mode."]
+    #[inline(always)]
+    pub fn is_sign_verify(&self) -> bool {
+        *self == WORK_MODE::SignVerify
+    }
+    #[doc = "Signature generation mode."]
+    #[inline(always)]
+    pub fn is_sign_gen(&self) -> bool {
+        *self == WORK_MODE::SignGen
+    }
+    #[doc = "Public key export mode."]
+    #[inline(always)]
+    pub fn is_export_pubkey(&self) -> bool {
+        *self == WORK_MODE::ExportPubkey
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, WORK_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Signature verification mode."]
+    #[inline(always)]
+    pub fn sign_verify(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::SignVerify)
+    }
+    #[doc = "Signature generation mode."]
+    #[inline(always)]
+    pub fn sign_gen(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::SignGen)
+    }
+    #[doc = "Public key export mode."]
+    #[inline(always)]
+    pub fn export_pubkey(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::ExportPubkey)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +86,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - The work mode bits of ECDSA Accelerator. 0: Signature Verify Mode. 1: Signature Generate Mode. 2: Export Public Key Mode. 3: invalid."]
     #[inline(always)]
-    pub fn work_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn work_mode(&self) -> crate::FieldReader<WORK_MODE> {
+        <crate::FieldReader<WORK_MODE>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - The ecc curve select bit of ECDSA Accelerator. 0: P-192. 1: P-256."]
     #[inline(always)]
@@ -54,8 +124,8 @@ impl W {
     }
     #[doc = "Bits 0:1 - The work mode bits of ECDSA Accelerator. 0: Signature Verify Mode. 1: Signature Generate Mode. 2: Export Public Key Mode. 3: invalid."]
     #[inline(always)]
-    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, CONF_SPEC, 2>>::new(self, 0)
+    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, CONF_SPEC, 2, WORK_MODE> {
+        <crate::FieldWriter<'_, CONF_SPEC, 2, WORK_MODE>>::new(self, 0)
     }
     #[doc = "Bit 2 - The ecc curve select bit of ECDSA Accelerator. 0: P-192. 1: P-256."]
     #[inline(always)]

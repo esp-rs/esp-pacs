@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "1: old ULP 0: new riscV\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum COCPU_SEL {
+    #[doc = "0: Select ULP-RISC-V coprocessor."]
+    UlpRiscv = 0,
+    #[doc = "1: Select ULP-FSM coprocessor."]
+    UlpFsm   = 1,
+}
+impl From<COCPU_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: COCPU_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<COCPU_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> COCPU_SEL {
+        match self.bits {
+            false => COCPU_SEL::UlpRiscv,
+            true => COCPU_SEL::UlpFsm,
+        }
+    }
+    #[doc = "Select ULP-RISC-V coprocessor."]
+    #[inline(always)]
+    pub fn is_ulp_riscv(&self) -> bool {
+        *self == COCPU_SEL::UlpRiscv
+    }
+    #[doc = "Select ULP-FSM coprocessor."]
+    #[inline(always)]
+    pub fn is_ulp_fsm(&self) -> bool {
+        *self == COCPU_SEL::UlpFsm
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, COCPU_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Select ULP-RISC-V coprocessor."]
+    #[inline(always)]
+    pub fn ulp_riscv(self) -> &'a mut REG::W {
+        self.variant(COCPU_SEL::UlpRiscv)
+    }
+    #[doc = "Select ULP-FSM coprocessor."]
+    #[inline(always)]
+    pub fn ulp_fsm(self) -> &'a mut REG::W {
+        self.variant(COCPU_SEL::UlpFsm)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -46,8 +96,8 @@ impl R {
     }
     #[doc = "Bit 23 - 1: old ULP 0: new riscV"]
     #[inline(always)]
-    pub fn cocpu_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 23) & 1) != 0)
+    pub fn cocpu_sel(&self) -> crate::BitReader<COCPU_SEL> {
+        <crate::BitReader<COCPU_SEL>>::new(((self.bits >> 23) & 1) != 0)
     }
     #[doc = "Bit 24 - 1: select riscv done 0: select ulp done"]
     #[inline(always)]
@@ -104,8 +154,8 @@ impl W {
     }
     #[doc = "Bit 23 - 1: old ULP 0: new riscV"]
     #[inline(always)]
-    pub fn cocpu_sel(&mut self) -> crate::BitWriter<'_, COCPU_CTRL_SPEC> {
-        <crate::BitWriter<'_, COCPU_CTRL_SPEC>>::new(self, 23)
+    pub fn cocpu_sel(&mut self) -> crate::BitWriter<'_, COCPU_CTRL_SPEC, COCPU_SEL> {
+        <crate::BitWriter<'_, COCPU_CTRL_SPEC, COCPU_SEL>>::new(self, 23)
     }
     #[doc = "Bit 24 - 1: select riscv done 0: select ulp done"]
     #[inline(always)]

@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "3: smooth data 2: baseline 1,0: raw_data\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum SAR_TOUCH_DATA_SEL {
+    #[doc = "0: Raw touch data."]
+    Raw       = 0,
+    #[doc = "2: Benchmark data."]
+    Benchmark = 2,
+    #[doc = "3: Smooth (filtered) data."]
+    Smooth    = 3,
+}
+impl From<SAR_TOUCH_DATA_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: SAR_TOUCH_DATA_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for SAR_TOUCH_DATA_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for SAR_TOUCH_DATA_SEL {}
+impl crate::FieldReader<SAR_TOUCH_DATA_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<SAR_TOUCH_DATA_SEL> {
+        match self.bits {
+            0 => Some(SAR_TOUCH_DATA_SEL::Raw),
+            2 => Some(SAR_TOUCH_DATA_SEL::Benchmark),
+            3 => Some(SAR_TOUCH_DATA_SEL::Smooth),
+            _ => None,
+        }
+    }
+    #[doc = "Raw touch data."]
+    #[inline(always)]
+    pub fn is_raw(&self) -> bool {
+        *self == SAR_TOUCH_DATA_SEL::Raw
+    }
+    #[doc = "Benchmark data."]
+    #[inline(always)]
+    pub fn is_benchmark(&self) -> bool {
+        *self == SAR_TOUCH_DATA_SEL::Benchmark
+    }
+    #[doc = "Smooth (filtered) data."]
+    #[inline(always)]
+    pub fn is_smooth(&self) -> bool {
+        *self == SAR_TOUCH_DATA_SEL::Smooth
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, SAR_TOUCH_DATA_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Raw touch data."]
+    #[inline(always)]
+    pub fn raw(self) -> &'a mut REG::W {
+        self.variant(SAR_TOUCH_DATA_SEL::Raw)
+    }
+    #[doc = "Benchmark data."]
+    #[inline(always)]
+    pub fn benchmark(self) -> &'a mut REG::W {
+        self.variant(SAR_TOUCH_DATA_SEL::Benchmark)
+    }
+    #[doc = "Smooth (filtered) data."]
+    #[inline(always)]
+    pub fn smooth(self) -> &'a mut REG::W {
+        self.variant(SAR_TOUCH_DATA_SEL::Smooth)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +91,8 @@ impl R {
     }
     #[doc = "Bits 16:17 - 3: smooth data 2: baseline 1,0: raw_data"]
     #[inline(always)]
-    pub fn sar_touch_data_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 16) & 3) as u8)
+    pub fn sar_touch_data_sel(&self) -> crate::FieldReader<SAR_TOUCH_DATA_SEL> {
+        <crate::FieldReader<SAR_TOUCH_DATA_SEL>>::new(((self.bits >> 16) & 3) as u8)
     }
     #[doc = "Bit 18 - touch_denoise_done"]
     #[inline(always)]
@@ -69,8 +139,10 @@ impl W {
     }
     #[doc = "Bits 16:17 - 3: smooth data 2: baseline 1,0: raw_data"]
     #[inline(always)]
-    pub fn sar_touch_data_sel(&mut self) -> crate::FieldWriter<'_, SAR_TOUCH_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, SAR_TOUCH_CONF_SPEC, 2>>::new(self, 16)
+    pub fn sar_touch_data_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SAR_TOUCH_CONF_SPEC, 2, SAR_TOUCH_DATA_SEL> {
+        <crate::FieldWriter<'_, SAR_TOUCH_CONF_SPEC, 2, SAR_TOUCH_DATA_SEL>>::new(self, 16)
     }
     #[doc = "Bits 20:23 - indicate which pad is approach pad2"]
     #[inline(always)]

@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BIT_ORDER {
+    #[doc = "0: Do not reverse valid data bit order."]
+    Normal   = 0,
+    #[doc = "1: Reverse valid data bit order."]
+    Reversed = 1,
+}
+impl From<BIT_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: BIT_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<BIT_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BIT_ORDER {
+        match self.bits {
+            false => BIT_ORDER::Normal,
+            true => BIT_ORDER::Reversed,
+        }
+    }
+    #[doc = "Do not reverse valid data bit order."]
+    #[inline(always)]
+    pub fn is_normal(&self) -> bool {
+        *self == BIT_ORDER::Normal
+    }
+    #[doc = "Reverse valid data bit order."]
+    #[inline(always)]
+    pub fn is_reversed(&self) -> bool {
+        *self == BIT_ORDER::Reversed
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, BIT_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Do not reverse valid data bit order."]
+    #[inline(always)]
+    pub fn normal(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::Normal)
+    }
+    #[doc = "Reverse valid data bit order."]
+    #[inline(always)]
+    pub fn reversed(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::Reversed)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -91,8 +141,8 @@ impl R {
     }
     #[doc = "Bit 18 - I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first."]
     #[inline(always)]
-    pub fn tx_bit_order(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
+    pub fn tx_bit_order(&self) -> crate::BitReader<BIT_ORDER> {
+        <crate::BitReader<BIT_ORDER>>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - 1: Enable I2S TDM Tx mode . 0: Disable."]
     #[inline(always)]
@@ -214,8 +264,8 @@ impl W {
     }
     #[doc = "Bit 18 - I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first."]
     #[inline(always)]
-    pub fn tx_bit_order(&mut self) -> crate::BitWriter<'_, TX_CONF_SPEC> {
-        <crate::BitWriter<'_, TX_CONF_SPEC>>::new(self, 18)
+    pub fn tx_bit_order(&mut self) -> crate::BitWriter<'_, TX_CONF_SPEC, BIT_ORDER> {
+        <crate::BitWriter<'_, TX_CONF_SPEC, BIT_ORDER>>::new(self, 18)
     }
     #[doc = "Bit 19 - 1: Enable I2S TDM Tx mode . 0: Disable."]
     #[inline(always)]

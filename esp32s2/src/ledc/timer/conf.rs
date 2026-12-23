@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit is used to select clock for timer %s. When this bit is set to 1 LEDC_APB_CLK_SEL\\[1:0\\] should be 1, otherwise the timer clock may be not accurate. 0: LEDC_PWM_CLK. 1: REF_TICK.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TICK_SEL {
+    #[doc = "0: LEDC_PWM_CLK (selected by APB_CLK_SEL)."]
+    LedcPwmClk = 0,
+    #[doc = "1: REF_TICK."]
+    RefTick    = 1,
+}
+impl From<TICK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: TICK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TICK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TICK_SEL {
+        match self.bits {
+            false => TICK_SEL::LedcPwmClk,
+            true => TICK_SEL::RefTick,
+        }
+    }
+    #[doc = "LEDC_PWM_CLK (selected by APB_CLK_SEL)."]
+    #[inline(always)]
+    pub fn is_ledc_pwm_clk(&self) -> bool {
+        *self == TICK_SEL::LedcPwmClk
+    }
+    #[doc = "REF_TICK."]
+    #[inline(always)]
+    pub fn is_ref_tick(&self) -> bool {
+        *self == TICK_SEL::RefTick
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TICK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "LEDC_PWM_CLK (selected by APB_CLK_SEL)."]
+    #[inline(always)]
+    pub fn ledc_pwm_clk(self) -> &'a mut REG::W {
+        self.variant(TICK_SEL::LedcPwmClk)
+    }
+    #[doc = "REF_TICK."]
+    #[inline(always)]
+    pub fn ref_tick(self) -> &'a mut REG::W {
+        self.variant(TICK_SEL::RefTick)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 24 - This bit is used to select clock for timer %s. When this bit is set to 1 LEDC_APB_CLK_SEL\\[1:0\\] should be 1, otherwise the timer clock may be not accurate. 0: LEDC_PWM_CLK. 1: REF_TICK."]
     #[inline(always)]
-    pub fn tick_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 24) & 1) != 0)
+    pub fn tick_sel(&self) -> crate::BitReader<TICK_SEL> {
+        <crate::BitReader<TICK_SEL>>::new(((self.bits >> 24) & 1) != 0)
     }
 }
 impl W {
@@ -69,8 +119,8 @@ impl W {
     }
     #[doc = "Bit 24 - This bit is used to select clock for timer %s. When this bit is set to 1 LEDC_APB_CLK_SEL\\[1:0\\] should be 1, otherwise the timer clock may be not accurate. 0: LEDC_PWM_CLK. 1: REF_TICK."]
     #[inline(always)]
-    pub fn tick_sel(&mut self) -> crate::BitWriter<'_, CONF_SPEC> {
-        <crate::BitWriter<'_, CONF_SPEC>>::new(self, 24)
+    pub fn tick_sel(&mut self) -> crate::BitWriter<'_, CONF_SPEC, TICK_SEL> {
+        <crate::BitWriter<'_, CONF_SPEC, TICK_SEL>>::new(self, 24)
     }
     #[doc = "Bit 25 - Set this bit to update LEDC_CLK_DIV_TIMER%s and LEDC_TIMER%s_DUTY_RES."]
     #[inline(always)]

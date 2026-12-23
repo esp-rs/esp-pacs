@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Update method for active register of PWM timer0 period, 0: immediate, 1: TEZ, 2: sync, 3: TEZ | sync. TEZ here and below means timer equal zero event\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum PERIOD_UPMETHOD {
+    #[doc = "0: Update immediately."]
+    Immediate = 0,
+    #[doc = "1: Update on TEZ."]
+    Tez       = 1,
+    #[doc = "2: Update on sync."]
+    Sync      = 2,
+    #[doc = "3: Update on TEZ or sync."]
+    TezOrSync = 3,
+}
+impl From<PERIOD_UPMETHOD> for u8 {
+    #[inline(always)]
+    fn from(variant: PERIOD_UPMETHOD) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for PERIOD_UPMETHOD {
+    type Ux = u8;
+}
+impl crate::IsEnum for PERIOD_UPMETHOD {}
+impl crate::FieldReader<PERIOD_UPMETHOD> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PERIOD_UPMETHOD {
+        match self.bits {
+            0 => PERIOD_UPMETHOD::Immediate,
+            1 => PERIOD_UPMETHOD::Tez,
+            2 => PERIOD_UPMETHOD::Sync,
+            3 => PERIOD_UPMETHOD::TezOrSync,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Update immediately."]
+    #[inline(always)]
+    pub fn is_immediate(&self) -> bool {
+        *self == PERIOD_UPMETHOD::Immediate
+    }
+    #[doc = "Update on TEZ."]
+    #[inline(always)]
+    pub fn is_tez(&self) -> bool {
+        *self == PERIOD_UPMETHOD::Tez
+    }
+    #[doc = "Update on sync."]
+    #[inline(always)]
+    pub fn is_sync(&self) -> bool {
+        *self == PERIOD_UPMETHOD::Sync
+    }
+    #[doc = "Update on TEZ or sync."]
+    #[inline(always)]
+    pub fn is_tez_or_sync(&self) -> bool {
+        *self == PERIOD_UPMETHOD::TezOrSync
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, PERIOD_UPMETHOD, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Update immediately."]
+    #[inline(always)]
+    pub fn immediate(self) -> &'a mut REG::W {
+        self.variant(PERIOD_UPMETHOD::Immediate)
+    }
+    #[doc = "Update on TEZ."]
+    #[inline(always)]
+    pub fn tez(self) -> &'a mut REG::W {
+        self.variant(PERIOD_UPMETHOD::Tez)
+    }
+    #[doc = "Update on sync."]
+    #[inline(always)]
+    pub fn sync(self) -> &'a mut REG::W {
+        self.variant(PERIOD_UPMETHOD::Sync)
+    }
+    #[doc = "Update on TEZ or sync."]
+    #[inline(always)]
+    pub fn tez_or_sync(self) -> &'a mut REG::W {
+        self.variant(PERIOD_UPMETHOD::TezOrSync)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +109,8 @@ impl R {
     }
     #[doc = "Bits 24:25 - Update method for active register of PWM timer0 period, 0: immediate, 1: TEZ, 2: sync, 3: TEZ | sync. TEZ here and below means timer equal zero event"]
     #[inline(always)]
-    pub fn period_upmethod(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 24) & 3) as u8)
+    pub fn period_upmethod(&self) -> crate::FieldReader<PERIOD_UPMETHOD> {
+        <crate::FieldReader<PERIOD_UPMETHOD>>::new(((self.bits >> 24) & 3) as u8)
     }
 }
 impl W {
@@ -49,8 +132,10 @@ impl W {
     }
     #[doc = "Bits 24:25 - Update method for active register of PWM timer0 period, 0: immediate, 1: TEZ, 2: sync, 3: TEZ | sync. TEZ here and below means timer equal zero event"]
     #[inline(always)]
-    pub fn period_upmethod(&mut self) -> crate::FieldWriter<'_, CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, CFG0_SPEC, 2>>::new(self, 24)
+    pub fn period_upmethod(
+        &mut self,
+    ) -> crate::FieldWriter<'_, CFG0_SPEC, 2, PERIOD_UPMETHOD, crate::Safe> {
+        <crate::FieldWriter<'_, CFG0_SPEC, 2, PERIOD_UPMETHOD, crate::Safe>>::new(self, 24)
     }
 }
 #[doc = "`CFG0` register"]

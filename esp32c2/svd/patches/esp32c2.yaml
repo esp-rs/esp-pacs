@@ -16,6 +16,7 @@ _include:
   - "_timg.yml"
   - "_xts_aes.yml"
   - "_mmu_table.yml"
+  - "enumerated_values.yml"
 
 RNG:
   _modify:

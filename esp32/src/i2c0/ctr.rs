@@ -108,6 +108,156 @@ where
         self.variant(SCL_FORCE_OUT::OpenDrain)
     }
 }
+#[doc = "Set this bit to sample data in SCL low level. clear this bit to sample data in SCL high level.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SAMPLE_SCL_LEVEL {
+    #[doc = "0: Sample SDA data on SCL high level."]
+    High = 0,
+    #[doc = "1: Sample SDA data on SCL low level."]
+    Low  = 1,
+}
+impl From<SAMPLE_SCL_LEVEL> for bool {
+    #[inline(always)]
+    fn from(variant: SAMPLE_SCL_LEVEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<SAMPLE_SCL_LEVEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SAMPLE_SCL_LEVEL {
+        match self.bits {
+            false => SAMPLE_SCL_LEVEL::High,
+            true => SAMPLE_SCL_LEVEL::Low,
+        }
+    }
+    #[doc = "Sample SDA data on SCL high level."]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == SAMPLE_SCL_LEVEL::High
+    }
+    #[doc = "Sample SDA data on SCL low level."]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == SAMPLE_SCL_LEVEL::Low
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, SAMPLE_SCL_LEVEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Sample SDA data on SCL high level."]
+    #[inline(always)]
+    pub fn high(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_SCL_LEVEL::High)
+    }
+    #[doc = "Sample SDA data on SCL low level."]
+    #[inline(always)]
+    pub fn low(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_SCL_LEVEL::Low)
+    }
+}
+#[doc = "Set this bit to configure the module as i2c master clear this bit to configure the module as i2c slave.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MS_MODE {
+    #[doc = "0: Slave mode."]
+    Slave  = 0,
+    #[doc = "1: Master mode."]
+    Master = 1,
+}
+impl From<MS_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: MS_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MS_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MS_MODE {
+        match self.bits {
+            false => MS_MODE::Slave,
+            true => MS_MODE::Master,
+        }
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn is_slave(&self) -> bool {
+        *self == MS_MODE::Slave
+    }
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn is_master(&self) -> bool {
+        *self == MS_MODE::Master
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MS_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn slave(self) -> &'a mut REG::W {
+        self.variant(MS_MODE::Slave)
+    }
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn master(self) -> &'a mut REG::W {
+        self.variant(MS_MODE::Master)
+    }
+}
+#[doc = "This bit is used to control the sending mode for data need to be send. 1: receive data from most significant bit 0: receive data from least significant bit\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BIT_ORDER {
+    #[doc = "0: Most significant bit first."]
+    MsbFirst = 0,
+    #[doc = "1: Least significant bit first."]
+    LsbFirst = 1,
+}
+impl From<BIT_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: BIT_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<BIT_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BIT_ORDER {
+        match self.bits {
+            false => BIT_ORDER::MsbFirst,
+            true => BIT_ORDER::LsbFirst,
+        }
+    }
+    #[doc = "Most significant bit first."]
+    #[inline(always)]
+    pub fn is_msb_first(&self) -> bool {
+        *self == BIT_ORDER::MsbFirst
+    }
+    #[doc = "Least significant bit first."]
+    #[inline(always)]
+    pub fn is_lsb_first(&self) -> bool {
+        *self == BIT_ORDER::LsbFirst
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, BIT_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Most significant bit first."]
+    #[inline(always)]
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::MsbFirst)
+    }
+    #[doc = "Least significant bit first."]
+    #[inline(always)]
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::LsbFirst)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -126,13 +276,13 @@ impl R {
     }
     #[doc = "Bit 2 - Set this bit to sample data in SCL low level. clear this bit to sample data in SCL high level."]
     #[inline(always)]
-    pub fn sample_scl_level(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
+    pub fn sample_scl_level(&self) -> crate::BitReader<SAMPLE_SCL_LEVEL> {
+        <crate::BitReader<SAMPLE_SCL_LEVEL>>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 4 - Set this bit to configure the module as i2c master clear this bit to configure the module as i2c slave."]
     #[inline(always)]
-    pub fn ms_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
+    pub fn ms_mode(&self) -> crate::BitReader<MS_MODE> {
+        <crate::BitReader<MS_MODE>>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - Set this bit to start sending data in txfifo."]
     #[inline(always)]
@@ -141,13 +291,13 @@ impl R {
     }
     #[doc = "Bit 6 - This bit is used to control the sending mode for data need to be send. 1: receive data from most significant bit 0: receive data from least significant bit"]
     #[inline(always)]
-    pub fn tx_lsb_first(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
+    pub fn tx_lsb_first(&self) -> crate::BitReader<BIT_ORDER> {
+        <crate::BitReader<BIT_ORDER>>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - This bit is used to control the storage mode for received datas. 1: receive data from most significant bit 0: receive data from least significant bit"]
     #[inline(always)]
-    pub fn rx_lsb_first(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
+    pub fn rx_lsb_first(&self) -> crate::BitReader<BIT_ORDER> {
+        <crate::BitReader<BIT_ORDER>>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - This is the clock gating control bit for reading or writing registers."]
     #[inline(always)]
@@ -174,13 +324,13 @@ impl W {
     }
     #[doc = "Bit 2 - Set this bit to sample data in SCL low level. clear this bit to sample data in SCL high level."]
     #[inline(always)]
-    pub fn sample_scl_level(&mut self) -> crate::BitWriter<'_, CTR_SPEC> {
-        <crate::BitWriter<'_, CTR_SPEC>>::new(self, 2)
+    pub fn sample_scl_level(&mut self) -> crate::BitWriter<'_, CTR_SPEC, SAMPLE_SCL_LEVEL> {
+        <crate::BitWriter<'_, CTR_SPEC, SAMPLE_SCL_LEVEL>>::new(self, 2)
     }
     #[doc = "Bit 4 - Set this bit to configure the module as i2c master clear this bit to configure the module as i2c slave."]
     #[inline(always)]
-    pub fn ms_mode(&mut self) -> crate::BitWriter<'_, CTR_SPEC> {
-        <crate::BitWriter<'_, CTR_SPEC>>::new(self, 4)
+    pub fn ms_mode(&mut self) -> crate::BitWriter<'_, CTR_SPEC, MS_MODE> {
+        <crate::BitWriter<'_, CTR_SPEC, MS_MODE>>::new(self, 4)
     }
     #[doc = "Bit 5 - Set this bit to start sending data in txfifo."]
     #[inline(always)]
@@ -189,13 +339,13 @@ impl W {
     }
     #[doc = "Bit 6 - This bit is used to control the sending mode for data need to be send. 1: receive data from most significant bit 0: receive data from least significant bit"]
     #[inline(always)]
-    pub fn tx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC> {
-        <crate::BitWriter<'_, CTR_SPEC>>::new(self, 6)
+    pub fn tx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC, BIT_ORDER> {
+        <crate::BitWriter<'_, CTR_SPEC, BIT_ORDER>>::new(self, 6)
     }
     #[doc = "Bit 7 - This bit is used to control the storage mode for received datas. 1: receive data from most significant bit 0: receive data from least significant bit"]
     #[inline(always)]
-    pub fn rx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC> {
-        <crate::BitWriter<'_, CTR_SPEC>>::new(self, 7)
+    pub fn rx_lsb_first(&mut self) -> crate::BitWriter<'_, CTR_SPEC, BIT_ORDER> {
+        <crate::BitWriter<'_, CTR_SPEC, BIT_ORDER>>::new(self, 7)
     }
     #[doc = "Bit 8 - This is the clock gating control bit for reading or writing registers."]
     #[inline(always)]

@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "1: ADC_DATA > = threshold, generate interrupt. 0: ADC_DATA < threshold, generate interrupt.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum THRES_MODE {
+    #[doc = "0: Generate interrupt when ADC data is less than threshold."]
+    LessThan       = 0,
+    #[doc = "1: Generate interrupt when ADC data is greater than or equal to threshold."]
+    GreaterOrEqual = 1,
+}
+impl From<THRES_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: THRES_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<THRES_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> THRES_MODE {
+        match self.bits {
+            false => THRES_MODE::LessThan,
+            true => THRES_MODE::GreaterOrEqual,
+        }
+    }
+    #[doc = "Generate interrupt when ADC data is less than threshold."]
+    #[inline(always)]
+    pub fn is_less_than(&self) -> bool {
+        *self == THRES_MODE::LessThan
+    }
+    #[doc = "Generate interrupt when ADC data is greater than or equal to threshold."]
+    #[inline(always)]
+    pub fn is_greater_or_equal(&self) -> bool {
+        *self == THRES_MODE::GreaterOrEqual
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, THRES_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Generate interrupt when ADC data is less than threshold."]
+    #[inline(always)]
+    pub fn less_than(self) -> &'a mut REG::W {
+        self.variant(THRES_MODE::LessThan)
+    }
+    #[doc = "Generate interrupt when ADC data is greater than or equal to threshold."]
+    #[inline(always)]
+    pub fn greater_or_equal(self) -> &'a mut REG::W {
+        self.variant(THRES_MODE::GreaterOrEqual)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,13 +71,13 @@ impl R {
     }
     #[doc = "Bit 2 - 1: ADC_DATA > = threshold, generate interrupt. 0: ADC_DATA < threshold, generate interrupt."]
     #[inline(always)]
-    pub fn adc2_thres_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
+    pub fn adc2_thres_mode(&self) -> crate::BitReader<THRES_MODE> {
+        <crate::BitReader<THRES_MODE>>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - 1: ADC_DATA > = threshold, generate interrupt. 0: ADC_DATA < threshold, generate interrupt."]
     #[inline(always)]
-    pub fn adc1_thres_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
+    pub fn adc1_thres_mode(&self) -> crate::BitReader<THRES_MODE> {
+        <crate::BitReader<THRES_MODE>>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bits 4:16 - ADC2 threshold."]
     #[inline(always)]
@@ -64,13 +114,13 @@ impl W {
     }
     #[doc = "Bit 2 - 1: ADC_DATA > = threshold, generate interrupt. 0: ADC_DATA < threshold, generate interrupt."]
     #[inline(always)]
-    pub fn adc2_thres_mode(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
-        <crate::BitWriter<'_, THRES_CTRL_SPEC>>::new(self, 2)
+    pub fn adc2_thres_mode(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC, THRES_MODE> {
+        <crate::BitWriter<'_, THRES_CTRL_SPEC, THRES_MODE>>::new(self, 2)
     }
     #[doc = "Bit 3 - 1: ADC_DATA > = threshold, generate interrupt. 0: ADC_DATA < threshold, generate interrupt."]
     #[inline(always)]
-    pub fn adc1_thres_mode(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC> {
-        <crate::BitWriter<'_, THRES_CTRL_SPEC>>::new(self, 3)
+    pub fn adc1_thres_mode(&mut self) -> crate::BitWriter<'_, THRES_CTRL_SPEC, THRES_MODE> {
+        <crate::BitWriter<'_, THRES_CTRL_SPEC, THRES_MODE>>::new(self, 3)
     }
     #[doc = "Bits 4:16 - ADC2 threshold."]
     #[inline(always)]

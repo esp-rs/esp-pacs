@@ -8,6 +8,206 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "write this bit to specify the LOOP instruction condition mode of bitscrambler rx core, 0: use the little than operator to get the condition, 1: use not equal operator to get the condition\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum COND_MODE {
+    #[doc = "0: Use less-than operator for LOOP condition."]
+    LessThan = 0,
+    #[doc = "1: Use not-equal operator for LOOP condition."]
+    NotEqual = 1,
+}
+impl From<COND_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: COND_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<COND_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> COND_MODE {
+        match self.bits {
+            false => COND_MODE::LessThan,
+            true => COND_MODE::NotEqual,
+        }
+    }
+    #[doc = "Use less-than operator for LOOP condition."]
+    #[inline(always)]
+    pub fn is_less_than(&self) -> bool {
+        *self == COND_MODE::LessThan
+    }
+    #[doc = "Use not-equal operator for LOOP condition."]
+    #[inline(always)]
+    pub fn is_not_equal(&self) -> bool {
+        *self == COND_MODE::NotEqual
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, COND_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Use less-than operator for LOOP condition."]
+    #[inline(always)]
+    pub fn less_than(self) -> &'a mut REG::W {
+        self.variant(COND_MODE::LessThan)
+    }
+    #[doc = "Use not-equal operator for LOOP condition."]
+    #[inline(always)]
+    pub fn not_equal(self) -> &'a mut REG::W {
+        self.variant(COND_MODE::NotEqual)
+    }
+}
+#[doc = "write this bit to set the bitscrambler rx core fetch instruction mode, 0: prefetch by reset, 1: fetch by instrutions\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FETCH_MODE {
+    #[doc = "0: Prefetch instruction on reset."]
+    PrefetchByReset    = 0,
+    #[doc = "1: Fetch by instructions."]
+    FetchByInstruction = 1,
+}
+impl From<FETCH_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: FETCH_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<FETCH_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> FETCH_MODE {
+        match self.bits {
+            false => FETCH_MODE::PrefetchByReset,
+            true => FETCH_MODE::FetchByInstruction,
+        }
+    }
+    #[doc = "Prefetch instruction on reset."]
+    #[inline(always)]
+    pub fn is_prefetch_by_reset(&self) -> bool {
+        *self == FETCH_MODE::PrefetchByReset
+    }
+    #[doc = "Fetch by instructions."]
+    #[inline(always)]
+    pub fn is_fetch_by_instruction(&self) -> bool {
+        *self == FETCH_MODE::FetchByInstruction
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, FETCH_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Prefetch instruction on reset."]
+    #[inline(always)]
+    pub fn prefetch_by_reset(self) -> &'a mut REG::W {
+        self.variant(FETCH_MODE::PrefetchByReset)
+    }
+    #[doc = "Fetch by instructions."]
+    #[inline(always)]
+    pub fn fetch_by_instruction(self) -> &'a mut REG::W {
+        self.variant(FETCH_MODE::FetchByInstruction)
+    }
+}
+#[doc = "write this bit to set the bitscrambler rx core halt mode when rx_halt is set, 0: wait write data back done, , 1: ignore write data back\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HALT_MODE {
+    #[doc = "0: Wait for write-back data done before halting."]
+    WaitWriteBack   = 0,
+    #[doc = "1: Ignore write-back data when halting."]
+    IgnoreWriteBack = 1,
+}
+impl From<HALT_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: HALT_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<HALT_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> HALT_MODE {
+        match self.bits {
+            false => HALT_MODE::WaitWriteBack,
+            true => HALT_MODE::IgnoreWriteBack,
+        }
+    }
+    #[doc = "Wait for write-back data done before halting."]
+    #[inline(always)]
+    pub fn is_wait_write_back(&self) -> bool {
+        *self == HALT_MODE::WaitWriteBack
+    }
+    #[doc = "Ignore write-back data when halting."]
+    #[inline(always)]
+    pub fn is_ignore_write_back(&self) -> bool {
+        *self == HALT_MODE::IgnoreWriteBack
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, HALT_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Wait for write-back data done before halting."]
+    #[inline(always)]
+    pub fn wait_write_back(self) -> &'a mut REG::W {
+        self.variant(HALT_MODE::WaitWriteBack)
+    }
+    #[doc = "Ignore write-back data when halting."]
+    #[inline(always)]
+    pub fn ignore_write_back(self) -> &'a mut REG::W {
+        self.variant(HALT_MODE::IgnoreWriteBack)
+    }
+}
+#[doc = "write this bit to set the bitscrambler rx core read data mode when EOF received.0: wait read data, 1: ignore read data\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RD_DUMMY {
+    #[doc = "0: Wait for read data when EOF is received."]
+    WaitReadData   = 0,
+    #[doc = "1: Ignore read data when EOF is received."]
+    IgnoreReadData = 1,
+}
+impl From<RD_DUMMY> for bool {
+    #[inline(always)]
+    fn from(variant: RD_DUMMY) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RD_DUMMY> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RD_DUMMY {
+        match self.bits {
+            false => RD_DUMMY::WaitReadData,
+            true => RD_DUMMY::IgnoreReadData,
+        }
+    }
+    #[doc = "Wait for read data when EOF is received."]
+    #[inline(always)]
+    pub fn is_wait_read_data(&self) -> bool {
+        *self == RD_DUMMY::WaitReadData
+    }
+    #[doc = "Ignore read data when EOF is received."]
+    #[inline(always)]
+    pub fn is_ignore_read_data(&self) -> bool {
+        *self == RD_DUMMY::IgnoreReadData
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RD_DUMMY>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Wait for read data when EOF is received."]
+    #[inline(always)]
+    pub fn wait_read_data(self) -> &'a mut REG::W {
+        self.variant(RD_DUMMY::WaitReadData)
+    }
+    #[doc = "Ignore read data when EOF is received."]
+    #[inline(always)]
+    pub fn ignore_read_data(self) -> &'a mut REG::W {
+        self.variant(RD_DUMMY::IgnoreReadData)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,23 +236,23 @@ impl R {
     }
     #[doc = "Bit 4 - write this bit to specify the LOOP instruction condition mode of bitscrambler rx core, 0: use the little than operator to get the condition, 1: use not equal operator to get the condition"]
     #[inline(always)]
-    pub fn rx_cond_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 4) & 1) != 0)
+    pub fn rx_cond_mode(&self) -> crate::BitReader<COND_MODE> {
+        <crate::BitReader<COND_MODE>>::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - write this bit to set the bitscrambler rx core fetch instruction mode, 0: prefetch by reset, 1: fetch by instrutions"]
     #[inline(always)]
-    pub fn rx_fetch_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
+    pub fn rx_fetch_mode(&self) -> crate::BitReader<FETCH_MODE> {
+        <crate::BitReader<FETCH_MODE>>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - write this bit to set the bitscrambler rx core halt mode when rx_halt is set, 0: wait write data back done, , 1: ignore write data back"]
     #[inline(always)]
-    pub fn rx_halt_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
+    pub fn rx_halt_mode(&self) -> crate::BitReader<HALT_MODE> {
+        <crate::BitReader<HALT_MODE>>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - write this bit to set the bitscrambler rx core read data mode when EOF received.0: wait read data, 1: ignore read data"]
     #[inline(always)]
-    pub fn rx_rd_dummy(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
+    pub fn rx_rd_dummy(&self) -> crate::BitReader<RD_DUMMY> {
+        <crate::BitReader<RD_DUMMY>>::new(((self.bits >> 7) & 1) != 0)
     }
 }
 impl W {
@@ -84,23 +284,23 @@ impl W {
     }
     #[doc = "Bit 4 - write this bit to specify the LOOP instruction condition mode of bitscrambler rx core, 0: use the little than operator to get the condition, 1: use not equal operator to get the condition"]
     #[inline(always)]
-    pub fn rx_cond_mode(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC> {
-        <crate::BitWriter<'_, RX_CTRL_SPEC>>::new(self, 4)
+    pub fn rx_cond_mode(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC, COND_MODE> {
+        <crate::BitWriter<'_, RX_CTRL_SPEC, COND_MODE>>::new(self, 4)
     }
     #[doc = "Bit 5 - write this bit to set the bitscrambler rx core fetch instruction mode, 0: prefetch by reset, 1: fetch by instrutions"]
     #[inline(always)]
-    pub fn rx_fetch_mode(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC> {
-        <crate::BitWriter<'_, RX_CTRL_SPEC>>::new(self, 5)
+    pub fn rx_fetch_mode(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC, FETCH_MODE> {
+        <crate::BitWriter<'_, RX_CTRL_SPEC, FETCH_MODE>>::new(self, 5)
     }
     #[doc = "Bit 6 - write this bit to set the bitscrambler rx core halt mode when rx_halt is set, 0: wait write data back done, , 1: ignore write data back"]
     #[inline(always)]
-    pub fn rx_halt_mode(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC> {
-        <crate::BitWriter<'_, RX_CTRL_SPEC>>::new(self, 6)
+    pub fn rx_halt_mode(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC, HALT_MODE> {
+        <crate::BitWriter<'_, RX_CTRL_SPEC, HALT_MODE>>::new(self, 6)
     }
     #[doc = "Bit 7 - write this bit to set the bitscrambler rx core read data mode when EOF received.0: wait read data, 1: ignore read data"]
     #[inline(always)]
-    pub fn rx_rd_dummy(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC> {
-        <crate::BitWriter<'_, RX_CTRL_SPEC>>::new(self, 7)
+    pub fn rx_rd_dummy(&mut self) -> crate::BitWriter<'_, RX_CTRL_SPEC, RD_DUMMY> {
+        <crate::BitWriter<'_, RX_CTRL_SPEC, RD_DUMMY>>::new(self, 7)
     }
     #[doc = "Bit 8 - write this bit to reset the bitscrambler rx fifo"]
     #[inline(always)]

@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the clock source of RMT.\\\\ 0: XTAL_CLK\\\\ 1 (default): RC_FAST_CLK\\\\ 2: PLL_F80M_CLK\\\\\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum SCLK_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F80M_CLK."]
+    PllF80m = 2,
+}
+impl From<SCLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: SCLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for SCLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for SCLK_SEL {}
+impl crate::FieldReader<SCLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<SCLK_SEL> {
+        match self.bits {
+            0 => Some(SCLK_SEL::Xtal),
+            1 => Some(SCLK_SEL::RcFast),
+            2 => Some(SCLK_SEL::PllF80m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == SCLK_SEL::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == SCLK_SEL::RcFast
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == SCLK_SEL::PllF80m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, SCLK_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(SCLK_SEL::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(SCLK_SEL::RcFast)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(SCLK_SEL::PllF80m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +101,8 @@ impl R {
     }
     #[doc = "Bits 20:21 - Configures the clock source of RMT.\\\\ 0: XTAL_CLK\\\\ 1 (default): RC_FAST_CLK\\\\ 2: PLL_F80M_CLK\\\\"]
     #[inline(always)]
-    pub fn sclk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
+    pub fn sclk_sel(&self) -> crate::FieldReader<SCLK_SEL> {
+        <crate::FieldReader<SCLK_SEL>>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bit 22 - Set 1 to enable rmt function clock"]
     #[inline(always)]
@@ -64,8 +134,8 @@ impl W {
     }
     #[doc = "Bits 20:21 - Configures the clock source of RMT.\\\\ 0: XTAL_CLK\\\\ 1 (default): RC_FAST_CLK\\\\ 2: PLL_F80M_CLK\\\\"]
     #[inline(always)]
-    pub fn sclk_sel(&mut self) -> crate::FieldWriter<'_, RMT_SCLK_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, RMT_SCLK_CONF_SPEC, 2>>::new(self, 20)
+    pub fn sclk_sel(&mut self) -> crate::FieldWriter<'_, RMT_SCLK_CONF_SPEC, 2, SCLK_SEL> {
+        <crate::FieldWriter<'_, RMT_SCLK_CONF_SPEC, 2, SCLK_SEL>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable rmt function clock"]
     #[inline(always)]

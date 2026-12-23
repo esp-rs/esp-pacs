@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on. Can be configured in CONF state.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CLK_MODE {
+    #[doc = "0: SPI clock is off when CS becomes inactive."]
+    OffWhenInactive = 0,
+    #[doc = "1: SPI clock is delayed one cycle after CS becomes inactive."]
+    Delay1cycle     = 1,
+    #[doc = "2: SPI clock is delayed two cycles after CS becomes inactive."]
+    Delay2cycles    = 2,
+    #[doc = "3: SPI clock is always on."]
+    AlwaysOn        = 3,
+}
+impl From<CLK_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: CLK_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CLK_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for CLK_MODE {}
+impl crate::FieldReader<CLK_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CLK_MODE {
+        match self.bits {
+            0 => CLK_MODE::OffWhenInactive,
+            1 => CLK_MODE::Delay1cycle,
+            2 => CLK_MODE::Delay2cycles,
+            3 => CLK_MODE::AlwaysOn,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "SPI clock is off when CS becomes inactive."]
+    #[inline(always)]
+    pub fn is_off_when_inactive(&self) -> bool {
+        *self == CLK_MODE::OffWhenInactive
+    }
+    #[doc = "SPI clock is delayed one cycle after CS becomes inactive."]
+    #[inline(always)]
+    pub fn is_delay1cycle(&self) -> bool {
+        *self == CLK_MODE::Delay1cycle
+    }
+    #[doc = "SPI clock is delayed two cycles after CS becomes inactive."]
+    #[inline(always)]
+    pub fn is_delay2cycles(&self) -> bool {
+        *self == CLK_MODE::Delay2cycles
+    }
+    #[doc = "SPI clock is always on."]
+    #[inline(always)]
+    pub fn is_always_on(&self) -> bool {
+        *self == CLK_MODE::AlwaysOn
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CLK_MODE, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "SPI clock is off when CS becomes inactive."]
+    #[inline(always)]
+    pub fn off_when_inactive(self) -> &'a mut REG::W {
+        self.variant(CLK_MODE::OffWhenInactive)
+    }
+    #[doc = "SPI clock is delayed one cycle after CS becomes inactive."]
+    #[inline(always)]
+    pub fn delay1cycle(self) -> &'a mut REG::W {
+        self.variant(CLK_MODE::Delay1cycle)
+    }
+    #[doc = "SPI clock is delayed two cycles after CS becomes inactive."]
+    #[inline(always)]
+    pub fn delay2cycles(self) -> &'a mut REG::W {
+        self.variant(CLK_MODE::Delay2cycles)
+    }
+    #[doc = "SPI clock is always on."]
+    #[inline(always)]
+    pub fn always_on(self) -> &'a mut REG::W {
+        self.variant(CLK_MODE::AlwaysOn)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +99,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn clk_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn clk_mode(&self) -> crate::FieldReader<CLK_MODE> {
+        <crate::FieldReader<CLK_MODE>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - {CPOL, CPHA},1: support spi clk mode 1 and 3, first edge output data B\\[0\\]/B\\[7\\]. 0: support spi clk mode 0 and 2, first edge output data B\\[1\\]/B\\[6\\]."]
     #[inline(always)]
@@ -49,8 +132,8 @@ impl W {
     }
     #[doc = "Bits 0:1 - SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn clk_mode(&mut self) -> crate::FieldWriter<'_, CTRL1_SPEC, 2> {
-        <crate::FieldWriter<'_, CTRL1_SPEC, 2>>::new(self, 0)
+    pub fn clk_mode(&mut self) -> crate::FieldWriter<'_, CTRL1_SPEC, 2, CLK_MODE, crate::Safe> {
+        <crate::FieldWriter<'_, CTRL1_SPEC, 2, CLK_MODE, crate::Safe>>::new(self, 0)
     }
     #[doc = "Bit 2 - {CPOL, CPHA},1: support spi clk mode 1 and 3, first edge output data B\\[0\\]/B\\[7\\]. 0: support spi clk mode 0 and 2, first edge output data B\\[1\\]/B\\[6\\]."]
     #[inline(always)]

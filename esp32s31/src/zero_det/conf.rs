@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "cfg channel scan mode ,0 means one trigger scan all mask channel, 1 means one trigger scan one mask channel\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum COMP_POLL_MODE {
+    #[doc = "0: Full scan mode: one trigger scans all enabled channels sequentially."]
+    FullScan   = 0,
+    #[doc = "1: Single-step polling mode: one trigger scans only the next enabled channel."]
+    SingleStep = 1,
+}
+impl From<COMP_POLL_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: COMP_POLL_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<COMP_POLL_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> COMP_POLL_MODE {
+        match self.bits {
+            false => COMP_POLL_MODE::FullScan,
+            true => COMP_POLL_MODE::SingleStep,
+        }
+    }
+    #[doc = "Full scan mode: one trigger scans all enabled channels sequentially."]
+    #[inline(always)]
+    pub fn is_full_scan(&self) -> bool {
+        *self == COMP_POLL_MODE::FullScan
+    }
+    #[doc = "Single-step polling mode: one trigger scans only the next enabled channel."]
+    #[inline(always)]
+    pub fn is_single_step(&self) -> bool {
+        *self == COMP_POLL_MODE::SingleStep
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, COMP_POLL_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Full scan mode: one trigger scans all enabled channels sequentially."]
+    #[inline(always)]
+    pub fn full_scan(self) -> &'a mut REG::W {
+        self.variant(COMP_POLL_MODE::FullScan)
+    }
+    #[doc = "Single-step polling mode: one trigger scans only the next enabled channel."]
+    #[inline(always)]
+    pub fn single_step(self) -> &'a mut REG::W {
+        self.variant(COMP_POLL_MODE::SingleStep)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -66,8 +116,8 @@ impl R {
     }
     #[doc = "Bit 31 - cfg channel scan mode ,0 means one trigger scan all mask channel, 1 means one trigger scan one mask channel"]
     #[inline(always)]
-    pub fn comp_poll_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
+    pub fn comp_poll_mode(&self) -> crate::BitReader<COMP_POLL_MODE> {
+        <crate::BitReader<COMP_POLL_MODE>>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
@@ -129,8 +179,8 @@ impl W {
     }
     #[doc = "Bit 31 - cfg channel scan mode ,0 means one trigger scan all mask channel, 1 means one trigger scan one mask channel"]
     #[inline(always)]
-    pub fn comp_poll_mode(&mut self) -> crate::BitWriter<'_, CONF_SPEC> {
-        <crate::BitWriter<'_, CONF_SPEC>>::new(self, 31)
+    pub fn comp_poll_mode(&mut self) -> crate::BitWriter<'_, CONF_SPEC, COMP_POLL_MODE> {
+        <crate::BitWriter<'_, CONF_SPEC, COMP_POLL_MODE>>::new(self, 31)
     }
 }
 #[doc = "`CONF` register"]

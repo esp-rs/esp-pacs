@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TWAI_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal   = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast = 1,
+}
+impl From<TWAI_CLK_SRC> for bool {
+    #[inline(always)]
+    fn from(variant: TWAI_CLK_SRC) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TWAI_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TWAI_CLK_SRC {
+        match self.bits {
+            false => TWAI_CLK_SRC::Xtal,
+            true => TWAI_CLK_SRC::RcFast,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == TWAI_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == TWAI_CLK_SRC::RcFast
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TWAI_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(TWAI_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(TWAI_CLK_SRC::RcFast)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +81,8 @@ impl R {
     }
     #[doc = "Bit 24 - Reserved"]
     #[inline(always)]
-    pub fn twai0_clk_src_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 24) & 1) != 0)
+    pub fn twai0_clk_src_sel(&self) -> crate::BitReader<TWAI_CLK_SRC> {
+        <crate::BitReader<TWAI_CLK_SRC>>::new(((self.bits >> 24) & 1) != 0)
     }
     #[doc = "Bit 25 - Reserved"]
     #[inline(always)]
@@ -41,8 +91,8 @@ impl R {
     }
     #[doc = "Bit 26 - Reserved"]
     #[inline(always)]
-    pub fn twai1_clk_src_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
+    pub fn twai1_clk_src_sel(&self) -> crate::BitReader<TWAI_CLK_SRC> {
+        <crate::BitReader<TWAI_CLK_SRC>>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - Reserved"]
     #[inline(always)]
@@ -51,8 +101,8 @@ impl R {
     }
     #[doc = "Bit 28 - Reserved"]
     #[inline(always)]
-    pub fn twai2_clk_src_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
+    pub fn twai2_clk_src_sel(&self) -> crate::BitReader<TWAI_CLK_SRC> {
+        <crate::BitReader<TWAI_CLK_SRC>>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bit 29 - Reserved"]
     #[inline(always)]
@@ -86,8 +136,10 @@ impl W {
     }
     #[doc = "Bit 24 - Reserved"]
     #[inline(always)]
-    pub fn twai0_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC>>::new(self, 24)
+    pub fn twai0_clk_src_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC, TWAI_CLK_SRC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC, TWAI_CLK_SRC>>::new(self, 24)
     }
     #[doc = "Bit 25 - Reserved"]
     #[inline(always)]
@@ -96,8 +148,10 @@ impl W {
     }
     #[doc = "Bit 26 - Reserved"]
     #[inline(always)]
-    pub fn twai1_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC>>::new(self, 26)
+    pub fn twai1_clk_src_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC, TWAI_CLK_SRC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC, TWAI_CLK_SRC>>::new(self, 26)
     }
     #[doc = "Bit 27 - Reserved"]
     #[inline(always)]
@@ -106,8 +160,10 @@ impl W {
     }
     #[doc = "Bit 28 - Reserved"]
     #[inline(always)]
-    pub fn twai2_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC>>::new(self, 28)
+    pub fn twai2_clk_src_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC, TWAI_CLK_SRC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL115_SPEC, TWAI_CLK_SRC>>::new(self, 28)
     }
     #[doc = "Bit 29 - Reserved"]
     #[inline(always)]

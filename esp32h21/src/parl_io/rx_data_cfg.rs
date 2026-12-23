@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the rxd bus width. 0: bus width is 1. 1: bus width is 2. 2: bus width is 4. 3: bus width is 8.\n\nValue on reset: 3"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum BUS_WIDTH {
+    #[doc = "0: 1-bit data bus."]
+    Bits1 = 0,
+    #[doc = "1: 2-bit data bus."]
+    Bits2 = 1,
+    #[doc = "2: 4-bit data bus."]
+    Bits4 = 2,
+    #[doc = "3: 8-bit data bus."]
+    Bits8 = 3,
+}
+impl From<BUS_WIDTH> for u8 {
+    #[inline(always)]
+    fn from(variant: BUS_WIDTH) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for BUS_WIDTH {
+    type Ux = u8;
+}
+impl crate::IsEnum for BUS_WIDTH {}
+impl crate::FieldReader<BUS_WIDTH> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<BUS_WIDTH> {
+        match self.bits {
+            0 => Some(BUS_WIDTH::Bits1),
+            1 => Some(BUS_WIDTH::Bits2),
+            2 => Some(BUS_WIDTH::Bits4),
+            3 => Some(BUS_WIDTH::Bits8),
+            _ => None,
+        }
+    }
+    #[doc = "1-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits1(&self) -> bool {
+        *self == BUS_WIDTH::Bits1
+    }
+    #[doc = "2-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits2(&self) -> bool {
+        *self == BUS_WIDTH::Bits2
+    }
+    #[doc = "4-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits4(&self) -> bool {
+        *self == BUS_WIDTH::Bits4
+    }
+    #[doc = "8-bit data bus."]
+    #[inline(always)]
+    pub fn is_bits8(&self) -> bool {
+        *self == BUS_WIDTH::Bits8
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, BUS_WIDTH>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "1-bit data bus."]
+    #[inline(always)]
+    pub fn bits1(self) -> &'a mut REG::W {
+        self.variant(BUS_WIDTH::Bits1)
+    }
+    #[doc = "2-bit data bus."]
+    #[inline(always)]
+    pub fn bits2(self) -> &'a mut REG::W {
+        self.variant(BUS_WIDTH::Bits2)
+    }
+    #[doc = "4-bit data bus."]
+    #[inline(always)]
+    pub fn bits4(self) -> &'a mut REG::W {
+        self.variant(BUS_WIDTH::Bits4)
+    }
+    #[doc = "8-bit data bus."]
+    #[inline(always)]
+    pub fn bits8(self) -> &'a mut REG::W {
+        self.variant(BUS_WIDTH::Bits8)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +109,8 @@ impl R {
     }
     #[doc = "Bits 29:31 - Configures the rxd bus width. 0: bus width is 1. 1: bus width is 2. 2: bus width is 4. 3: bus width is 8."]
     #[inline(always)]
-    pub fn rx_bus_wid_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 29) & 7) as u8)
+    pub fn rx_bus_wid_sel(&self) -> crate::FieldReader<BUS_WIDTH> {
+        <crate::FieldReader<BUS_WIDTH>>::new(((self.bits >> 29) & 7) as u8)
     }
 }
 impl W {
@@ -49,8 +132,8 @@ impl W {
     }
     #[doc = "Bits 29:31 - Configures the rxd bus width. 0: bus width is 1. 1: bus width is 2. 2: bus width is 4. 3: bus width is 8."]
     #[inline(always)]
-    pub fn rx_bus_wid_sel(&mut self) -> crate::FieldWriter<'_, RX_DATA_CFG_SPEC, 3> {
-        <crate::FieldWriter<'_, RX_DATA_CFG_SPEC, 3>>::new(self, 29)
+    pub fn rx_bus_wid_sel(&mut self) -> crate::FieldWriter<'_, RX_DATA_CFG_SPEC, 3, BUS_WIDTH> {
+        <crate::FieldWriter<'_, RX_DATA_CFG_SPEC, 3, BUS_WIDTH>>::new(self, 29)
     }
 }
 #[doc = "`RX_DATA_CFG` register"]

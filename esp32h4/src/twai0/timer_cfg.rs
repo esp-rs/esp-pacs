@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "TWAI FD timer up/down count register. 1b0: Count-down 1b1: Count-up\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TIMER_UP_DN {
+    #[doc = "0: Timer counts down."]
+    CountDown = 0,
+    #[doc = "1: Timer counts up."]
+    CountUp   = 1,
+}
+impl From<TIMER_UP_DN> for bool {
+    #[inline(always)]
+    fn from(variant: TIMER_UP_DN) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TIMER_UP_DN> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TIMER_UP_DN {
+        match self.bits {
+            false => TIMER_UP_DN::CountDown,
+            true => TIMER_UP_DN::CountUp,
+        }
+    }
+    #[doc = "Timer counts down."]
+    #[inline(always)]
+    pub fn is_count_down(&self) -> bool {
+        *self == TIMER_UP_DN::CountDown
+    }
+    #[doc = "Timer counts up."]
+    #[inline(always)]
+    pub fn is_count_up(&self) -> bool {
+        *self == TIMER_UP_DN::CountUp
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TIMER_UP_DN>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Timer counts down."]
+    #[inline(always)]
+    pub fn count_down(self) -> &'a mut REG::W {
+        self.variant(TIMER_UP_DN::CountDown)
+    }
+    #[doc = "Timer counts up."]
+    #[inline(always)]
+    pub fn count_up(self) -> &'a mut REG::W {
+        self.variant(TIMER_UP_DN::CountUp)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +71,8 @@ impl R {
     }
     #[doc = "Bit 8 - TWAI FD timer up/down count register. 1b0: Count-down 1b1: Count-up"]
     #[inline(always)]
-    pub fn timer_up_dn(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
+    pub fn timer_up_dn(&self) -> crate::BitReader<TIMER_UP_DN> {
+        <crate::BitReader<TIMER_UP_DN>>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bits 16:31 - TWAI FD timer count step register, step=reg_timer_step+1"]
     #[inline(always)]
@@ -54,8 +104,8 @@ impl W {
     }
     #[doc = "Bit 8 - TWAI FD timer up/down count register. 1b0: Count-down 1b1: Count-up"]
     #[inline(always)]
-    pub fn timer_up_dn(&mut self) -> crate::BitWriter<'_, TIMER_CFG_SPEC> {
-        <crate::BitWriter<'_, TIMER_CFG_SPEC>>::new(self, 8)
+    pub fn timer_up_dn(&mut self) -> crate::BitWriter<'_, TIMER_CFG_SPEC, TIMER_UP_DN> {
+        <crate::BitWriter<'_, TIMER_CFG_SPEC, TIMER_UP_DN>>::new(self, 8)
     }
     #[doc = "Bits 16:31 - TWAI FD timer count step register, step=reg_timer_step+1"]
     #[inline(always)]

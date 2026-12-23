@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures dead time generator %s clock selection.\\\\0: PWM_clk\\\\1: PT_clk\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CLK_SEL {
+    #[doc = "0: PWM_CLK."]
+    PwmClk = 0,
+    #[doc = "1: PT_CLK."]
+    PtClk  = 1,
+}
+impl From<CLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: CLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CLK_SEL {
+        match self.bits {
+            false => CLK_SEL::PwmClk,
+            true => CLK_SEL::PtClk,
+        }
+    }
+    #[doc = "PWM_CLK."]
+    #[inline(always)]
+    pub fn is_pwm_clk(&self) -> bool {
+        *self == CLK_SEL::PwmClk
+    }
+    #[doc = "PT_CLK."]
+    #[inline(always)]
+    pub fn is_pt_clk(&self) -> bool {
+        *self == CLK_SEL::PtClk
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "PWM_CLK."]
+    #[inline(always)]
+    pub fn pwm_clk(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::PwmClk)
+    }
+    #[doc = "PT_CLK."]
+    #[inline(always)]
+    pub fn pt_clk(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::PtClk)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -71,8 +121,8 @@ impl R {
     }
     #[doc = "Bit 17 - Configures dead time generator %s clock selection.\\\\0: PWM_clk\\\\1: PT_clk"]
     #[inline(always)]
-    pub fn db_clk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 17) & 1) != 0)
+    pub fn db_clk_sel(&self) -> crate::BitReader<CLK_SEL> {
+        <crate::BitReader<CLK_SEL>>::new(((self.bits >> 17) & 1) != 0)
     }
 }
 impl W {
@@ -139,8 +189,8 @@ impl W {
     }
     #[doc = "Bit 17 - Configures dead time generator %s clock selection.\\\\0: PWM_clk\\\\1: PT_clk"]
     #[inline(always)]
-    pub fn db_clk_sel(&mut self) -> crate::BitWriter<'_, DT_CFG_SPEC> {
-        <crate::BitWriter<'_, DT_CFG_SPEC>>::new(self, 17)
+    pub fn db_clk_sel(&mut self) -> crate::BitWriter<'_, DT_CFG_SPEC, CLK_SEL> {
+        <crate::BitWriter<'_, DT_CFG_SPEC, CLK_SEL>>::new(self, 17)
     }
 }
 #[doc = "`DT%s_CFG` register"]

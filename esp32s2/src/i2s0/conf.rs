@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Set this bit to enable slave transmitter mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SLAVE_MODE {
+    #[doc = "0: Master mode."]
+    Master = 0,
+    #[doc = "1: Slave mode."]
+    Slave  = 1,
+}
+impl From<SLAVE_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: SLAVE_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<SLAVE_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SLAVE_MODE {
+        match self.bits {
+            false => SLAVE_MODE::Master,
+            true => SLAVE_MODE::Slave,
+        }
+    }
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn is_master(&self) -> bool {
+        *self == SLAVE_MODE::Master
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn is_slave(&self) -> bool {
+        *self == SLAVE_MODE::Slave
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, SLAVE_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Master mode."]
+    #[inline(always)]
+    pub fn master(self) -> &'a mut REG::W {
+        self.variant(SLAVE_MODE::Master)
+    }
+    #[doc = "Slave mode."]
+    #[inline(always)]
+    pub fn slave(self) -> &'a mut REG::W {
+        self.variant(SLAVE_MODE::Slave)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,13 +76,13 @@ impl R {
     }
     #[doc = "Bit 6 - Set this bit to enable slave transmitter mode."]
     #[inline(always)]
-    pub fn tx_slave_mod(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
+    pub fn tx_slave_mod(&self) -> crate::BitReader<SLAVE_MODE> {
+        <crate::BitReader<SLAVE_MODE>>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - Set this bit to enable slave receiver mode."]
     #[inline(always)]
-    pub fn rx_slave_mod(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
+    pub fn rx_slave_mod(&self) -> crate::BitReader<SLAVE_MODE> {
+        <crate::BitReader<SLAVE_MODE>>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - Set this bit to transmit right channel data first."]
     #[inline(always)]
@@ -184,13 +234,13 @@ impl W {
     }
     #[doc = "Bit 6 - Set this bit to enable slave transmitter mode."]
     #[inline(always)]
-    pub fn tx_slave_mod(&mut self) -> crate::BitWriter<'_, CONF_SPEC> {
-        <crate::BitWriter<'_, CONF_SPEC>>::new(self, 6)
+    pub fn tx_slave_mod(&mut self) -> crate::BitWriter<'_, CONF_SPEC, SLAVE_MODE> {
+        <crate::BitWriter<'_, CONF_SPEC, SLAVE_MODE>>::new(self, 6)
     }
     #[doc = "Bit 7 - Set this bit to enable slave receiver mode."]
     #[inline(always)]
-    pub fn rx_slave_mod(&mut self) -> crate::BitWriter<'_, CONF_SPEC> {
-        <crate::BitWriter<'_, CONF_SPEC>>::new(self, 7)
+    pub fn rx_slave_mod(&mut self) -> crate::BitWriter<'_, CONF_SPEC, SLAVE_MODE> {
+        <crate::BitWriter<'_, CONF_SPEC, SLAVE_MODE>>::new(self, 7)
     }
     #[doc = "Bit 8 - Set this bit to transmit right channel data first."]
     #[inline(always)]

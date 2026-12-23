@@ -8,6 +8,126 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "0 : I2S Rx only stop when reg_rx_start is cleared. 1: Stop when reg_rx_start is 0 or in_suc_eof is 1. 2: Stop I2S RX when reg_rx_start is 0 or RX FIFO is full.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum RX_STOP_MODE {
+    #[doc = "0: Stop RX only when RX_START is cleared."]
+    StartClear           = 0,
+    #[doc = "1: Stop RX when RX_START is cleared or RX_EOF_NUM bytes are received."]
+    StartClearOrEof      = 1,
+    #[doc = "2: Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
+    StartClearOrFifoFull = 2,
+}
+impl From<RX_STOP_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: RX_STOP_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for RX_STOP_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for RX_STOP_MODE {}
+impl crate::FieldReader<RX_STOP_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<RX_STOP_MODE> {
+        match self.bits {
+            0 => Some(RX_STOP_MODE::StartClear),
+            1 => Some(RX_STOP_MODE::StartClearOrEof),
+            2 => Some(RX_STOP_MODE::StartClearOrFifoFull),
+            _ => None,
+        }
+    }
+    #[doc = "Stop RX only when RX_START is cleared."]
+    #[inline(always)]
+    pub fn is_start_clear(&self) -> bool {
+        *self == RX_STOP_MODE::StartClear
+    }
+    #[doc = "Stop RX when RX_START is cleared or RX_EOF_NUM bytes are received."]
+    #[inline(always)]
+    pub fn is_start_clear_or_eof(&self) -> bool {
+        *self == RX_STOP_MODE::StartClearOrEof
+    }
+    #[doc = "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
+    #[inline(always)]
+    pub fn is_start_clear_or_fifo_full(&self) -> bool {
+        *self == RX_STOP_MODE::StartClearOrFifoFull
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, RX_STOP_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Stop RX only when RX_START is cleared."]
+    #[inline(always)]
+    pub fn start_clear(self) -> &'a mut REG::W {
+        self.variant(RX_STOP_MODE::StartClear)
+    }
+    #[doc = "Stop RX when RX_START is cleared or RX_EOF_NUM bytes are received."]
+    #[inline(always)]
+    pub fn start_clear_or_eof(self) -> &'a mut REG::W {
+        self.variant(RX_STOP_MODE::StartClearOrEof)
+    }
+    #[doc = "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
+    #[inline(always)]
+    pub fn start_clear_or_fifo_full(self) -> &'a mut REG::W {
+        self.variant(RX_STOP_MODE::StartClearOrFifoFull)
+    }
+}
+#[doc = "I2S Rx bit endian. 1:small endian, the LSB is received first. 0:big endian, the MSB is received first.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RX_BIT_ORDER {
+    #[doc = "0: Do not reverse input bit order."]
+    Normal  = 0,
+    #[doc = "1: Reverse input bit order."]
+    Reverse = 1,
+}
+impl From<RX_BIT_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: RX_BIT_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RX_BIT_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RX_BIT_ORDER {
+        match self.bits {
+            false => RX_BIT_ORDER::Normal,
+            true => RX_BIT_ORDER::Reverse,
+        }
+    }
+    #[doc = "Do not reverse input bit order."]
+    #[inline(always)]
+    pub fn is_normal(&self) -> bool {
+        *self == RX_BIT_ORDER::Normal
+    }
+    #[doc = "Reverse input bit order."]
+    #[inline(always)]
+    pub fn is_reverse(&self) -> bool {
+        *self == RX_BIT_ORDER::Reverse
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RX_BIT_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Do not reverse input bit order."]
+    #[inline(always)]
+    pub fn normal(self) -> &'a mut REG::W {
+        self.variant(RX_BIT_ORDER::Normal)
+    }
+    #[doc = "Reverse input bit order."]
+    #[inline(always)]
+    pub fn reverse(self) -> &'a mut REG::W {
+        self.variant(RX_BIT_ORDER::Reverse)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +146,8 @@ impl R {
     }
     #[doc = "Bits 4:5 - 0 : I2S Rx only stop when reg_rx_start is cleared. 1: Stop when reg_rx_start is 0 or in_suc_eof is 1. 2: Stop I2S RX when reg_rx_start is 0 or RX FIFO is full."]
     #[inline(always)]
-    pub fn rx_stop_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
+    pub fn rx_stop_mode(&self) -> crate::FieldReader<RX_STOP_MODE> {
+        <crate::FieldReader<RX_STOP_MODE>>::new(((self.bits >> 4) & 3) as u8)
     }
     #[doc = "Bit 6 - Set this bit to enable receiver in mono mode"]
     #[inline(always)]
@@ -81,8 +201,8 @@ impl R {
     }
     #[doc = "Bit 18 - I2S Rx bit endian. 1:small endian, the LSB is received first. 0:big endian, the MSB is received first."]
     #[inline(always)]
-    pub fn rx_bit_order(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
+    pub fn rx_bit_order(&self) -> crate::BitReader<RX_BIT_ORDER> {
+        <crate::BitReader<RX_BIT_ORDER>>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - 1: Enable I2S TDM Rx mode . 0: Disable."]
     #[inline(always)]
@@ -129,8 +249,8 @@ impl W {
     }
     #[doc = "Bits 4:5 - 0 : I2S Rx only stop when reg_rx_start is cleared. 1: Stop when reg_rx_start is 0 or in_suc_eof is 1. 2: Stop I2S RX when reg_rx_start is 0 or RX FIFO is full."]
     #[inline(always)]
-    pub fn rx_stop_mode(&mut self) -> crate::FieldWriter<'_, RX_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, RX_CONF_SPEC, 2>>::new(self, 4)
+    pub fn rx_stop_mode(&mut self) -> crate::FieldWriter<'_, RX_CONF_SPEC, 2, RX_STOP_MODE> {
+        <crate::FieldWriter<'_, RX_CONF_SPEC, 2, RX_STOP_MODE>>::new(self, 4)
     }
     #[doc = "Bit 6 - Set this bit to enable receiver in mono mode"]
     #[inline(always)]
@@ -184,8 +304,8 @@ impl W {
     }
     #[doc = "Bit 18 - I2S Rx bit endian. 1:small endian, the LSB is received first. 0:big endian, the MSB is received first."]
     #[inline(always)]
-    pub fn rx_bit_order(&mut self) -> crate::BitWriter<'_, RX_CONF_SPEC> {
-        <crate::BitWriter<'_, RX_CONF_SPEC>>::new(self, 18)
+    pub fn rx_bit_order(&mut self) -> crate::BitWriter<'_, RX_CONF_SPEC, RX_BIT_ORDER> {
+        <crate::BitWriter<'_, RX_CONF_SPEC, RX_BIT_ORDER>>::new(self, 18)
     }
     #[doc = "Bit 19 - 1: Enable I2S TDM Rx mode . 0: Disable."]
     #[inline(always)]

@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures which wakeup mode to select.\\\\ 0: Mode 0\\\\ 1: Mode 1\\\\ 2: Mode 2\\\\ 3: Mode 3\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum WK_MODE_SEL {
+    #[doc = "0: Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
+    ActiveThresh = 0,
+    #[doc = "1: Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
+    FifoThresh   = 1,
+    #[doc = "2: Wake up when RXD detects a start bit."]
+    StartBit     = 2,
+    #[doc = "3: Wake up when received data matches the configured character sequence."]
+    CharSeq      = 3,
+}
+impl From<WK_MODE_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: WK_MODE_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for WK_MODE_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for WK_MODE_SEL {}
+impl crate::FieldReader<WK_MODE_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> WK_MODE_SEL {
+        match self.bits {
+            0 => WK_MODE_SEL::ActiveThresh,
+            1 => WK_MODE_SEL::FifoThresh,
+            2 => WK_MODE_SEL::StartBit,
+            3 => WK_MODE_SEL::CharSeq,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
+    #[inline(always)]
+    pub fn is_active_thresh(&self) -> bool {
+        *self == WK_MODE_SEL::ActiveThresh
+    }
+    #[doc = "Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
+    #[inline(always)]
+    pub fn is_fifo_thresh(&self) -> bool {
+        *self == WK_MODE_SEL::FifoThresh
+    }
+    #[doc = "Wake up when RXD detects a start bit."]
+    #[inline(always)]
+    pub fn is_start_bit(&self) -> bool {
+        *self == WK_MODE_SEL::StartBit
+    }
+    #[doc = "Wake up when received data matches the configured character sequence."]
+    #[inline(always)]
+    pub fn is_char_seq(&self) -> bool {
+        *self == WK_MODE_SEL::CharSeq
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, WK_MODE_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
+    #[inline(always)]
+    pub fn active_thresh(self) -> &'a mut REG::W {
+        self.variant(WK_MODE_SEL::ActiveThresh)
+    }
+    #[doc = "Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
+    #[inline(always)]
+    pub fn fifo_thresh(self) -> &'a mut REG::W {
+        self.variant(WK_MODE_SEL::FifoThresh)
+    }
+    #[doc = "Wake up when RXD detects a start bit."]
+    #[inline(always)]
+    pub fn start_bit(self) -> &'a mut REG::W {
+        self.variant(WK_MODE_SEL::StartBit)
+    }
+    #[doc = "Wake up when received data matches the configured character sequence."]
+    #[inline(always)]
+    pub fn char_seq(self) -> &'a mut REG::W {
+        self.variant(WK_MODE_SEL::CharSeq)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +119,8 @@ impl R {
     }
     #[doc = "Bits 26:27 - Configures which wakeup mode to select.\\\\ 0: Mode 0\\\\ 1: Mode 1\\\\ 2: Mode 2\\\\ 3: Mode 3\\\\"]
     #[inline(always)]
-    pub fn wk_mode_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 26) & 3) as u8)
+    pub fn wk_mode_sel(&self) -> crate::FieldReader<WK_MODE_SEL> {
+        <crate::FieldReader<WK_MODE_SEL>>::new(((self.bits >> 26) & 3) as u8)
     }
 }
 impl W {
@@ -69,8 +152,10 @@ impl W {
     }
     #[doc = "Bits 26:27 - Configures which wakeup mode to select.\\\\ 0: Mode 0\\\\ 1: Mode 1\\\\ 2: Mode 2\\\\ 3: Mode 3\\\\"]
     #[inline(always)]
-    pub fn wk_mode_sel(&mut self) -> crate::FieldWriter<'_, SLEEP_CONF2_SPEC, 2> {
-        <crate::FieldWriter<'_, SLEEP_CONF2_SPEC, 2>>::new(self, 26)
+    pub fn wk_mode_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SLEEP_CONF2_SPEC, 2, WK_MODE_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, SLEEP_CONF2_SPEC, 2, WK_MODE_SEL, crate::Safe>>::new(self, 26)
     }
 }
 #[doc = "`SLEEP_CONF2` register"]

@@ -25,6 +25,7 @@ _include:
   - "_xts_aes.yml"
   - "wifi.yaml"
   - "_mmu_table.yml"
+  - "enumerated_values.yml"
 
 RNG:
   _modify:

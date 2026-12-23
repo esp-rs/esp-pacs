@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This register marks the ownership of CHANNEL%s's ram block. 1'h1: Receiver is using the ram. 1'h0: APB bus is using the ram.\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MEM_OWNER {
+    #[doc = "0: APB bus (software) owns the channel RAM block."]
+    Sw = 0,
+    #[doc = "1: RMT receiver (hardware) owns the channel RAM block."]
+    Hw = 1,
+}
+impl From<MEM_OWNER> for bool {
+    #[inline(always)]
+    fn from(variant: MEM_OWNER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MEM_OWNER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MEM_OWNER {
+        match self.bits {
+            false => MEM_OWNER::Sw,
+            true => MEM_OWNER::Hw,
+        }
+    }
+    #[doc = "APB bus (software) owns the channel RAM block."]
+    #[inline(always)]
+    pub fn is_sw(&self) -> bool {
+        *self == MEM_OWNER::Sw
+    }
+    #[doc = "RMT receiver (hardware) owns the channel RAM block."]
+    #[inline(always)]
+    pub fn is_hw(&self) -> bool {
+        *self == MEM_OWNER::Hw
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MEM_OWNER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "APB bus (software) owns the channel RAM block."]
+    #[inline(always)]
+    pub fn sw(self) -> &'a mut REG::W {
+        self.variant(MEM_OWNER::Sw)
+    }
+    #[doc = "RMT receiver (hardware) owns the channel RAM block."]
+    #[inline(always)]
+    pub fn hw(self) -> &'a mut REG::W {
+        self.variant(MEM_OWNER::Hw)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +71,8 @@ impl R {
     }
     #[doc = "Bit 3 - This register marks the ownership of CHANNEL%s's ram block. 1'h1: Receiver is using the ram. 1'h0: APB bus is using the ram."]
     #[inline(always)]
-    pub fn mem_owner(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
+    pub fn mem_owner(&self) -> crate::BitReader<MEM_OWNER> {
+        <crate::BitReader<MEM_OWNER>>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - This is the receive filter's enable bit for CHANNEL%s."]
     #[inline(always)]
@@ -64,8 +114,8 @@ impl W {
     }
     #[doc = "Bit 3 - This register marks the ownership of CHANNEL%s's ram block. 1'h1: Receiver is using the ram. 1'h0: APB bus is using the ram."]
     #[inline(always)]
-    pub fn mem_owner(&mut self) -> crate::BitWriter<'_, CH_RX_CONF1_SPEC> {
-        <crate::BitWriter<'_, CH_RX_CONF1_SPEC>>::new(self, 3)
+    pub fn mem_owner(&mut self) -> crate::BitWriter<'_, CH_RX_CONF1_SPEC, MEM_OWNER> {
+        <crate::BitWriter<'_, CH_RX_CONF1_SPEC, MEM_OWNER>>::new(self, 3)
     }
     #[doc = "Bit 4 - This is the receive filter's enable bit for CHANNEL%s."]
     #[inline(always)]

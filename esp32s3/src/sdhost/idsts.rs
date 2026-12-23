@@ -8,6 +8,154 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "DMAC FSM present state. 0: DMA_IDLE (idle state); 1: DMA_SUSPEND (suspend state); 2: DESC_RD (descriptor reading state); 3: DESC_CHK (descriptor checking state); 4: DMA_RD_REQ_WAIT (read-data request waiting state); 5: DMA_WR_REQ_WAIT (write-data request waiting state); 6: DMA_RD (data-read state); 7: DMA_WR (data-write state); 8: DESC_CLOSE (descriptor close state).\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum FSM {
+    #[doc = "0: DMA idle state."]
+    DmaIdle      = 0,
+    #[doc = "1: DMA suspend state."]
+    DmaSuspend   = 1,
+    #[doc = "2: Descriptor reading state."]
+    DescRd       = 2,
+    #[doc = "3: Descriptor checking state."]
+    DescChk      = 3,
+    #[doc = "4: Read-data request waiting state."]
+    DmaRdReqWait = 4,
+    #[doc = "5: Write-data request waiting state."]
+    DmaWrReqWait = 5,
+    #[doc = "6: Data-read state."]
+    DmaRd        = 6,
+    #[doc = "7: Data-write state."]
+    DmaWr        = 7,
+    #[doc = "8: Descriptor close state."]
+    DescClose    = 8,
+}
+impl From<FSM> for u8 {
+    #[inline(always)]
+    fn from(variant: FSM) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for FSM {
+    type Ux = u8;
+}
+impl crate::IsEnum for FSM {}
+impl crate::FieldReader<FSM> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<FSM> {
+        match self.bits {
+            0 => Some(FSM::DmaIdle),
+            1 => Some(FSM::DmaSuspend),
+            2 => Some(FSM::DescRd),
+            3 => Some(FSM::DescChk),
+            4 => Some(FSM::DmaRdReqWait),
+            5 => Some(FSM::DmaWrReqWait),
+            6 => Some(FSM::DmaRd),
+            7 => Some(FSM::DmaWr),
+            8 => Some(FSM::DescClose),
+            _ => None,
+        }
+    }
+    #[doc = "DMA idle state."]
+    #[inline(always)]
+    pub fn is_dma_idle(&self) -> bool {
+        *self == FSM::DmaIdle
+    }
+    #[doc = "DMA suspend state."]
+    #[inline(always)]
+    pub fn is_dma_suspend(&self) -> bool {
+        *self == FSM::DmaSuspend
+    }
+    #[doc = "Descriptor reading state."]
+    #[inline(always)]
+    pub fn is_desc_rd(&self) -> bool {
+        *self == FSM::DescRd
+    }
+    #[doc = "Descriptor checking state."]
+    #[inline(always)]
+    pub fn is_desc_chk(&self) -> bool {
+        *self == FSM::DescChk
+    }
+    #[doc = "Read-data request waiting state."]
+    #[inline(always)]
+    pub fn is_dma_rd_req_wait(&self) -> bool {
+        *self == FSM::DmaRdReqWait
+    }
+    #[doc = "Write-data request waiting state."]
+    #[inline(always)]
+    pub fn is_dma_wr_req_wait(&self) -> bool {
+        *self == FSM::DmaWrReqWait
+    }
+    #[doc = "Data-read state."]
+    #[inline(always)]
+    pub fn is_dma_rd(&self) -> bool {
+        *self == FSM::DmaRd
+    }
+    #[doc = "Data-write state."]
+    #[inline(always)]
+    pub fn is_dma_wr(&self) -> bool {
+        *self == FSM::DmaWr
+    }
+    #[doc = "Descriptor close state."]
+    #[inline(always)]
+    pub fn is_desc_close(&self) -> bool {
+        *self == FSM::DescClose
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 4, FSM>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "DMA idle state."]
+    #[inline(always)]
+    pub fn dma_idle(self) -> &'a mut REG::W {
+        self.variant(FSM::DmaIdle)
+    }
+    #[doc = "DMA suspend state."]
+    #[inline(always)]
+    pub fn dma_suspend(self) -> &'a mut REG::W {
+        self.variant(FSM::DmaSuspend)
+    }
+    #[doc = "Descriptor reading state."]
+    #[inline(always)]
+    pub fn desc_rd(self) -> &'a mut REG::W {
+        self.variant(FSM::DescRd)
+    }
+    #[doc = "Descriptor checking state."]
+    #[inline(always)]
+    pub fn desc_chk(self) -> &'a mut REG::W {
+        self.variant(FSM::DescChk)
+    }
+    #[doc = "Read-data request waiting state."]
+    #[inline(always)]
+    pub fn dma_rd_req_wait(self) -> &'a mut REG::W {
+        self.variant(FSM::DmaRdReqWait)
+    }
+    #[doc = "Write-data request waiting state."]
+    #[inline(always)]
+    pub fn dma_wr_req_wait(self) -> &'a mut REG::W {
+        self.variant(FSM::DmaWrReqWait)
+    }
+    #[doc = "Data-read state."]
+    #[inline(always)]
+    pub fn dma_rd(self) -> &'a mut REG::W {
+        self.variant(FSM::DmaRd)
+    }
+    #[doc = "Data-write state."]
+    #[inline(always)]
+    pub fn dma_wr(self) -> &'a mut REG::W {
+        self.variant(FSM::DmaWr)
+    }
+    #[doc = "Descriptor close state."]
+    #[inline(always)]
+    pub fn desc_close(self) -> &'a mut REG::W {
+        self.variant(FSM::DescClose)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -56,8 +204,8 @@ impl R {
     }
     #[doc = "Bits 13:16 - DMAC FSM present state. 0: DMA_IDLE (idle state); 1: DMA_SUSPEND (suspend state); 2: DESC_RD (descriptor reading state); 3: DESC_CHK (descriptor checking state); 4: DMA_RD_REQ_WAIT (read-data request waiting state); 5: DMA_WR_REQ_WAIT (write-data request waiting state); 6: DMA_RD (data-read state); 7: DMA_WR (data-write state); 8: DESC_CLOSE (descriptor close state)."]
     #[inline(always)]
-    pub fn fsm(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 13) & 0x0f) as u8)
+    pub fn fsm(&self) -> crate::FieldReader<FSM> {
+        <crate::FieldReader<FSM>>::new(((self.bits >> 13) & 0x0f) as u8)
     }
 }
 impl W {
@@ -109,8 +257,8 @@ impl W {
     }
     #[doc = "Bits 13:16 - DMAC FSM present state. 0: DMA_IDLE (idle state); 1: DMA_SUSPEND (suspend state); 2: DESC_RD (descriptor reading state); 3: DESC_CHK (descriptor checking state); 4: DMA_RD_REQ_WAIT (read-data request waiting state); 5: DMA_WR_REQ_WAIT (write-data request waiting state); 6: DMA_RD (data-read state); 7: DMA_WR (data-write state); 8: DESC_CLOSE (descriptor close state)."]
     #[inline(always)]
-    pub fn fsm(&mut self) -> crate::FieldWriter<'_, IDSTS_SPEC, 4> {
-        <crate::FieldWriter<'_, IDSTS_SPEC, 4>>::new(self, 13)
+    pub fn fsm(&mut self) -> crate::FieldWriter<'_, IDSTS_SPEC, 4, FSM> {
+        <crate::FieldWriter<'_, IDSTS_SPEC, 4, FSM>>::new(self, 13)
     }
 }
 #[doc = "`IDSTS` register"]

@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "In read-data (MISO) phase 1: LSB first 0: MSB first. Can be configured in CONF state.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BIT_ORDER {
+    #[doc = "0: MSB first."]
+    MsbFirst = 0,
+    #[doc = "1: LSB first."]
+    LsbFirst = 1,
+}
+impl From<BIT_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: BIT_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<BIT_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BIT_ORDER {
+        match self.bits {
+            false => BIT_ORDER::MsbFirst,
+            true => BIT_ORDER::LsbFirst,
+        }
+    }
+    #[doc = "MSB first."]
+    #[inline(always)]
+    pub fn is_msb_first(&self) -> bool {
+        *self == BIT_ORDER::MsbFirst
+    }
+    #[doc = "LSB first."]
+    #[inline(always)]
+    pub fn is_lsb_first(&self) -> bool {
+        *self == BIT_ORDER::LsbFirst
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, BIT_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "MSB first."]
+    #[inline(always)]
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::MsbFirst)
+    }
+    #[doc = "LSB first."]
+    #[inline(always)]
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::LsbFirst)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -71,13 +121,13 @@ impl R {
     }
     #[doc = "Bit 25 - In read-data (MISO) phase 1: LSB first 0: MSB first. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn rd_bit_order(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 25) & 1) != 0)
+    pub fn rd_bit_order(&self) -> crate::BitReader<BIT_ORDER> {
+        <crate::BitReader<BIT_ORDER>>::new(((self.bits >> 25) & 1) != 0)
     }
     #[doc = "Bit 26 - In command address write-data (MOSI) phases 1: LSB firs 0: MSB first. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn wr_bit_order(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
+    pub fn wr_bit_order(&self) -> crate::BitReader<BIT_ORDER> {
+        <crate::BitReader<BIT_ORDER>>::new(((self.bits >> 26) & 1) != 0)
     }
 }
 impl W {
@@ -144,13 +194,13 @@ impl W {
     }
     #[doc = "Bit 25 - In read-data (MISO) phase 1: LSB first 0: MSB first. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn rd_bit_order(&mut self) -> crate::BitWriter<'_, CTRL_SPEC> {
-        <crate::BitWriter<'_, CTRL_SPEC>>::new(self, 25)
+    pub fn rd_bit_order(&mut self) -> crate::BitWriter<'_, CTRL_SPEC, BIT_ORDER> {
+        <crate::BitWriter<'_, CTRL_SPEC, BIT_ORDER>>::new(self, 25)
     }
     #[doc = "Bit 26 - In command address write-data (MOSI) phases 1: LSB firs 0: MSB first. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn wr_bit_order(&mut self) -> crate::BitWriter<'_, CTRL_SPEC> {
-        <crate::BitWriter<'_, CTRL_SPEC>>::new(self, 26)
+    pub fn wr_bit_order(&mut self) -> crate::BitWriter<'_, CTRL_SPEC, BIT_ORDER> {
+        <crate::BitWriter<'_, CTRL_SPEC, BIT_ORDER>>::new(self, 26)
     }
 }
 #[doc = "`CTRL` register"]

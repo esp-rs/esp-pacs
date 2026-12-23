@@ -1,0 +1,1308 @@
+ADC:
+  CTRL0:
+    SAR1_TRIGGER_MODE:
+      _name: TriggerMode
+      Off: [0, "Triggering disabled; no sampling start pulses generated."]
+      Scan: [1, "Periodic automatic trigger from internal timer."]
+      Sw: [2, "One-shot software trigger via SAR1_TRIGGER_START."]
+      Etm: [3, "Triggered by ETM signal etm_sar1_trigger."]
+    XPD_SAR1_FORCE:
+      _name: PowerForce
+      Auto: [0, "Automatic FSM power control (on when not IDLE, off in IDLE)."]
+      ForceOff: [2, "Force SAR power off."]
+      ForceOn: [3, "Force SAR power on."]
+
+  CTRL1:
+    SAR2_TRIGGER_MODE:
+      _name: TriggerMode
+      Off: [0, "Triggering disabled; no sampling start pulses generated."]
+      Scan: [1, "Periodic automatic trigger from internal timer."]
+      Sw: [2, "One-shot software trigger via SAR2_TRIGGER_START."]
+      Etm: [3, "Triggered by ETM signal etm_sar2_trigger."]
+    XPD_SAR2_FORCE:
+      _name: PowerForce
+      Auto: [0, "Automatic FSM power control (on when not IDLE, off in IDLE)."]
+      ForceOff: [2, "Force SAR power off."]
+      ForceOn: [3, "Force SAR power on."]
+
+AES:
+  MODE:
+    MODE:
+      Encrypt128: [0, "AES-128 encryption."]
+      Encrypt256: [2, "AES-256 encryption."]
+      Decrypt128: [4, "AES-128 decryption."]
+      Decrypt256: [6, "AES-256 decryption."]
+
+  STATE:
+    STATE:
+      Idle: [0, "AES accelerator is idle (or completed in typical mode)."]
+      Busy: [1, "AES accelerator is busy."]
+      Done: [2, "AES accelerator completed operation (DMA-AES mode)."]
+
+  BLOCK_MODE:
+    BLOCK_MODE:
+      Ecb: [0, "Electronic Codebook (ECB) mode."]
+      Cbc: [1, "Cipher Block Chaining (CBC) mode."]
+      Ofb: [2, "Output Feedback (OFB) mode."]
+      Ctr: [3, "Counter (CTR) mode."]
+      Cfb8: [4, "8-bit Cipher Feedback (CFB8) mode."]
+      Cfb128: [5, "128-bit Cipher Feedback (CFB128) mode."]
+      Gcm: [6, "Galois/Counter Mode (GCM)."]
+
+  INC_SEL:
+    INC_SEL:
+      Inc32: [0, "INC32 standard incrementing function."]
+      Inc128: [1, "INC128 standard incrementing function."]
+
+AHB_DMA:
+  "IN_CONF0_CH%s":
+    IN_DATA_BURST_MODE_SEL_CH:
+      _name: BurstMode
+      Single: [0, "Single transfer."]
+      Incr4: [1, "INCR4 burst transfer."]
+      Incr8: [2, "INCR8 burst transfer."]
+      Incr16: [3, "INCR16 burst transfer."]
+
+  "OUT_CONF0_CH%s":
+    OUT_DATA_BURST_MODE_SEL_CH:
+      _name: BurstMode
+      Single: [0, "Single transfer."]
+      Incr4: [1, "INCR4 burst transfer."]
+      Incr8: [2, "INCR8 burst transfer."]
+      Incr16: [3, "INCR16 burst transfer."]
+
+ASRC:
+  "CHNL[01]_CFG0":
+    "CHNL[01]_RS2_STG[01]_MODE":
+      _name: ResamplerMode
+      Interpolate: [0, "Interpolation by a factor of 2."]
+      Decimate: [1, "Decimation by a factor of 2."]
+    "CHNL[01]_MODE":
+      _name: ChannelMode
+      MonoToMono: [0, "Input and output are both mono."]
+      StereoToStereo: [1, "Input and output are both stereo."]
+      MonoToStereo: [2, "Input is mono, output is stereo."]
+      StereoToMono: [3, "Input is stereo, output is mono."]
+
+  "CHNL[01]_CFG6":
+    "CHNL[01]_OUT_EOF_GEN_MODE":
+      _name: OutEofGenMode
+      CounterEof: [0, "Generate EOF from the output sample counter."]
+      DmaInEof: [1, "Generate EOF from the DMA input EOF signal."]
+      Both: [2, "Generate EOF from both the output sample counter and DMA input EOF."]
+      None: [3, "Do not generate EOF."]
+
+AXI_DMA:
+  "IN_CONF0_CH%s":
+    IN_BURST_SIZE_SEL_CH:
+      _name: BurstSize
+      Bytes8: [0, "8-byte burst size."]
+      Bytes16: [1, "16-byte burst size."]
+      Bytes32: [2, "32-byte burst size."]
+      Bytes64: [3, "64-byte burst size."]
+      Bytes128: [4, "128-byte burst size."]
+
+  "IN_PERI_SEL_CH%s":
+    PERI_IN_SEL:
+      _name: PeriSel
+      LcdCam: [0, "LCD_CAM."]
+      Spi2: [1, "SPI2."]
+      Spi3: [2, "SPI3."]
+      ParlIo: [3, "Parallel IO."]
+      Aes: [4, "AES."]
+      Sha: [5, "SHA."]
+      Dummy6: [6, "Dummy-6 (memory-to-memory)."]
+      Dummy7: [7, "Dummy-7 (memory-to-memory)."]
+      Dummy8: [8, "Dummy-8 (memory-to-memory)."]
+      Dummy9: [9, "Dummy-9 (memory-to-memory)."]
+      Dummy10: [10, "Dummy-10 (memory-to-memory)."]
+      Dummy11: [11, "Dummy-11 (memory-to-memory)."]
+      Dummy12: [12, "Dummy-12 (memory-to-memory)."]
+      Dummy13: [13, "Dummy-13 (memory-to-memory)."]
+      Dummy14: [14, "Dummy-14 (memory-to-memory)."]
+      Dummy15: [15, "Dummy-15 (memory-to-memory)."]
+      None: [63, "No peripheral connected (disconnected / reset default)."]
+
+  "OUT_CONF0_CH?":
+    "OUT_BURST_SIZE_SEL_CH*":
+      _name: BurstSize
+      Bytes8: [0, "8-byte burst size."]
+      Bytes16: [1, "16-byte burst size."]
+      Bytes32: [2, "32-byte burst size."]
+      Bytes64: [3, "64-byte burst size."]
+      Bytes128: [4, "128-byte burst size."]
+
+  "OUT_PERI_SEL_CH%s":
+    PERI_OUT_SEL:
+      _name: PeriSel
+      LcdCam: [0, "LCD_CAM."]
+      Spi2: [1, "SPI2."]
+      Spi3: [2, "SPI3."]
+      ParlIo: [3, "Parallel IO."]
+      Aes: [4, "AES."]
+      Sha: [5, "SHA."]
+      Dummy6: [6, "Dummy-6 (memory-to-memory)."]
+      Dummy7: [7, "Dummy-7 (memory-to-memory)."]
+      Dummy8: [8, "Dummy-8 (memory-to-memory)."]
+      Dummy9: [9, "Dummy-9 (memory-to-memory)."]
+      Dummy10: [10, "Dummy-10 (memory-to-memory)."]
+      Dummy11: [11, "Dummy-11 (memory-to-memory)."]
+      Dummy12: [12, "Dummy-12 (memory-to-memory)."]
+      Dummy13: [13, "Dummy-13 (memory-to-memory)."]
+      Dummy14: [14, "Dummy-14 (memory-to-memory)."]
+      Dummy15: [15, "Dummy-15 (memory-to-memory)."]
+      None: [63, "No peripheral connected (disconnected / reset default)."]
+
+BITSCRAMBLER:
+  TX_LUT_CFG0:
+    TX_LUT_MODE:
+      _name: LutMode
+      Bytes1: [0, "1-byte LUT width (8-bit entries)."]
+      Bytes2: [1, "2-byte LUT width (16-bit entries)."]
+      Bytes4: [2, "4-byte LUT width (32-bit entries)."]
+
+  RX_LUT_CFG0:
+    RX_LUT_MODE:
+      _name: LutMode
+      Bytes1: [0, "1-byte LUT width (8-bit entries)."]
+      Bytes2: [1, "2-byte LUT width (16-bit entries)."]
+      Bytes4: [2, "4-byte LUT width (32-bit entries)."]
+
+  TX_CTRL:
+    TX_EOF_MODE:
+      _name: EofMode
+      ReadFromFifo: [0, "Count trailing bits read from the DMA FIFO."]
+      WrittenToBuffer: [1, "Count trailing bits written to the peripheral buffer."]
+    TX_COND_MODE:
+      _name: CondMode
+      LessThan: [0, "Condition is true when counter is less than threshold."]
+      NotEqual: [1, "Condition is true when counter is not equal to threshold."]
+    TX_FETCH_MODE:
+      _name: FetchMode
+      PrefetchOnReset: [0, "Prefetch data on reset."]
+      FetchByInstruction: [1, "Fetch data according to instructions."]
+    TX_HALT_MODE:
+      _name: HaltMode
+      WaitWriteBack: [0, "Wait for remaining data to be written back before halting."]
+      IgnoreWriteBack: [1, "Halt immediately without waiting for data write-back."]
+    TX_RD_DUMMY:
+      _name: RdDummy
+      WaitReadData: [0, "Wait for valid input data on read."]
+      IgnoreReadData: [1, "Ignore read data wait condition (dummy read)."]
+
+  RX_CTRL:
+    RX_EOF_MODE:
+      _name: EofMode
+      ReadFromFifo: [0, "Count trailing bits read from the peripheral buffer."]
+      WrittenToBuffer: [1, "Count trailing bits written to the DMA FIFO."]
+    RX_COND_MODE:
+      _name: CondMode
+      LessThan: [0, "Condition is true when counter is less than threshold."]
+      NotEqual: [1, "Condition is true when counter is not equal to threshold."]
+    RX_FETCH_MODE:
+      _name: FetchMode
+      PrefetchOnReset: [0, "Prefetch data on reset."]
+      FetchByInstruction: [1, "Fetch data according to instructions."]
+    RX_HALT_MODE:
+      _name: HaltMode
+      WaitWriteBack: [0, "Wait for remaining data to be written back before halting."]
+      IgnoreWriteBack: [1, "Halt immediately without waiting for data write-back."]
+    RX_RD_DUMMY:
+      _name: RdDummy
+      WaitReadData: [0, "Wait for valid input data on read."]
+      IgnoreReadData: [1, "Ignore read data wait condition (dummy read)."]
+
+CORDIC:
+  CSR_CFG:
+    FUNC:
+      Cos: [0, "Cosine."]
+      Sin: [1, "Sine."]
+      Phase: [2, "Phase (atan2)."]
+      Modulus: [3, "Modulus (magnitude)."]
+      Arctan: [4, "Arctangent."]
+      Cosh: [5, "Hyperbolic cosine."]
+      Sinh: [6, "Hyperbolic sine."]
+      Arctanh: [7, "Inverse hyperbolic tangent."]
+      Ln: [8, "Natural logarithm."]
+      Sqrt: [9, "Square root."]
+    PRES:
+      Iter4: [0, "4 CORDIC iterations."]
+      Iter8: [1, "8 CORDIC iterations."]
+      Iter12: [2, "12 CORDIC iterations."]
+      Iter16: [3, "16 CORDIC iterations."]
+      Iter20: [4, "20 CORDIC iterations."]
+      Iter24: [5, "24 CORDIC iterations."]
+    "RES_NUM,ARG_NUM":
+      _name: DataCount
+      One: [0, "1 value."]
+      Two: [1, "2 values."]
+    "RES_SIZE,ARG_SIZE":
+      _name: DataSize
+      Q15: [0, "Q1.15 fixed-point format (16-bit)."]
+      Q31: [1, "Q1.31 fixed-point format (32-bit)."]
+
+DAC:
+  DATA_OUTPUT_CFG:
+    "PAD_[01]_DATA_SEL":
+      _name: PadDataSel
+      Sintx: [0, "Output sine wave generator (SINTX) data."]
+      Dma: [1, "Output DMA data."]
+
+  SINTX_CFG:
+    "SCALE_[12]":
+      _name: Scale
+      Db0: [0, "0 dB attenuation (full scale)."]
+      Db6: [1, "-6 dB attenuation (1/2 scale)."]
+      Db12: [2, "-12 dB attenuation (1/4 scale)."]
+      Db18: [3, "-18 dB attenuation (1/8 scale)."]
+
+DMA2D:
+  "IN_CONF0_CH%s":
+    IN_MEM_BURST_LENGTH_CH:
+      _name: BurstLength
+      Bytes8: [0, "8-byte burst transfer."]
+      Bytes16: [1, "16-byte burst transfer."]
+      Bytes32: [2, "32-byte burst transfer."]
+      Bytes64: [3, "64-byte burst transfer."]
+      Bytes128: [4, "128-byte burst transfer."]
+    IN_MACRO_BLOCK_SIZE_CH:
+      _name: MacroBlockSize
+      Size8x8: [0, "8x8 pixel macro block."]
+      Size8x16: [1, "8x16 pixel macro block."]
+      Size16x16: [2, "16x16 pixel macro block."]
+      None: [3, "No macro block."]
+
+  "OUT_CONF0_CH%s":
+    OUT_MEM_BURST_LENGTH_CH:
+      _name: BurstLength
+      Bytes8: [0, "8-byte burst transfer."]
+      Bytes16: [1, "16-byte burst transfer."]
+      Bytes32: [2, "32-byte burst transfer."]
+      Bytes64: [3, "64-byte burst transfer."]
+      Bytes128: [4, "128-byte burst transfer."]
+    OUT_MACRO_BLOCK_SIZE_CH:
+      _name: MacroBlockSize
+      Size8x8: [0, "8x8 pixel macro block."]
+      Size8x16: [1, "8x16 pixel macro block."]
+      Size16x16: [2, "16x16 pixel macro block."]
+      None: [3, "No macro block."]
+
+  "IN_PERI_SEL_CH%s":
+    IN_PERI_SEL_CH:
+      _name: InPeriSel
+      Jpeg: [0, "JPEG codec."]
+      PpaSrm: [1, "PPA SRM engine."]
+      PpaBlend: [2, "PPA blending engine."]
+      None: [7, "No peripheral selected."]
+
+  "OUT_PERI_SEL_CH%s":
+    OUT_PERI_SEL_CH:
+      _name: OutPeriSel
+      Jpeg: [0, "JPEG codec."]
+      PpaSrm: [1, "PPA SRM engine."]
+      PpaBlendBg: [2, "PPA blending engine background layer."]
+      PpaBlendFg: [3, "PPA blending engine foreground layer."]
+      None: [7, "No peripheral selected."]
+
+ECC:
+  MULT_CONF:
+    WORK_MODE:
+      PointMul: [0, "Affine point multiplication mode."]
+      Verify: [2, "Affine point verification mode."]
+      VerifyThenPointMul: [3, "Affine point verification followed by point multiplication mode."]
+      JacobianPointMul: [4, "Jacobian point multiplication mode."]
+      PointAdd: [5, "Point addition mode."]
+      JacobianVerify: [6, "Jacobian point verification mode."]
+      VerifyThenJacobianPointMul: [7, "Affine point verification followed by Jacobian point multiplication mode."]
+      ModAdd: [8, "Modular addition mode."]
+      ModSub: [9, "Modular subtraction mode."]
+      ModMul: [10, "Modular multiplication mode."]
+      ModDiv: [11, "Modular division mode."]
+    MOD_BASE:
+      OrderN: [0, "Use curve order n as modulus."]
+      PrimeP: [1, "Use field prime p as modulus."]
+
+ECDSA:
+  CONF:
+    WORK_MODE:
+      SignVerify: [0, "Signature verification mode."]
+      SignGen: [1, "Signature generation mode."]
+      ExportPubkey: [2, "Public key export mode."]
+    ECC_CURVE:
+      P192: [0, "NIST P-192 elliptic curve."]
+      P256: [1, "NIST P-256 elliptic curve."]
+      P384: [2, "NIST P-384 elliptic curve."]
+      Sm2: [3, "SM2 elliptic curve."]
+
+  STATE:
+    BUSY:
+      Idle: [0, "ECDSA accelerator is idle."]
+      Load: [1, "Loading operation data."]
+      Get: [2, "Reading operation result."]
+      Busy: [3, "ECDSA operation in progress."]
+
+GPIO:
+  "PIN*":
+    INT_TYPE:
+      Disable: [0, "Disable GPIO interrupt."]
+      PosEdge: [1, "Trigger on rising edge."]
+      NegEdge: [2, "Trigger on falling edge."]
+      AnyEdge: [3, "Trigger on any edge."]
+      LowLevel: [4, "Trigger on low level."]
+      HighLevel: [5, "Trigger on high level."]
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
+    "SYNC1_BYPASS,SYNC2_BYPASS":
+      _name: SyncBypass
+      Disable: [0, "Disable input synchronization."]
+      NegEdge: [1, "Synchronize on falling edge."]
+      PosEdge: [2, "Synchronize on rising edge."]
+
+HMAC:
+  SET_PARA_PURPOSE:
+    PURPOSE_SET:
+      DownAll: [5, "Downstream mode for both JTAG re-enable and Digital Signature."]
+      DownJtag: [6, "Downstream mode for JTAG re-enable."]
+      DownDigitalSignature: [7, "Downstream mode for Digital Signature key derivation."]
+      Up: [8, "Upstream mode for user HMAC calculation."]
+
+HP_SYS_CLKRST:
+  SOC_CLK_SEL:
+    SOC_CLK_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      Cpll: [1, "CPLL_CLK."]
+      RcFast: [2, "RC_FAST_CLK."]
+      PllF240m: [3, "PLL_F240M_CLK."]
+
+  CRYPTO_CTRL0:
+    CRYPTO_CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      PllF240m: [2, "PLL_F240M_CLK."]
+
+  FLASH_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      Bbpll: [1, "BBPLL_CLK."]
+      Cpll: [2, "CPLL_CLK."]
+
+  PSRAM_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      Mpll: [1, "MPLL_CLK."]
+      Cpll: [2, "CPLL_CLK."]
+
+  "GPSPI[23]_CTRL0":
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      Bbpll: [2, "BBPLL_CLK."]
+
+  "UART[0-3]_CTRL0":
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      RefF80m: [2, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+  "PARLIO_RX_CTRL0,PARLIO_TX_CTRL0":
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      PllF160m: [2, "PLL_F160M_CLK."]
+      External: [3, "External clock from chip pin."]
+
+  RMT_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      RefF80m: [2, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+  "I2C[01]_CTRL0":
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+
+  "I2S[01]_RX_CTRL0":
+    RX_CLK_SRC_SEL:
+      _name: ClkSrcSel
+      Xtal: [0, "XTAL_CLK."]
+      Apll: [1, "APLL_CLK."]
+      RcFast: [2, "RC_FAST_CLK."]
+      External: [3, "External I2S_MCLK_in."]
+    MST_CLK_SEL:
+      Rx: [0, "Use RX clock as master clock."]
+      Tx: [1, "Use TX clock as master clock."]
+
+  "I2S[01]_TX_CTRL0":
+    TX_CLK_SRC_SEL:
+      _name: ClkSrcSel
+      Xtal: [0, "XTAL_CLK."]
+      Apll: [1, "APLL_CLK."]
+      RcFast: [2, "RC_FAST_CLK."]
+      External: [3, "External I2S_MCLK_in."]
+
+  "TWAI[01]_CTRL0":
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RefF80m: [2, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+  "TIMERGRP[01]_CTRL0":
+    "T0_SRC_SEL,T1_SRC_SEL,WDT_SRC_SEL":
+      _name: ClkSrcSel
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      RefF80m: [2, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+  TIMERGRP0_TGRT_CTRL0:
+    CLK_SRC_SEL:
+      Mpll: [0, "MPLL_CLK."]
+      Bbpll: [1, "BBPLL_CLK."]
+      Cpll: [2, "CPLL_CLK."]
+      Apll: [3, "APLL_CLK."]
+      Ahb: [4, "AHB_CLK."]
+      Apb: [5, "APB_CLK."]
+      Rom: [6, "ROM_CLK."]
+      RcFast: [7, "RC_FAST_CLK."]
+      RcSlow: [8, "RC_SLOW_CLK (reset default)."]
+      Xtal32k: [10, "XTAL32K_CLK."]
+      Xtal: [12, "XTAL_CLK."]
+      Uart0Pad: [13, "UART0 pad clock."]
+      Core0: [14, "HP Core 0 clock."]
+      Core1: [15, "HP Core 1 clock."]
+
+  SYSTIMER_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+
+  "MCPWM[0-3]_CTRL0":
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      PllF160m: [2, "PLL_F160M_CLK."]
+
+  LEDC_CTRL0:
+    "LEDC0_CLK_SRC_SEL,LEDC1_CLK_SRC_SEL":
+      _name: ClkSrcSel
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      RefF80m: [2, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+  "LCDCAM_LCD_CTRL0,LCDCAM_CAM_CTRL0":
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      PllF160m: [1, "PLL_F160M_CLK."]
+      Apll: [2, "APLL_CLK."]
+
+  LCDCAM_LCDCAM_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      PllF120m: [1, "PLL_F120M_CLK."]
+      Apll: [2, "APLL_CLK."]
+
+  ETM_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      RefF80m: [2, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+  HPCORE_WDT_RESET_SOURCE0:
+    "HPCORE[01]_WDT_RESET_SOURCE_SEL":
+      _name: WdtResetSource
+      Wdt0: [0, "Use WDT0 to reset the HP core."]
+      Wdt1: [1, "Use WDT1 to reset the HP core."]
+
+  IOMUX_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RefF80m: [1, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+  REF_500M_CTRL0:
+    SEL:
+      Cpll: [0, "CPLL_CLK."]
+      Mpll: [1, "MPLL_CLK."]
+
+  REF_80M_CTRL0:
+    SEL:
+      Bbpll: [0, "BBPLL_CLK divided by 6 (80 MHz)."]
+      Xtalx2: [1, "XTALx2 clock (80 MHz)."]
+
+  CORDIC_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      PllF160m: [2, "PLL_F160M_CLK."]
+
+  ZERO_DET_CTRL0:
+    CLK_SRC_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      RefF80m: [2, "REF_F80M_CLK (80 MHz reference clock from REF_80M mux)."]
+
+I2C0:
+  CTR:
+    MS_MODE:
+      Slave: [0, "Slave mode."]
+      Master: [1, "Master mode."]
+    "TX_LSB_FIRST,RX_LSB_FIRST":
+      _name: BitOrder
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
+
+  SR:
+    STRETCH_CAUSE:
+      AddressMatch: [0, "Stretching SCL low at the beginning of I2C read data state (address match)."]
+      TxEmpty: [1, "Stretching SCL low when I2C TX FIFO is empty in slave mode."]
+      RxFull: [2, "Stretching SCL low when I2C RX FIFO is full in slave mode."]
+      SendingAck: [3, "Stretching SCL low while sending ACK (or reset default)."]
+    SCL_MAIN_STATE_LAST:
+      Idle: [0, "Idle."]
+      AddressShift: [1, "Address shift."]
+      AckAddress: [2, "ACK address."]
+      RxData: [3, "RX data."]
+      TxData: [4, "TX data."]
+      SendAck: [5, "Send ACK."]
+      WaitAck: [6, "Wait ACK."]
+    SCL_STATE_LAST:
+      Idle: [0, "Idle."]
+      Start: [1, "Start."]
+      NegEdge: [2, "Negative edge."]
+      Low: [3, "Low."]
+      PosEdge: [4, "Positive edge."]
+      High: [5, "High."]
+      Stop: [6, "Stop."]
+
+I2S0:
+  RX_CONF:
+    RX_STOP_MODE:
+      ClearStart: [0, "Stop only when RX_START is cleared."]
+      EofOrClearStart: [1, "Stop when RX_START is cleared or in_suc_eof is set."]
+      FifoFullOrClearStart: [2, "Stop when RX_START is cleared or RX FIFO is full."]
+    RX_BIT_ORDER:
+      MsbFirst: [0, "MSB received first."]
+      LsbFirst: [1, "LSB received first."]
+
+  TX_CONF:
+    TX_BIT_ORDER:
+      MsbFirst: [0, "MSB transmitted first."]
+      LsbFirst: [1, "LSB transmitted first."]
+
+  RX_TIMING:
+    "RX_SD_IN_DM,RX_SD1_IN_DM,RX_SD2_IN_DM,RX_SD3_IN_DM,RX_WS_OUT_DM,RX_BCK_OUT_DM,RX_WS_IN_DM,RX_BCK_IN_DM":
+      _name: DelayMode
+      Bypass: [0, "Bypass delay."]
+      PosEdge: [1, "Delay on rising edge."]
+      NegEdge: [2, "Delay on falling edge."]
+
+  TX_TIMING:
+    "TX_SD_OUT_DM,TX_SD1_OUT_DM,TX_WS_OUT_DM,TX_BCK_OUT_DM,TX_WS_IN_DM,TX_BCK_IN_DM":
+      _name: DelayMode
+      Bypass: [0, "Bypass delay."]
+      PosEdge: [1, "Delay on rising edge."]
+      NegEdge: [2, "Delay on falling edge."]
+
+  TX_PCM2PDM_CONF:
+    "TX_PDM_HP_IN_SHIFT,TX_PDM_LP_IN_SHIFT,TX_PDM_SINC_IN_SHIFT,TX_PDM_SIGMADELTA_IN_SHIFT":
+      _name: PdmScale
+      Div2: [0, "Scale by 1/2."]
+      Mul1: [1, "Scale by 1x."]
+      Mul2: [2, "Scale by 2x."]
+      Mul4: [3, "Scale by 4x."]
+
+  RX_PDM2PCM_CONF:
+    RX_PDM_SINC_DSR_16_EN:
+      _name: PdmDsr
+      Dsr64: [0, "Down sampling rate is 64."]
+      Dsr128: [1, "Down sampling rate is 128."]
+
+  DESTINATION:
+    "RX_DESTINATION,TX_DESTINATION":
+      _name: Destination
+      Gdma: [0, "Route data to/from GDMA."]
+      Bt: [1, "Route data to/from Bluetooth (BLE)."]
+
+  HW_SYNC_CONF:
+    TX_HW_SYNC_SUPPL_MODE:
+      LastData: [0, "Supplement with the last valid TX data."]
+      StaticData: [1, "Supplement with static data from HW_SYNC_DATA."]
+
+IO_MUX:
+  "GPIO%s":
+    "FUN_DRV,MCU_DRV":
+      _name: DriveStrength
+      Ma5: [0, "~5 mA drive strength."]
+      Ma10: [1, "~10 mA drive strength."]
+      Ma20: [2, "~20 mA drive strength."]
+      Ma40: [3, "~40 mA drive strength."]
+
+JPEG:
+  CONFIG:
+    MODE:
+      Encoder: [0, "JPEG encoder mode."]
+      Decoder: [1, "JPEG decoder mode."]
+    SAMPLE_SEL:
+      Yuv444: [0, "YUV444 sampling."]
+      Yuv422: [1, "YUV422 sampling."]
+      Yuv420: [2, "YUV420 sampling."]
+    COLOR_SPACE:
+      Rgb888: [0, "RGB888 color space."]
+      Yuv422: [1, "YUV422 color space."]
+      Rgb565: [2, "RGB565 color space."]
+      Gray: [3, "Grayscale color space."]
+      Yuv444: [4, "YUV444 color space."]
+      Yuv420: [5, "YUV420 color space."]
+
+LCD_CAM:
+  LCD_USER:
+    LCD_BYTE_MODE:
+      _name: BusWidth
+      Bits8: [0, "8-bit data width."]
+      Bits16: [1, "16-bit data width."]
+      Bits24: [2, "24-bit data width."]
+
+  LCD_MISC:
+    LCD_WIRE_MODE:
+      _name: BusWidth
+      Bits8: [0, "8-bit GPIO output width."]
+      Bits16: [1, "16-bit GPIO output width."]
+      Bits24: [2, "24-bit GPIO output width."]
+
+  LCD_RGB_YUV:
+    "LCD_CONV_DATA_IN_MODE,LCD_CONV_DATA_OUT_MODE":
+      _name: ColorRange
+      Limit: [0, "Limited color range."]
+      Full: [1, "Full color range."]
+    LCD_CONV_PROTOCOL_MODE:
+      _name: YuvProtocol
+      Bt601: [0, "BT.601 conversion standard."]
+      Bt709: [1, "BT.709 conversion standard."]
+    LCD_CONV_YUV_MODE:
+      _name: YuvMode
+      Yuv422: [0, "YUV422 format."]
+      Yuv420: [1, "YUV420 format."]
+    LCD_CONV_YUV2YUV_MODE:
+      _name: Yuv2YuvMode
+      Yuv422: [0, "Convert to YUV422."]
+      Yuv420: [1, "Convert to YUV420."]
+      None: [3, "YUV-to-YUV conversion disabled."]
+
+  CAM_RGB_YUV:
+    "CAM_CONV_DATA_IN_MODE,CAM_CONV_DATA_OUT_MODE":
+      _name: ColorRange
+      Limit: [0, "Limited color range."]
+      Full: [1, "Full color range."]
+    CAM_CONV_PROTOCOL_MODE:
+      _name: YuvProtocol
+      Bt601: [0, "BT.601 conversion standard."]
+      Bt709: [1, "BT.709 conversion standard."]
+    CAM_CONV_YUV_MODE:
+      _name: YuvMode
+      Yuv422: [0, "YUV422 format."]
+      Yuv420: [1, "YUV420 format."]
+    CAM_CONV_YUV2YUV_MODE:
+      _name: Yuv2YuvMode
+      Yuv422: [0, "Convert to YUV422."]
+      Yuv420: [1, "Convert to YUV420."]
+      None: [3, "YUV-to-YUV conversion disabled."]
+
+LEDC0:
+  "CH%s_CONF0":
+    TIMER_SEL_CH:
+      _name: TimerSel
+      Timer0: [0, "Select timer 0."]
+      Timer1: [1, "Select timer 1."]
+      Timer2: [2, "Select timer 2."]
+      Timer3: [3, "Select timer 3."]
+
+LP_AHB_DMA:
+  "AHB_DMA_IN_CONF0_CH%s":
+    AHB_DMA_IN_DATA_BURST_MODE_SEL_CH:
+      _name: BurstMode
+      Single: [0, "Single transfer."]
+      Incr4: [1, "INCR4 burst transfer."]
+      Incr8: [2, "INCR8 burst transfer."]
+      Incr16: [3, "INCR16 burst transfer."]
+
+  "AHB_DMA_OUT_CONF0_CH?":
+    "AHB_DMA_OUT_DATA_BURST_MODE_SEL_CH*":
+      _name: BurstMode
+      Single: [0, "Single transfer."]
+      Incr4: [1, "INCR4 burst transfer."]
+      Incr8: [2, "INCR8 burst transfer."]
+      Incr16: [3, "INCR16 burst transfer."]
+
+  "AHB_DMA_IN_PERI_SEL_CH%s":
+    AHB_DMA_PERI_IN_SEL_CH:
+      _name: PeriSel
+      Adc: [0, "ADC."]
+      Dac: [1, "DAC."]
+      None: [63, "No peripheral connected (disconnected / reset default)."]
+
+  "AHB_DMA_OUT_PERI_SEL_CH%s":
+    AHB_DMA_PERI_OUT_SEL_CH:
+      _name: PeriSel
+      Adc: [0, "ADC."]
+      Dac: [1, "DAC."]
+      None: [63, "No peripheral connected (disconnected / reset default)."]
+
+LP_AON_CLKRST:
+  ROOT_CLK_CONF:
+    SLOW_CLK_SEL:
+      RcSlow: [0, "RC_SLOW_CLK."]
+      Xtal32k: [1, "XTAL32K_CLK."]
+      OscSlow: [3, "OSC_SLOW_CLK (external 32 kHz clock on XTAL_32K_N)."]
+    FAST_CLK_SEL:
+      RcFast: [0, "RC_FAST_CLK."]
+      Xtal: [1, "XTAL_CLK."]
+
+LP_GPIO:
+  "PIN%s":
+    INT_TYPE:
+      Disable: [0, "Disable LP GPIO interrupt."]
+      PosEdge: [1, "Trigger on rising edge."]
+      NegEdge: [2, "Trigger on falling edge."]
+      AnyEdge: [3, "Trigger on any edge."]
+      LowLevel: [4, "Trigger on low level."]
+      HighLevel: [5, "Trigger on high level."]
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
+    "SYNC1_BYPASS,SYNC2_BYPASS":
+      _name: SyncBypass
+      Disable: [0, "Disable input synchronization."]
+      NegEdge: [1, "Synchronize on falling edge."]
+      PosEdge: [2, "Synchronize on rising edge."]
+
+LP_HUK:
+  CONF:
+    MODE:
+      Recovery: [0, "HUK recovery mode."]
+      Generation: [1, "HUK generation mode."]
+
+  STATE:
+    STATE:
+      Idle: [0, "HUK generator is idle."]
+      Load: [1, "HUK generator is in load state."]
+      Gain: [2, "HUK generator is in gain state."]
+      Busy: [3, "HUK generator is busy."]
+
+  STATUS:
+    STATUS:
+      NotGenerated: [0, "HUK is not generated."]
+      GeneratedValid: [1, "HUK is generated and valid."]
+      GeneratedInvalid: [2, "HUK is generated and invalid."]
+
+LP_IO_MUX:
+  "GPIO%s":
+    "FUN_DRV,MCU_DRV":
+      _name: DriveStrength
+      Ma5: [0, "~5 mA drive strength."]
+      Ma10: [1, "~10 mA drive strength."]
+      Ma20: [2, "~20 mA drive strength."]
+      Ma40: [3, "~40 mA drive strength."]
+
+LP_PERICLKRST:
+  UART_CTRL:
+    LP_UART_CLK_SEL:
+      _name: LpPeriClkSel
+      RcFast: [0, "RC_FAST_CLK."]
+      Xtal: [1, "XTAL_CLK."]
+
+  I2C_CTRL:
+    LP_I2C_CLK_SEL:
+      _name: LpFastOrXtalClkSel
+      RtcFast: [0, "RTC_FAST_CLK (LP_FAST_CLK)."]
+      Xtal: [1, "XTAL_CLK."]
+
+  ADC_CTRL:
+    LP_ADC_CLK_SEL:
+      _name: LpPeriClkSel
+      RcFast: [0, "RC_FAST_CLK."]
+      Xtal: [1, "XTAL_CLK."]
+
+  DAC_CTRL:
+    LP_DAC_CLK_SEL:
+      _name: LpFastOrXtalClkSel
+      RtcFast: [0, "RTC_FAST_CLK (LP_FAST_CLK)."]
+      Xtal: [1, "XTAL_CLK."]
+
+LP_SPI:
+  CTRL:
+    "RD_BIT_ORDER,WR_BIT_ORDER":
+      _name: BitOrder
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
+
+  SLAVE:
+    CLK_MODE:
+      OffWhenInactive: [0, "SPI clock is off when CS becomes inactive."]
+      Delay1Cycle: [1, "SPI clock is delayed one cycle after CS becomes inactive."]
+      Delay2Cycles: [2, "SPI clock is delayed two cycles after CS becomes inactive."]
+      AlwaysOn: [3, "SPI clock is always on."]
+    MODE:
+      Master: [0, "Master mode."]
+      Slave: [1, "Slave mode."]
+
+LP_TSENS:
+  WAKEUP_CTRL:
+    WAKEUP_MODE:
+      Absolute: [0, "Absolute temperature threshold monitoring mode."]
+      Delta: [1, "Temperature delta (change value) monitoring mode."]
+
+LP_WDT:
+  WDTCONFIG0:
+    "WDT_STG[0-3]":
+      _name: WdtStageAction
+      Off: [0, "Disabled."]
+      Interrupt: [1, "Trigger an interrupt."]
+      ResetCpu: [2, "Reset HP CPU."]
+      ResetSystem: [3, "Reset HP core (excluding LP/RTC)."]
+      ResetRtc: [4, "Reset full system including LP/RTC."]
+
+MCPWM0:
+  "TIMER%s_CFG0":
+    TIMER_PERIOD_UPMETHOD:
+      _name: PeriodUpmethod
+      Immediate: [0, "Update immediately."]
+      Tez: [1, "Update on TEZ."]
+      Sync: [2, "Update on sync."]
+      TezOrSync: [3, "Update on TEZ or sync."]
+
+  "TIMER%s_CFG1":
+    TIMER_START:
+      _name: Start
+      StopAtTez: [0, "Stop at TEZ."]
+      StopAtTep: [1, "Stop at TEP."]
+      StartFreeRun: [2, "Start and run continuously."]
+      StartStopAtTez: [3, "Start and stop at next TEZ."]
+      StartStopAtTep: [4, "Start and stop at next TEP."]
+    TIMER_MOD:
+      _name: Mod
+      Freeze: [0, "Timer frozen."]
+      Increase: [1, "Increase mode."]
+      Decrease: [2, "Decrease mode."]
+      UpDown: [3, "Up-down mode."]
+
+  "TIMER%s_SYNC":
+    TIMER_SYNCO_SEL:
+      _name: SyncoSel
+      SyncIn: [0, "Forward sync input."]
+      Tez: [1, "Generate sync out on TEZ."]
+      Tep: [2, "Generate sync out on TEP."]
+      None: [3, "Disable sync out."]
+    TIMER_PHASE_DIRECTION:
+      _name: PhaseDirection
+      Increase: [0, "Count up on phase reload in up-down mode."]
+      Decrease: [1, "Count down on phase reload in up-down mode."]
+
+  "TIMER%s_STATUS":
+    TIMER_DIRECTION:
+      _name: Direction
+      Increase: [0, "Timer is increasing."]
+      Decrease: [1, "Timer is decreasing."]
+
+  OPERATOR_TIMERSEL:
+    "OPERATOR?_TIMERSEL":
+      _name: OperatorTimersel
+      Timer0: [0, "Select timer 0."]
+      Timer1: [1, "Select timer 1."]
+      Timer2: [2, "Select timer 2."]
+
+  TIMER_SYNCI_CFG:
+    "TIMER?_SYNCISEL":
+      _name: TimerSyncisel
+      None: [0, "No sync input selected."]
+      Timer0: [1, "PWM timer 0 sync out."]
+      Timer1: [2, "PWM timer 1 sync out."]
+      Timer2: [3, "PWM timer 2 sync out."]
+      Sync0: [4, "SYNC0 from GPIO matrix."]
+      Sync1: [5, "SYNC1 from GPIO matrix."]
+      Sync2: [6, "SYNC2 from GPIO matrix."]
+
+  CAP_TIMER_CFG:
+    CAP_SYNCI_SEL:
+      _name: SynciSel
+      None: [0, "No sync input selected."]
+      Timer0: [1, "PWM timer 0 sync out."]
+      Timer1: [2, "PWM timer 1 sync out."]
+      Timer2: [3, "PWM timer 2 sync out."]
+      Sync0: [4, "SYNC0 from GPIO matrix."]
+      Sync1: [5, "SYNC1 from GPIO matrix."]
+      Sync2: [6, "SYNC2 from GPIO matrix."]
+
+  "GEN%s_CFG0":
+    "GEN_T0_SEL,GEN_T1_SEL":
+      _name: TriggerSel
+      Fault0: [0, "Fault event 0."]
+      Fault1: [1, "Fault event 1."]
+      Fault2: [2, "Fault event 2."]
+      SyncTaken: [3, "Sync taken event."]
+      None: [4, "No trigger."]
+
+  "GEN%s_FORCE":
+    "GEN_A_CNTUFORCE_MODE,GEN_B_CNTUFORCE_MODE,GEN_A_NCIFORCE_MODE,GEN_B_NCIFORCE_MODE":
+      _name: ForceMode
+      Disabled: [0, "Force disabled."]
+      Low: [1, "Force low."]
+      High: [2, "Force high."]
+
+  "GEN%s_[AB]":
+    "UTEZ,UTEP,UTEA,UTEB,UT0,UT1,DTEZ,DTEP,DTEA,DTEB,DT0,DT1":
+      _name: Action
+      Keep: [0, "No change."]
+      Low: [1, "Force low."]
+      High: [2, "Force high."]
+      Toggle: [3, "Toggle output."]
+
+  "DT%s_CFG":
+    DB_CLK_SEL:
+      _name: ClkSel
+      PwmClk: [0, "PWM_CLK."]
+      PtClk: [1, "PT_CLK."]
+
+  "FH%s_CFG0":
+    "TZ_A_CBC_D,TZ_A_CBC_U,TZ_A_OST_D,TZ_A_OST_U,TZ_B_CBC_D,TZ_B_CBC_U,TZ_B_OST_D,TZ_B_OST_U":
+      _name: TripAction
+      None: [0, "Do nothing."]
+      Low: [1, "Force low."]
+      High: [2, "Force high."]
+      Toggle: [3, "Toggle output."]
+
+PARL_IO:
+  RX_MODE_CFG:
+    RX_SMP_MODE_SEL:
+      ExternalLevel: [0, "External level enable mode."]
+      ExternalPulse: [1, "External pulse enable mode."]
+      Software: [2, "Internal software enable mode."]
+    RX_PULSE_SUBMODE_SEL:
+      StartIncEndInc: [0, "Pulse start (data included) and pulse end (data included)."]
+      StartIncEndExc: [1, "Pulse start (data included) and pulse end (data excluded)."]
+      StartExcEndInc: [2, "Pulse start (data excluded) and pulse end (data included)."]
+      StartExcEndExc: [3, "Pulse start (data excluded) and pulse end (data excluded)."]
+      StartIncLenEnd: [4, "Pulse start (data included) and length end."]
+      StartExcLenEnd: [5, "Pulse start (data excluded) and length end."]
+
+  RX_DATA_CFG:
+    RX_BUS_WID_SEL:
+      _name: BusWidth
+      Bits1: [0, "1-bit data bus."]
+      Bits2: [1, "2-bit data bus."]
+      Bits4: [2, "4-bit data bus."]
+      Bits8: [3, "8-bit data bus."]
+      Bits16: [4, "16-bit data bus."]
+    RX_DATA_ORDER_INV:
+      _name: BitOrder
+      LsbFirst: [0, "Pack data starting from bit 0 (LSB first)."]
+      MsbFirst: [1, "Pack data starting from bit 7 (MSB first)."]
+
+  RX_GENRL_CFG:
+    RX_EOF_GEN_SEL:
+      DataLen: [0, "Generate GDMA SUC EOF by configured data bit length."]
+      ExternalEnable: [1, "Generate GDMA SUC EOF by external enable signal."]
+
+  TX_DATA_CFG:
+    TX_BUS_WID_SEL:
+      _name: BusWidth
+      Bits1: [0, "1-bit data bus."]
+      Bits2: [1, "2-bit data bus."]
+      Bits4: [2, "4-bit data bus."]
+      Bits8: [3, "8-bit data bus."]
+      Bits16: [4, "16-bit data bus."]
+    TX_DATA_ORDER_INV:
+      _name: BitOrder
+      LsbFirst: [0, "Unpack data starting from bit 0 (LSB first)."]
+      MsbFirst: [1, "Unpack data starting from bit 7 (MSB first)."]
+
+  TX_GENRL_CFG:
+    TX_EOF_GEN_SEL:
+      DataLen: [0, "Generate TX EOF by configured data bit length."]
+      DmaEof: [1, "Generate TX EOF by GDMA EOF signal."]
+
+PCNT:
+  "U%s_STATUS":
+    ZERO_MODE:
+      PosToZero: [0, "Counter decreased from positive to zero."]
+      NegToZero: [1, "Counter increased from negative to zero."]
+      NegToPos: [2, "Counter crossed from negative to positive."]
+      PosToNeg: [3, "Counter crossed from positive to negative."]
+
+PPA:
+  SRM_COLOR_MODE:
+    "SRM_RX_CM,SRM_TX_CM":
+      _name: SrmColorMode
+      Argb8888: [0, "ARGB8888."]
+      Rgb888: [1, "RGB888."]
+      Rgb565: [2, "RGB565."]
+      Yuv420: [8, "YUV420."]
+      Yuv422: [9, "YUV422."]
+      Gray8: [12, "GRAY8."]
+    "YUV_RX_RANGE,YUV_TX_RANGE":
+      _name: YuvRange
+      Limit: [0, "Limited range (16-235 for Y, 16-240 for UV)."]
+      Full: [1, "Full range (0-255)."]
+    "YUV2RGB_PROTOCAL,RGB2YUV_PROTOCAL":
+      _name: YuvProtocol
+      Bt601: [0, "BT.601 standard."]
+      Bt709: [1, "BT.709 standard."]
+    YUV422_RX_BYTE_ORDER:
+      _name: Yuv422ByteOrder
+      Uyvy: [0, "UYVY."]
+      Vyuy: [1, "VYUY."]
+      Yuyv: [2, "YUYV."]
+      Yvyu: [3, "YVYU."]
+
+  BLEND_COLOR_MODE:
+    BLEND0_RX_CM:
+      _name: BlendBgColorMode
+      Argb8888: [0, "ARGB8888."]
+      Rgb888: [1, "RGB888."]
+      Rgb565: [2, "RGB565."]
+      L8: [4, "L8 (CLUT 8-bit)."]
+      L4: [5, "L4 (CLUT 4-bit)."]
+      Yuv420: [8, "YUV420."]
+      Yuv422: [9, "YUV422."]
+      Gray8: [12, "GRAY8."]
+    BLEND1_RX_CM:
+      _name: BlendFgColorMode
+      Argb8888: [0, "ARGB8888."]
+      Rgb888: [1, "RGB888."]
+      Rgb565: [2, "RGB565."]
+      L8: [4, "L8 (CLUT 8-bit)."]
+      L4: [5, "L4 (CLUT 4-bit)."]
+      A8: [6, "A8 (8-bit alpha)."]
+      A4: [7, "A4 (4-bit alpha)."]
+    BLEND_TX_CM:
+      _name: BlendTxColorMode
+      Argb8888: [0, "ARGB8888."]
+      Rgb888: [1, "RGB888."]
+      Rgb565: [2, "RGB565."]
+      Yuv420: [8, "YUV420."]
+      Yuv422: [9, "YUV422."]
+      Gray8: [12, "GRAY8."]
+    "BLEND0_RX_YUV_RANGE,BLEND_TX_YUV_RANGE":
+      _name: YuvRange
+      Limit: [0, "Limited range (16-235 for Y, 16-240 for UV)."]
+      Full: [1, "Full range (0-255)."]
+    "BLEND0_RX_YUV2RGB_PROTOCAL,BLEND_TX_RGB2YUV_PROTOCAL":
+      _name: YuvProtocol
+      Bt601: [0, "BT.601 standard."]
+      Bt709: [1, "BT.709 standard."]
+    BLEND0_RX_YUV422_BYTE_ORDER:
+      _name: Yuv422ByteOrder
+      Uyvy: [0, "UYVY."]
+      Vyuy: [1, "VYUY."]
+      Yuyv: [2, "YUYV."]
+      Yvyu: [3, "YVYU."]
+
+  SRM_FIX_ALPHA:
+    SRM_RX_ALPHA_MOD:
+      _name: AlphaMod
+      NoChange: [0, "Do not modify alpha value."]
+      FixValue: [1, "Replace alpha value with fixed value."]
+      Scale: [2, "Scale alpha value by fixed value / 256."]
+
+  BLEND_FIX_ALPHA:
+    "BLEND[01]_RX_ALPHA_MOD":
+      _name: AlphaMod
+      NoChange: [0, "Do not modify alpha value."]
+      FixValue: [1, "Replace alpha value with fixed value."]
+      Scale: [2, "Scale alpha value by fixed value / 256."]
+
+  SRM_SCAL_ROTATE:
+    SRM_ROTATE_ANGLE:
+      _name: RotateAngle
+      Deg0: [0, "0 degrees (no rotation)."]
+      Deg90: [1, "90 degrees counterclockwise."]
+      Deg180: [2, "180 degrees counterclockwise."]
+      Deg270: [3, "270 degrees counterclockwise."]
+
+RMT:
+  "CH*CONF0":
+    CARRIER_OUT_LV:
+      Low: [0, "Add carrier wave on low level."]
+      High: [1, "Add carrier wave on high level."]
+
+  "CH*CONF1":
+    MEM_OWNER:
+      Sw: [0, "APB bus (software) owns the channel RAM block."]
+      Hw: [1, "RMT receiver (hardware) owns the channel RAM block."]
+
+SHA:
+  MODE:
+    MODE:
+      Sha1: [0, "SHA-1."]
+      Sha224: [1, "SHA-224."]
+      Sha256: [2, "SHA-256."]
+      Sha384: [3, "SHA-384."]
+      Sha512: [4, "SHA-512."]
+      Sha512_224: [5, "SHA-512/224."]
+      Sha512_256: [6, "SHA-512/256."]
+      Sha512T: [7, "SHA-512/t."]
+      Sm3: [14, "SM3."]
+
+SPI2:
+  CTRL:
+    "RD_BIT_ORDER,WR_BIT_ORDER":
+      _name: BitOrder
+      MsbFirst: [0, "MSB first (normal bit order)."]
+      LsbFirst: [1, "LSB first (normal bit order)."]
+      MsbFirstSwapped: [2, "MSB first with swapped 2-bit/4-bit lane order."]
+      LsbFirstSwapped: [3, "LSB first with swapped 2-bit/4-bit lane order."]
+
+  SLAVE:
+    CLK_MODE:
+      OffWhenInactive: [0, "SPI clock is off when CS becomes inactive."]
+      Delay1Cycle: [1, "SPI clock is delayed one cycle after CS becomes inactive."]
+      Delay2Cycles: [2, "SPI clock is delayed two cycles after CS becomes inactive."]
+      AlwaysOn: [3, "SPI clock is always on."]
+    MODE:
+      Master: [0, "Master mode."]
+      Slave: [1, "Slave mode."]
+
+TIMG0:
+  WDTCONFIG0:
+    "WDT_STG[0-3]":
+      _name: WdtStageAction
+      Off: [0, "Disabled."]
+      Interrupt: [1, "Trigger an interrupt."]
+      ResetCpu: [2, "Reset CPU."]
+      ResetSystem: [3, "Reset system."]
+    "WDT_CPU_RESET_LENGTH,WDT_SYS_RESET_LENGTH":
+      _name: WdtResetLength
+      Cycles8: [0, "8 mwdt_clk cycles."]
+      Cycles16: [1, "16 mwdt_clk cycles."]
+      Cycles24: [2, "24 mwdt_clk cycles."]
+      Cycles32: [3, "32 mwdt_clk cycles."]
+      Cycles40: [4, "40 mwdt_clk cycles."]
+      Cycles64: [5, "64 mwdt_clk cycles."]
+      Cycles128: [6, "128 mwdt_clk cycles."]
+      Cycles256: [7, "256 mwdt_clk cycles."]
+
+TWAI0:
+  RX_STATUS_RX_SETTINGS:
+    RTSOP:
+      Eof: [0, "Capture timestamp at the end of frame (EOF)."]
+      Sof: [1, "Capture timestamp at the start of frame (SOF)."]
+
+  TX_STATUS:
+    "TXTB0_STATE,TX[2-8]S":
+      _name: TxBufferState
+      NotExist: [0, "TX buffer does not exist in hardware."]
+      Ready: [1, "TX buffer is ready for transmission."]
+      InProgress: [2, "Transmission in progress."]
+      AbortInProgress: [3, "Transmission abort in progress."]
+      TxOk: [4, "Transmission succeeded."]
+      Failed: [6, "Transmission failed."]
+      Aborted: [7, "Transmission aborted."]
+      Empty: [8, "TX buffer is empty."]
+
+  ERR_CAPT_RETR_CTR_ALC_TS_INFO:
+    ERR_POS:
+      Sof: [0, "Error in start of frame."]
+      Arbitration: [1, "Error in arbitration field."]
+      Control: [2, "Error in control field."]
+      Data: [3, "Error in data field."]
+      Crc: [4, "Error in CRC field."]
+      Ack: [5, "Error in CRC delimiter, ACK field, or ACK delimiter."]
+      Eof: [6, "Error in end of frame field."]
+      ErrorFrame: [7, "Error during error frame."]
+      OverloadFrame: [8, "Error in overload frame."]
+      Other: [31, "Error at other position (or reset default)."]
+    ERR_TYPE:
+      BitError: [0, "Bit error."]
+      CrcError: [1, "CRC error."]
+      FormError: [2, "Form error."]
+      AckError: [3, "ACK error."]
+      StuffError: [4, "Stuff error."]
+    ALC_ID_FIELD:
+      NotLost: [0, "Arbitration was not lost since last reset."]
+      BaseId: [1, "Arbitration lost during base identifier."]
+      SrrRtr: [2, "Arbitration lost during SRR or base frame RTR bit."]
+      Ide: [3, "Arbitration lost during IDE bit."]
+      Extension: [4, "Arbitration lost during extended identifier."]
+      Rtr: [5, "Arbitration lost during extended frame RTR bit."]
+
+  TRV_DELAY_SSP_CFG:
+    SSP_SRC:
+      MeasuredAndOffset: [0, "Measured transmitter delay plus SSP_OFFSET."]
+      Disabled: [1, "Secondary sampling point disabled."]
+      OffsetOnly: [2, "SSP_OFFSET only (ignore measured transmitter delay)."]
+
+"UART0,LP_UART":
+  CONF0:
+    PARITY:
+      Even: [0, "Even parity."]
+      Odd: [1, "Odd parity."]
+    BIT_NUM:
+      Bits5: [0, "5 data bits."]
+      Bits6: [1, "6 data bits."]
+      Bits7: [2, "7 data bits."]
+      Bits8: [3, "8 data bits."]
+    STOP_BIT_NUM:
+      Bits1: [1, "1 stop bit."]
+      Bits1_5: [2, "1.5 stop bits."]
+      Bits2: [3, "2 stop bits."]
+
+  SLEEP_CONF2:
+    WK_MODE_SEL:
+      ActiveThreshold: [0, "Wake up after RXD toggling reaches active threshold."]
+      FifoThreshold: [1, "Wake up when RX FIFO data exceeds threshold."]
+      StartBit: [2, "Wake up when a start bit is detected."]
+      CharSeq: [3, "Wake up when the configured character sequence is detected."]
+
+UHCI0:
+  CONF0:
+    UART_SEL:
+      Uart0: [0, "Connect to UART0."]
+      Uart1: [1, "Connect to UART1."]
+      Uart2: [2, "Connect to UART2."]
+      Uart3: [3, "Connect to UART3."]
+      None: [7, "No UART connected (reset default)."]
+
+  STATE0:
+    RX_ERR_CAUSE:
+      None: [0, "No error (reset default)."]
+      ChecksumErr: [1, "Checksum error in HCI packet."]
+      SeqNumErr: [2, "Sequence number error in HCI packet."]
+      CrcBitErr: [3, "CRC bit error in HCI packet."]
+      IncompletePacket: [4, "0xC0 delimiter found before packet completed."]
+      MissingDelimiter: [5, "0xC0 delimiter not found at end of packet."]
+      CrcCheckErr: [6, "CRC check error."]
+
+  QUICK_SENT:
+    "SINGLE_SEND_NUM,ALWAYS_SEND_NUM":
+      _name: QuickSendQueue
+      Q0: [0, "Q0 register."]
+      Q1: [1, "Q1 register."]
+      Q2: [2, "Q2 register."]
+      Q3: [3, "Q3 register."]
+      Q4: [4, "Q4 register."]
+      Q5: [5, "Q5 register."]
+      Q6: [6, "Q6 register."]
+
+ZERO_DET:
+  CONF:
+    COMP_POLL_MODE:
+      FullScan: [0, "Full scan mode: one trigger scans all enabled channels sequentially."]
+      SingleStep: [1, "Single-step polling mode: one trigger scans only the next enabled channel."]
+
+  PAD_COMP_CFG:
+    PAD_COMP_HYS:
+      _name: Hysteresis
+      Level0: [0, "Hysteresis level 0."]
+      Level1: [1, "Hysteresis level 1."]
+      Level2: [2, "Hysteresis level 2."]
+      Level3: [4, "Hysteresis level 3."]
+    PAD_COMP_MODE:
+      Internal: [0, "Internal reference voltage mode."]
+      External: [1, "External reference voltage pad mode."]
+    PAD_COMP_DREF:
+      Pct0: [0, "0% of VDD."]
+      Pct10: [1, "10% of VDD."]
+      Pct20: [2, "20% of VDD."]
+      Pct30: [3, "30% of VDD."]
+      Pct40: [4, "40% of VDD."]
+      Pct50: [5, "50% of VDD."]
+      Pct60: [6, "60% of VDD."]
+      Pct70: [7, "70% of VDD."]

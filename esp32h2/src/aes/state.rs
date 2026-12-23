@@ -3,6 +3,55 @@
 pub struct R {
     bits: u32,
 }
+#[doc = "Those bits shows AES status. For typical AES, 0: idle, 1: busy. For DMA-AES, 0: idle, 1: busy, 2: calculation_done.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum STATE {
+    #[doc = "0: Idle."]
+    Idle = 0,
+    #[doc = "1: Calculation in progress."]
+    Busy = 1,
+    #[doc = "2: Calculation completed."]
+    Done = 2,
+}
+impl From<STATE> for u8 {
+    #[inline(always)]
+    fn from(variant: STATE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for STATE {
+    type Ux = u8;
+}
+impl crate::IsEnum for STATE {}
+impl crate::FieldReader<STATE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<STATE> {
+        match self.bits {
+            0 => Some(STATE::Idle),
+            1 => Some(STATE::Busy),
+            2 => Some(STATE::Done),
+            _ => None,
+        }
+    }
+    #[doc = "Idle."]
+    #[inline(always)]
+    pub fn is_idle(&self) -> bool {
+        *self == STATE::Idle
+    }
+    #[doc = "Calculation in progress."]
+    #[inline(always)]
+    pub fn is_busy(&self) -> bool {
+        *self == STATE::Busy
+    }
+    #[doc = "Calculation completed."]
+    #[inline(always)]
+    pub fn is_done(&self) -> bool {
+        *self == STATE::Done
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -11,8 +60,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - Those bits shows AES status. For typical AES, 0: idle, 1: busy. For DMA-AES, 0: idle, 1: busy, 2: calculation_done."]
     #[inline(always)]
-    pub fn state(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn state(&self) -> crate::FieldReader<STATE> {
+        <crate::FieldReader<STATE>>::new((self.bits & 3) as u8)
     }
 }
 #[doc = "`STATE` register"]

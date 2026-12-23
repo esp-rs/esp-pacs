@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Receive buffer timestamp option. This register should be modified only when SETTINGS\\[ENA\\]=0. 0b0 - RTS_END - Timestamp of received frame in RX FIFO is captured in last bit of EOF field. 0b1 - RTS_BEG - Timestamp of received frame in RX FIFO is captured in SOF field.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RTSOP {
+    #[doc = "0: Capture timestamp at the end of frame (EOF)."]
+    Eof = 0,
+    #[doc = "1: Capture timestamp at the start of frame (SOF)."]
+    Sof = 1,
+}
+impl From<RTSOP> for bool {
+    #[inline(always)]
+    fn from(variant: RTSOP) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RTSOP> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RTSOP {
+        match self.bits {
+            false => RTSOP::Eof,
+            true => RTSOP::Sof,
+        }
+    }
+    #[doc = "Capture timestamp at the end of frame (EOF)."]
+    #[inline(always)]
+    pub fn is_eof(&self) -> bool {
+        *self == RTSOP::Eof
+    }
+    #[doc = "Capture timestamp at the start of frame (SOF)."]
+    #[inline(always)]
+    pub fn is_sof(&self) -> bool {
+        *self == RTSOP::Sof
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RTSOP>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Capture timestamp at the end of frame (EOF)."]
+    #[inline(always)]
+    pub fn eof(self) -> &'a mut REG::W {
+        self.variant(RTSOP::Eof)
+    }
+    #[doc = "Capture timestamp at the start of frame (SOF)."]
+    #[inline(always)]
+    pub fn sof(self) -> &'a mut REG::W {
+        self.variant(RTSOP::Sof)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 16 - Receive buffer timestamp option. This register should be modified only when SETTINGS\\[ENA\\]=0. 0b0 - RTS_END - Timestamp of received frame in RX FIFO is captured in last bit of EOF field. 0b1 - RTS_BEG - Timestamp of received frame in RX FIFO is captured in SOF field."]
     #[inline(always)]
-    pub fn rtsop(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
+    pub fn rtsop(&self) -> crate::BitReader<RTSOP> {
+        <crate::BitReader<RTSOP>>::new(((self.bits >> 16) & 1) != 0)
     }
 }
 impl W {
@@ -49,8 +99,8 @@ impl W {
     }
     #[doc = "Bit 16 - Receive buffer timestamp option. This register should be modified only when SETTINGS\\[ENA\\]=0. 0b0 - RTS_END - Timestamp of received frame in RX FIFO is captured in last bit of EOF field. 0b1 - RTS_BEG - Timestamp of received frame in RX FIFO is captured in SOF field."]
     #[inline(always)]
-    pub fn rtsop(&mut self) -> crate::BitWriter<'_, RX_STATUS_RX_SETTINGS_SPEC> {
-        <crate::BitWriter<'_, RX_STATUS_RX_SETTINGS_SPEC>>::new(self, 16)
+    pub fn rtsop(&mut self) -> crate::BitWriter<'_, RX_STATUS_RX_SETTINGS_SPEC, RTSOP> {
+        <crate::BitWriter<'_, RX_STATUS_RX_SETTINGS_SPEC, RTSOP>>::new(self, 16)
     }
 }
 #[doc = "`RX_STATUS_RX_SETTINGS` register"]

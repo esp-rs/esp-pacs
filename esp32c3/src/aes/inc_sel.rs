@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit decides the standard incrementing function. 0: INC32. 1: INC128.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum INC_SEL {
+    #[doc = "0: INC32 standard incrementing function."]
+    Inc32  = 0,
+    #[doc = "1: INC128 standard incrementing function."]
+    Inc128 = 1,
+}
+impl From<INC_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: INC_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<INC_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> INC_SEL {
+        match self.bits {
+            false => INC_SEL::Inc32,
+            true => INC_SEL::Inc128,
+        }
+    }
+    #[doc = "INC32 standard incrementing function."]
+    #[inline(always)]
+    pub fn is_inc32(&self) -> bool {
+        *self == INC_SEL::Inc32
+    }
+    #[doc = "INC128 standard incrementing function."]
+    #[inline(always)]
+    pub fn is_inc128(&self) -> bool {
+        *self == INC_SEL::Inc128
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, INC_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "INC32 standard incrementing function."]
+    #[inline(always)]
+    pub fn inc32(self) -> &'a mut REG::W {
+        self.variant(INC_SEL::Inc32)
+    }
+    #[doc = "INC128 standard incrementing function."]
+    #[inline(always)]
+    pub fn inc128(self) -> &'a mut REG::W {
+        self.variant(INC_SEL::Inc128)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +66,8 @@ impl R {
     }
     #[doc = "Bit 0 - This bit decides the standard incrementing function. 0: INC32. 1: INC128."]
     #[inline(always)]
-    pub fn inc_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new((self.bits & 1) != 0)
+    pub fn inc_sel(&self) -> crate::BitReader<INC_SEL> {
+        <crate::BitReader<INC_SEL>>::new((self.bits & 1) != 0)
     }
 }
 impl W {
@@ -29,8 +79,8 @@ impl W {
     }
     #[doc = "Bit 0 - This bit decides the standard incrementing function. 0: INC32. 1: INC128."]
     #[inline(always)]
-    pub fn inc_sel(&mut self) -> crate::BitWriter<'_, INC_SEL_SPEC> {
-        <crate::BitWriter<'_, INC_SEL_SPEC>>::new(self, 0)
+    pub fn inc_sel(&mut self) -> crate::BitWriter<'_, INC_SEL_SPEC, INC_SEL> {
+        <crate::BitWriter<'_, INC_SEL_SPEC, INC_SEL>>::new(self, 0)
     }
 }
 #[doc = "`INC_SEL` register"]

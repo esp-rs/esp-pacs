@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Transmitter FIFO mode configuration bits\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum FIFO_MOD {
+    #[doc = "0: 8/16-bit dual channel mode."]
+    Bits16dual = 0,
+    #[doc = "1: 8/16-bit mono mode."]
+    Bits16mono = 1,
+    #[doc = "2: 24/32-bit dual channel mode."]
+    Bits32dual = 2,
+    #[doc = "3: 24/32-bit mono mode."]
+    Bits32mono = 3,
+}
+impl From<FIFO_MOD> for u8 {
+    #[inline(always)]
+    fn from(variant: FIFO_MOD) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for FIFO_MOD {
+    type Ux = u8;
+}
+impl crate::IsEnum for FIFO_MOD {}
+impl crate::FieldReader<FIFO_MOD> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<FIFO_MOD> {
+        match self.bits {
+            0 => Some(FIFO_MOD::Bits16dual),
+            1 => Some(FIFO_MOD::Bits16mono),
+            2 => Some(FIFO_MOD::Bits32dual),
+            3 => Some(FIFO_MOD::Bits32mono),
+            _ => None,
+        }
+    }
+    #[doc = "8/16-bit dual channel mode."]
+    #[inline(always)]
+    pub fn is_bits16dual(&self) -> bool {
+        *self == FIFO_MOD::Bits16dual
+    }
+    #[doc = "8/16-bit mono mode."]
+    #[inline(always)]
+    pub fn is_bits16mono(&self) -> bool {
+        *self == FIFO_MOD::Bits16mono
+    }
+    #[doc = "24/32-bit dual channel mode."]
+    #[inline(always)]
+    pub fn is_bits32dual(&self) -> bool {
+        *self == FIFO_MOD::Bits32dual
+    }
+    #[doc = "24/32-bit mono mode."]
+    #[inline(always)]
+    pub fn is_bits32mono(&self) -> bool {
+        *self == FIFO_MOD::Bits32mono
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, FIFO_MOD>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "8/16-bit dual channel mode."]
+    #[inline(always)]
+    pub fn bits16dual(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Bits16dual)
+    }
+    #[doc = "8/16-bit mono mode."]
+    #[inline(always)]
+    pub fn bits16mono(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Bits16mono)
+    }
+    #[doc = "24/32-bit dual channel mode."]
+    #[inline(always)]
+    pub fn bits32dual(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Bits32dual)
+    }
+    #[doc = "24/32-bit mono mode."]
+    #[inline(always)]
+    pub fn bits32mono(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Bits32mono)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,13 +114,13 @@ impl R {
     }
     #[doc = "Bits 13:15 - Transmitter FIFO mode configuration bits"]
     #[inline(always)]
-    pub fn tx_fifo_mod(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 13) & 7) as u8)
+    pub fn tx_fifo_mod(&self) -> crate::FieldReader<FIFO_MOD> {
+        <crate::FieldReader<FIFO_MOD>>::new(((self.bits >> 13) & 7) as u8)
     }
     #[doc = "Bits 16:18 - Receiver FIFO mode configuration bits"]
     #[inline(always)]
-    pub fn rx_fifo_mod(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 16) & 7) as u8)
+    pub fn rx_fifo_mod(&self) -> crate::FieldReader<FIFO_MOD> {
+        <crate::FieldReader<FIFO_MOD>>::new(((self.bits >> 16) & 7) as u8)
     }
     #[doc = "Bit 19 - The bit should always be set to 1"]
     #[inline(always)]
@@ -89,13 +172,13 @@ impl W {
     }
     #[doc = "Bits 13:15 - Transmitter FIFO mode configuration bits"]
     #[inline(always)]
-    pub fn tx_fifo_mod(&mut self) -> crate::FieldWriter<'_, FIFO_CONF_SPEC, 3> {
-        <crate::FieldWriter<'_, FIFO_CONF_SPEC, 3>>::new(self, 13)
+    pub fn tx_fifo_mod(&mut self) -> crate::FieldWriter<'_, FIFO_CONF_SPEC, 3, FIFO_MOD> {
+        <crate::FieldWriter<'_, FIFO_CONF_SPEC, 3, FIFO_MOD>>::new(self, 13)
     }
     #[doc = "Bits 16:18 - Receiver FIFO mode configuration bits"]
     #[inline(always)]
-    pub fn rx_fifo_mod(&mut self) -> crate::FieldWriter<'_, FIFO_CONF_SPEC, 3> {
-        <crate::FieldWriter<'_, FIFO_CONF_SPEC, 3>>::new(self, 16)
+    pub fn rx_fifo_mod(&mut self) -> crate::FieldWriter<'_, FIFO_CONF_SPEC, 3, FIFO_MOD> {
+        <crate::FieldWriter<'_, FIFO_CONF_SPEC, 3, FIFO_MOD>>::new(self, 16)
     }
     #[doc = "Bit 19 - The bit should always be set to 1"]
     #[inline(always)]

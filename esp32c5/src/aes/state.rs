@@ -3,6 +3,55 @@
 pub struct R {
     bits: u32,
 }
+#[doc = "Represents the working status of the AES accelerator. \\\\ In Typical AES working mode:\\\\ 0: IDLE\\\\ 1: WORK\\\\ 2: No effect\\\\ 3: No effect\\\\ In DMA-AES working mode:\\\\ 0: IDLE\\\\ 1: WORK\\\\ 2: DONE\\\\ 3: No effect\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum STATE {
+    #[doc = "0: AES accelerator is idle (or completed in typical mode)."]
+    Idle = 0,
+    #[doc = "1: AES accelerator is busy."]
+    Busy = 1,
+    #[doc = "2: AES accelerator completed operation (DMA-AES mode)."]
+    Done = 2,
+}
+impl From<STATE> for u8 {
+    #[inline(always)]
+    fn from(variant: STATE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for STATE {
+    type Ux = u8;
+}
+impl crate::IsEnum for STATE {}
+impl crate::FieldReader<STATE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<STATE> {
+        match self.bits {
+            0 => Some(STATE::Idle),
+            1 => Some(STATE::Busy),
+            2 => Some(STATE::Done),
+            _ => None,
+        }
+    }
+    #[doc = "AES accelerator is idle (or completed in typical mode)."]
+    #[inline(always)]
+    pub fn is_idle(&self) -> bool {
+        *self == STATE::Idle
+    }
+    #[doc = "AES accelerator is busy."]
+    #[inline(always)]
+    pub fn is_busy(&self) -> bool {
+        *self == STATE::Busy
+    }
+    #[doc = "AES accelerator completed operation (DMA-AES mode)."]
+    #[inline(always)]
+    pub fn is_done(&self) -> bool {
+        *self == STATE::Done
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -11,8 +60,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - Represents the working status of the AES accelerator. \\\\ In Typical AES working mode:\\\\ 0: IDLE\\\\ 1: WORK\\\\ 2: No effect\\\\ 3: No effect\\\\ In DMA-AES working mode:\\\\ 0: IDLE\\\\ 1: WORK\\\\ 2: DONE\\\\ 3: No effect\\\\"]
     #[inline(always)]
-    pub fn state(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn state(&self) -> crate::FieldReader<STATE> {
+        <crate::FieldReader<STATE>>::new((self.bits & 3) as u8)
     }
 }
 #[doc = "`STATE` register"]

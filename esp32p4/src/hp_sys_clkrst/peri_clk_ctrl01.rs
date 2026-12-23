@@ -8,6 +8,106 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EMAC_TX_CLK_SRC {
+    #[doc = "0: PAD_EMAC_TXRX_CLK."]
+    TxrxPad = 0,
+    #[doc = "1: PAD_EMAC_TX_CLK."]
+    TxPad   = 1,
+}
+impl From<EMAC_TX_CLK_SRC> for bool {
+    #[inline(always)]
+    fn from(variant: EMAC_TX_CLK_SRC) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<EMAC_TX_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> EMAC_TX_CLK_SRC {
+        match self.bits {
+            false => EMAC_TX_CLK_SRC::TxrxPad,
+            true => EMAC_TX_CLK_SRC::TxPad,
+        }
+    }
+    #[doc = "PAD_EMAC_TXRX_CLK."]
+    #[inline(always)]
+    pub fn is_txrx_pad(&self) -> bool {
+        *self == EMAC_TX_CLK_SRC::TxrxPad
+    }
+    #[doc = "PAD_EMAC_TX_CLK."]
+    #[inline(always)]
+    pub fn is_tx_pad(&self) -> bool {
+        *self == EMAC_TX_CLK_SRC::TxPad
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, EMAC_TX_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "PAD_EMAC_TXRX_CLK."]
+    #[inline(always)]
+    pub fn txrx_pad(self) -> &'a mut REG::W {
+        self.variant(EMAC_TX_CLK_SRC::TxrxPad)
+    }
+    #[doc = "PAD_EMAC_TX_CLK."]
+    #[inline(always)]
+    pub fn tx_pad(self) -> &'a mut REG::W {
+        self.variant(EMAC_TX_CLK_SRC::TxPad)
+    }
+}
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EMAC_PTP_REF_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: PLL_F80M_CLK."]
+    PllF80m = 1,
+}
+impl From<EMAC_PTP_REF_CLK_SRC> for bool {
+    #[inline(always)]
+    fn from(variant: EMAC_PTP_REF_CLK_SRC) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<EMAC_PTP_REF_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> EMAC_PTP_REF_CLK_SRC {
+        match self.bits {
+            false => EMAC_PTP_REF_CLK_SRC::Xtal,
+            true => EMAC_PTP_REF_CLK_SRC::PllF80m,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == EMAC_PTP_REF_CLK_SRC::Xtal
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == EMAC_PTP_REF_CLK_SRC::PllF80m
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, EMAC_PTP_REF_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(EMAC_PTP_REF_CLK_SRC::Xtal)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(EMAC_PTP_REF_CLK_SRC::PllF80m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +121,8 @@ impl R {
     }
     #[doc = "Bit 8 - Reserved"]
     #[inline(always)]
-    pub fn emac_tx_clk_src_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
+    pub fn emac_tx_clk_src_sel(&self) -> crate::BitReader<EMAC_TX_CLK_SRC> {
+        <crate::BitReader<EMAC_TX_CLK_SRC>>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - Reserved"]
     #[inline(always)]
@@ -36,8 +136,8 @@ impl R {
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]
-    pub fn emac_ptp_ref_clk_src_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
+    pub fn emac_ptp_ref_clk_src_sel(&self) -> crate::BitReader<EMAC_PTP_REF_CLK_SRC> {
+        <crate::BitReader<EMAC_PTP_REF_CLK_SRC>>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - Reserved"]
     #[inline(always)]
@@ -84,8 +184,10 @@ impl W {
     }
     #[doc = "Bit 8 - Reserved"]
     #[inline(always)]
-    pub fn emac_tx_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC>>::new(self, 8)
+    pub fn emac_tx_clk_src_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC, EMAC_TX_CLK_SRC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC, EMAC_TX_CLK_SRC>>::new(self, 8)
     }
     #[doc = "Bit 9 - Reserved"]
     #[inline(always)]
@@ -99,8 +201,10 @@ impl W {
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]
-    pub fn emac_ptp_ref_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC>>::new(self, 18)
+    pub fn emac_ptp_ref_clk_src_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC, EMAC_PTP_REF_CLK_SRC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL01_SPEC, EMAC_PTP_REF_CLK_SRC>>::new(self, 18)
     }
     #[doc = "Bit 19 - Reserved"]
     #[inline(always)]

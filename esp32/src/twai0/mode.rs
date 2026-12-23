@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit is used to configure the filter mode. 0: Dual filter mode; 1: Single filter mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RX_FILTER_MODE {
+    #[doc = "0: Dual acceptance filter mode."]
+    Dual   = 0,
+    #[doc = "1: Single acceptance filter mode."]
+    Single = 1,
+}
+impl From<RX_FILTER_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: RX_FILTER_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RX_FILTER_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RX_FILTER_MODE {
+        match self.bits {
+            false => RX_FILTER_MODE::Dual,
+            true => RX_FILTER_MODE::Single,
+        }
+    }
+    #[doc = "Dual acceptance filter mode."]
+    #[inline(always)]
+    pub fn is_dual(&self) -> bool {
+        *self == RX_FILTER_MODE::Dual
+    }
+    #[doc = "Single acceptance filter mode."]
+    #[inline(always)]
+    pub fn is_single(&self) -> bool {
+        *self == RX_FILTER_MODE::Single
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RX_FILTER_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Dual acceptance filter mode."]
+    #[inline(always)]
+    pub fn dual(self) -> &'a mut REG::W {
+        self.variant(RX_FILTER_MODE::Dual)
+    }
+    #[doc = "Single acceptance filter mode."]
+    #[inline(always)]
+    pub fn single(self) -> &'a mut REG::W {
+        self.variant(RX_FILTER_MODE::Single)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +81,8 @@ impl R {
     }
     #[doc = "Bit 3 - This bit is used to configure the filter mode. 0: Dual filter mode; 1: Single filter mode."]
     #[inline(always)]
-    pub fn rx_filter_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
+    pub fn rx_filter_mode(&self) -> crate::BitReader<RX_FILTER_MODE> {
+        <crate::BitReader<RX_FILTER_MODE>>::new(((self.bits >> 3) & 1) != 0)
     }
 }
 impl W {
@@ -59,8 +109,8 @@ impl W {
     }
     #[doc = "Bit 3 - This bit is used to configure the filter mode. 0: Dual filter mode; 1: Single filter mode."]
     #[inline(always)]
-    pub fn rx_filter_mode(&mut self) -> crate::BitWriter<'_, MODE_SPEC> {
-        <crate::BitWriter<'_, MODE_SPEC>>::new(self, 3)
+    pub fn rx_filter_mode(&mut self) -> crate::BitWriter<'_, MODE_SPEC, RX_FILTER_MODE> {
+        <crate::BitWriter<'_, MODE_SPEC, RX_FILTER_MODE>>::new(self, 3)
     }
 }
 #[doc = "`MODE` register"]
