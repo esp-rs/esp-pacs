@@ -8,6 +8,63 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This field used to sel cpu clock frequent.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CPUPERIOD_SEL {
+    #[doc = "0: 80 MHz (PLL_CLK / 6)."]
+    Mhz80  = 0,
+    #[doc = "1: 120 MHz (PLL_CLK / 4)."]
+    Mhz120 = 1,
+}
+impl From<CPUPERIOD_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: CPUPERIOD_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CPUPERIOD_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for CPUPERIOD_SEL {}
+impl crate::FieldReader<CPUPERIOD_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<CPUPERIOD_SEL> {
+        match self.bits {
+            0 => Some(CPUPERIOD_SEL::Mhz80),
+            1 => Some(CPUPERIOD_SEL::Mhz120),
+            _ => None,
+        }
+    }
+    #[doc = "80 MHz (PLL_CLK / 6)."]
+    #[inline(always)]
+    pub fn is_mhz80(&self) -> bool {
+        *self == CPUPERIOD_SEL::Mhz80
+    }
+    #[doc = "120 MHz (PLL_CLK / 4)."]
+    #[inline(always)]
+    pub fn is_mhz120(&self) -> bool {
+        *self == CPUPERIOD_SEL::Mhz120
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CPUPERIOD_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "80 MHz (PLL_CLK / 6)."]
+    #[inline(always)]
+    pub fn mhz80(self) -> &'a mut REG::W {
+        self.variant(CPUPERIOD_SEL::Mhz80)
+    }
+    #[doc = "120 MHz (PLL_CLK / 4)."]
+    #[inline(always)]
+    pub fn mhz120(self) -> &'a mut REG::W {
+        self.variant(CPUPERIOD_SEL::Mhz120)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +73,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - This field used to sel cpu clock frequent."]
     #[inline(always)]
-    pub fn cpuperiod_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn cpuperiod_sel(&self) -> crate::FieldReader<CPUPERIOD_SEL> {
+        <crate::FieldReader<CPUPERIOD_SEL>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - This field used to sel pll frequent."]
     #[inline(always)]
@@ -44,8 +101,8 @@ impl W {
     }
     #[doc = "Bits 0:1 - This field used to sel cpu clock frequent."]
     #[inline(always)]
-    pub fn cpuperiod_sel(&mut self) -> crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2>>::new(self, 0)
+    pub fn cpuperiod_sel(&mut self) -> crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2, CPUPERIOD_SEL> {
+        <crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2, CPUPERIOD_SEL>>::new(self, 0)
     }
     #[doc = "Bit 2 - This field used to sel pll frequent."]
     #[inline(always)]

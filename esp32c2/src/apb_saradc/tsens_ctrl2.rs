@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Need add description\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CLK_SEL {
+    #[doc = "0: RC_FAST_CLK."]
+    RcFast = 0,
+    #[doc = "1: XTAL_CLK."]
+    Xtal   = 1,
+}
+impl From<CLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: CLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CLK_SEL {
+        match self.bits {
+            false => CLK_SEL::RcFast,
+            true => CLK_SEL::Xtal,
+        }
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == CLK_SEL::RcFast
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == CLK_SEL::Xtal
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::RcFast)
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::Xtal)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +81,8 @@ impl R {
     }
     #[doc = "Bit 15 - Need add description"]
     #[inline(always)]
-    pub fn clk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 15) & 1) != 0)
+    pub fn clk_sel(&self) -> crate::BitReader<CLK_SEL> {
+        <crate::BitReader<CLK_SEL>>::new(((self.bits >> 15) & 1) != 0)
     }
 }
 impl W {
@@ -59,8 +109,8 @@ impl W {
     }
     #[doc = "Bit 15 - Need add description"]
     #[inline(always)]
-    pub fn clk_sel(&mut self) -> crate::BitWriter<'_, TSENS_CTRL2_SPEC> {
-        <crate::BitWriter<'_, TSENS_CTRL2_SPEC>>::new(self, 15)
+    pub fn clk_sel(&mut self) -> crate::BitWriter<'_, TSENS_CTRL2_SPEC, CLK_SEL> {
+        <crate::BitWriter<'_, TSENS_CTRL2_SPEC, CLK_SEL>>::new(self, 15)
     }
 }
 #[doc = "`TSENS_CTRL2` register"]
