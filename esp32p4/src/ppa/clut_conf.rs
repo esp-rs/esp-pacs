@@ -41,17 +41,17 @@ impl R {
     }
     #[doc = "Bit 5 - 1: force power down BLEND CLUT memory."]
     #[inline(always)]
-    pub fn blend0_clut_mem_force_pd(&self) -> crate::BitReader {
+    pub fn blend_clut_mem_force_pd(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - 1: force power up BLEND CLUT memory."]
     #[inline(always)]
-    pub fn blend0_clut_mem_force_pu(&self) -> crate::BitReader {
+    pub fn blend_clut_mem_force_pu(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 6) & 1) != 0)
     }
     #[doc = "Bit 7 - 1: Force clock on for BLEND CLUT memory."]
     #[inline(always)]
-    pub fn blend0_clut_mem_clk_ena(&self) -> crate::BitReader {
+    pub fn blend_clut_mem_clk_ena(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
     }
 }
@@ -89,17 +89,17 @@ impl W {
     }
     #[doc = "Bit 5 - 1: force power down BLEND CLUT memory."]
     #[inline(always)]
-    pub fn blend0_clut_mem_force_pd(&mut self) -> crate::BitWriter<'_, CLUT_CONF_SPEC> {
+    pub fn blend_clut_mem_force_pd(&mut self) -> crate::BitWriter<'_, CLUT_CONF_SPEC> {
         <crate::BitWriter<'_, CLUT_CONF_SPEC>>::new(self, 5)
     }
     #[doc = "Bit 6 - 1: force power up BLEND CLUT memory."]
     #[inline(always)]
-    pub fn blend0_clut_mem_force_pu(&mut self) -> crate::BitWriter<'_, CLUT_CONF_SPEC> {
+    pub fn blend_clut_mem_force_pu(&mut self) -> crate::BitWriter<'_, CLUT_CONF_SPEC> {
         <crate::BitWriter<'_, CLUT_CONF_SPEC>>::new(self, 6)
     }
     #[doc = "Bit 7 - 1: Force clock on for BLEND CLUT memory."]
     #[inline(always)]
-    pub fn blend0_clut_mem_clk_ena(&mut self) -> crate::BitWriter<'_, CLUT_CONF_SPEC> {
+    pub fn blend_clut_mem_clk_ena(&mut self) -> crate::BitWriter<'_, CLUT_CONF_SPEC> {
         <crate::BitWriter<'_, CLUT_CONF_SPEC>>::new(self, 7)
     }
 }

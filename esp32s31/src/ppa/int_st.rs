@@ -11,22 +11,22 @@ impl R {
     }
     #[doc = "Bit 0 - The raw interrupt status bit for the PPA_SRM_EOF_INT interrupt."]
     #[inline(always)]
-    pub fn srm_eof_int_st(&self) -> crate::BitReader {
+    pub fn srm_eof(&self) -> crate::BitReader {
         <crate::BitReader>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - The raw interrupt status bit for the PPA_BLEND_EOF_INT interrupt."]
     #[inline(always)]
-    pub fn blend_eof_int_st(&self) -> crate::BitReader {
+    pub fn blend_eof(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bit 2 - The raw interrupt status bit for the PPA_SRM_PARAM_CFG_ERR_INT interrupt."]
     #[inline(always)]
-    pub fn srm_param_cfg_err_int_st(&self) -> crate::BitReader {
+    pub fn srm_param_cfg_err(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - The raw interrupt status bit for the PPA_BLEND_PARAM_CFG_ERR_INT interrupt."]
     #[inline(always)]
-    pub fn blend_param_cfg_err_int_st(&self) -> crate::BitReader {
+    pub fn blend_param_cfg_err(&self) -> crate::BitReader {
         <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
     }
 }

@@ -24,6 +24,14 @@ PPA:
         name: SRM_EOF
       SR_PARAM_CFG_ERR:
         name: SRM_PARAM_CFG_ERR
+  CLUT_CONF:
+    _modify:
+      BLEND0_CLUT_MEM_FORCE_PD:
+        name: BLEND_CLUT_MEM_FORCE_PD
+      BLEND0_CLUT_MEM_FORCE_PU:
+        name: BLEND_CLUT_MEM_FORCE_PU
+      BLEND0_CLUT_MEM_CLK_ENA:
+        name: BLEND_CLUT_MEM_CLK_ENA
   SRM_COLOR_MODE:
     _modify:
       SR_RX_CM:
