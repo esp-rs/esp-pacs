@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "In read-data (MISO) phase 1: big-endian 0: little_endian. Can be configured in CONF state.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BYTE_ORDER {
+    #[doc = "0: Little-endian byte order."]
+    LittleEndian = 0,
+    #[doc = "1: Big-endian byte order."]
+    BigEndian    = 1,
+}
+impl From<BYTE_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: BYTE_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<BYTE_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BYTE_ORDER {
+        match self.bits {
+            false => BYTE_ORDER::LittleEndian,
+            true => BYTE_ORDER::BigEndian,
+        }
+    }
+    #[doc = "Little-endian byte order."]
+    #[inline(always)]
+    pub fn is_little_endian(&self) -> bool {
+        *self == BYTE_ORDER::LittleEndian
+    }
+    #[doc = "Big-endian byte order."]
+    #[inline(always)]
+    pub fn is_big_endian(&self) -> bool {
+        *self == BYTE_ORDER::BigEndian
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, BYTE_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Little-endian byte order."]
+    #[inline(always)]
+    pub fn little_endian(self) -> &'a mut REG::W {
+        self.variant(BYTE_ORDER::LittleEndian)
+    }
+    #[doc = "Big-endian byte order."]
+    #[inline(always)]
+    pub fn big_endian(self) -> &'a mut REG::W {
+        self.variant(BYTE_ORDER::BigEndian)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -56,13 +106,13 @@ impl R {
     }
     #[doc = "Bit 10 - In read-data (MISO) phase 1: big-endian 0: little_endian. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn rd_byte_order(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
+    pub fn rd_byte_order(&self) -> crate::BitReader<BYTE_ORDER> {
+        <crate::BitReader<BYTE_ORDER>>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11 - In command address write-data (MOSI) phases 1: big-endian 0: litte_endian. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn wr_byte_order(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
+    pub fn wr_byte_order(&self) -> crate::BitReader<BYTE_ORDER> {
+        <crate::BitReader<BYTE_ORDER>>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12 - In the write operations read-data phase is in 2-bit mode. Can be configured in CONF state."]
     #[inline(always)]
@@ -214,13 +264,13 @@ impl W {
     }
     #[doc = "Bit 10 - In read-data (MISO) phase 1: big-endian 0: little_endian. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn rd_byte_order(&mut self) -> crate::BitWriter<'_, USER_SPEC> {
-        <crate::BitWriter<'_, USER_SPEC>>::new(self, 10)
+    pub fn rd_byte_order(&mut self) -> crate::BitWriter<'_, USER_SPEC, BYTE_ORDER> {
+        <crate::BitWriter<'_, USER_SPEC, BYTE_ORDER>>::new(self, 10)
     }
     #[doc = "Bit 11 - In command address write-data (MOSI) phases 1: big-endian 0: litte_endian. Can be configured in CONF state."]
     #[inline(always)]
-    pub fn wr_byte_order(&mut self) -> crate::BitWriter<'_, USER_SPEC> {
-        <crate::BitWriter<'_, USER_SPEC>>::new(self, 11)
+    pub fn wr_byte_order(&mut self) -> crate::BitWriter<'_, USER_SPEC, BYTE_ORDER> {
+        <crate::BitWriter<'_, USER_SPEC, BYTE_ORDER>>::new(self, 11)
     }
     #[doc = "Bit 12 - In the write operations read-data phase is in 2-bit mode. Can be configured in CONF state."]
     #[inline(always)]

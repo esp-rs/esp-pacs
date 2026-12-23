@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This field is used to select SOC clock.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum SOC_CLK_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal   = 0,
+    #[doc = "1: PLL_CLK."]
+    Pll    = 1,
+    #[doc = "2: RC_FAST_CLK."]
+    RcFast = 2,
+    #[doc = "3: APLL_CLK."]
+    Apll   = 3,
+}
+impl From<SOC_CLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: SOC_CLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for SOC_CLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for SOC_CLK_SEL {}
+impl crate::FieldReader<SOC_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SOC_CLK_SEL {
+        match self.bits {
+            0 => SOC_CLK_SEL::Xtal,
+            1 => SOC_CLK_SEL::Pll,
+            2 => SOC_CLK_SEL::RcFast,
+            3 => SOC_CLK_SEL::Apll,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == SOC_CLK_SEL::Xtal
+    }
+    #[doc = "PLL_CLK."]
+    #[inline(always)]
+    pub fn is_pll(&self) -> bool {
+        *self == SOC_CLK_SEL::Pll
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == SOC_CLK_SEL::RcFast
+    }
+    #[doc = "APLL_CLK."]
+    #[inline(always)]
+    pub fn is_apll(&self) -> bool {
+        *self == SOC_CLK_SEL::Apll
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, SOC_CLK_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(SOC_CLK_SEL::Xtal)
+    }
+    #[doc = "PLL_CLK."]
+    #[inline(always)]
+    pub fn pll(self) -> &'a mut REG::W {
+        self.variant(SOC_CLK_SEL::Pll)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(SOC_CLK_SEL::RcFast)
+    }
+    #[doc = "APLL_CLK."]
+    #[inline(always)]
+    pub fn apll(self) -> &'a mut REG::W {
+        self.variant(SOC_CLK_SEL::Apll)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +104,8 @@ impl R {
     }
     #[doc = "Bits 10:11 - This field is used to select SOC clock."]
     #[inline(always)]
-    pub fn soc_clk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 10) & 3) as u8)
+    pub fn soc_clk_sel(&self) -> crate::FieldReader<SOC_CLK_SEL> {
+        <crate::FieldReader<SOC_CLK_SEL>>::new(((self.bits >> 10) & 3) as u8)
     }
     #[doc = "Bits 12:18 - This field is used to read XTAL frequency in MHz."]
     #[inline(always)]
@@ -49,8 +132,10 @@ impl W {
     }
     #[doc = "Bits 10:11 - This field is used to select SOC clock."]
     #[inline(always)]
-    pub fn soc_clk_sel(&mut self) -> crate::FieldWriter<'_, SYSCLK_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, SYSCLK_CONF_SPEC, 2>>::new(self, 10)
+    pub fn soc_clk_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, SYSCLK_CONF_SPEC, 2, SOC_CLK_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, SYSCLK_CONF_SPEC, 2, SOC_CLK_SEL, crate::Safe>>::new(self, 10)
     }
 }
 #[doc = "`SYSCLK_CONF` register"]
