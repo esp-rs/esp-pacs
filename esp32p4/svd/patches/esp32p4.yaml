@@ -44,6 +44,7 @@ _include:
   - "_i2s.yml"
   - "_rmt.yml"
   - "_collect.yml"
+  - "enumerated_values.yml"
 
 _modify:
   EMAC_MAC:
