@@ -1,0 +1,246 @@
+APB_SARADC:
+  FILTER_CTRL1:
+    "FILTER_FACTOR[01]":
+      _name: FilterFactor
+      Disabled: [0, "IIR filter disabled."]
+      Coeff2: [1, "IIR filter coefficient 2."]
+      Coeff4: [2, "IIR filter coefficient 4."]
+      Coeff8: [3, "IIR filter coefficient 8."]
+      Coeff16: [4, "IIR filter coefficient 16."]
+      Coeff64: [6, "IIR filter coefficient 64."]
+  TSENS_CTRL2:
+    CLK_SEL:
+      RcFast: [0, "RC_FAST_CLK."]
+      Xtal: [1, "XTAL_CLK."]
+
+DMA:
+  OUT_CONF0_CH0:
+    OUT_EOF_MODE:
+      PushToFifo: [0, "Generate EOF flag when data is pushed into TX FIFO."]
+      PopFromFifo: [1, "Generate EOF flag when data is popped from TX FIFO."]
+  IN_PERI_SEL_CH0:
+    PERI_IN_SEL:
+      Spi2: [0, "SPI2."]
+      Dummy2: [2, "Memory-to-memory / dummy-2 (IDF: UHCI0; marked reserved in TRM)."]
+      Sha: [7, "SHA (TRM Table 2.4-1; marked reserved on RX in Register 2.30)."]
+      Dummy8: [8, "Memory-to-memory / dummy-8 (IDF: ADC0; marked reserved in TRM)."]
+      None: [63, "No peripheral connected (disconnected / reset default)."]
+  OUT_PERI_SEL_CH0:
+    PERI_OUT_SEL:
+      Spi2: [0, "SPI2."]
+      Dummy2: [2, "Memory-to-memory / dummy-2 (IDF: UHCI0; marked reserved in TRM)."]
+      Sha: [7, "SHA."]
+      Dummy8: [8, "Memory-to-memory / dummy-8 (IDF: ADC0; marked reserved in TRM)."]
+      None: [63, "No peripheral connected (disconnected / reset default)."]
+
+ECC:
+  MULT_CONF:
+    WORK_MODE:
+      PointMul: [0, "Affine point multiplication mode."]
+      Division: [1, "Finite field division mode."]
+      Verify: [2, "Affine point verification mode."]
+      VerifyThenPointMul: [3, "Affine point verification followed by point multiplication mode."]
+      JacobianPointMul: [4, "Jacobian point multiplication mode."]
+      JacobianVerify: [6, "Jacobian point verification mode."]
+      VerifyThenJacobianPointMul: [7, "Affine point verification followed by Jacobian point multiplication mode."]
+
+EFUSE:
+  RD_REPEAT_DATA0:
+    WDT_DELAY_SEL:
+      Cycles40000: [0, "40000 slow clock cycles."]
+      Cycles80000: [1, "80000 slow clock cycles."]
+      Cycles160000: [2, "160000 slow clock cycles."]
+      Cycles320000: [3, "320000 slow clock cycles."]
+    UART_PRINT_CONTROL:
+      ForceEnable: [0, "Always enable UART boot message printing."]
+      LowLevel: [1, "Enable UART boot message printing when GPIO8 is low at reset."]
+      HighLevel: [2, "Enable UART boot message printing when GPIO8 is high at reset."]
+      ForceDisable: [3, "Disable UART boot message printing."]
+
+GPIO:
+  "PIN*":
+    INT_TYPE:
+      Disable: [0, "Disable GPIO interrupt."]
+      PosEdge: [1, "Trigger on rising edge."]
+      NegEdge: [2, "Trigger on falling edge."]
+      AnyEdge: [3, "Trigger on any edge."]
+      LowLevel: [4, "Trigger on low level."]
+      HighLevel: [5, "Trigger on high level."]
+    "SYNC1_BYPASS,SYNC2_BYPASS":
+      _name: SyncBypass
+      Disable: [0, "Disable input synchronization."]
+      NegEdge: [1, "Synchronize on falling edge."]
+      PosEdge: [2, "Synchronize on rising edge."]
+
+I2C0:
+  CTR:
+    "TX_LSB_FIRST,RX_LSB_FIRST":
+      _name: BitOrder
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
+  SR:
+    SCL_MAIN_STATE_LAST:
+      Idle: [0, "Idle."]
+      AddressShift: [1, "Address shift."]
+      AckAddress: [2, "ACK address."]
+      RxData: [3, "RX data."]
+      TxData: [4, "TX data."]
+      SendAck: [5, "Send ACK."]
+      WaitAck: [6, "Wait ACK."]
+    SCL_STATE_LAST:
+      Idle: [0, "Idle."]
+      Start: [1, "Start."]
+      NegEdge: [2, "Negative edge."]
+      Low: [3, "Low."]
+      PosEdge: [4, "Positive edge."]
+      High: [5, "High."]
+      Stop: [6, "Stop."]
+  CLK_CONF:
+    SCLK_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+
+IO_MUX:
+  "GPIO%s":
+    FUN_DRV:
+      _name: DriveStrength
+      Ma5: [0, "~5 mA drive strength."]
+      Ma10: [1, "~10 mA drive strength."]
+      Ma20: [2, "~20 mA drive strength."]
+      Ma40: [3, "~40 mA drive strength."]
+
+LEDC:
+  "CH%s_CONF0":
+    TIMER_SEL:
+      Timer0: [0, "Select timer 0."]
+      Timer1: [1, "Select timer 1."]
+      Timer2: [2, "Select timer 2."]
+      Timer3: [3, "Select timer 3."]
+  CONF:
+    APB_CLK_SEL:
+      None: [0, "No clock selected (reset default)."]
+      PllF60m: [1, "PLL_F60M_CLK."]
+      RcFast: [2, "RC_FAST_CLK."]
+      Xtal: [3, "XTAL_CLK."]
+
+RTC_CNTL:
+  CLK_CONF:
+    CK8M_DIV:
+      Div128: [0, "Divide RC_FAST_CLK by 128."]
+      Div256: [1, "Divide RC_FAST_CLK by 256."]
+      Div512: [2, "Divide RC_FAST_CLK by 512."]
+      Div1024: [3, "Divide RC_FAST_CLK by 1024."]
+    FAST_CLK_RTC_SEL:
+      XtalD2: [0, "XTAL_DIV_CLK (XTAL_CLK divided by 2)."]
+      RcFast: [1, "RC_FAST_CLK (divided by N)."]
+    ANA_CLK_RTC_SEL:
+      RcSlow: [0, "RC_SLOW_CLK."]
+      OscSlow: [1, "OSC_SLOW_CLK (external slow clock)."]
+      RcFastDiv: [2, "RC_FAST_DIV_CLK (RC_FAST_CLK divided by 256)."]
+  WDTCONFIG0:
+    "WDT_STG[0-3]":
+      _name: WdtStageAction
+      Off: [0, "Disabled."]
+      Interrupt: [1, "Trigger an interrupt."]
+      ResetCpu: [2, "Reset CPU."]
+      ResetSystem: [3, "Reset main system (TRM: core reset, digital system excluding RTC)."]
+      ResetRtc: [4, "Reset full system including RTC (TRM: system reset)."]
+
+SHA:
+  MODE:
+    MODE:
+      Sha1: [0, "SHA-1 mode."]
+      Sha224: [1, "SHA-224 mode."]
+      Sha256: [2, "SHA-256 mode."]
+
+SPI2:
+  CTRL:
+    "RD_BIT_ORDER,WR_BIT_ORDER":
+      _name: BitOrder
+      MsbFirst: [0, "MSB first (normal bit order)."]
+      LsbFirst: [1, "LSB first (normal bit order)."]
+      MsbFirstSwapped: [2, "MSB first with swapped 2-bit/4-bit lane order."]
+      LsbFirstSwapped: [3, "LSB first with swapped 2-bit/4-bit lane order."]
+  SLAVE:
+    CLK_MODE:
+      OffWhenInactive: [0, "SPI clock is off when CS becomes inactive."]
+      Delay1Cycle: [1, "SPI clock is delayed one cycle after CS becomes inactive."]
+      Delay2Cycles: [2, "SPI clock is delayed two cycles after CS becomes inactive."]
+      AlwaysOn: [3, "SPI clock is always on."]
+    MODE:
+      Master: [0, "Master mode."]
+      Slave: [1, "Slave mode."]
+  CLK_GATE:
+    MST_CLK_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      PllF40m: [1, "PLL_F40M_CLK (TRM Table 6.2-3, ESP-IDF, esp-hal; Register 20.13 misprints PLL_F80M_CLK)."]
+
+SYSTEM:
+  CPU_PER_CONF:
+    CPUPERIOD_SEL:
+      Mhz80: [0, "80 MHz (PLL_CLK / 6)."]
+      Mhz120: [1, "120 MHz (PLL_CLK / 4)."]
+  SYSCLK_CONF:
+    SOC_CLK_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      Pll: [1, "PLL_CLK."]
+      RcFast: [2, "RC_FAST_CLK."]
+
+SYSTIMER:
+  "TARGET?_CONF":
+    TIMER_UNIT_SEL:
+      Unit0: [0, "Use counter value from UNIT0."]
+      Unit1: [1, "Use counter value from UNIT1."]
+
+TIMG0:
+  T0CONFIG:
+    USE_XTAL:
+      PllF40m: [0, "PLL_F40M_CLK."]
+      Xtal: [1, "XTAL_CLK."]
+  WDTCONFIG0:
+    WDT_USE_XTAL:
+      PllF40m: [0, "PLL_F40M_CLK."]
+      Xtal: [1, "XTAL_CLK."]
+    "WDT_STG[0-3]":
+      _name: WdtStageAction
+      Off: [0, "Disabled."]
+      Interrupt: [1, "Trigger an interrupt."]
+      ResetCpu: [2, "Reset CPU."]
+      ResetSystem: [3, "Reset system."]
+  RTCCALICFG:
+    RTC_CALI_CLK_SEL:
+      RcSlow: [0, "RC_SLOW_CLK."]
+      RcFastDiv: [1, "RC_FAST_DIV_CLK (RC_FAST_CLK divided by 256)."]
+      OscSlow: [2, "OSC_SLOW_CLK (external slow clock; labeled XTAL32K_CLK in TRM Register 11.18)."]
+
+UART0:
+  CONF0:
+    PARITY:
+      Even: [0, "Even parity."]
+      Odd: [1, "Odd parity."]
+    BIT_NUM:
+      Bits5: [0, "5 data bits."]
+      Bits6: [1, "6 data bits."]
+      Bits7: [2, "7 data bits."]
+      Bits8: [3, "8 data bits."]
+    STOP_BIT_NUM:
+      Bits1: [1, "1 stop bit."]
+      Bits1_5: [2, "1.5 stop bits."]
+      Bits2: [3, "2 stop bits."]
+  CLK_CONF:
+    SCLK_SEL:
+      PllF40m: [1, "PLL_F40M_CLK."]
+      RcFast: [2, "RC_FAST_CLK."]
+      Xtal: [3, "XTAL_CLK."]
+
+XTS_AES:
+  LINESIZE:
+    LINESIZE:
+      Bytes16: [0, "16-byte encryption block."]
+      Bytes32: [1, "32-byte encryption block."]
+  STATE:
+    STATE:
+      Idle: [0, "Idle (XTS_AES_IDLE)."]
+      Busy: [1, "Busy with encryption (XTS_AES_BUSY)."]
+      Done: [2, "Encryption completed, result not yet accessible to SPI (XTS_AES_DONE)."]
+      Release: [3, "Encrypted result accessible to SPI (XTS_AES_RELEASE)."]
