@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configure the down sampling rate of PDM RX filter group1 module. 1: The down sampling rate is 128. 0: down sampling rate is 64.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PDM_DSR {
+    #[doc = "0: Down sampling rate is 64."]
+    Dsr64  = 0,
+    #[doc = "1: Down sampling rate is 128."]
+    Dsr128 = 1,
+}
+impl From<PDM_DSR> for bool {
+    #[inline(always)]
+    fn from(variant: PDM_DSR) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PDM_DSR> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PDM_DSR {
+        match self.bits {
+            false => PDM_DSR::Dsr64,
+            true => PDM_DSR::Dsr128,
+        }
+    }
+    #[doc = "Down sampling rate is 64."]
+    #[inline(always)]
+    pub fn is_dsr64(&self) -> bool {
+        *self == PDM_DSR::Dsr64
+    }
+    #[doc = "Down sampling rate is 128."]
+    #[inline(always)]
+    pub fn is_dsr128(&self) -> bool {
+        *self == PDM_DSR::Dsr128
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PDM_DSR>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Down sampling rate is 64."]
+    #[inline(always)]
+    pub fn dsr64(self) -> &'a mut REG::W {
+        self.variant(PDM_DSR::Dsr64)
+    }
+    #[doc = "Down sampling rate is 128."]
+    #[inline(always)]
+    pub fn dsr128(self) -> &'a mut REG::W {
+        self.variant(PDM_DSR::Dsr128)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +71,8 @@ impl R {
     }
     #[doc = "Bit 20 - Configure the down sampling rate of PDM RX filter group1 module. 1: The down sampling rate is 128. 0: down sampling rate is 64."]
     #[inline(always)]
-    pub fn rx_pdm_sinc_dsr_16_en(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
+    pub fn rx_pdm_sinc_dsr_16_en(&self) -> crate::BitReader<PDM_DSR> {
+        <crate::BitReader<PDM_DSR>>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bits 21:24 - Configure PDM RX amplify number."]
     #[inline(always)]
@@ -59,8 +109,8 @@ impl W {
     }
     #[doc = "Bit 20 - Configure the down sampling rate of PDM RX filter group1 module. 1: The down sampling rate is 128. 0: down sampling rate is 64."]
     #[inline(always)]
-    pub fn rx_pdm_sinc_dsr_16_en(&mut self) -> crate::BitWriter<'_, RX_PDM2PCM_CONF_SPEC> {
-        <crate::BitWriter<'_, RX_PDM2PCM_CONF_SPEC>>::new(self, 20)
+    pub fn rx_pdm_sinc_dsr_16_en(&mut self) -> crate::BitWriter<'_, RX_PDM2PCM_CONF_SPEC, PDM_DSR> {
+        <crate::BitWriter<'_, RX_PDM2PCM_CONF_SPEC, PDM_DSR>>::new(self, 20)
     }
     #[doc = "Bits 21:24 - Configure PDM RX amplify number."]
     #[inline(always)]

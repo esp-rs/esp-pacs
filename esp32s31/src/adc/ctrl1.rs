@@ -8,6 +8,159 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "SAR clock divider\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum TRIGGER_MODE {
+    #[doc = "0: Triggering disabled; no sampling start pulses generated."]
+    Off  = 0,
+    #[doc = "1: Periodic automatic trigger from internal timer."]
+    Scan = 1,
+    #[doc = "2: One-shot software trigger via SAR2_TRIGGER_START."]
+    Sw   = 2,
+    #[doc = "3: Triggered by ETM signal etm_sar2_trigger."]
+    Etm  = 3,
+}
+impl From<TRIGGER_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: TRIGGER_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for TRIGGER_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for TRIGGER_MODE {}
+impl crate::FieldReader<TRIGGER_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TRIGGER_MODE {
+        match self.bits {
+            0 => TRIGGER_MODE::Off,
+            1 => TRIGGER_MODE::Scan,
+            2 => TRIGGER_MODE::Sw,
+            3 => TRIGGER_MODE::Etm,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Triggering disabled; no sampling start pulses generated."]
+    #[inline(always)]
+    pub fn is_off(&self) -> bool {
+        *self == TRIGGER_MODE::Off
+    }
+    #[doc = "Periodic automatic trigger from internal timer."]
+    #[inline(always)]
+    pub fn is_scan(&self) -> bool {
+        *self == TRIGGER_MODE::Scan
+    }
+    #[doc = "One-shot software trigger via SAR2_TRIGGER_START."]
+    #[inline(always)]
+    pub fn is_sw(&self) -> bool {
+        *self == TRIGGER_MODE::Sw
+    }
+    #[doc = "Triggered by ETM signal etm_sar2_trigger."]
+    #[inline(always)]
+    pub fn is_etm(&self) -> bool {
+        *self == TRIGGER_MODE::Etm
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, TRIGGER_MODE, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Triggering disabled; no sampling start pulses generated."]
+    #[inline(always)]
+    pub fn off(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_MODE::Off)
+    }
+    #[doc = "Periodic automatic trigger from internal timer."]
+    #[inline(always)]
+    pub fn scan(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_MODE::Scan)
+    }
+    #[doc = "One-shot software trigger via SAR2_TRIGGER_START."]
+    #[inline(always)]
+    pub fn sw(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_MODE::Sw)
+    }
+    #[doc = "Triggered by ETM signal etm_sar2_trigger."]
+    #[inline(always)]
+    pub fn etm(self) -> &'a mut REG::W {
+        self.variant(TRIGGER_MODE::Etm)
+    }
+}
+#[doc = "force option to xpd sar1 blocks\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum POWER_FORCE {
+    #[doc = "0: Automatic FSM power control (on when not IDLE, off in IDLE)."]
+    Auto     = 0,
+    #[doc = "2: Force SAR power off."]
+    ForceOff = 2,
+    #[doc = "3: Force SAR power on."]
+    ForceOn  = 3,
+}
+impl From<POWER_FORCE> for u8 {
+    #[inline(always)]
+    fn from(variant: POWER_FORCE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for POWER_FORCE {
+    type Ux = u8;
+}
+impl crate::IsEnum for POWER_FORCE {}
+impl crate::FieldReader<POWER_FORCE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<POWER_FORCE> {
+        match self.bits {
+            0 => Some(POWER_FORCE::Auto),
+            2 => Some(POWER_FORCE::ForceOff),
+            3 => Some(POWER_FORCE::ForceOn),
+            _ => None,
+        }
+    }
+    #[doc = "Automatic FSM power control (on when not IDLE, off in IDLE)."]
+    #[inline(always)]
+    pub fn is_auto(&self) -> bool {
+        *self == POWER_FORCE::Auto
+    }
+    #[doc = "Force SAR power off."]
+    #[inline(always)]
+    pub fn is_force_off(&self) -> bool {
+        *self == POWER_FORCE::ForceOff
+    }
+    #[doc = "Force SAR power on."]
+    #[inline(always)]
+    pub fn is_force_on(&self) -> bool {
+        *self == POWER_FORCE::ForceOn
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, POWER_FORCE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Automatic FSM power control (on when not IDLE, off in IDLE)."]
+    #[inline(always)]
+    pub fn auto(self) -> &'a mut REG::W {
+        self.variant(POWER_FORCE::Auto)
+    }
+    #[doc = "Force SAR power off."]
+    #[inline(always)]
+    pub fn force_off(self) -> &'a mut REG::W {
+        self.variant(POWER_FORCE::ForceOff)
+    }
+    #[doc = "Force SAR power on."]
+    #[inline(always)]
+    pub fn force_on(self) -> &'a mut REG::W {
+        self.variant(POWER_FORCE::ForceOn)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +169,8 @@ impl R {
     }
     #[doc = "Bits 2:3 - SAR clock divider"]
     #[inline(always)]
-    pub fn sar2_trigger_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 2) & 3) as u8)
+    pub fn sar2_trigger_mode(&self) -> crate::FieldReader<TRIGGER_MODE> {
+        <crate::FieldReader<TRIGGER_MODE>>::new(((self.bits >> 2) & 3) as u8)
     }
     #[doc = "Bits 14:17 - 0 ~ 15 means length 1 ~ 16"]
     #[inline(always)]
@@ -41,8 +194,8 @@ impl R {
     }
     #[doc = "Bits 26:27 - force option to xpd sar1 blocks"]
     #[inline(always)]
-    pub fn xpd_sar2_force(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 26) & 3) as u8)
+    pub fn xpd_sar2_force(&self) -> crate::FieldReader<POWER_FORCE> {
+        <crate::FieldReader<POWER_FORCE>>::new(((self.bits >> 26) & 3) as u8)
     }
 }
 impl W {
@@ -64,8 +217,10 @@ impl W {
     }
     #[doc = "Bits 2:3 - SAR clock divider"]
     #[inline(always)]
-    pub fn sar2_trigger_mode(&mut self) -> crate::FieldWriter<'_, CTRL1_SPEC, 2> {
-        <crate::FieldWriter<'_, CTRL1_SPEC, 2>>::new(self, 2)
+    pub fn sar2_trigger_mode(
+        &mut self,
+    ) -> crate::FieldWriter<'_, CTRL1_SPEC, 2, TRIGGER_MODE, crate::Safe> {
+        <crate::FieldWriter<'_, CTRL1_SPEC, 2, TRIGGER_MODE, crate::Safe>>::new(self, 2)
     }
     #[doc = "Bits 14:17 - 0 ~ 15 means length 1 ~ 16"]
     #[inline(always)]
@@ -94,8 +249,8 @@ impl W {
     }
     #[doc = "Bits 26:27 - force option to xpd sar1 blocks"]
     #[inline(always)]
-    pub fn xpd_sar2_force(&mut self) -> crate::FieldWriter<'_, CTRL1_SPEC, 2> {
-        <crate::FieldWriter<'_, CTRL1_SPEC, 2>>::new(self, 26)
+    pub fn xpd_sar2_force(&mut self) -> crate::FieldWriter<'_, CTRL1_SPEC, 2, POWER_FORCE> {
+        <crate::FieldWriter<'_, CTRL1_SPEC, 2, POWER_FORCE>>::new(self, 26)
     }
 }
 #[doc = "`CTRL1` register"]

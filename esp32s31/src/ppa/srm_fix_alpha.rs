@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Alpha mode. 0/3: not replace alpha. 1: replace alpha with PPA_SRM_FIX_ALPHA. 2: Original alpha multiply with PPA_SRM_FIX_ALPHA/256.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum ALPHA_MOD {
+    #[doc = "0: Do not modify alpha value."]
+    NoChange = 0,
+    #[doc = "1: Replace alpha value with fixed value."]
+    FixValue = 1,
+    #[doc = "2: Scale alpha value by fixed value / 256."]
+    Scale    = 2,
+}
+impl From<ALPHA_MOD> for u8 {
+    #[inline(always)]
+    fn from(variant: ALPHA_MOD) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for ALPHA_MOD {
+    type Ux = u8;
+}
+impl crate::IsEnum for ALPHA_MOD {}
+impl crate::FieldReader<ALPHA_MOD> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<ALPHA_MOD> {
+        match self.bits {
+            0 => Some(ALPHA_MOD::NoChange),
+            1 => Some(ALPHA_MOD::FixValue),
+            2 => Some(ALPHA_MOD::Scale),
+            _ => None,
+        }
+    }
+    #[doc = "Do not modify alpha value."]
+    #[inline(always)]
+    pub fn is_no_change(&self) -> bool {
+        *self == ALPHA_MOD::NoChange
+    }
+    #[doc = "Replace alpha value with fixed value."]
+    #[inline(always)]
+    pub fn is_fix_value(&self) -> bool {
+        *self == ALPHA_MOD::FixValue
+    }
+    #[doc = "Scale alpha value by fixed value / 256."]
+    #[inline(always)]
+    pub fn is_scale(&self) -> bool {
+        *self == ALPHA_MOD::Scale
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, ALPHA_MOD>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Do not modify alpha value."]
+    #[inline(always)]
+    pub fn no_change(self) -> &'a mut REG::W {
+        self.variant(ALPHA_MOD::NoChange)
+    }
+    #[doc = "Replace alpha value with fixed value."]
+    #[inline(always)]
+    pub fn fix_value(self) -> &'a mut REG::W {
+        self.variant(ALPHA_MOD::FixValue)
+    }
+    #[doc = "Scale alpha value by fixed value / 256."]
+    #[inline(always)]
+    pub fn scale(self) -> &'a mut REG::W {
+        self.variant(ALPHA_MOD::Scale)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +91,8 @@ impl R {
     }
     #[doc = "Bits 8:9 - Alpha mode. 0/3: not replace alpha. 1: replace alpha with PPA_SRM_FIX_ALPHA. 2: Original alpha multiply with PPA_SRM_FIX_ALPHA/256."]
     #[inline(always)]
-    pub fn srm_rx_alpha_mod(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 8) & 3) as u8)
+    pub fn srm_rx_alpha_mod(&self) -> crate::FieldReader<ALPHA_MOD> {
+        <crate::FieldReader<ALPHA_MOD>>::new(((self.bits >> 8) & 3) as u8)
     }
     #[doc = "Bit 10 - Set this bit to invert the original alpha value. When RX color mode is RGB565/RGB88. The original alpha value is 255."]
     #[inline(always)]
@@ -44,8 +114,8 @@ impl W {
     }
     #[doc = "Bits 8:9 - Alpha mode. 0/3: not replace alpha. 1: replace alpha with PPA_SRM_FIX_ALPHA. 2: Original alpha multiply with PPA_SRM_FIX_ALPHA/256."]
     #[inline(always)]
-    pub fn srm_rx_alpha_mod(&mut self) -> crate::FieldWriter<'_, SRM_FIX_ALPHA_SPEC, 2> {
-        <crate::FieldWriter<'_, SRM_FIX_ALPHA_SPEC, 2>>::new(self, 8)
+    pub fn srm_rx_alpha_mod(&mut self) -> crate::FieldWriter<'_, SRM_FIX_ALPHA_SPEC, 2, ALPHA_MOD> {
+        <crate::FieldWriter<'_, SRM_FIX_ALPHA_SPEC, 2, ALPHA_MOD>>::new(self, 8)
     }
     #[doc = "Bit 10 - Set this bit to invert the original alpha value. When RX color mode is RGB565/RGB88. The original alpha value is 255."]
     #[inline(always)]
