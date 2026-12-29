@@ -8,6 +8,259 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "These bits control the number of preamble bytes that are added to the beginning of every Transmit frame. The preamble reduction occurs only when the MAC is operating in the full-duplex mode.2'b00: 7 bytes of preamble. 2'b01: 5 bytes of preamble. 2'b10: 3 bytes of preamble.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum PLTF {
+    #[doc = "0: 7-byte preamble."]
+    Bytes7 = 0,
+    #[doc = "1: 5-byte preamble."]
+    Bytes5 = 1,
+    #[doc = "2: 3-byte preamble."]
+    Bytes3 = 2,
+}
+impl From<PLTF> for u8 {
+    #[inline(always)]
+    fn from(variant: PLTF) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for PLTF {
+    type Ux = u8;
+}
+impl crate::IsEnum for PLTF {}
+impl crate::FieldReader<PLTF> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<PLTF> {
+        match self.bits {
+            0 => Some(PLTF::Bytes7),
+            1 => Some(PLTF::Bytes5),
+            2 => Some(PLTF::Bytes3),
+            _ => None,
+        }
+    }
+    #[doc = "7-byte preamble."]
+    #[inline(always)]
+    pub fn is_bytes7(&self) -> bool {
+        *self == PLTF::Bytes7
+    }
+    #[doc = "5-byte preamble."]
+    #[inline(always)]
+    pub fn is_bytes5(&self) -> bool {
+        *self == PLTF::Bytes5
+    }
+    #[doc = "3-byte preamble."]
+    #[inline(always)]
+    pub fn is_bytes3(&self) -> bool {
+        *self == PLTF::Bytes3
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, PLTF>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "7-byte preamble."]
+    #[inline(always)]
+    pub fn bytes7(self) -> &'a mut REG::W {
+        self.variant(PLTF::Bytes7)
+    }
+    #[doc = "5-byte preamble."]
+    #[inline(always)]
+    pub fn bytes5(self) -> &'a mut REG::W {
+        self.variant(PLTF::Bytes5)
+    }
+    #[doc = "3-byte preamble."]
+    #[inline(always)]
+    pub fn bytes3(self) -> &'a mut REG::W {
+        self.variant(PLTF::Bytes3)
+    }
+}
+#[doc = "The Back-Off limit determines the random integer number (r) of slot time delays (512 bit times for 10/100 Mbps) for which the MAC waits before rescheduling a transmission attempt during retries after a collision. This bit is applicable only in the half-duplex mode. 00: k= min (n 10). 01: k = min (n 8). 10: k = min (n 4). 11: k = min (n 1) n = retransmission attempt. The random integer r takes the value in the Range 0 ~ 2000.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum BACKOFFLIMIT {
+    #[doc = "0: k = min(n, 10)."]
+    Min10 = 0,
+    #[doc = "1: k = min(n, 8)."]
+    Min8  = 1,
+    #[doc = "2: k = min(n, 4)."]
+    Min4  = 2,
+    #[doc = "3: k = min(n, 1)."]
+    Min1  = 3,
+}
+impl From<BACKOFFLIMIT> for u8 {
+    #[inline(always)]
+    fn from(variant: BACKOFFLIMIT) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for BACKOFFLIMIT {
+    type Ux = u8;
+}
+impl crate::IsEnum for BACKOFFLIMIT {}
+impl crate::FieldReader<BACKOFFLIMIT> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BACKOFFLIMIT {
+        match self.bits {
+            0 => BACKOFFLIMIT::Min10,
+            1 => BACKOFFLIMIT::Min8,
+            2 => BACKOFFLIMIT::Min4,
+            3 => BACKOFFLIMIT::Min1,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "k = min(n, 10)."]
+    #[inline(always)]
+    pub fn is_min10(&self) -> bool {
+        *self == BACKOFFLIMIT::Min10
+    }
+    #[doc = "k = min(n, 8)."]
+    #[inline(always)]
+    pub fn is_min8(&self) -> bool {
+        *self == BACKOFFLIMIT::Min8
+    }
+    #[doc = "k = min(n, 4)."]
+    #[inline(always)]
+    pub fn is_min4(&self) -> bool {
+        *self == BACKOFFLIMIT::Min4
+    }
+    #[doc = "k = min(n, 1)."]
+    #[inline(always)]
+    pub fn is_min1(&self) -> bool {
+        *self == BACKOFFLIMIT::Min1
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, BACKOFFLIMIT, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "k = min(n, 10)."]
+    #[inline(always)]
+    pub fn min10(self) -> &'a mut REG::W {
+        self.variant(BACKOFFLIMIT::Min10)
+    }
+    #[doc = "k = min(n, 8)."]
+    #[inline(always)]
+    pub fn min8(self) -> &'a mut REG::W {
+        self.variant(BACKOFFLIMIT::Min8)
+    }
+    #[doc = "k = min(n, 4)."]
+    #[inline(always)]
+    pub fn min4(self) -> &'a mut REG::W {
+        self.variant(BACKOFFLIMIT::Min4)
+    }
+    #[doc = "k = min(n, 1)."]
+    #[inline(always)]
+    pub fn min1(self) -> &'a mut REG::W {
+        self.variant(BACKOFFLIMIT::Min1)
+    }
+}
+#[doc = "When this bit is set the MAC operates in the full-duplex mode where it can transmit and receive simultaneously. This bit is read only with default value of 1'b1 in the full-duplex-mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DUPLEX {
+    #[doc = "0: Half-duplex mode."]
+    Half = 0,
+    #[doc = "1: Full-duplex mode."]
+    Full = 1,
+}
+impl From<DUPLEX> for bool {
+    #[inline(always)]
+    fn from(variant: DUPLEX) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<DUPLEX> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> DUPLEX {
+        match self.bits {
+            false => DUPLEX::Half,
+            true => DUPLEX::Full,
+        }
+    }
+    #[doc = "Half-duplex mode."]
+    #[inline(always)]
+    pub fn is_half(&self) -> bool {
+        *self == DUPLEX::Half
+    }
+    #[doc = "Full-duplex mode."]
+    #[inline(always)]
+    pub fn is_full(&self) -> bool {
+        *self == DUPLEX::Full
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, DUPLEX>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Half-duplex mode."]
+    #[inline(always)]
+    pub fn half(self) -> &'a mut REG::W {
+        self.variant(DUPLEX::Half)
+    }
+    #[doc = "Full-duplex mode."]
+    #[inline(always)]
+    pub fn full(self) -> &'a mut REG::W {
+        self.variant(DUPLEX::Full)
+    }
+}
+#[doc = "This bit selects the speed in the MII RMII interface. 0: 10 Mbps. 1: 100 Mbps.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FESPEED {
+    #[doc = "0: 10 Mbps."]
+    Mbps10  = 0,
+    #[doc = "1: 100 Mbps."]
+    Mbps100 = 1,
+}
+impl From<FESPEED> for bool {
+    #[inline(always)]
+    fn from(variant: FESPEED) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<FESPEED> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> FESPEED {
+        match self.bits {
+            false => FESPEED::Mbps10,
+            true => FESPEED::Mbps100,
+        }
+    }
+    #[doc = "10 Mbps."]
+    #[inline(always)]
+    pub fn is_mbps10(&self) -> bool {
+        *self == FESPEED::Mbps10
+    }
+    #[doc = "100 Mbps."]
+    #[inline(always)]
+    pub fn is_mbps100(&self) -> bool {
+        *self == FESPEED::Mbps100
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, FESPEED>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "10 Mbps."]
+    #[inline(always)]
+    pub fn mbps10(self) -> &'a mut REG::W {
+        self.variant(FESPEED::Mbps10)
+    }
+    #[doc = "100 Mbps."]
+    #[inline(always)]
+    pub fn mbps100(self) -> &'a mut REG::W {
+        self.variant(FESPEED::Mbps100)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +269,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - These bits control the number of preamble bytes that are added to the beginning of every Transmit frame. The preamble reduction occurs only when the MAC is operating in the full-duplex mode.2'b00: 7 bytes of preamble. 2'b01: 5 bytes of preamble. 2'b10: 3 bytes of preamble."]
     #[inline(always)]
-    pub fn pltf(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn pltf(&self) -> crate::FieldReader<PLTF> {
+        <crate::FieldReader<PLTF>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - When this bit is set the receiver state machine of the MAC is enabled for receiving frames from the MII. When this bit is reset the MAC receive state machine is disabled after the completion of the reception of the current frame and does not receive any further frames from the MII."]
     #[inline(always)]
@@ -36,8 +289,8 @@ impl R {
     }
     #[doc = "Bits 5:6 - The Back-Off limit determines the random integer number (r) of slot time delays (512 bit times for 10/100 Mbps) for which the MAC waits before rescheduling a transmission attempt during retries after a collision. This bit is applicable only in the half-duplex mode. 00: k= min (n 10). 01: k = min (n 8). 10: k = min (n 4). 11: k = min (n 1) n = retransmission attempt. The random integer r takes the value in the Range 0 ~ 2000."]
     #[inline(always)]
-    pub fn backofflimit(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 5) & 3) as u8)
+    pub fn backofflimit(&self) -> crate::FieldReader<BACKOFFLIMIT> {
+        <crate::FieldReader<BACKOFFLIMIT>>::new(((self.bits >> 5) & 3) as u8)
     }
     #[doc = "Bit 7 - When this bit is set the MAC strips the Pad or FCS field on the incoming frames only if the value of the length field is less than 1 536 bytes. All received frames with length field greater than or equal to 1 536 bytes are passed to the application without stripping the Pad or FCS field. When this bit is reset the MAC passes all incoming frames without modifying them to the Host."]
     #[inline(always)]
@@ -56,8 +309,8 @@ impl R {
     }
     #[doc = "Bit 11 - When this bit is set the MAC operates in the full-duplex mode where it can transmit and receive simultaneously. This bit is read only with default value of 1'b1 in the full-duplex-mode."]
     #[inline(always)]
-    pub fn duplex(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
+    pub fn duplex(&self) -> crate::BitReader<DUPLEX> {
+        <crate::BitReader<DUPLEX>>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12 - When this bit is set the MAC operates in the loopback mode MII. The MII Receive clock input (CLK_RX) is required for the loopback to work properly because the transmit clock is not looped-back internally."]
     #[inline(always)]
@@ -71,8 +324,8 @@ impl R {
     }
     #[doc = "Bit 14 - This bit selects the speed in the MII RMII interface. 0: 10 Mbps. 1: 100 Mbps."]
     #[inline(always)]
-    pub fn fespeed(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 14) & 1) != 0)
+    pub fn fespeed(&self) -> crate::BitReader<FESPEED> {
+        <crate::BitReader<FESPEED>>::new(((self.bits >> 14) & 1) != 0)
     }
     #[doc = "Bit 15 - This bit selects the Ethernet line speed. It should be set to 1 for 10 or 100 Mbps operations.In 10 or 100 Mbps operations this bit along with FES(EMACFESPEED) bit it selects the exact linespeed. In the 10/100 Mbps-only operations the bit is always 1."]
     #[inline(always)]
@@ -124,8 +377,8 @@ impl W {
     }
     #[doc = "Bits 0:1 - These bits control the number of preamble bytes that are added to the beginning of every Transmit frame. The preamble reduction occurs only when the MAC is operating in the full-duplex mode.2'b00: 7 bytes of preamble. 2'b01: 5 bytes of preamble. 2'b10: 3 bytes of preamble."]
     #[inline(always)]
-    pub fn pltf(&mut self) -> crate::FieldWriter<'_, CONFIG_SPEC, 2> {
-        <crate::FieldWriter<'_, CONFIG_SPEC, 2>>::new(self, 0)
+    pub fn pltf(&mut self) -> crate::FieldWriter<'_, CONFIG_SPEC, 2, PLTF> {
+        <crate::FieldWriter<'_, CONFIG_SPEC, 2, PLTF>>::new(self, 0)
     }
     #[doc = "Bit 2 - When this bit is set the receiver state machine of the MAC is enabled for receiving frames from the MII. When this bit is reset the MAC receive state machine is disabled after the completion of the reception of the current frame and does not receive any further frames from the MII."]
     #[inline(always)]
@@ -144,8 +397,10 @@ impl W {
     }
     #[doc = "Bits 5:6 - The Back-Off limit determines the random integer number (r) of slot time delays (512 bit times for 10/100 Mbps) for which the MAC waits before rescheduling a transmission attempt during retries after a collision. This bit is applicable only in the half-duplex mode. 00: k= min (n 10). 01: k = min (n 8). 10: k = min (n 4). 11: k = min (n 1) n = retransmission attempt. The random integer r takes the value in the Range 0 ~ 2000."]
     #[inline(always)]
-    pub fn backofflimit(&mut self) -> crate::FieldWriter<'_, CONFIG_SPEC, 2> {
-        <crate::FieldWriter<'_, CONFIG_SPEC, 2>>::new(self, 5)
+    pub fn backofflimit(
+        &mut self,
+    ) -> crate::FieldWriter<'_, CONFIG_SPEC, 2, BACKOFFLIMIT, crate::Safe> {
+        <crate::FieldWriter<'_, CONFIG_SPEC, 2, BACKOFFLIMIT, crate::Safe>>::new(self, 5)
     }
     #[doc = "Bit 7 - When this bit is set the MAC strips the Pad or FCS field on the incoming frames only if the value of the length field is less than 1 536 bytes. All received frames with length field greater than or equal to 1 536 bytes are passed to the application without stripping the Pad or FCS field. When this bit is reset the MAC passes all incoming frames without modifying them to the Host."]
     #[inline(always)]
@@ -164,8 +419,8 @@ impl W {
     }
     #[doc = "Bit 11 - When this bit is set the MAC operates in the full-duplex mode where it can transmit and receive simultaneously. This bit is read only with default value of 1'b1 in the full-duplex-mode."]
     #[inline(always)]
-    pub fn duplex(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC> {
-        <crate::BitWriter<'_, CONFIG_SPEC>>::new(self, 11)
+    pub fn duplex(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC, DUPLEX> {
+        <crate::BitWriter<'_, CONFIG_SPEC, DUPLEX>>::new(self, 11)
     }
     #[doc = "Bit 12 - When this bit is set the MAC operates in the loopback mode MII. The MII Receive clock input (CLK_RX) is required for the loopback to work properly because the transmit clock is not looped-back internally."]
     #[inline(always)]
@@ -179,8 +434,8 @@ impl W {
     }
     #[doc = "Bit 14 - This bit selects the speed in the MII RMII interface. 0: 10 Mbps. 1: 100 Mbps."]
     #[inline(always)]
-    pub fn fespeed(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC> {
-        <crate::BitWriter<'_, CONFIG_SPEC>>::new(self, 14)
+    pub fn fespeed(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC, FESPEED> {
+        <crate::BitWriter<'_, CONFIG_SPEC, FESPEED>>::new(self, 14)
     }
     #[doc = "Bit 15 - This bit selects the Ethernet line speed. It should be set to 1 for 10 or 100 Mbps operations.In 10 or 100 Mbps operations this bit along with FES(EMACFESPEED) bit it selects the exact linespeed. In the 10/100 Mbps-only operations the bit is always 1."]
     #[inline(always)]

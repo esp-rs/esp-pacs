@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Cycle-by-cycle mode action on PWM0A when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum TRIP_ACTION {
+    #[doc = "0: Do nothing."]
+    None   = 0,
+    #[doc = "1: Force low."]
+    Low    = 1,
+    #[doc = "2: Force high."]
+    High   = 2,
+    #[doc = "3: Toggle output."]
+    Toggle = 3,
+}
+impl From<TRIP_ACTION> for u8 {
+    #[inline(always)]
+    fn from(variant: TRIP_ACTION) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for TRIP_ACTION {
+    type Ux = u8;
+}
+impl crate::IsEnum for TRIP_ACTION {}
+impl crate::FieldReader<TRIP_ACTION> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TRIP_ACTION {
+        match self.bits {
+            0 => TRIP_ACTION::None,
+            1 => TRIP_ACTION::Low,
+            2 => TRIP_ACTION::High,
+            3 => TRIP_ACTION::Toggle,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Do nothing."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == TRIP_ACTION::None
+    }
+    #[doc = "Force low."]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == TRIP_ACTION::Low
+    }
+    #[doc = "Force high."]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == TRIP_ACTION::High
+    }
+    #[doc = "Toggle output."]
+    #[inline(always)]
+    pub fn is_toggle(&self) -> bool {
+        *self == TRIP_ACTION::Toggle
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, TRIP_ACTION, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Do nothing."]
+    #[inline(always)]
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(TRIP_ACTION::None)
+    }
+    #[doc = "Force low."]
+    #[inline(always)]
+    pub fn low(self) -> &'a mut REG::W {
+        self.variant(TRIP_ACTION::Low)
+    }
+    #[doc = "Force high."]
+    #[inline(always)]
+    pub fn high(self) -> &'a mut REG::W {
+        self.variant(TRIP_ACTION::High)
+    }
+    #[doc = "Toggle output."]
+    #[inline(always)]
+    pub fn toggle(self) -> &'a mut REG::W {
+        self.variant(TRIP_ACTION::Toggle)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -56,43 +139,43 @@ impl R {
     }
     #[doc = "Bits 8:9 - Cycle-by-cycle mode action on PWM0A when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_cbc_d(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 8) & 3) as u8)
+    pub fn a_cbc_d(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 8) & 3) as u8)
     }
     #[doc = "Bits 10:11 - Cycle-by-cycle mode action on PWM0A when fault event occurs and timer is increasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_cbc_u(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 10) & 3) as u8)
+    pub fn a_cbc_u(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 10) & 3) as u8)
     }
     #[doc = "Bits 12:13 - One-shot mode action on PWM0A when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_ost_d(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 12) & 3) as u8)
+    pub fn a_ost_d(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 12) & 3) as u8)
     }
     #[doc = "Bits 14:15 - One-shot mode action on PWM0A when fault event occurs and timer is increasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_ost_u(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 14) & 3) as u8)
+    pub fn a_ost_u(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 14) & 3) as u8)
     }
     #[doc = "Bits 16:17 - Cycle-by-cycle mode action on PWM0B when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_cbc_d(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 16) & 3) as u8)
+    pub fn b_cbc_d(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 16) & 3) as u8)
     }
     #[doc = "Bits 18:19 - Cycle-by-cycle mode action on PWM0B when fault event occurs and timer is increasing. 0: do nothing,1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_cbc_u(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 18) & 3) as u8)
+    pub fn b_cbc_u(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 18) & 3) as u8)
     }
     #[doc = "Bits 20:21 - One-shot mode action on PWM0B when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_ost_d(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
+    pub fn b_ost_d(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bits 22:23 - One-shot mode action on PWM0B when fault event occurs and timer is increasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_ost_u(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 22) & 3) as u8)
+    pub fn b_ost_u(&self) -> crate::FieldReader<TRIP_ACTION> {
+        <crate::FieldReader<TRIP_ACTION>>::new(((self.bits >> 22) & 3) as u8)
     }
 }
 impl W {
@@ -144,43 +227,43 @@ impl W {
     }
     #[doc = "Bits 8:9 - Cycle-by-cycle mode action on PWM0A when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_cbc_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 8)
+    pub fn a_cbc_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 8)
     }
     #[doc = "Bits 10:11 - Cycle-by-cycle mode action on PWM0A when fault event occurs and timer is increasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_cbc_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 10)
+    pub fn a_cbc_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 10)
     }
     #[doc = "Bits 12:13 - One-shot mode action on PWM0A when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_ost_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 12)
+    pub fn a_ost_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 12)
     }
     #[doc = "Bits 14:15 - One-shot mode action on PWM0A when fault event occurs and timer is increasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn a_ost_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 14)
+    pub fn a_ost_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 14)
     }
     #[doc = "Bits 16:17 - Cycle-by-cycle mode action on PWM0B when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_cbc_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 16)
+    pub fn b_cbc_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 16)
     }
     #[doc = "Bits 18:19 - Cycle-by-cycle mode action on PWM0B when fault event occurs and timer is increasing. 0: do nothing,1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_cbc_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 18)
+    pub fn b_cbc_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 18)
     }
     #[doc = "Bits 20:21 - One-shot mode action on PWM0B when fault event occurs and timer is decreasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_ost_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 20)
+    pub fn b_ost_d(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 20)
     }
     #[doc = "Bits 22:23 - One-shot mode action on PWM0B when fault event occurs and timer is increasing. 0: do nothing, 1: force low, 2: force high, 3: toggle"]
     #[inline(always)]
-    pub fn b_ost_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2> {
-        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2>>::new(self, 22)
+    pub fn b_ost_u(&mut self) -> crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe> {
+        <crate::FieldWriter<'_, FH_CFG0_SPEC, 2, TRIP_ACTION, crate::Safe>>::new(self, 22)
     }
 }
 #[doc = "`FH_CFG0` register"]

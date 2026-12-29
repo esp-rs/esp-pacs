@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "The wire width of LCD output. 0: 8bit. 1: 16bit 2: 24bit\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum BUS_WIDTH {
+    #[doc = "0: 8-bit GPIO output width."]
+    Bits8  = 0,
+    #[doc = "1: 16-bit GPIO output width."]
+    Bits16 = 1,
+    #[doc = "2: 24-bit GPIO output width."]
+    Bits24 = 2,
+}
+impl From<BUS_WIDTH> for u8 {
+    #[inline(always)]
+    fn from(variant: BUS_WIDTH) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for BUS_WIDTH {
+    type Ux = u8;
+}
+impl crate::IsEnum for BUS_WIDTH {}
+impl crate::FieldReader<BUS_WIDTH> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<BUS_WIDTH> {
+        match self.bits {
+            0 => Some(BUS_WIDTH::Bits8),
+            1 => Some(BUS_WIDTH::Bits16),
+            2 => Some(BUS_WIDTH::Bits24),
+            _ => None,
+        }
+    }
+    #[doc = "8-bit GPIO output width."]
+    #[inline(always)]
+    pub fn is_bits8(&self) -> bool {
+        *self == BUS_WIDTH::Bits8
+    }
+    #[doc = "16-bit GPIO output width."]
+    #[inline(always)]
+    pub fn is_bits16(&self) -> bool {
+        *self == BUS_WIDTH::Bits16
+    }
+    #[doc = "24-bit GPIO output width."]
+    #[inline(always)]
+    pub fn is_bits24(&self) -> bool {
+        *self == BUS_WIDTH::Bits24
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, BUS_WIDTH>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "8-bit GPIO output width."]
+    #[inline(always)]
+    pub fn bits8(self) -> &'a mut REG::W {
+        self.variant(BUS_WIDTH::Bits8)
+    }
+    #[doc = "16-bit GPIO output width."]
+    #[inline(always)]
+    pub fn bits16(self) -> &'a mut REG::W {
+        self.variant(BUS_WIDTH::Bits16)
+    }
+    #[doc = "24-bit GPIO output width."]
+    #[inline(always)]
+    pub fn bits24(self) -> &'a mut REG::W {
+        self.variant(BUS_WIDTH::Bits24)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +86,8 @@ impl R {
     }
     #[doc = "Bits 4:5 - The wire width of LCD output. 0: 8bit. 1: 16bit 2: 24bit"]
     #[inline(always)]
-    pub fn lcd_wire_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
+    pub fn lcd_wire_mode(&self) -> crate::FieldReader<BUS_WIDTH> {
+        <crate::FieldReader<BUS_WIDTH>>::new(((self.bits >> 4) & 3) as u8)
     }
     #[doc = "Bits 6:11 - The setup cycle length minus 1 in LCD non-RGB mode."]
     #[inline(always)]
@@ -69,8 +139,8 @@ impl W {
     }
     #[doc = "Bits 4:5 - The wire width of LCD output. 0: 8bit. 1: 16bit 2: 24bit"]
     #[inline(always)]
-    pub fn lcd_wire_mode(&mut self) -> crate::FieldWriter<'_, LCD_MISC_SPEC, 2> {
-        <crate::FieldWriter<'_, LCD_MISC_SPEC, 2>>::new(self, 4)
+    pub fn lcd_wire_mode(&mut self) -> crate::FieldWriter<'_, LCD_MISC_SPEC, 2, BUS_WIDTH> {
+        <crate::FieldWriter<'_, LCD_MISC_SPEC, 2, BUS_WIDTH>>::new(self, 4)
     }
     #[doc = "Bits 6:11 - The setup cycle length minus 1 in LCD non-RGB mode."]
     #[inline(always)]

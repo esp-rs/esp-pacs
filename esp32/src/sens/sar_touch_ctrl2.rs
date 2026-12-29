@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "1: to start touch fsm by SW 0: to start touch fsm by timer\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TOUCH_START_FORCE {
+    #[doc = "0: Start touch FSM via timer."]
+    Timer    = 0,
+    #[doc = "1: Start touch FSM via software."]
+    Software = 1,
+}
+impl From<TOUCH_START_FORCE> for bool {
+    #[inline(always)]
+    fn from(variant: TOUCH_START_FORCE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TOUCH_START_FORCE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TOUCH_START_FORCE {
+        match self.bits {
+            false => TOUCH_START_FORCE::Timer,
+            true => TOUCH_START_FORCE::Software,
+        }
+    }
+    #[doc = "Start touch FSM via timer."]
+    #[inline(always)]
+    pub fn is_timer(&self) -> bool {
+        *self == TOUCH_START_FORCE::Timer
+    }
+    #[doc = "Start touch FSM via software."]
+    #[inline(always)]
+    pub fn is_software(&self) -> bool {
+        *self == TOUCH_START_FORCE::Software
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TOUCH_START_FORCE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Start touch FSM via timer."]
+    #[inline(always)]
+    pub fn timer(self) -> &'a mut REG::W {
+        self.variant(TOUCH_START_FORCE::Timer)
+    }
+    #[doc = "Start touch FSM via software."]
+    #[inline(always)]
+    pub fn software(self) -> &'a mut REG::W {
+        self.variant(TOUCH_START_FORCE::Software)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 13 - 1: to start touch fsm by SW 0: to start touch fsm by timer"]
     #[inline(always)]
-    pub fn touch_start_force(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 13) & 1) != 0)
+    pub fn touch_start_force(&self) -> crate::BitReader<TOUCH_START_FORCE> {
+        <crate::BitReader<TOUCH_START_FORCE>>::new(((self.bits >> 13) & 1) != 0)
     }
     #[doc = "Bits 14:29 - sleep cycles for timer"]
     #[inline(always)]
@@ -64,8 +114,10 @@ impl W {
     }
     #[doc = "Bit 13 - 1: to start touch fsm by SW 0: to start touch fsm by timer"]
     #[inline(always)]
-    pub fn touch_start_force(&mut self) -> crate::BitWriter<'_, SAR_TOUCH_CTRL2_SPEC> {
-        <crate::BitWriter<'_, SAR_TOUCH_CTRL2_SPEC>>::new(self, 13)
+    pub fn touch_start_force(
+        &mut self,
+    ) -> crate::BitWriter<'_, SAR_TOUCH_CTRL2_SPEC, TOUCH_START_FORCE> {
+        <crate::BitWriter<'_, SAR_TOUCH_CTRL2_SPEC, TOUCH_START_FORCE>>::new(self, 13)
     }
     #[doc = "Bits 14:29 - sleep cycles for timer"]
     #[inline(always)]

@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "reg_sclk_sel\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SCLK_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal   = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast = 1,
+}
+impl From<SCLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: SCLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<SCLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SCLK_SEL {
+        match self.bits {
+            false => SCLK_SEL::Xtal,
+            true => SCLK_SEL::RcFast,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == SCLK_SEL::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == SCLK_SEL::RcFast
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, SCLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(SCLK_SEL::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(SCLK_SEL::RcFast)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +81,8 @@ impl R {
     }
     #[doc = "Bit 20 - reg_sclk_sel"]
     #[inline(always)]
-    pub fn sclk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
+    pub fn sclk_sel(&self) -> crate::BitReader<SCLK_SEL> {
+        <crate::BitReader<SCLK_SEL>>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 21 - reg_sclk_active"]
     #[inline(always)]
@@ -64,8 +114,8 @@ impl W {
     }
     #[doc = "Bit 20 - reg_sclk_sel"]
     #[inline(always)]
-    pub fn sclk_sel(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC> {
-        <crate::BitWriter<'_, CLK_CONF_SPEC>>::new(self, 20)
+    pub fn sclk_sel(&mut self) -> crate::BitWriter<'_, CLK_CONF_SPEC, SCLK_SEL> {
+        <crate::BitWriter<'_, CLK_CONF_SPEC, SCLK_SEL>>::new(self, 20)
     }
     #[doc = "Bit 21 - reg_sclk_active"]
     #[inline(always)]

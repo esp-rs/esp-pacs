@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "set this field to select clock-source. 0(default): FOSC, 1: XTAL.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TSENS_CLK_SEL {
+    #[doc = "0: RC_FAST_CLK."]
+    RcFast = 0,
+    #[doc = "1: XTAL_CLK."]
+    Xtal   = 1,
+}
+impl From<TSENS_CLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: TSENS_CLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TSENS_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TSENS_CLK_SEL {
+        match self.bits {
+            false => TSENS_CLK_SEL::RcFast,
+            true => TSENS_CLK_SEL::Xtal,
+        }
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == TSENS_CLK_SEL::RcFast
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == TSENS_CLK_SEL::Xtal
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TSENS_CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(TSENS_CLK_SEL::RcFast)
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(TSENS_CLK_SEL::Xtal)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +66,8 @@ impl R {
     }
     #[doc = "Bit 20 - set this field to select clock-source. 0(default): FOSC, 1: XTAL."]
     #[inline(always)]
-    pub fn tsens_clk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
+    pub fn tsens_clk_sel(&self) -> crate::BitReader<TSENS_CLK_SEL> {
+        <crate::BitReader<TSENS_CLK_SEL>>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 22 - Set 1 to enable tsens clock"]
     #[inline(always)]
@@ -39,8 +89,8 @@ impl W {
     }
     #[doc = "Bit 20 - set this field to select clock-source. 0(default): FOSC, 1: XTAL."]
     #[inline(always)]
-    pub fn tsens_clk_sel(&mut self) -> crate::BitWriter<'_, TSENS_CLK_CONF_SPEC> {
-        <crate::BitWriter<'_, TSENS_CLK_CONF_SPEC>>::new(self, 20)
+    pub fn tsens_clk_sel(&mut self) -> crate::BitWriter<'_, TSENS_CLK_CONF_SPEC, TSENS_CLK_SEL> {
+        <crate::BitWriter<'_, TSENS_CLK_CONF_SPEC, TSENS_CLK_SEL>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable tsens clock"]
     #[inline(always)]

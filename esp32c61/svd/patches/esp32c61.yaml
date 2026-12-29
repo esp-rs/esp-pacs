@@ -15,6 +15,7 @@ _include:
   - _sha.yml
   - _uart.yml
   - _mmu_item_content.yml
+  - "enumerated_values.yml"
 
 _delete: RNG
 

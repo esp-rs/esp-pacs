@@ -36,6 +36,7 @@ _include:
   - "_twai.yml"
   - "../../../common_patches/ieee802154.yaml"
   - "../../../common_patches/jpeg.yaml"
+  - "enumerated_values.yml"
 
 _copy:
   GMAC_DMA:

@@ -3,6 +3,63 @@
 pub struct R {
     bits: u32,
 }
+#[doc = "The status bits of ECDSA Accelerator. ECDSA is at 0: IDLE, 1: LOAD, 2: GET, 3: BUSY state.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum STATE {
+    #[doc = "0: Idle."]
+    Idle = 0,
+    #[doc = "1: Loading."]
+    Load = 1,
+    #[doc = "2: Getting result."]
+    Get  = 2,
+    #[doc = "3: Busy."]
+    Busy = 3,
+}
+impl From<STATE> for u8 {
+    #[inline(always)]
+    fn from(variant: STATE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for STATE {
+    type Ux = u8;
+}
+impl crate::IsEnum for STATE {}
+impl crate::FieldReader<STATE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> STATE {
+        match self.bits {
+            0 => STATE::Idle,
+            1 => STATE::Load,
+            2 => STATE::Get,
+            3 => STATE::Busy,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Idle."]
+    #[inline(always)]
+    pub fn is_idle(&self) -> bool {
+        *self == STATE::Idle
+    }
+    #[doc = "Loading."]
+    #[inline(always)]
+    pub fn is_load(&self) -> bool {
+        *self == STATE::Load
+    }
+    #[doc = "Getting result."]
+    #[inline(always)]
+    pub fn is_get(&self) -> bool {
+        *self == STATE::Get
+    }
+    #[doc = "Busy."]
+    #[inline(always)]
+    pub fn is_busy(&self) -> bool {
+        *self == STATE::Busy
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -11,8 +68,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - The status bits of ECDSA Accelerator. ECDSA is at 0: IDLE, 1: LOAD, 2: GET, 3: BUSY state."]
     #[inline(always)]
-    pub fn busy(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn busy(&self) -> crate::FieldReader<STATE> {
+        <crate::FieldReader<STATE>>::new((self.bits & 3) as u8)
     }
 }
 #[doc = "`STATE` register"]

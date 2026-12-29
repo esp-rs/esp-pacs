@@ -8,6 +8,126 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "out eof flag generation mode . 1: when dma pop all data from fifo 0:when ahb push all data to fifo.\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OUT_EOF_MODE {
+    #[doc = "0: Generate EOF when AHB has pushed all data to FIFO."]
+    OnPush = 0,
+    #[doc = "1: Generate EOF when DMA has popped all data from FIFO."]
+    OnPop  = 1,
+}
+impl From<OUT_EOF_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: OUT_EOF_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<OUT_EOF_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> OUT_EOF_MODE {
+        match self.bits {
+            false => OUT_EOF_MODE::OnPush,
+            true => OUT_EOF_MODE::OnPop,
+        }
+    }
+    #[doc = "Generate EOF when AHB has pushed all data to FIFO."]
+    #[inline(always)]
+    pub fn is_on_push(&self) -> bool {
+        *self == OUT_EOF_MODE::OnPush
+    }
+    #[doc = "Generate EOF when DMA has popped all data from FIFO."]
+    #[inline(always)]
+    pub fn is_on_pop(&self) -> bool {
+        *self == OUT_EOF_MODE::OnPop
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, OUT_EOF_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Generate EOF when AHB has pushed all data to FIFO."]
+    #[inline(always)]
+    pub fn on_push(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::OnPush)
+    }
+    #[doc = "Generate EOF when DMA has popped all data from FIFO."]
+    #[inline(always)]
+    pub fn on_pop(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::OnPop)
+    }
+}
+#[doc = "Select the external memory block size.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum EXT_MEM_BK_SIZE {
+    #[doc = "0: 16-byte external memory block size."]
+    Size16 = 0,
+    #[doc = "1: 32-byte external memory block size."]
+    Size32 = 1,
+    #[doc = "2: 64-byte external memory block size."]
+    Size64 = 2,
+}
+impl From<EXT_MEM_BK_SIZE> for u8 {
+    #[inline(always)]
+    fn from(variant: EXT_MEM_BK_SIZE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for EXT_MEM_BK_SIZE {
+    type Ux = u8;
+}
+impl crate::IsEnum for EXT_MEM_BK_SIZE {}
+impl crate::FieldReader<EXT_MEM_BK_SIZE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<EXT_MEM_BK_SIZE> {
+        match self.bits {
+            0 => Some(EXT_MEM_BK_SIZE::Size16),
+            1 => Some(EXT_MEM_BK_SIZE::Size32),
+            2 => Some(EXT_MEM_BK_SIZE::Size64),
+            _ => None,
+        }
+    }
+    #[doc = "16-byte external memory block size."]
+    #[inline(always)]
+    pub fn is_size16(&self) -> bool {
+        *self == EXT_MEM_BK_SIZE::Size16
+    }
+    #[doc = "32-byte external memory block size."]
+    #[inline(always)]
+    pub fn is_size32(&self) -> bool {
+        *self == EXT_MEM_BK_SIZE::Size32
+    }
+    #[doc = "64-byte external memory block size."]
+    #[inline(always)]
+    pub fn is_size64(&self) -> bool {
+        *self == EXT_MEM_BK_SIZE::Size64
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, EXT_MEM_BK_SIZE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "16-byte external memory block size."]
+    #[inline(always)]
+    pub fn size16(self) -> &'a mut REG::W {
+        self.variant(EXT_MEM_BK_SIZE::Size16)
+    }
+    #[doc = "32-byte external memory block size."]
+    #[inline(always)]
+    pub fn size32(self) -> &'a mut REG::W {
+        self.variant(EXT_MEM_BK_SIZE::Size32)
+    }
+    #[doc = "64-byte external memory block size."]
+    #[inline(always)]
+    pub fn size64(self) -> &'a mut REG::W {
+        self.variant(EXT_MEM_BK_SIZE::Size64)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -51,8 +171,8 @@ impl R {
     }
     #[doc = "Bit 9 - out eof flag generation mode . 1: when dma pop all data from fifo 0:when ahb push all data to fifo."]
     #[inline(always)]
-    pub fn out_eof_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
+    pub fn out_eof_mode(&self) -> crate::BitReader<OUT_EOF_MODE> {
+        <crate::BitReader<OUT_EOF_MODE>>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - read descriptor use burst mode when read data for memory."]
     #[inline(always)]
@@ -126,8 +246,8 @@ impl R {
     }
     #[doc = "Bits 26:27 - Select the external memory block size."]
     #[inline(always)]
-    pub fn ext_mem_bk_size(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 26) & 3) as u8)
+    pub fn ext_mem_bk_size(&self) -> crate::FieldReader<EXT_MEM_BK_SIZE> {
+        <crate::FieldReader<EXT_MEM_BK_SIZE>>::new(((self.bits >> 26) & 3) as u8)
     }
     #[doc = "Bit 28 - 1: End slave seg-trans, which acts as 0x05 command. 2 or more end seg-trans signals will induce error in DMA RX. 0: others. Will be cleared in 1 APB CLK cycles by hardware.."]
     #[inline(always)]
@@ -179,8 +299,8 @@ impl W {
     }
     #[doc = "Bit 9 - out eof flag generation mode . 1: when dma pop all data from fifo 0:when ahb push all data to fifo."]
     #[inline(always)]
-    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC> {
-        <crate::BitWriter<'_, DMA_CONF_SPEC>>::new(self, 9)
+    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, DMA_CONF_SPEC, OUT_EOF_MODE> {
+        <crate::BitWriter<'_, DMA_CONF_SPEC, OUT_EOF_MODE>>::new(self, 9)
     }
     #[doc = "Bit 10 - read descriptor use burst mode when read data for memory."]
     #[inline(always)]
@@ -254,8 +374,8 @@ impl W {
     }
     #[doc = "Bits 26:27 - Select the external memory block size."]
     #[inline(always)]
-    pub fn ext_mem_bk_size(&mut self) -> crate::FieldWriter<'_, DMA_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, DMA_CONF_SPEC, 2>>::new(self, 26)
+    pub fn ext_mem_bk_size(&mut self) -> crate::FieldWriter<'_, DMA_CONF_SPEC, 2, EXT_MEM_BK_SIZE> {
+        <crate::FieldWriter<'_, DMA_CONF_SPEC, 2, EXT_MEM_BK_SIZE>>::new(self, 26)
     }
     #[doc = "Bit 28 - 1: End slave seg-trans, which acts as 0x05 command. 2 or more end seg-trans signals will induce error in DMA RX. 0: others. Will be cleared in 1 APB CLK cycles by hardware.."]
     #[inline(always)]

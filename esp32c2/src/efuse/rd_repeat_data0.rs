@@ -3,6 +3,120 @@
 pub struct R {
     bits: u32,
 }
+#[doc = "Selects RTC watchdog timeout threshold, in unit of slow clock cycle. 0: 40000. 1: 80000. 2: 160000. 3:320000.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum WDT_DELAY_SEL {
+    #[doc = "0: 40000 slow clock cycles."]
+    Cycles40000  = 0,
+    #[doc = "1: 80000 slow clock cycles."]
+    Cycles80000  = 1,
+    #[doc = "2: 160000 slow clock cycles."]
+    Cycles160000 = 2,
+    #[doc = "3: 320000 slow clock cycles."]
+    Cycles320000 = 3,
+}
+impl From<WDT_DELAY_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: WDT_DELAY_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for WDT_DELAY_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for WDT_DELAY_SEL {}
+impl crate::FieldReader<WDT_DELAY_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> WDT_DELAY_SEL {
+        match self.bits {
+            0 => WDT_DELAY_SEL::Cycles40000,
+            1 => WDT_DELAY_SEL::Cycles80000,
+            2 => WDT_DELAY_SEL::Cycles160000,
+            3 => WDT_DELAY_SEL::Cycles320000,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "40000 slow clock cycles."]
+    #[inline(always)]
+    pub fn is_cycles40000(&self) -> bool {
+        *self == WDT_DELAY_SEL::Cycles40000
+    }
+    #[doc = "80000 slow clock cycles."]
+    #[inline(always)]
+    pub fn is_cycles80000(&self) -> bool {
+        *self == WDT_DELAY_SEL::Cycles80000
+    }
+    #[doc = "160000 slow clock cycles."]
+    #[inline(always)]
+    pub fn is_cycles160000(&self) -> bool {
+        *self == WDT_DELAY_SEL::Cycles160000
+    }
+    #[doc = "320000 slow clock cycles."]
+    #[inline(always)]
+    pub fn is_cycles320000(&self) -> bool {
+        *self == WDT_DELAY_SEL::Cycles320000
+    }
+}
+#[doc = "Set this bit to disable usb printing.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum UART_PRINT_CONTROL {
+    #[doc = "0: Always enable UART boot message printing."]
+    ForceEnable  = 0,
+    #[doc = "1: Enable UART boot message printing when GPIO8 is low at reset."]
+    LowLevel     = 1,
+    #[doc = "2: Enable UART boot message printing when GPIO8 is high at reset."]
+    HighLevel    = 2,
+    #[doc = "3: Disable UART boot message printing."]
+    ForceDisable = 3,
+}
+impl From<UART_PRINT_CONTROL> for u8 {
+    #[inline(always)]
+    fn from(variant: UART_PRINT_CONTROL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for UART_PRINT_CONTROL {
+    type Ux = u8;
+}
+impl crate::IsEnum for UART_PRINT_CONTROL {}
+impl crate::FieldReader<UART_PRINT_CONTROL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> UART_PRINT_CONTROL {
+        match self.bits {
+            0 => UART_PRINT_CONTROL::ForceEnable,
+            1 => UART_PRINT_CONTROL::LowLevel,
+            2 => UART_PRINT_CONTROL::HighLevel,
+            3 => UART_PRINT_CONTROL::ForceDisable,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Always enable UART boot message printing."]
+    #[inline(always)]
+    pub fn is_force_enable(&self) -> bool {
+        *self == UART_PRINT_CONTROL::ForceEnable
+    }
+    #[doc = "Enable UART boot message printing when GPIO8 is low at reset."]
+    #[inline(always)]
+    pub fn is_low_level(&self) -> bool {
+        *self == UART_PRINT_CONTROL::LowLevel
+    }
+    #[doc = "Enable UART boot message printing when GPIO8 is high at reset."]
+    #[inline(always)]
+    pub fn is_high_level(&self) -> bool {
+        *self == UART_PRINT_CONTROL::HighLevel
+    }
+    #[doc = "Disable UART boot message printing."]
+    #[inline(always)]
+    pub fn is_force_disable(&self) -> bool {
+        *self == UART_PRINT_CONTROL::ForceDisable
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +130,8 @@ impl R {
     }
     #[doc = "Bits 2:3 - Selects RTC watchdog timeout threshold, in unit of slow clock cycle. 0: 40000. 1: 80000. 2: 160000. 3:320000."]
     #[inline(always)]
-    pub fn wdt_delay_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 2) & 3) as u8)
+    pub fn wdt_delay_sel(&self) -> crate::FieldReader<WDT_DELAY_SEL> {
+        <crate::FieldReader<WDT_DELAY_SEL>>::new(((self.bits >> 2) & 3) as u8)
     }
     #[doc = "Bit 4 - Set this bit to disable pad jtag."]
     #[inline(always)]
@@ -46,8 +160,8 @@ impl R {
     }
     #[doc = "Bits 11:12 - Set this bit to disable usb printing."]
     #[inline(always)]
-    pub fn uart_print_control(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 11) & 3) as u8)
+    pub fn uart_print_control(&self) -> crate::FieldReader<UART_PRINT_CONTROL> {
+        <crate::FieldReader<UART_PRINT_CONTROL>>::new(((self.bits >> 11) & 3) as u8)
     }
     #[doc = "Bit 13 - Set this bit to force ROM code to send a resume command during SPI boot."]
     #[inline(always)]

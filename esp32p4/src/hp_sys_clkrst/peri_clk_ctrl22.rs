@@ -12,6 +12,146 @@ pub struct W {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
+pub enum LEDC_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F80M_CLK."]
+    PllF80m = 2,
+}
+impl From<LEDC_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: LEDC_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for LEDC_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for LEDC_CLK_SRC {}
+impl crate::FieldReader<LEDC_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<LEDC_CLK_SRC> {
+        match self.bits {
+            0 => Some(LEDC_CLK_SRC::Xtal),
+            1 => Some(LEDC_CLK_SRC::RcFast),
+            2 => Some(LEDC_CLK_SRC::PllF80m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == LEDC_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == LEDC_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == LEDC_CLK_SRC::PllF80m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, LEDC_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(LEDC_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(LEDC_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(LEDC_CLK_SRC::PllF80m)
+    }
+}
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum RMT_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F80M_CLK."]
+    PllF80m = 2,
+}
+impl From<RMT_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: RMT_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for RMT_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for RMT_CLK_SRC {}
+impl crate::FieldReader<RMT_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<RMT_CLK_SRC> {
+        match self.bits {
+            0 => Some(RMT_CLK_SRC::Xtal),
+            1 => Some(RMT_CLK_SRC::RcFast),
+            2 => Some(RMT_CLK_SRC::PllF80m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == RMT_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == RMT_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == RMT_CLK_SRC::PllF80m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, RMT_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(RMT_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(RMT_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(RMT_CLK_SRC::PllF80m)
+    }
+}
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
 pub enum ADC_CLK_SRC_SEL {
     #[doc = "0: ADC_DIGI_CLK_SRC_XTAL"]
     Xtal    = 0,
@@ -86,8 +226,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - Reserved"]
     #[inline(always)]
-    pub fn ledc_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn ledc_clk_src_sel(&self) -> crate::FieldReader<LEDC_CLK_SRC> {
+        <crate::FieldReader<LEDC_CLK_SRC>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - Reserved"]
     #[inline(always)]
@@ -96,8 +236,8 @@ impl R {
     }
     #[doc = "Bits 3:4 - Reserved"]
     #[inline(always)]
-    pub fn rmt_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 3) & 3) as u8)
+    pub fn rmt_clk_src_sel(&self) -> crate::FieldReader<RMT_CLK_SRC> {
+        <crate::FieldReader<RMT_CLK_SRC>>::new(((self.bits >> 3) & 3) as u8)
     }
     #[doc = "Bit 5 - Reserved"]
     #[inline(always)]
@@ -134,8 +274,10 @@ impl W {
     }
     #[doc = "Bits 0:1 - Reserved"]
     #[inline(always)]
-    pub fn ledc_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2>>::new(self, 0)
+    pub fn ledc_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2, LEDC_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2, LEDC_CLK_SRC>>::new(self, 0)
     }
     #[doc = "Bit 2 - Reserved"]
     #[inline(always)]
@@ -144,8 +286,10 @@ impl W {
     }
     #[doc = "Bits 3:4 - Reserved"]
     #[inline(always)]
-    pub fn rmt_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2>>::new(self, 3)
+    pub fn rmt_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2, RMT_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL22_SPEC, 2, RMT_CLK_SRC>>::new(self, 3)
     }
     #[doc = "Bit 5 - Reserved"]
     #[inline(always)]

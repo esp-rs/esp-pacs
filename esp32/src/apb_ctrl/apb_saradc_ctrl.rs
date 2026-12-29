@@ -8,6 +8,126 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "0: single mode 1: double mode 2: alternate mode\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum SARADC_WORK_MODE {
+    #[doc = "0: Single mode (one SAR ADC)."]
+    Single    = 0,
+    #[doc = "1: Double mode (both SAR ADCs simultaneously)."]
+    Double    = 1,
+    #[doc = "2: Alternate mode (SAR ADCs alternate)."]
+    Alternate = 2,
+}
+impl From<SARADC_WORK_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: SARADC_WORK_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for SARADC_WORK_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for SARADC_WORK_MODE {}
+impl crate::FieldReader<SARADC_WORK_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<SARADC_WORK_MODE> {
+        match self.bits {
+            0 => Some(SARADC_WORK_MODE::Single),
+            1 => Some(SARADC_WORK_MODE::Double),
+            2 => Some(SARADC_WORK_MODE::Alternate),
+            _ => None,
+        }
+    }
+    #[doc = "Single mode (one SAR ADC)."]
+    #[inline(always)]
+    pub fn is_single(&self) -> bool {
+        *self == SARADC_WORK_MODE::Single
+    }
+    #[doc = "Double mode (both SAR ADCs simultaneously)."]
+    #[inline(always)]
+    pub fn is_double(&self) -> bool {
+        *self == SARADC_WORK_MODE::Double
+    }
+    #[doc = "Alternate mode (SAR ADCs alternate)."]
+    #[inline(always)]
+    pub fn is_alternate(&self) -> bool {
+        *self == SARADC_WORK_MODE::Alternate
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, SARADC_WORK_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Single mode (one SAR ADC)."]
+    #[inline(always)]
+    pub fn single(self) -> &'a mut REG::W {
+        self.variant(SARADC_WORK_MODE::Single)
+    }
+    #[doc = "Double mode (both SAR ADCs simultaneously)."]
+    #[inline(always)]
+    pub fn double(self) -> &'a mut REG::W {
+        self.variant(SARADC_WORK_MODE::Double)
+    }
+    #[doc = "Alternate mode (SAR ADCs alternate)."]
+    #[inline(always)]
+    pub fn alternate(self) -> &'a mut REG::W {
+        self.variant(SARADC_WORK_MODE::Alternate)
+    }
+}
+#[doc = "0: SAR1 1: SAR2 only work for single SAR mode\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SARADC_SAR_SEL {
+    #[doc = "0: Select SAR ADC1."]
+    Sar1 = 0,
+    #[doc = "1: Select SAR ADC2."]
+    Sar2 = 1,
+}
+impl From<SARADC_SAR_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: SARADC_SAR_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<SARADC_SAR_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SARADC_SAR_SEL {
+        match self.bits {
+            false => SARADC_SAR_SEL::Sar1,
+            true => SARADC_SAR_SEL::Sar2,
+        }
+    }
+    #[doc = "Select SAR ADC1."]
+    #[inline(always)]
+    pub fn is_sar1(&self) -> bool {
+        *self == SARADC_SAR_SEL::Sar1
+    }
+    #[doc = "Select SAR ADC2."]
+    #[inline(always)]
+    pub fn is_sar2(&self) -> bool {
+        *self == SARADC_SAR_SEL::Sar2
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, SARADC_SAR_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Select SAR ADC1."]
+    #[inline(always)]
+    pub fn sar1(self) -> &'a mut REG::W {
+        self.variant(SARADC_SAR_SEL::Sar1)
+    }
+    #[doc = "Select SAR ADC2."]
+    #[inline(always)]
+    pub fn sar2(self) -> &'a mut REG::W {
+        self.variant(SARADC_SAR_SEL::Sar2)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,13 +151,13 @@ impl R {
     }
     #[doc = "Bits 3:4 - 0: single mode 1: double mode 2: alternate mode"]
     #[inline(always)]
-    pub fn saradc_work_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 3) & 3) as u8)
+    pub fn saradc_work_mode(&self) -> crate::FieldReader<SARADC_WORK_MODE> {
+        <crate::FieldReader<SARADC_WORK_MODE>>::new(((self.bits >> 3) & 3) as u8)
     }
     #[doc = "Bit 5 - 0: SAR1 1: SAR2 only work for single SAR mode"]
     #[inline(always)]
-    pub fn saradc_sar_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
+    pub fn saradc_sar_sel(&self) -> crate::BitReader<SARADC_SAR_SEL> {
+        <crate::BitReader<SARADC_SAR_SEL>>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6"]
     #[inline(always)]
@@ -104,13 +224,15 @@ impl W {
     }
     #[doc = "Bits 3:4 - 0: single mode 1: double mode 2: alternate mode"]
     #[inline(always)]
-    pub fn saradc_work_mode(&mut self) -> crate::FieldWriter<'_, APB_SARADC_CTRL_SPEC, 2> {
-        <crate::FieldWriter<'_, APB_SARADC_CTRL_SPEC, 2>>::new(self, 3)
+    pub fn saradc_work_mode(
+        &mut self,
+    ) -> crate::FieldWriter<'_, APB_SARADC_CTRL_SPEC, 2, SARADC_WORK_MODE> {
+        <crate::FieldWriter<'_, APB_SARADC_CTRL_SPEC, 2, SARADC_WORK_MODE>>::new(self, 3)
     }
     #[doc = "Bit 5 - 0: SAR1 1: SAR2 only work for single SAR mode"]
     #[inline(always)]
-    pub fn saradc_sar_sel(&mut self) -> crate::BitWriter<'_, APB_SARADC_CTRL_SPEC> {
-        <crate::BitWriter<'_, APB_SARADC_CTRL_SPEC>>::new(self, 5)
+    pub fn saradc_sar_sel(&mut self) -> crate::BitWriter<'_, APB_SARADC_CTRL_SPEC, SARADC_SAR_SEL> {
+        <crate::BitWriter<'_, APB_SARADC_CTRL_SPEC, SARADC_SAR_SEL>>::new(self, 5)
     }
     #[doc = "Bit 6"]
     #[inline(always)]

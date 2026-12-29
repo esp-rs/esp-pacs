@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CLKA_ENA {
+    #[doc = "0: 160 MHz PLL_D2_CLK."]
+    PllF160m = 0,
+    #[doc = "1: APLL_CLK."]
+    Apll     = 1,
+}
+impl From<CLKA_ENA> for bool {
+    #[inline(always)]
+    fn from(variant: CLKA_ENA) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<CLKA_ENA> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CLKA_ENA {
+        match self.bits {
+            false => CLKA_ENA::PllF160m,
+            true => CLKA_ENA::Apll,
+        }
+    }
+    #[doc = "160 MHz PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == CLKA_ENA::PllF160m
+    }
+    #[doc = "APLL_CLK."]
+    #[inline(always)]
+    pub fn is_apll(&self) -> bool {
+        *self == CLKA_ENA::Apll
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, CLKA_ENA>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "160 MHz PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(CLKA_ENA::PllF160m)
+    }
+    #[doc = "APLL_CLK."]
+    #[inline(always)]
+    pub fn apll(self) -> &'a mut REG::W {
+        self.variant(CLKA_ENA::Apll)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 21"]
     #[inline(always)]
-    pub fn clka_ena(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 21) & 1) != 0)
+    pub fn clka_ena(&self) -> crate::BitReader<CLKA_ENA> {
+        <crate::BitReader<CLKA_ENA>>::new(((self.bits >> 21) & 1) != 0)
     }
 }
 impl W {
@@ -69,8 +119,8 @@ impl W {
     }
     #[doc = "Bit 21"]
     #[inline(always)]
-    pub fn clka_ena(&mut self) -> crate::BitWriter<'_, CLKM_CONF_SPEC> {
-        <crate::BitWriter<'_, CLKM_CONF_SPEC>>::new(self, 21)
+    pub fn clka_ena(&mut self) -> crate::BitWriter<'_, CLKM_CONF_SPEC, CLKA_ENA> {
+        <crate::BitWriter<'_, CLKM_CONF_SPEC, CLKA_ENA>>::new(self, 21)
     }
 }
 #[doc = "`CLKM_CONF` register"]

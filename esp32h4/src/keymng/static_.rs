@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Set this bit to choose flash crypt using xts-aes-256 or xts-aes-128. 1: use xts-aes-256. 0: use xts-aes-128.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum XTS_AES_KEY_LEN {
+    #[doc = "0: AES-128 (256-bit XTS key)."]
+    Aes128 = 0,
+    #[doc = "1: AES-256 (512-bit XTS key)."]
+    Aes256 = 1,
+}
+impl From<XTS_AES_KEY_LEN> for bool {
+    #[inline(always)]
+    fn from(variant: XTS_AES_KEY_LEN) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<XTS_AES_KEY_LEN> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> XTS_AES_KEY_LEN {
+        match self.bits {
+            false => XTS_AES_KEY_LEN::Aes128,
+            true => XTS_AES_KEY_LEN::Aes256,
+        }
+    }
+    #[doc = "AES-128 (256-bit XTS key)."]
+    #[inline(always)]
+    pub fn is_aes128(&self) -> bool {
+        *self == XTS_AES_KEY_LEN::Aes128
+    }
+    #[doc = "AES-256 (512-bit XTS key)."]
+    #[inline(always)]
+    pub fn is_aes256(&self) -> bool {
+        *self == XTS_AES_KEY_LEN::Aes256
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, XTS_AES_KEY_LEN>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "AES-128 (256-bit XTS key)."]
+    #[inline(always)]
+    pub fn aes128(self) -> &'a mut REG::W {
+        self.variant(XTS_AES_KEY_LEN::Aes128)
+    }
+    #[doc = "AES-256 (512-bit XTS key)."]
+    #[inline(always)]
+    pub fn aes256(self) -> &'a mut REG::W {
+        self.variant(XTS_AES_KEY_LEN::Aes256)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,13 +81,13 @@ impl R {
     }
     #[doc = "Bit 11 - Set this bit to choose flash crypt using xts-aes-256 or xts-aes-128. 1: use xts-aes-256. 0: use xts-aes-128."]
     #[inline(always)]
-    pub fn flash_key_len(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
+    pub fn flash_key_len(&self) -> crate::BitReader<XTS_AES_KEY_LEN> {
+        <crate::BitReader<XTS_AES_KEY_LEN>>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12 - Set this bit to choose psram crypt using xts-aes-256 or xts-aes-128. 1: use xts-aes-256. 0: use xts-aes-128."]
     #[inline(always)]
-    pub fn psram_key_len(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 12) & 1) != 0)
+    pub fn psram_key_len(&self) -> crate::BitReader<XTS_AES_KEY_LEN> {
+        <crate::BitReader<XTS_AES_KEY_LEN>>::new(((self.bits >> 12) & 1) != 0)
     }
 }
 impl W {
@@ -64,13 +114,13 @@ impl W {
     }
     #[doc = "Bit 11 - Set this bit to choose flash crypt using xts-aes-256 or xts-aes-128. 1: use xts-aes-256. 0: use xts-aes-128."]
     #[inline(always)]
-    pub fn flash_key_len(&mut self) -> crate::BitWriter<'_, STATIC_SPEC> {
-        <crate::BitWriter<'_, STATIC_SPEC>>::new(self, 11)
+    pub fn flash_key_len(&mut self) -> crate::BitWriter<'_, STATIC_SPEC, XTS_AES_KEY_LEN> {
+        <crate::BitWriter<'_, STATIC_SPEC, XTS_AES_KEY_LEN>>::new(self, 11)
     }
     #[doc = "Bit 12 - Set this bit to choose psram crypt using xts-aes-256 or xts-aes-128. 1: use xts-aes-256. 0: use xts-aes-128."]
     #[inline(always)]
-    pub fn psram_key_len(&mut self) -> crate::BitWriter<'_, STATIC_SPEC> {
-        <crate::BitWriter<'_, STATIC_SPEC>>::new(self, 12)
+    pub fn psram_key_len(&mut self) -> crate::BitWriter<'_, STATIC_SPEC, XTS_AES_KEY_LEN> {
+        <crate::BitWriter<'_, STATIC_SPEC, XTS_AES_KEY_LEN>>::new(self, 12)
     }
 }
 #[doc = "`STATIC` register"]

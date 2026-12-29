@@ -58,6 +58,115 @@ where
         self.variant(KEY_LENGTH::P256)
     }
 }
+#[doc = "The work mode bits of ECC Accelerator. 0: Point Mult Mode. 1: Division mode. 2: Point verification mode. 3: Point Verif+mult mode. 4: Jacobian Point Mult Mode. 5: Reserved. 6: Jacobian Point Verification Mode. 7: Point Verif + Jacobian Mult Mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum WORK_MODE {
+    #[doc = "0: Affine point multiplication mode."]
+    PointMul                   = 0,
+    #[doc = "2: Affine point verification mode."]
+    Verify                     = 2,
+    #[doc = "3: Affine point verification followed by point multiplication mode."]
+    VerifyThenPointMul         = 3,
+    #[doc = "4: Jacobian point multiplication mode."]
+    JacobianPointMul           = 4,
+    #[doc = "6: Jacobian point verification mode."]
+    JacobianVerify             = 6,
+    #[doc = "7: Affine point verification followed by Jacobian point multiplication mode."]
+    VerifyThenJacobianPointMul = 7,
+}
+impl From<WORK_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: WORK_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for WORK_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for WORK_MODE {}
+impl crate::FieldReader<WORK_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<WORK_MODE> {
+        match self.bits {
+            0 => Some(WORK_MODE::PointMul),
+            2 => Some(WORK_MODE::Verify),
+            3 => Some(WORK_MODE::VerifyThenPointMul),
+            4 => Some(WORK_MODE::JacobianPointMul),
+            6 => Some(WORK_MODE::JacobianVerify),
+            7 => Some(WORK_MODE::VerifyThenJacobianPointMul),
+            _ => None,
+        }
+    }
+    #[doc = "Affine point multiplication mode."]
+    #[inline(always)]
+    pub fn is_point_mul(&self) -> bool {
+        *self == WORK_MODE::PointMul
+    }
+    #[doc = "Affine point verification mode."]
+    #[inline(always)]
+    pub fn is_verify(&self) -> bool {
+        *self == WORK_MODE::Verify
+    }
+    #[doc = "Affine point verification followed by point multiplication mode."]
+    #[inline(always)]
+    pub fn is_verify_then_point_mul(&self) -> bool {
+        *self == WORK_MODE::VerifyThenPointMul
+    }
+    #[doc = "Jacobian point multiplication mode."]
+    #[inline(always)]
+    pub fn is_jacobian_point_mul(&self) -> bool {
+        *self == WORK_MODE::JacobianPointMul
+    }
+    #[doc = "Jacobian point verification mode."]
+    #[inline(always)]
+    pub fn is_jacobian_verify(&self) -> bool {
+        *self == WORK_MODE::JacobianVerify
+    }
+    #[doc = "Affine point verification followed by Jacobian point multiplication mode."]
+    #[inline(always)]
+    pub fn is_verify_then_jacobian_point_mul(&self) -> bool {
+        *self == WORK_MODE::VerifyThenJacobianPointMul
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, WORK_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Affine point multiplication mode."]
+    #[inline(always)]
+    pub fn point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::PointMul)
+    }
+    #[doc = "Affine point verification mode."]
+    #[inline(always)]
+    pub fn verify(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::Verify)
+    }
+    #[doc = "Affine point verification followed by point multiplication mode."]
+    #[inline(always)]
+    pub fn verify_then_point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::VerifyThenPointMul)
+    }
+    #[doc = "Jacobian point multiplication mode."]
+    #[inline(always)]
+    pub fn jacobian_point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::JacobianPointMul)
+    }
+    #[doc = "Jacobian point verification mode."]
+    #[inline(always)]
+    pub fn jacobian_verify(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::JacobianVerify)
+    }
+    #[doc = "Affine point verification followed by Jacobian point multiplication mode."]
+    #[inline(always)]
+    pub fn verify_then_jacobian_point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::VerifyThenJacobianPointMul)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -86,8 +195,8 @@ impl R {
     }
     #[doc = "Bits 5:7 - The work mode bits of ECC Accelerator. 0: Point Mult Mode. 1: Division mode. 2: Point verification mode. 3: Point Verif+mult mode. 4: Jacobian Point Mult Mode. 5: Reserved. 6: Jacobian Point Verification Mode. 7: Point Verif + Jacobian Mult Mode."]
     #[inline(always)]
-    pub fn work_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 5) & 7) as u8)
+    pub fn work_mode(&self) -> crate::FieldReader<WORK_MODE> {
+        <crate::FieldReader<WORK_MODE>>::new(((self.bits >> 5) & 7) as u8)
     }
     #[doc = "Bit 8 - The verification result bit of ECC Accelerator, only valid when calculation is done."]
     #[inline(always)]
@@ -134,8 +243,8 @@ impl W {
     }
     #[doc = "Bits 5:7 - The work mode bits of ECC Accelerator. 0: Point Mult Mode. 1: Division mode. 2: Point verification mode. 3: Point Verif+mult mode. 4: Jacobian Point Mult Mode. 5: Reserved. 6: Jacobian Point Verification Mode. 7: Point Verif + Jacobian Mult Mode."]
     #[inline(always)]
-    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, MULT_CONF_SPEC, 3> {
-        <crate::FieldWriter<'_, MULT_CONF_SPEC, 3>>::new(self, 5)
+    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, MULT_CONF_SPEC, 3, WORK_MODE> {
+        <crate::FieldWriter<'_, MULT_CONF_SPEC, 3, WORK_MODE>>::new(self, 5)
     }
     #[doc = "Bit 31 - ECC memory clock gate force on register"]
     #[inline(always)]

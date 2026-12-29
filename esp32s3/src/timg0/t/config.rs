@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "1: Use XTAL_CLK as the source clock of timer group. 0: Use APB_CLK as the source clock of timer group.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum USE_XTAL {
+    #[doc = "0: APB_CLK."]
+    Apb  = 0,
+    #[doc = "1: XTAL_CLK."]
+    Xtal = 1,
+}
+impl From<USE_XTAL> for bool {
+    #[inline(always)]
+    fn from(variant: USE_XTAL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<USE_XTAL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> USE_XTAL {
+        match self.bits {
+            false => USE_XTAL::Apb,
+            true => USE_XTAL::Xtal,
+        }
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn is_apb(&self) -> bool {
+        *self == USE_XTAL::Apb
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == USE_XTAL::Xtal
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, USE_XTAL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn apb(self) -> &'a mut REG::W {
+        self.variant(USE_XTAL::Apb)
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(USE_XTAL::Xtal)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +66,8 @@ impl R {
     }
     #[doc = "Bit 9 - 1: Use XTAL_CLK as the source clock of timer group. 0: Use APB_CLK as the source clock of timer group."]
     #[inline(always)]
-    pub fn use_xtal(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 9) & 1) != 0)
+    pub fn use_xtal(&self) -> crate::BitReader<USE_XTAL> {
+        <crate::BitReader<USE_XTAL>>::new(((self.bits >> 9) & 1) != 0)
     }
     #[doc = "Bit 10 - When set, the alarm is enabled. This bit is automatically cleared once an alarm occurs."]
     #[inline(always)]
@@ -54,8 +104,8 @@ impl W {
     }
     #[doc = "Bit 9 - 1: Use XTAL_CLK as the source clock of timer group. 0: Use APB_CLK as the source clock of timer group."]
     #[inline(always)]
-    pub fn use_xtal(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC> {
-        <crate::BitWriter<'_, CONFIG_SPEC>>::new(self, 9)
+    pub fn use_xtal(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC, USE_XTAL> {
+        <crate::BitWriter<'_, CONFIG_SPEC, USE_XTAL>>::new(self, 9)
     }
     #[doc = "Bit 10 - When set, the alarm is enabled. This bit is automatically cleared once an alarm occurs."]
     #[inline(always)]

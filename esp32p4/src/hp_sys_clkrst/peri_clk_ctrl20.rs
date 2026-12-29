@@ -8,6 +8,146 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum MCPWM_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal     = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast   = 1,
+    #[doc = "2: PLL_F160M_CLK."]
+    PllF160m = 2,
+}
+impl From<MCPWM_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: MCPWM_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for MCPWM_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for MCPWM_CLK_SRC {}
+impl crate::FieldReader<MCPWM_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<MCPWM_CLK_SRC> {
+        match self.bits {
+            0 => Some(MCPWM_CLK_SRC::Xtal),
+            1 => Some(MCPWM_CLK_SRC::RcFast),
+            2 => Some(MCPWM_CLK_SRC::PllF160m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == MCPWM_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == MCPWM_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == MCPWM_CLK_SRC::PllF160m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, MCPWM_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(MCPWM_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(MCPWM_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(MCPWM_CLK_SRC::PllF160m)
+    }
+}
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum TIMG_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F80M_CLK."]
+    PllF80m = 2,
+}
+impl From<TIMG_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: TIMG_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for TIMG_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for TIMG_CLK_SRC {}
+impl crate::FieldReader<TIMG_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<TIMG_CLK_SRC> {
+        match self.bits {
+            0 => Some(TIMG_CLK_SRC::Xtal),
+            1 => Some(TIMG_CLK_SRC::RcFast),
+            2 => Some(TIMG_CLK_SRC::PllF80m),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == TIMG_CLK_SRC::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == TIMG_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == TIMG_CLK_SRC::PllF80m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, TIMG_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(TIMG_CLK_SRC::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(TIMG_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(TIMG_CLK_SRC::PllF80m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +156,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - Reserved"]
     #[inline(always)]
-    pub fn mcpwm0_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn mcpwm0_clk_src_sel(&self) -> crate::FieldReader<MCPWM_CLK_SRC> {
+        <crate::FieldReader<MCPWM_CLK_SRC>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - Reserved"]
     #[inline(always)]
@@ -31,8 +171,8 @@ impl R {
     }
     #[doc = "Bits 11:12 - Reserved"]
     #[inline(always)]
-    pub fn mcpwm1_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 11) & 3) as u8)
+    pub fn mcpwm1_clk_src_sel(&self) -> crate::FieldReader<MCPWM_CLK_SRC> {
+        <crate::FieldReader<MCPWM_CLK_SRC>>::new(((self.bits >> 11) & 3) as u8)
     }
     #[doc = "Bit 13 - Reserved"]
     #[inline(always)]
@@ -46,8 +186,8 @@ impl R {
     }
     #[doc = "Bits 22:23 - Reserved"]
     #[inline(always)]
-    pub fn timergrp0_t0_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 22) & 3) as u8)
+    pub fn timergrp0_t0_src_sel(&self) -> crate::FieldReader<TIMG_CLK_SRC> {
+        <crate::FieldReader<TIMG_CLK_SRC>>::new(((self.bits >> 22) & 3) as u8)
     }
     #[doc = "Bit 24 - Reserved"]
     #[inline(always)]
@@ -56,8 +196,8 @@ impl R {
     }
     #[doc = "Bits 25:26 - Reserved"]
     #[inline(always)]
-    pub fn timergrp0_t1_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 25) & 3) as u8)
+    pub fn timergrp0_t1_src_sel(&self) -> crate::FieldReader<TIMG_CLK_SRC> {
+        <crate::FieldReader<TIMG_CLK_SRC>>::new(((self.bits >> 25) & 3) as u8)
     }
     #[doc = "Bit 27 - Reserved"]
     #[inline(always)]
@@ -66,8 +206,8 @@ impl R {
     }
     #[doc = "Bits 28:29 - Reserved"]
     #[inline(always)]
-    pub fn timergrp0_wdt_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 28) & 3) as u8)
+    pub fn timergrp0_wdt_src_sel(&self) -> crate::FieldReader<TIMG_CLK_SRC> {
+        <crate::FieldReader<TIMG_CLK_SRC>>::new(((self.bits >> 28) & 3) as u8)
     }
     #[doc = "Bit 30 - Reserved"]
     #[inline(always)]
@@ -89,8 +229,10 @@ impl W {
     }
     #[doc = "Bits 0:1 - Reserved"]
     #[inline(always)]
-    pub fn mcpwm0_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2>>::new(self, 0)
+    pub fn mcpwm0_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, MCPWM_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, MCPWM_CLK_SRC>>::new(self, 0)
     }
     #[doc = "Bit 2 - Reserved"]
     #[inline(always)]
@@ -104,8 +246,10 @@ impl W {
     }
     #[doc = "Bits 11:12 - Reserved"]
     #[inline(always)]
-    pub fn mcpwm1_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2>>::new(self, 11)
+    pub fn mcpwm1_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, MCPWM_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, MCPWM_CLK_SRC>>::new(self, 11)
     }
     #[doc = "Bit 13 - Reserved"]
     #[inline(always)]
@@ -119,8 +263,10 @@ impl W {
     }
     #[doc = "Bits 22:23 - Reserved"]
     #[inline(always)]
-    pub fn timergrp0_t0_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2>>::new(self, 22)
+    pub fn timergrp0_t0_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, TIMG_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, TIMG_CLK_SRC>>::new(self, 22)
     }
     #[doc = "Bit 24 - Reserved"]
     #[inline(always)]
@@ -129,8 +275,10 @@ impl W {
     }
     #[doc = "Bits 25:26 - Reserved"]
     #[inline(always)]
-    pub fn timergrp0_t1_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2>>::new(self, 25)
+    pub fn timergrp0_t1_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, TIMG_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, TIMG_CLK_SRC>>::new(self, 25)
     }
     #[doc = "Bit 27 - Reserved"]
     #[inline(always)]
@@ -139,8 +287,10 @@ impl W {
     }
     #[doc = "Bits 28:29 - Reserved"]
     #[inline(always)]
-    pub fn timergrp0_wdt_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2>>::new(self, 28)
+    pub fn timergrp0_wdt_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, TIMG_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL20_SPEC, 2, TIMG_CLK_SRC>>::new(self, 28)
     }
     #[doc = "Bit 30 - Reserved"]
     #[inline(always)]

@@ -8,6 +8,102 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures to select which uart to connect with UHCI.\\\\ 0: UART0\\\\ 1: UART1\\\\\n\nValue on reset: 7"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum UART_SEL {
+    #[doc = "0: Connect to UART0."]
+    Uart0 = 0,
+    #[doc = "1: Connect to UART1."]
+    Uart1 = 1,
+    #[doc = "2: Connect to UART2."]
+    Uart2 = 2,
+    #[doc = "3: Connect to UART3."]
+    Uart3 = 3,
+    #[doc = "7: No UART connected (reset default)."]
+    None  = 7,
+}
+impl From<UART_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: UART_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for UART_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for UART_SEL {}
+impl crate::FieldReader<UART_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<UART_SEL> {
+        match self.bits {
+            0 => Some(UART_SEL::Uart0),
+            1 => Some(UART_SEL::Uart1),
+            2 => Some(UART_SEL::Uart2),
+            3 => Some(UART_SEL::Uart3),
+            7 => Some(UART_SEL::None),
+            _ => None,
+        }
+    }
+    #[doc = "Connect to UART0."]
+    #[inline(always)]
+    pub fn is_uart0(&self) -> bool {
+        *self == UART_SEL::Uart0
+    }
+    #[doc = "Connect to UART1."]
+    #[inline(always)]
+    pub fn is_uart1(&self) -> bool {
+        *self == UART_SEL::Uart1
+    }
+    #[doc = "Connect to UART2."]
+    #[inline(always)]
+    pub fn is_uart2(&self) -> bool {
+        *self == UART_SEL::Uart2
+    }
+    #[doc = "Connect to UART3."]
+    #[inline(always)]
+    pub fn is_uart3(&self) -> bool {
+        *self == UART_SEL::Uart3
+    }
+    #[doc = "No UART connected (reset default)."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == UART_SEL::None
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, UART_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Connect to UART0."]
+    #[inline(always)]
+    pub fn uart0(self) -> &'a mut REG::W {
+        self.variant(UART_SEL::Uart0)
+    }
+    #[doc = "Connect to UART1."]
+    #[inline(always)]
+    pub fn uart1(self) -> &'a mut REG::W {
+        self.variant(UART_SEL::Uart1)
+    }
+    #[doc = "Connect to UART2."]
+    #[inline(always)]
+    pub fn uart2(self) -> &'a mut REG::W {
+        self.variant(UART_SEL::Uart2)
+    }
+    #[doc = "Connect to UART3."]
+    #[inline(always)]
+    pub fn uart3(self) -> &'a mut REG::W {
+        self.variant(UART_SEL::Uart3)
+    }
+    #[doc = "No UART connected (reset default)."]
+    #[inline(always)]
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(UART_SEL::None)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +122,8 @@ impl R {
     }
     #[doc = "Bits 2:4 - Configures to select which uart to connect with UHCI.\\\\ 0: UART0\\\\ 1: UART1\\\\"]
     #[inline(always)]
-    pub fn uart_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 2) & 7) as u8)
+    pub fn uart_sel(&self) -> crate::FieldReader<UART_SEL> {
+        <crate::FieldReader<UART_SEL>>::new(((self.bits >> 2) & 7) as u8)
     }
     #[doc = "Bit 5 - Configures whether or not to separate the data frame with a special character.\\\\ 0: Not separate\\\\ 1: Separate\\\\"]
     #[inline(always)]
@@ -89,8 +185,8 @@ impl W {
     }
     #[doc = "Bits 2:4 - Configures to select which uart to connect with UHCI.\\\\ 0: UART0\\\\ 1: UART1\\\\"]
     #[inline(always)]
-    pub fn uart_sel(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 3> {
-        <crate::FieldWriter<'_, CONF0_SPEC, 3>>::new(self, 2)
+    pub fn uart_sel(&mut self) -> crate::FieldWriter<'_, CONF0_SPEC, 3, UART_SEL> {
+        <crate::FieldWriter<'_, CONF0_SPEC, 3, UART_SEL>>::new(self, 2)
     }
     #[doc = "Bit 5 - Configures whether or not to separate the data frame with a special character.\\\\ 0: Not separate\\\\ 1: Separate\\\\"]
     #[inline(always)]

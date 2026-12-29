@@ -8,6 +8,106 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This is the mark of channel0's ram usage right.1'b1：receiver uses the ram 0：transmitter uses the ram\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MEM_OWNER {
+    #[doc = "0: Transmitter owns RAM (software write)."]
+    Tx = 0,
+    #[doc = "1: Receiver owns RAM (hardware write)."]
+    Rx = 1,
+}
+impl From<MEM_OWNER> for bool {
+    #[inline(always)]
+    fn from(variant: MEM_OWNER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MEM_OWNER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MEM_OWNER {
+        match self.bits {
+            false => MEM_OWNER::Tx,
+            true => MEM_OWNER::Rx,
+        }
+    }
+    #[doc = "Transmitter owns RAM (software write)."]
+    #[inline(always)]
+    pub fn is_tx(&self) -> bool {
+        *self == MEM_OWNER::Tx
+    }
+    #[doc = "Receiver owns RAM (hardware write)."]
+    #[inline(always)]
+    pub fn is_rx(&self) -> bool {
+        *self == MEM_OWNER::Rx
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MEM_OWNER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Transmitter owns RAM (software write)."]
+    #[inline(always)]
+    pub fn tx(self) -> &'a mut REG::W {
+        self.variant(MEM_OWNER::Tx)
+    }
+    #[doc = "Receiver owns RAM (hardware write)."]
+    #[inline(always)]
+    pub fn rx(self) -> &'a mut REG::W {
+        self.variant(MEM_OWNER::Rx)
+    }
+}
+#[doc = "This bit is used to select base clock. 1'b1:clk_apb 1'b0:clk_ref\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum REF_ALWAYS_ON {
+    #[doc = "0: REF_TICK."]
+    RefTick = 0,
+    #[doc = "1: APB_CLK."]
+    Apb     = 1,
+}
+impl From<REF_ALWAYS_ON> for bool {
+    #[inline(always)]
+    fn from(variant: REF_ALWAYS_ON) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<REF_ALWAYS_ON> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> REF_ALWAYS_ON {
+        match self.bits {
+            false => REF_ALWAYS_ON::RefTick,
+            true => REF_ALWAYS_ON::Apb,
+        }
+    }
+    #[doc = "REF_TICK."]
+    #[inline(always)]
+    pub fn is_ref_tick(&self) -> bool {
+        *self == REF_ALWAYS_ON::RefTick
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn is_apb(&self) -> bool {
+        *self == REF_ALWAYS_ON::Apb
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, REF_ALWAYS_ON>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "REF_TICK."]
+    #[inline(always)]
+    pub fn ref_tick(self) -> &'a mut REG::W {
+        self.variant(REF_ALWAYS_ON::RefTick)
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn apb(self) -> &'a mut REG::W {
+        self.variant(REF_ALWAYS_ON::Apb)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -41,8 +141,8 @@ impl R {
     }
     #[doc = "Bit 5 - This is the mark of channel0's ram usage right.1'b1：receiver uses the ram 0：transmitter uses the ram"]
     #[inline(always)]
-    pub fn mem_owner(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
+    pub fn mem_owner(&self) -> crate::BitReader<MEM_OWNER> {
+        <crate::BitReader<MEM_OWNER>>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - Set this bit to continue sending from the first data to the last data in channel0 again and again."]
     #[inline(always)]
@@ -66,8 +166,8 @@ impl R {
     }
     #[doc = "Bit 17 - This bit is used to select base clock. 1'b1:clk_apb 1'b0:clk_ref"]
     #[inline(always)]
-    pub fn ref_always_on(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 17) & 1) != 0)
+    pub fn ref_always_on(&self) -> crate::BitReader<REF_ALWAYS_ON> {
+        <crate::BitReader<REF_ALWAYS_ON>>::new(((self.bits >> 17) & 1) != 0)
     }
     #[doc = "Bit 18 - This bit configures the output signal's level for channel0 in IDLE state."]
     #[inline(always)]
@@ -114,8 +214,8 @@ impl W {
     }
     #[doc = "Bit 5 - This is the mark of channel0's ram usage right.1'b1：receiver uses the ram 0：transmitter uses the ram"]
     #[inline(always)]
-    pub fn mem_owner(&mut self) -> crate::BitWriter<'_, CHCONF1_SPEC> {
-        <crate::BitWriter<'_, CHCONF1_SPEC>>::new(self, 5)
+    pub fn mem_owner(&mut self) -> crate::BitWriter<'_, CHCONF1_SPEC, MEM_OWNER> {
+        <crate::BitWriter<'_, CHCONF1_SPEC, MEM_OWNER>>::new(self, 5)
     }
     #[doc = "Bit 6 - Set this bit to continue sending from the first data to the last data in channel0 again and again."]
     #[inline(always)]
@@ -139,8 +239,8 @@ impl W {
     }
     #[doc = "Bit 17 - This bit is used to select base clock. 1'b1:clk_apb 1'b0:clk_ref"]
     #[inline(always)]
-    pub fn ref_always_on(&mut self) -> crate::BitWriter<'_, CHCONF1_SPEC> {
-        <crate::BitWriter<'_, CHCONF1_SPEC>>::new(self, 17)
+    pub fn ref_always_on(&mut self) -> crate::BitWriter<'_, CHCONF1_SPEC, REF_ALWAYS_ON> {
+        <crate::BitWriter<'_, CHCONF1_SPEC, REF_ALWAYS_ON>>::new(self, 17)
     }
     #[doc = "Bit 18 - This bit configures the output signal's level for channel0 in IDLE state."]
     #[inline(always)]

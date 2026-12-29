@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum MIPI_DPHY_CLK_SRC {
+    #[doc = "0: PLL_F20M_CLK."]
+    PllF20m = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F25M_CLK."]
+    PllF25m = 2,
+}
+impl From<MIPI_DPHY_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: MIPI_DPHY_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for MIPI_DPHY_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for MIPI_DPHY_CLK_SRC {}
+impl crate::FieldReader<MIPI_DPHY_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<MIPI_DPHY_CLK_SRC> {
+        match self.bits {
+            0 => Some(MIPI_DPHY_CLK_SRC::PllF20m),
+            1 => Some(MIPI_DPHY_CLK_SRC::RcFast),
+            2 => Some(MIPI_DPHY_CLK_SRC::PllF25m),
+            _ => None,
+        }
+    }
+    #[doc = "PLL_F20M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f20m(&self) -> bool {
+        *self == MIPI_DPHY_CLK_SRC::PllF20m
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == MIPI_DPHY_CLK_SRC::RcFast
+    }
+    #[doc = "PLL_F25M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f25m(&self) -> bool {
+        *self == MIPI_DPHY_CLK_SRC::PllF25m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, MIPI_DPHY_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "PLL_F20M_CLK."]
+    #[inline(always)]
+    pub fn pll_f20m(self) -> &'a mut REG::W {
+        self.variant(MIPI_DPHY_CLK_SRC::PllF20m)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(MIPI_DPHY_CLK_SRC::RcFast)
+    }
+    #[doc = "PLL_F25M_CLK."]
+    #[inline(always)]
+    pub fn pll_f25m(self) -> &'a mut REG::W {
+        self.variant(MIPI_DPHY_CLK_SRC::PllF25m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -66,8 +136,8 @@ impl R {
     }
     #[doc = "Bits 30:31 - Reserved"]
     #[inline(always)]
-    pub fn mipi_dsi_dphy_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 30) & 3) as u8)
+    pub fn mipi_dsi_dphy_clk_src_sel(&self) -> crate::FieldReader<MIPI_DPHY_CLK_SRC> {
+        <crate::FieldReader<MIPI_DPHY_CLK_SRC>>::new(((self.bits >> 30) & 3) as u8)
     }
 }
 impl W {
@@ -134,8 +204,10 @@ impl W {
     }
     #[doc = "Bits 30:31 - Reserved"]
     #[inline(always)]
-    pub fn mipi_dsi_dphy_clk_src_sel(&mut self) -> crate::FieldWriter<'_, PERI_CLK_CTRL02_SPEC, 2> {
-        <crate::FieldWriter<'_, PERI_CLK_CTRL02_SPEC, 2>>::new(self, 30)
+    pub fn mipi_dsi_dphy_clk_src_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, PERI_CLK_CTRL02_SPEC, 2, MIPI_DPHY_CLK_SRC> {
+        <crate::FieldWriter<'_, PERI_CLK_CTRL02_SPEC, 2, MIPI_DPHY_CLK_SRC>>::new(self, 30)
     }
 }
 #[doc = "`PERI_CLK_CTRL02` register"]

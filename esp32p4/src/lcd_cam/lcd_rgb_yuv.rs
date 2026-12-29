@@ -8,6 +8,156 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "0:BT601. 1:BT709.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum YUV_PROTOCOL {
+    #[doc = "0: BT.601 conversion standard."]
+    Bt601 = 0,
+    #[doc = "1: BT.709 conversion standard."]
+    Bt709 = 1,
+}
+impl From<YUV_PROTOCOL> for bool {
+    #[inline(always)]
+    fn from(variant: YUV_PROTOCOL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<YUV_PROTOCOL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> YUV_PROTOCOL {
+        match self.bits {
+            false => YUV_PROTOCOL::Bt601,
+            true => YUV_PROTOCOL::Bt709,
+        }
+    }
+    #[doc = "BT.601 conversion standard."]
+    #[inline(always)]
+    pub fn is_bt601(&self) -> bool {
+        *self == YUV_PROTOCOL::Bt601
+    }
+    #[doc = "BT.709 conversion standard."]
+    #[inline(always)]
+    pub fn is_bt709(&self) -> bool {
+        *self == YUV_PROTOCOL::Bt709
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, YUV_PROTOCOL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "BT.601 conversion standard."]
+    #[inline(always)]
+    pub fn bt601(self) -> &'a mut REG::W {
+        self.variant(YUV_PROTOCOL::Bt601)
+    }
+    #[doc = "BT.709 conversion standard."]
+    #[inline(always)]
+    pub fn bt709(self) -> &'a mut REG::W {
+        self.variant(YUV_PROTOCOL::Bt709)
+    }
+}
+#[doc = "LIMIT or FULL mode of Data out. 0: limit. 1: full\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum COLOR_RANGE {
+    #[doc = "0: Limited color range."]
+    Limit = 0,
+    #[doc = "1: Full color range."]
+    Full  = 1,
+}
+impl From<COLOR_RANGE> for bool {
+    #[inline(always)]
+    fn from(variant: COLOR_RANGE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<COLOR_RANGE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> COLOR_RANGE {
+        match self.bits {
+            false => COLOR_RANGE::Limit,
+            true => COLOR_RANGE::Full,
+        }
+    }
+    #[doc = "Limited color range."]
+    #[inline(always)]
+    pub fn is_limit(&self) -> bool {
+        *self == COLOR_RANGE::Limit
+    }
+    #[doc = "Full color range."]
+    #[inline(always)]
+    pub fn is_full(&self) -> bool {
+        *self == COLOR_RANGE::Full
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, COLOR_RANGE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Limited color range."]
+    #[inline(always)]
+    pub fn limit(self) -> &'a mut REG::W {
+        self.variant(COLOR_RANGE::Limit)
+    }
+    #[doc = "Full color range."]
+    #[inline(always)]
+    pub fn full(self) -> &'a mut REG::W {
+        self.variant(COLOR_RANGE::Full)
+    }
+}
+#[doc = "0: YUV to RGB. 1: RGB to YUV.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TRANS_MODE {
+    #[doc = "0: YUV to RGB conversion."]
+    YuvToRgb = 0,
+    #[doc = "1: RGB to YUV conversion."]
+    RgbToYuv = 1,
+}
+impl From<TRANS_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: TRANS_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TRANS_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TRANS_MODE {
+        match self.bits {
+            false => TRANS_MODE::YuvToRgb,
+            true => TRANS_MODE::RgbToYuv,
+        }
+    }
+    #[doc = "YUV to RGB conversion."]
+    #[inline(always)]
+    pub fn is_yuv_to_rgb(&self) -> bool {
+        *self == TRANS_MODE::YuvToRgb
+    }
+    #[doc = "RGB to YUV conversion."]
+    #[inline(always)]
+    pub fn is_rgb_to_yuv(&self) -> bool {
+        *self == TRANS_MODE::RgbToYuv
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TRANS_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "YUV to RGB conversion."]
+    #[inline(always)]
+    pub fn yuv_to_rgb(self) -> &'a mut REG::W {
+        self.variant(TRANS_MODE::YuvToRgb)
+    }
+    #[doc = "RGB to YUV conversion."]
+    #[inline(always)]
+    pub fn rgb_to_yuv(self) -> &'a mut REG::W {
+        self.variant(TRANS_MODE::RgbToYuv)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -41,18 +191,18 @@ impl R {
     }
     #[doc = "Bit 26 - 0:BT601. 1:BT709."]
     #[inline(always)]
-    pub fn lcd_conv_protocol_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 26) & 1) != 0)
+    pub fn lcd_conv_protocol_mode(&self) -> crate::BitReader<YUV_PROTOCOL> {
+        <crate::BitReader<YUV_PROTOCOL>>::new(((self.bits >> 26) & 1) != 0)
     }
     #[doc = "Bit 27 - LIMIT or FULL mode of Data out. 0: limit. 1: full"]
     #[inline(always)]
-    pub fn lcd_conv_data_out_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 27) & 1) != 0)
+    pub fn lcd_conv_data_out_mode(&self) -> crate::BitReader<COLOR_RANGE> {
+        <crate::BitReader<COLOR_RANGE>>::new(((self.bits >> 27) & 1) != 0)
     }
     #[doc = "Bit 28 - LIMIT or FULL mode of Data in. 0: limit. 1: full"]
     #[inline(always)]
-    pub fn lcd_conv_data_in_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
+    pub fn lcd_conv_data_in_mode(&self) -> crate::BitReader<COLOR_RANGE> {
+        <crate::BitReader<COLOR_RANGE>>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bit 29 - 0: 16bits mode. 1: 8bits mode."]
     #[inline(always)]
@@ -61,8 +211,8 @@ impl R {
     }
     #[doc = "Bit 30 - 0: YUV to RGB. 1: RGB to YUV."]
     #[inline(always)]
-    pub fn lcd_conv_trans_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
+    pub fn lcd_conv_trans_mode(&self) -> crate::BitReader<TRANS_MODE> {
+        <crate::BitReader<TRANS_MODE>>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - 0: Bypass converter. 1: Enable converter."]
     #[inline(always)]
@@ -104,18 +254,22 @@ impl W {
     }
     #[doc = "Bit 26 - 0:BT601. 1:BT709."]
     #[inline(always)]
-    pub fn lcd_conv_protocol_mode(&mut self) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC> {
-        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC>>::new(self, 26)
+    pub fn lcd_conv_protocol_mode(
+        &mut self,
+    ) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC, YUV_PROTOCOL> {
+        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC, YUV_PROTOCOL>>::new(self, 26)
     }
     #[doc = "Bit 27 - LIMIT or FULL mode of Data out. 0: limit. 1: full"]
     #[inline(always)]
-    pub fn lcd_conv_data_out_mode(&mut self) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC> {
-        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC>>::new(self, 27)
+    pub fn lcd_conv_data_out_mode(
+        &mut self,
+    ) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC, COLOR_RANGE> {
+        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC, COLOR_RANGE>>::new(self, 27)
     }
     #[doc = "Bit 28 - LIMIT or FULL mode of Data in. 0: limit. 1: full"]
     #[inline(always)]
-    pub fn lcd_conv_data_in_mode(&mut self) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC> {
-        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC>>::new(self, 28)
+    pub fn lcd_conv_data_in_mode(&mut self) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC, COLOR_RANGE> {
+        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC, COLOR_RANGE>>::new(self, 28)
     }
     #[doc = "Bit 29 - 0: 16bits mode. 1: 8bits mode."]
     #[inline(always)]
@@ -124,8 +278,8 @@ impl W {
     }
     #[doc = "Bit 30 - 0: YUV to RGB. 1: RGB to YUV."]
     #[inline(always)]
-    pub fn lcd_conv_trans_mode(&mut self) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC> {
-        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC>>::new(self, 30)
+    pub fn lcd_conv_trans_mode(&mut self) -> crate::BitWriter<'_, LCD_RGB_YUV_SPEC, TRANS_MODE> {
+        <crate::BitWriter<'_, LCD_RGB_YUV_SPEC, TRANS_MODE>>::new(self, 30)
     }
     #[doc = "Bit 31 - 0: Bypass converter. 1: Enable converter."]
     #[inline(always)]

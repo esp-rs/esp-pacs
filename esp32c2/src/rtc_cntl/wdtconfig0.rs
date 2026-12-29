@@ -8,6 +8,102 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "1: interrupt stage en\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum WDT_STAGE_ACTION {
+    #[doc = "0: Disabled."]
+    Off         = 0,
+    #[doc = "1: Trigger an interrupt."]
+    Interrupt   = 1,
+    #[doc = "2: Reset CPU."]
+    ResetCpu    = 2,
+    #[doc = "3: Reset main system (TRM: core reset, digital system excluding RTC)."]
+    ResetSystem = 3,
+    #[doc = "4: Reset full system including RTC (TRM: system reset)."]
+    ResetRtc    = 4,
+}
+impl From<WDT_STAGE_ACTION> for u8 {
+    #[inline(always)]
+    fn from(variant: WDT_STAGE_ACTION) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for WDT_STAGE_ACTION {
+    type Ux = u8;
+}
+impl crate::IsEnum for WDT_STAGE_ACTION {}
+impl crate::FieldReader<WDT_STAGE_ACTION> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<WDT_STAGE_ACTION> {
+        match self.bits {
+            0 => Some(WDT_STAGE_ACTION::Off),
+            1 => Some(WDT_STAGE_ACTION::Interrupt),
+            2 => Some(WDT_STAGE_ACTION::ResetCpu),
+            3 => Some(WDT_STAGE_ACTION::ResetSystem),
+            4 => Some(WDT_STAGE_ACTION::ResetRtc),
+            _ => None,
+        }
+    }
+    #[doc = "Disabled."]
+    #[inline(always)]
+    pub fn is_off(&self) -> bool {
+        *self == WDT_STAGE_ACTION::Off
+    }
+    #[doc = "Trigger an interrupt."]
+    #[inline(always)]
+    pub fn is_interrupt(&self) -> bool {
+        *self == WDT_STAGE_ACTION::Interrupt
+    }
+    #[doc = "Reset CPU."]
+    #[inline(always)]
+    pub fn is_reset_cpu(&self) -> bool {
+        *self == WDT_STAGE_ACTION::ResetCpu
+    }
+    #[doc = "Reset main system (TRM: core reset, digital system excluding RTC)."]
+    #[inline(always)]
+    pub fn is_reset_system(&self) -> bool {
+        *self == WDT_STAGE_ACTION::ResetSystem
+    }
+    #[doc = "Reset full system including RTC (TRM: system reset)."]
+    #[inline(always)]
+    pub fn is_reset_rtc(&self) -> bool {
+        *self == WDT_STAGE_ACTION::ResetRtc
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, WDT_STAGE_ACTION>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Disabled."]
+    #[inline(always)]
+    pub fn off(self) -> &'a mut REG::W {
+        self.variant(WDT_STAGE_ACTION::Off)
+    }
+    #[doc = "Trigger an interrupt."]
+    #[inline(always)]
+    pub fn interrupt(self) -> &'a mut REG::W {
+        self.variant(WDT_STAGE_ACTION::Interrupt)
+    }
+    #[doc = "Reset CPU."]
+    #[inline(always)]
+    pub fn reset_cpu(self) -> &'a mut REG::W {
+        self.variant(WDT_STAGE_ACTION::ResetCpu)
+    }
+    #[doc = "Reset main system (TRM: core reset, digital system excluding RTC)."]
+    #[inline(always)]
+    pub fn reset_system(self) -> &'a mut REG::W {
+        self.variant(WDT_STAGE_ACTION::ResetSystem)
+    }
+    #[doc = "Reset full system including RTC (TRM: system reset)."]
+    #[inline(always)]
+    pub fn reset_rtc(self) -> &'a mut REG::W {
+        self.variant(WDT_STAGE_ACTION::ResetRtc)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -51,23 +147,23 @@ impl R {
     }
     #[doc = "Bits 19:21 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg3(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 19) & 7) as u8)
+    pub fn wdt_stg3(&self) -> crate::FieldReader<WDT_STAGE_ACTION> {
+        <crate::FieldReader<WDT_STAGE_ACTION>>::new(((self.bits >> 19) & 7) as u8)
     }
     #[doc = "Bits 22:24 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg2(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 22) & 7) as u8)
+    pub fn wdt_stg2(&self) -> crate::FieldReader<WDT_STAGE_ACTION> {
+        <crate::FieldReader<WDT_STAGE_ACTION>>::new(((self.bits >> 22) & 7) as u8)
     }
     #[doc = "Bits 25:27 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg1(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 25) & 7) as u8)
+    pub fn wdt_stg1(&self) -> crate::FieldReader<WDT_STAGE_ACTION> {
+        <crate::FieldReader<WDT_STAGE_ACTION>>::new(((self.bits >> 25) & 7) as u8)
     }
     #[doc = "Bits 28:30 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg0(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 28) & 7) as u8)
+    pub fn wdt_stg0(&self) -> crate::FieldReader<WDT_STAGE_ACTION> {
+        <crate::FieldReader<WDT_STAGE_ACTION>>::new(((self.bits >> 28) & 7) as u8)
     }
     #[doc = "Bit 31 - Need add desc"]
     #[inline(always)]
@@ -119,23 +215,23 @@ impl W {
     }
     #[doc = "Bits 19:21 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg3(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3> {
-        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3>>::new(self, 19)
+    pub fn wdt_stg3(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION> {
+        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION>>::new(self, 19)
     }
     #[doc = "Bits 22:24 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg2(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3> {
-        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3>>::new(self, 22)
+    pub fn wdt_stg2(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION> {
+        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION>>::new(self, 22)
     }
     #[doc = "Bits 25:27 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg1(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3> {
-        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3>>::new(self, 25)
+    pub fn wdt_stg1(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION> {
+        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION>>::new(self, 25)
     }
     #[doc = "Bits 28:30 - 1: interrupt stage en"]
     #[inline(always)]
-    pub fn wdt_stg0(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3> {
-        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3>>::new(self, 28)
+    pub fn wdt_stg0(&mut self) -> crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION> {
+        <crate::FieldWriter<'_, WDTCONFIG0_SPEC, 3, WDT_STAGE_ACTION>>::new(self, 28)
     }
     #[doc = "Bit 31 - Need add desc"]
     #[inline(always)]

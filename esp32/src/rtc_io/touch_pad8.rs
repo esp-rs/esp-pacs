@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "default touch sensor tie option. 0: tie low 1: tie high.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TIE_OPT {
+    #[doc = "0: Tie low (start charging from low level)."]
+    Low  = 0,
+    #[doc = "1: Tie high (start charging from high level)."]
+    High = 1,
+}
+impl From<TIE_OPT> for bool {
+    #[inline(always)]
+    fn from(variant: TIE_OPT) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TIE_OPT> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TIE_OPT {
+        match self.bits {
+            false => TIE_OPT::Low,
+            true => TIE_OPT::High,
+        }
+    }
+    #[doc = "Tie low (start charging from low level)."]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == TIE_OPT::Low
+    }
+    #[doc = "Tie high (start charging from high level)."]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == TIE_OPT::High
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TIE_OPT>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Tie low (start charging from low level)."]
+    #[inline(always)]
+    pub fn low(self) -> &'a mut REG::W {
+        self.variant(TIE_OPT::Low)
+    }
+    #[doc = "Tie high (start charging from high level)."]
+    #[inline(always)]
+    pub fn high(self) -> &'a mut REG::W {
+        self.variant(TIE_OPT::High)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +76,8 @@ impl R {
     }
     #[doc = "Bit 21 - default touch sensor tie option. 0: tie low 1: tie high."]
     #[inline(always)]
-    pub fn tie_opt(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 21) & 1) != 0)
+    pub fn tie_opt(&self) -> crate::BitReader<TIE_OPT> {
+        <crate::BitReader<TIE_OPT>>::new(((self.bits >> 21) & 1) != 0)
     }
     #[doc = "Bit 22 - start touch sensor."]
     #[inline(always)]
@@ -59,8 +109,8 @@ impl W {
     }
     #[doc = "Bit 21 - default touch sensor tie option. 0: tie low 1: tie high."]
     #[inline(always)]
-    pub fn tie_opt(&mut self) -> crate::BitWriter<'_, TOUCH_PAD8_SPEC> {
-        <crate::BitWriter<'_, TOUCH_PAD8_SPEC>>::new(self, 21)
+    pub fn tie_opt(&mut self) -> crate::BitWriter<'_, TOUCH_PAD8_SPEC, TIE_OPT> {
+        <crate::BitWriter<'_, TOUCH_PAD8_SPEC, TIE_OPT>>::new(self, 21)
     }
     #[doc = "Bit 22 - start touch sensor."]
     #[inline(always)]

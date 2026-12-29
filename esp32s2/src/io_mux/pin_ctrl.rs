@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Select power voltage for GPIO33 ~ GPIO37. 1: select VDD_SPI 1.8 V. 0: select VDD3P3_CPU 3.3 V.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PAD_POWER_CTRL {
+    #[doc = "0: Select VDD3P3_CPU (3.3 V) for GPIO33-GPIO37."]
+    Vdd3p3cpu = 0,
+    #[doc = "1: Select VDD_SPI (1.8 V) for GPIO33-GPIO37."]
+    VddSpi1v8 = 1,
+}
+impl From<PAD_POWER_CTRL> for bool {
+    #[inline(always)]
+    fn from(variant: PAD_POWER_CTRL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PAD_POWER_CTRL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PAD_POWER_CTRL {
+        match self.bits {
+            false => PAD_POWER_CTRL::Vdd3p3cpu,
+            true => PAD_POWER_CTRL::VddSpi1v8,
+        }
+    }
+    #[doc = "Select VDD3P3_CPU (3.3 V) for GPIO33-GPIO37."]
+    #[inline(always)]
+    pub fn is_vdd3p3cpu(&self) -> bool {
+        *self == PAD_POWER_CTRL::Vdd3p3cpu
+    }
+    #[doc = "Select VDD_SPI (1.8 V) for GPIO33-GPIO37."]
+    #[inline(always)]
+    pub fn is_vdd_spi1v8(&self) -> bool {
+        *self == PAD_POWER_CTRL::VddSpi1v8
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PAD_POWER_CTRL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Select VDD3P3_CPU (3.3 V) for GPIO33-GPIO37."]
+    #[inline(always)]
+    pub fn vdd3p3cpu(self) -> &'a mut REG::W {
+        self.variant(PAD_POWER_CTRL::Vdd3p3cpu)
+    }
+    #[doc = "Select VDD_SPI (1.8 V) for GPIO33-GPIO37."]
+    #[inline(always)]
+    pub fn vdd_spi1v8(self) -> &'a mut REG::W {
+        self.variant(PAD_POWER_CTRL::VddSpi1v8)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 15 - Select power voltage for GPIO33 ~ GPIO37. 1: select VDD_SPI 1.8 V. 0: select VDD3P3_CPU 3.3 V."]
     #[inline(always)]
-    pub fn pad_power_ctrl(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 15) & 1) != 0)
+    pub fn pad_power_ctrl(&self) -> crate::BitReader<PAD_POWER_CTRL> {
+        <crate::BitReader<PAD_POWER_CTRL>>::new(((self.bits >> 15) & 1) != 0)
     }
 }
 impl W {
@@ -69,8 +119,8 @@ impl W {
     }
     #[doc = "Bit 15 - Select power voltage for GPIO33 ~ GPIO37. 1: select VDD_SPI 1.8 V. 0: select VDD3P3_CPU 3.3 V."]
     #[inline(always)]
-    pub fn pad_power_ctrl(&mut self) -> crate::BitWriter<'_, PIN_CTRL_SPEC> {
-        <crate::BitWriter<'_, PIN_CTRL_SPEC>>::new(self, 15)
+    pub fn pad_power_ctrl(&mut self) -> crate::BitWriter<'_, PIN_CTRL_SPEC, PAD_POWER_CTRL> {
+        <crate::BitWriter<'_, PIN_CTRL_SPEC, PAD_POWER_CTRL>>::new(self, 15)
     }
 }
 #[doc = "`PIN_CTRL` register"]

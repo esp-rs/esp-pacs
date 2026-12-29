@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "EOF flag generation mode when transmitting data. 1: EOF flag for Tx channel 0 is generated when data need to transmit has been popped from FIFO in DMA\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OUT_EOF_MODE {
+    #[doc = "0: Generate EOF flag when data is pushed into TX FIFO."]
+    PushToFifo  = 0,
+    #[doc = "1: Generate EOF flag when data is popped from TX FIFO."]
+    PopFromFifo = 1,
+}
+impl From<OUT_EOF_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: OUT_EOF_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<OUT_EOF_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> OUT_EOF_MODE {
+        match self.bits {
+            false => OUT_EOF_MODE::PushToFifo,
+            true => OUT_EOF_MODE::PopFromFifo,
+        }
+    }
+    #[doc = "Generate EOF flag when data is pushed into TX FIFO."]
+    #[inline(always)]
+    pub fn is_push_to_fifo(&self) -> bool {
+        *self == OUT_EOF_MODE::PushToFifo
+    }
+    #[doc = "Generate EOF flag when data is popped from TX FIFO."]
+    #[inline(always)]
+    pub fn is_pop_from_fifo(&self) -> bool {
+        *self == OUT_EOF_MODE::PopFromFifo
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, OUT_EOF_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Generate EOF flag when data is pushed into TX FIFO."]
+    #[inline(always)]
+    pub fn push_to_fifo(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::PushToFifo)
+    }
+    #[doc = "Generate EOF flag when data is popped from TX FIFO."]
+    #[inline(always)]
+    pub fn pop_from_fifo(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::PopFromFifo)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +81,8 @@ impl R {
     }
     #[doc = "Bit 3 - EOF flag generation mode when transmitting data. 1: EOF flag for Tx channel 0 is generated when data need to transmit has been popped from FIFO in DMA"]
     #[inline(always)]
-    pub fn out_eof_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 3) & 1) != 0)
+    pub fn out_eof_mode(&self) -> crate::BitReader<OUT_EOF_MODE> {
+        <crate::BitReader<OUT_EOF_MODE>>::new(((self.bits >> 3) & 1) != 0)
     }
     #[doc = "Bit 4 - Set this bit to 1 to enable INCR burst transfer for Tx channel 0 reading link descriptor when accessing internal SRAM."]
     #[inline(always)]
@@ -69,8 +119,8 @@ impl W {
     }
     #[doc = "Bit 3 - EOF flag generation mode when transmitting data. 1: EOF flag for Tx channel 0 is generated when data need to transmit has been popped from FIFO in DMA"]
     #[inline(always)]
-    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, OUT_CONF0_SPEC> {
-        <crate::BitWriter<'_, OUT_CONF0_SPEC>>::new(self, 3)
+    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, OUT_CONF0_SPEC, OUT_EOF_MODE> {
+        <crate::BitWriter<'_, OUT_CONF0_SPEC, OUT_EOF_MODE>>::new(self, 3)
     }
     #[doc = "Bit 4 - Set this bit to 1 to enable INCR burst transfer for Tx channel 0 reading link descriptor when accessing internal SRAM."]
     #[inline(always)]

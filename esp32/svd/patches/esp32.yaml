@@ -19,6 +19,7 @@ _include:
   - "wifi.yaml"
   - "btdm.yml"
   - "_mmu_table.yml"
+  - "enumerated_values.yml"
 
 _modify:
   MCPWM0:

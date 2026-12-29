@@ -8,6 +8,113 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "reg_cpuperiod_sel\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CPUPERIOD_SEL {
+    #[doc = "0: 80 MHz CPU clock."]
+    Mhz80  = 0,
+    #[doc = "1: 160 MHz CPU clock."]
+    Mhz160 = 1,
+}
+impl From<CPUPERIOD_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: CPUPERIOD_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CPUPERIOD_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for CPUPERIOD_SEL {}
+impl crate::FieldReader<CPUPERIOD_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<CPUPERIOD_SEL> {
+        match self.bits {
+            0 => Some(CPUPERIOD_SEL::Mhz80),
+            1 => Some(CPUPERIOD_SEL::Mhz160),
+            _ => None,
+        }
+    }
+    #[doc = "80 MHz CPU clock."]
+    #[inline(always)]
+    pub fn is_mhz80(&self) -> bool {
+        *self == CPUPERIOD_SEL::Mhz80
+    }
+    #[doc = "160 MHz CPU clock."]
+    #[inline(always)]
+    pub fn is_mhz160(&self) -> bool {
+        *self == CPUPERIOD_SEL::Mhz160
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CPUPERIOD_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "80 MHz CPU clock."]
+    #[inline(always)]
+    pub fn mhz80(self) -> &'a mut REG::W {
+        self.variant(CPUPERIOD_SEL::Mhz80)
+    }
+    #[doc = "160 MHz CPU clock."]
+    #[inline(always)]
+    pub fn mhz160(self) -> &'a mut REG::W {
+        self.variant(CPUPERIOD_SEL::Mhz160)
+    }
+}
+#[doc = "reg_pll_freq_sel\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PLL_FREQ_SEL {
+    #[doc = "0: 320 MHz PLL frequency."]
+    Pll320m = 0,
+    #[doc = "1: 480 MHz PLL frequency."]
+    Pll480m = 1,
+}
+impl From<PLL_FREQ_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: PLL_FREQ_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PLL_FREQ_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PLL_FREQ_SEL {
+        match self.bits {
+            false => PLL_FREQ_SEL::Pll320m,
+            true => PLL_FREQ_SEL::Pll480m,
+        }
+    }
+    #[doc = "320 MHz PLL frequency."]
+    #[inline(always)]
+    pub fn is_pll320m(&self) -> bool {
+        *self == PLL_FREQ_SEL::Pll320m
+    }
+    #[doc = "480 MHz PLL frequency."]
+    #[inline(always)]
+    pub fn is_pll480m(&self) -> bool {
+        *self == PLL_FREQ_SEL::Pll480m
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PLL_FREQ_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "320 MHz PLL frequency."]
+    #[inline(always)]
+    pub fn pll320m(self) -> &'a mut REG::W {
+        self.variant(PLL_FREQ_SEL::Pll320m)
+    }
+    #[doc = "480 MHz PLL frequency."]
+    #[inline(always)]
+    pub fn pll480m(self) -> &'a mut REG::W {
+        self.variant(PLL_FREQ_SEL::Pll480m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,13 +123,13 @@ impl R {
     }
     #[doc = "Bits 0:1 - reg_cpuperiod_sel"]
     #[inline(always)]
-    pub fn cpuperiod_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn cpuperiod_sel(&self) -> crate::FieldReader<CPUPERIOD_SEL> {
+        <crate::FieldReader<CPUPERIOD_SEL>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - reg_pll_freq_sel"]
     #[inline(always)]
-    pub fn pll_freq_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
+    pub fn pll_freq_sel(&self) -> crate::BitReader<PLL_FREQ_SEL> {
+        <crate::BitReader<PLL_FREQ_SEL>>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - reg_cpu_wait_mode_force_on"]
     #[inline(always)]
@@ -44,13 +151,13 @@ impl W {
     }
     #[doc = "Bits 0:1 - reg_cpuperiod_sel"]
     #[inline(always)]
-    pub fn cpuperiod_sel(&mut self) -> crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2>>::new(self, 0)
+    pub fn cpuperiod_sel(&mut self) -> crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2, CPUPERIOD_SEL> {
+        <crate::FieldWriter<'_, CPU_PER_CONF_SPEC, 2, CPUPERIOD_SEL>>::new(self, 0)
     }
     #[doc = "Bit 2 - reg_pll_freq_sel"]
     #[inline(always)]
-    pub fn pll_freq_sel(&mut self) -> crate::BitWriter<'_, CPU_PER_CONF_SPEC> {
-        <crate::BitWriter<'_, CPU_PER_CONF_SPEC>>::new(self, 2)
+    pub fn pll_freq_sel(&mut self) -> crate::BitWriter<'_, CPU_PER_CONF_SPEC, PLL_FREQ_SEL> {
+        <crate::BitWriter<'_, CPU_PER_CONF_SPEC, PLL_FREQ_SEL>>::new(self, 2)
     }
     #[doc = "Bit 3 - reg_cpu_wait_mode_force_on"]
     #[inline(always)]

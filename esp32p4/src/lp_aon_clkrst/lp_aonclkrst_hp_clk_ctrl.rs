@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "HP SoC Root Clock Source Select. 2'd0: xtal_40m, 2'd1: cpll_400m, 2'd2: fosc_20m.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum HP_ROOT_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal   = 0,
+    #[doc = "1: CPLL_CLK."]
+    Cpll   = 1,
+    #[doc = "2: RC_FAST_CLK."]
+    RcFast = 2,
+}
+impl From<HP_ROOT_CLK_SRC> for u8 {
+    #[inline(always)]
+    fn from(variant: HP_ROOT_CLK_SRC) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for HP_ROOT_CLK_SRC {
+    type Ux = u8;
+}
+impl crate::IsEnum for HP_ROOT_CLK_SRC {}
+impl crate::FieldReader<HP_ROOT_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<HP_ROOT_CLK_SRC> {
+        match self.bits {
+            0 => Some(HP_ROOT_CLK_SRC::Xtal),
+            1 => Some(HP_ROOT_CLK_SRC::Cpll),
+            2 => Some(HP_ROOT_CLK_SRC::RcFast),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == HP_ROOT_CLK_SRC::Xtal
+    }
+    #[doc = "CPLL_CLK."]
+    #[inline(always)]
+    pub fn is_cpll(&self) -> bool {
+        *self == HP_ROOT_CLK_SRC::Cpll
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == HP_ROOT_CLK_SRC::RcFast
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, HP_ROOT_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(HP_ROOT_CLK_SRC::Xtal)
+    }
+    #[doc = "CPLL_CLK."]
+    #[inline(always)]
+    pub fn cpll(self) -> &'a mut REG::W {
+        self.variant(HP_ROOT_CLK_SRC::Cpll)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(HP_ROOT_CLK_SRC::RcFast)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +86,8 @@ impl R {
     }
     #[doc = "Bits 0:1 - HP SoC Root Clock Source Select. 2'd0: xtal_40m, 2'd1: cpll_400m, 2'd2: fosc_20m."]
     #[inline(always)]
-    pub fn lp_aonclkrst_hp_root_clk_src_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new((self.bits & 3) as u8)
+    pub fn lp_aonclkrst_hp_root_clk_src_sel(&self) -> crate::FieldReader<HP_ROOT_CLK_SRC> {
+        <crate::FieldReader<HP_ROOT_CLK_SRC>>::new((self.bits & 3) as u8)
     }
     #[doc = "Bit 2 - HP SoC Root Clock Enable."]
     #[inline(always)]
@@ -166,8 +236,8 @@ impl W {
     #[inline(always)]
     pub fn lp_aonclkrst_hp_root_clk_src_sel(
         &mut self,
-    ) -> crate::FieldWriter<'_, LP_AONCLKRST_HP_CLK_CTRL_SPEC, 2> {
-        <crate::FieldWriter<'_, LP_AONCLKRST_HP_CLK_CTRL_SPEC, 2>>::new(self, 0)
+    ) -> crate::FieldWriter<'_, LP_AONCLKRST_HP_CLK_CTRL_SPEC, 2, HP_ROOT_CLK_SRC> {
+        <crate::FieldWriter<'_, LP_AONCLKRST_HP_CLK_CTRL_SPEC, 2, HP_ROOT_CLK_SRC>>::new(self, 0)
     }
     #[doc = "Bit 2 - HP SoC Root Clock Enable."]
     #[inline(always)]

@@ -3,6 +3,41 @@
 pub struct R {
     bits: u32,
 }
+#[doc = "Represents current PWM timer%s counter direction.\\\\0: Increment\\\\1: Decrement\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DIRECTION {
+    #[doc = "0: Timer is counting up."]
+    Increase = 0,
+    #[doc = "1: Timer is counting down."]
+    Decrease = 1,
+}
+impl From<DIRECTION> for bool {
+    #[inline(always)]
+    fn from(variant: DIRECTION) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<DIRECTION> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> DIRECTION {
+        match self.bits {
+            false => DIRECTION::Increase,
+            true => DIRECTION::Decrease,
+        }
+    }
+    #[doc = "Timer is counting up."]
+    #[inline(always)]
+    pub fn is_increase(&self) -> bool {
+        *self == DIRECTION::Increase
+    }
+    #[doc = "Timer is counting down."]
+    #[inline(always)]
+    pub fn is_decrease(&self) -> bool {
+        *self == DIRECTION::Decrease
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +51,8 @@ impl R {
     }
     #[doc = "Bit 16 - Represents current PWM timer%s counter direction.\\\\0: Increment\\\\1: Decrement"]
     #[inline(always)]
-    pub fn timer_direction(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
+    pub fn timer_direction(&self) -> crate::BitReader<DIRECTION> {
+        <crate::BitReader<DIRECTION>>::new(((self.bits >> 16) & 1) != 0)
     }
 }
 #[doc = "`STATUS` register"]

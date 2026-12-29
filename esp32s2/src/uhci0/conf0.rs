@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This register is used to specify the generation mode of UHCI_OUT_EOF_INT interrupt. 1: When DMA has popped all data from FIFO. 0: When AHB has pushed all data to FIFO.\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OUT_EOF_MODE {
+    #[doc = "0: Generate EOF when AHB has pushed all data to FIFO."]
+    OnPush = 0,
+    #[doc = "1: Generate EOF when DMA has popped all data from FIFO."]
+    OnPop  = 1,
+}
+impl From<OUT_EOF_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: OUT_EOF_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<OUT_EOF_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> OUT_EOF_MODE {
+        match self.bits {
+            false => OUT_EOF_MODE::OnPush,
+            true => OUT_EOF_MODE::OnPop,
+        }
+    }
+    #[doc = "Generate EOF when AHB has pushed all data to FIFO."]
+    #[inline(always)]
+    pub fn is_on_push(&self) -> bool {
+        *self == OUT_EOF_MODE::OnPush
+    }
+    #[doc = "Generate EOF when DMA has popped all data from FIFO."]
+    #[inline(always)]
+    pub fn is_on_pop(&self) -> bool {
+        *self == OUT_EOF_MODE::OnPop
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, OUT_EOF_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Generate EOF when AHB has pushed all data to FIFO."]
+    #[inline(always)]
+    pub fn on_push(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::OnPush)
+    }
+    #[doc = "Generate EOF when DMA has popped all data from FIFO."]
+    #[inline(always)]
+    pub fn on_pop(self) -> &'a mut REG::W {
+        self.variant(OUT_EOF_MODE::OnPop)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -56,8 +106,8 @@ impl R {
     }
     #[doc = "Bit 8 - This register is used to specify the generation mode of UHCI_OUT_EOF_INT interrupt. 1: When DMA has popped all data from FIFO. 0: When AHB has pushed all data to FIFO."]
     #[inline(always)]
-    pub fn out_eof_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
+    pub fn out_eof_mode(&self) -> crate::BitReader<OUT_EOF_MODE> {
+        <crate::BitReader<OUT_EOF_MODE>>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - Set this bit to link up UHCI and UART0."]
     #[inline(always)]
@@ -174,8 +224,8 @@ impl W {
     }
     #[doc = "Bit 8 - This register is used to specify the generation mode of UHCI_OUT_EOF_INT interrupt. 1: When DMA has popped all data from FIFO. 0: When AHB has pushed all data to FIFO."]
     #[inline(always)]
-    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, CONF0_SPEC> {
-        <crate::BitWriter<'_, CONF0_SPEC>>::new(self, 8)
+    pub fn out_eof_mode(&mut self) -> crate::BitWriter<'_, CONF0_SPEC, OUT_EOF_MODE> {
+        <crate::BitWriter<'_, CONF0_SPEC, OUT_EOF_MODE>>::new(self, 8)
     }
     #[doc = "Bit 9 - Set this bit to link up UHCI and UART0."]
     #[inline(always)]

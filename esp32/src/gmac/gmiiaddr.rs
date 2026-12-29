@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "When set this bit indicates to the PHY that this is a Write operation using the MII Data register. If this bit is not set it indicates that this is a Read operation that is placing the data in the MII Data register.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MIIWRITE {
+    #[doc = "0: PHY read operation."]
+    Read  = 0,
+    #[doc = "1: PHY write operation."]
+    Write = 1,
+}
+impl From<MIIWRITE> for bool {
+    #[inline(always)]
+    fn from(variant: MIIWRITE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MIIWRITE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MIIWRITE {
+        match self.bits {
+            false => MIIWRITE::Read,
+            true => MIIWRITE::Write,
+        }
+    }
+    #[doc = "PHY read operation."]
+    #[inline(always)]
+    pub fn is_read(&self) -> bool {
+        *self == MIIWRITE::Read
+    }
+    #[doc = "PHY write operation."]
+    #[inline(always)]
+    pub fn is_write(&self) -> bool {
+        *self == MIIWRITE::Write
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MIIWRITE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "PHY read operation."]
+    #[inline(always)]
+    pub fn read(self) -> &'a mut REG::W {
+        self.variant(MIIWRITE::Read)
+    }
+    #[doc = "PHY write operation."]
+    #[inline(always)]
+    pub fn write(self) -> &'a mut REG::W {
+        self.variant(MIIWRITE::Write)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +71,8 @@ impl R {
     }
     #[doc = "Bit 1 - When set this bit indicates to the PHY that this is a Write operation using the MII Data register. If this bit is not set it indicates that this is a Read operation that is placing the data in the MII Data register."]
     #[inline(always)]
-    pub fn miiwrite(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 1) & 1) != 0)
+    pub fn miiwrite(&self) -> crate::BitReader<MIIWRITE> {
+        <crate::BitReader<MIIWRITE>>::new(((self.bits >> 1) & 1) != 0)
     }
     #[doc = "Bits 2:5 - CSR clock range: 1.0 MHz ~ 2.5 MHz. 4'b0000: When the APB clock frequency is 80 MHz the MDC clock frequency is APB CLK/42 4'b0011: When the APB clock frequency is 40 MHz the MDC clock frequency is APB CLK/26."]
     #[inline(always)]
@@ -54,8 +104,8 @@ impl W {
     }
     #[doc = "Bit 1 - When set this bit indicates to the PHY that this is a Write operation using the MII Data register. If this bit is not set it indicates that this is a Read operation that is placing the data in the MII Data register."]
     #[inline(always)]
-    pub fn miiwrite(&mut self) -> crate::BitWriter<'_, GMIIADDR_SPEC> {
-        <crate::BitWriter<'_, GMIIADDR_SPEC>>::new(self, 1)
+    pub fn miiwrite(&mut self) -> crate::BitWriter<'_, GMIIADDR_SPEC, MIIWRITE> {
+        <crate::BitWriter<'_, GMIIADDR_SPEC, MIIWRITE>>::new(self, 1)
     }
     #[doc = "Bits 2:5 - CSR clock range: 1.0 MHz ~ 2.5 MHz. 4'b0000: When the APB clock frequency is 80 MHz the MDC clock frequency is APB CLK/42 4'b0011: When the APB clock frequency is 40 MHz the MDC clock frequency is APB CLK/26."]
     #[inline(always)]

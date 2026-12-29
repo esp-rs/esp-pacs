@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit is used to choose apb_clk or ref_tick for high speed timer0. 1'b1:apb_clk 0:ref_tick\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TICK_SEL {
+    #[doc = "0: REF_TICK."]
+    RefTick = 0,
+    #[doc = "1: APB_CLK."]
+    Apb     = 1,
+}
+impl From<TICK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: TICK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TICK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TICK_SEL {
+        match self.bits {
+            false => TICK_SEL::RefTick,
+            true => TICK_SEL::Apb,
+        }
+    }
+    #[doc = "REF_TICK."]
+    #[inline(always)]
+    pub fn is_ref_tick(&self) -> bool {
+        *self == TICK_SEL::RefTick
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn is_apb(&self) -> bool {
+        *self == TICK_SEL::Apb
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TICK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "REF_TICK."]
+    #[inline(always)]
+    pub fn ref_tick(self) -> &'a mut REG::W {
+        self.variant(TICK_SEL::RefTick)
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn apb(self) -> &'a mut REG::W {
+        self.variant(TICK_SEL::Apb)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 25 - This bit is used to choose apb_clk or ref_tick for high speed timer0. 1'b1:apb_clk 0:ref_tick"]
     #[inline(always)]
-    pub fn tick_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 25) & 1) != 0)
+    pub fn tick_sel(&self) -> crate::BitReader<TICK_SEL> {
+        <crate::BitReader<TICK_SEL>>::new(((self.bits >> 25) & 1) != 0)
     }
 }
 impl W {
@@ -69,8 +119,8 @@ impl W {
     }
     #[doc = "Bit 25 - This bit is used to choose apb_clk or ref_tick for high speed timer0. 1'b1:apb_clk 0:ref_tick"]
     #[inline(always)]
-    pub fn tick_sel(&mut self) -> crate::BitWriter<'_, CONF_SPEC> {
-        <crate::BitWriter<'_, CONF_SPEC>>::new(self, 25)
+    pub fn tick_sel(&mut self) -> crate::BitWriter<'_, CONF_SPEC, TICK_SEL> {
+        <crate::BitWriter<'_, CONF_SPEC, TICK_SEL>>::new(self, 25)
     }
 }
 #[doc = "`CONF` register"]

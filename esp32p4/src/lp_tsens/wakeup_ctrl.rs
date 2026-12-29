@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "0:absolute value comparison mode. 1: relative value comparison mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WAKEUP_MODE {
+    #[doc = "0: Absolute temperature threshold mode."]
+    Absolute = 0,
+    #[doc = "1: Temperature delta (change value) mode."]
+    Delta    = 1,
+}
+impl From<WAKEUP_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: WAKEUP_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<WAKEUP_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> WAKEUP_MODE {
+        match self.bits {
+            false => WAKEUP_MODE::Absolute,
+            true => WAKEUP_MODE::Delta,
+        }
+    }
+    #[doc = "Absolute temperature threshold mode."]
+    #[inline(always)]
+    pub fn is_absolute(&self) -> bool {
+        *self == WAKEUP_MODE::Absolute
+    }
+    #[doc = "Temperature delta (change value) mode."]
+    #[inline(always)]
+    pub fn is_delta(&self) -> bool {
+        *self == WAKEUP_MODE::Delta
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, WAKEUP_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Absolute temperature threshold mode."]
+    #[inline(always)]
+    pub fn absolute(self) -> &'a mut REG::W {
+        self.variant(WAKEUP_MODE::Absolute)
+    }
+    #[doc = "Temperature delta (change value) mode."]
+    #[inline(always)]
+    pub fn delta(self) -> &'a mut REG::W {
+        self.variant(WAKEUP_MODE::Delta)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 31 - 0:absolute value comparison mode. 1: relative value comparison mode."]
     #[inline(always)]
-    pub fn wakeup_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
+    pub fn wakeup_mode(&self) -> crate::BitReader<WAKEUP_MODE> {
+        <crate::BitReader<WAKEUP_MODE>>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
@@ -64,8 +114,8 @@ impl W {
     }
     #[doc = "Bit 31 - 0:absolute value comparison mode. 1: relative value comparison mode."]
     #[inline(always)]
-    pub fn wakeup_mode(&mut self) -> crate::BitWriter<'_, WAKEUP_CTRL_SPEC> {
-        <crate::BitWriter<'_, WAKEUP_CTRL_SPEC>>::new(self, 31)
+    pub fn wakeup_mode(&mut self) -> crate::BitWriter<'_, WAKEUP_CTRL_SPEC, WAKEUP_MODE> {
+        <crate::BitWriter<'_, WAKEUP_CTRL_SPEC, WAKEUP_MODE>>::new(self, 31)
     }
 }
 #[doc = "`WAKEUP_CTRL` register"]

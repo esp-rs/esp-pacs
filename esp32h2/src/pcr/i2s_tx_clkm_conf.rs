@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Select I2S Tx module source clock. 0: XTAL clock. 1: APLL. 2: CLK160. 3: I2S_MCLK_in.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum I2S_TX_CLKM_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: PLL_F96M_CLK."]
+    PllF96m = 1,
+    #[doc = "2: PLL_F64M_CLK."]
+    PllF64m = 2,
+    #[doc = "3: External I2S_MCLK_in."]
+    MclkIn  = 3,
+}
+impl From<I2S_TX_CLKM_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: I2S_TX_CLKM_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for I2S_TX_CLKM_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for I2S_TX_CLKM_SEL {}
+impl crate::FieldReader<I2S_TX_CLKM_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> I2S_TX_CLKM_SEL {
+        match self.bits {
+            0 => I2S_TX_CLKM_SEL::Xtal,
+            1 => I2S_TX_CLKM_SEL::PllF96m,
+            2 => I2S_TX_CLKM_SEL::PllF64m,
+            3 => I2S_TX_CLKM_SEL::MclkIn,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == I2S_TX_CLKM_SEL::Xtal
+    }
+    #[doc = "PLL_F96M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f96m(&self) -> bool {
+        *self == I2S_TX_CLKM_SEL::PllF96m
+    }
+    #[doc = "PLL_F64M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f64m(&self) -> bool {
+        *self == I2S_TX_CLKM_SEL::PllF64m
+    }
+    #[doc = "External I2S_MCLK_in."]
+    #[inline(always)]
+    pub fn is_mclk_in(&self) -> bool {
+        *self == I2S_TX_CLKM_SEL::MclkIn
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, I2S_TX_CLKM_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(I2S_TX_CLKM_SEL::Xtal)
+    }
+    #[doc = "PLL_F96M_CLK."]
+    #[inline(always)]
+    pub fn pll_f96m(self) -> &'a mut REG::W {
+        self.variant(I2S_TX_CLKM_SEL::PllF96m)
+    }
+    #[doc = "PLL_F64M_CLK."]
+    #[inline(always)]
+    pub fn pll_f64m(self) -> &'a mut REG::W {
+        self.variant(I2S_TX_CLKM_SEL::PllF64m)
+    }
+    #[doc = "External I2S_MCLK_in."]
+    #[inline(always)]
+    pub fn mclk_in(self) -> &'a mut REG::W {
+        self.variant(I2S_TX_CLKM_SEL::MclkIn)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +104,8 @@ impl R {
     }
     #[doc = "Bits 20:21 - Select I2S Tx module source clock. 0: XTAL clock. 1: APLL. 2: CLK160. 3: I2S_MCLK_in."]
     #[inline(always)]
-    pub fn i2s_tx_clkm_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
+    pub fn i2s_tx_clkm_sel(&self) -> crate::FieldReader<I2S_TX_CLKM_SEL> {
+        <crate::FieldReader<I2S_TX_CLKM_SEL>>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bit 22 - Set 1 to enable i2s_tx function clock"]
     #[inline(always)]
@@ -44,8 +127,12 @@ impl W {
     }
     #[doc = "Bits 20:21 - Select I2S Tx module source clock. 0: XTAL clock. 1: APLL. 2: CLK160. 3: I2S_MCLK_in."]
     #[inline(always)]
-    pub fn i2s_tx_clkm_sel(&mut self) -> crate::FieldWriter<'_, I2S_TX_CLKM_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, I2S_TX_CLKM_CONF_SPEC, 2>>::new(self, 20)
+    pub fn i2s_tx_clkm_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, I2S_TX_CLKM_CONF_SPEC, 2, I2S_TX_CLKM_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, I2S_TX_CLKM_CONF_SPEC, 2, I2S_TX_CLKM_SEL, crate::Safe>>::new(
+            self, 20,
+        )
     }
     #[doc = "Bit 22 - Set 1 to enable i2s_tx function clock"]
     #[inline(always)]

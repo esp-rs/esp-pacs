@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Select internal external PHY. 1'b0: Select internal PHY. 1'b1: Select external PHY.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PHY_SEL {
+    #[doc = "0: Select internal PHY."]
+    Internal = 0,
+    #[doc = "1: Select external PHY."]
+    External = 1,
+}
+impl From<PHY_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: PHY_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PHY_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PHY_SEL {
+        match self.bits {
+            false => PHY_SEL::Internal,
+            true => PHY_SEL::External,
+        }
+    }
+    #[doc = "Select internal PHY."]
+    #[inline(always)]
+    pub fn is_internal(&self) -> bool {
+        *self == PHY_SEL::Internal
+    }
+    #[doc = "Select external PHY."]
+    #[inline(always)]
+    pub fn is_external(&self) -> bool {
+        *self == PHY_SEL::External
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PHY_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Select internal PHY."]
+    #[inline(always)]
+    pub fn internal(self) -> &'a mut REG::W {
+        self.variant(PHY_SEL::Internal)
+    }
+    #[doc = "Select external PHY."]
+    #[inline(always)]
+    pub fn external(self) -> &'a mut REG::W {
+        self.variant(PHY_SEL::External)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +76,8 @@ impl R {
     }
     #[doc = "Bit 2 - Select internal external PHY. 1'b0: Select internal PHY. 1'b1: Select external PHY."]
     #[inline(always)]
-    pub fn phy_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
+    pub fn phy_sel(&self) -> crate::BitReader<PHY_SEL> {
+        <crate::BitReader<PHY_SEL>>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bit 3 - Force the dfifo to go into low power mode. The data in dfifo will not lost."]
     #[inline(always)]
@@ -144,8 +194,8 @@ impl W {
     }
     #[doc = "Bit 2 - Select internal external PHY. 1'b0: Select internal PHY. 1'b1: Select external PHY."]
     #[inline(always)]
-    pub fn phy_sel(&mut self) -> crate::BitWriter<'_, OTG_CONF_SPEC> {
-        <crate::BitWriter<'_, OTG_CONF_SPEC>>::new(self, 2)
+    pub fn phy_sel(&mut self) -> crate::BitWriter<'_, OTG_CONF_SPEC, PHY_SEL> {
+        <crate::BitWriter<'_, OTG_CONF_SPEC, PHY_SEL>>::new(self, 2)
     }
     #[doc = "Bit 3 - Force the dfifo to go into low power mode. The data in dfifo will not lost."]
     #[inline(always)]

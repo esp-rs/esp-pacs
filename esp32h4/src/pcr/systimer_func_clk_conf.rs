@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the clock source of System Timer.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FUNC_CLK_SEL {
+    #[doc = "0: XTAL_CLK (32 MHz)."]
+    Xtal   = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast = 1,
+}
+impl From<FUNC_CLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: FUNC_CLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<FUNC_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> FUNC_CLK_SEL {
+        match self.bits {
+            false => FUNC_CLK_SEL::Xtal,
+            true => FUNC_CLK_SEL::RcFast,
+        }
+    }
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == FUNC_CLK_SEL::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == FUNC_CLK_SEL::RcFast
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, FUNC_CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(FUNC_CLK_SEL::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(FUNC_CLK_SEL::RcFast)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +66,8 @@ impl R {
     }
     #[doc = "Bit 20 - Configures the clock source of System Timer.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn systimer_func_clk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
+    pub fn systimer_func_clk_sel(&self) -> crate::BitReader<FUNC_CLK_SEL> {
+        <crate::BitReader<FUNC_CLK_SEL>>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 22 - Set 1 to enable systimer function clock"]
     #[inline(always)]
@@ -34,8 +84,10 @@ impl W {
     }
     #[doc = "Bit 20 - Configures the clock source of System Timer.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn systimer_func_clk_sel(&mut self) -> crate::BitWriter<'_, SYSTIMER_FUNC_CLK_CONF_SPEC> {
-        <crate::BitWriter<'_, SYSTIMER_FUNC_CLK_CONF_SPEC>>::new(self, 20)
+    pub fn systimer_func_clk_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, SYSTIMER_FUNC_CLK_CONF_SPEC, FUNC_CLK_SEL> {
+        <crate::BitWriter<'_, SYSTIMER_FUNC_CLK_CONF_SPEC, FUNC_CLK_SEL>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable systimer function clock"]
     #[inline(always)]

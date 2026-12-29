@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "configure onetime atten\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum ONETIME_ATTEN {
+    #[doc = "0: 0 dB attenuation."]
+    Db0   = 0,
+    #[doc = "1: 2.5 dB attenuation."]
+    Db2_5 = 1,
+    #[doc = "2: 6 dB attenuation."]
+    Db6   = 2,
+    #[doc = "3: 12 dB attenuation."]
+    Db12  = 3,
+}
+impl From<ONETIME_ATTEN> for u8 {
+    #[inline(always)]
+    fn from(variant: ONETIME_ATTEN) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for ONETIME_ATTEN {
+    type Ux = u8;
+}
+impl crate::IsEnum for ONETIME_ATTEN {}
+impl crate::FieldReader<ONETIME_ATTEN> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> ONETIME_ATTEN {
+        match self.bits {
+            0 => ONETIME_ATTEN::Db0,
+            1 => ONETIME_ATTEN::Db2_5,
+            2 => ONETIME_ATTEN::Db6,
+            3 => ONETIME_ATTEN::Db12,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "0 dB attenuation."]
+    #[inline(always)]
+    pub fn is_db0(&self) -> bool {
+        *self == ONETIME_ATTEN::Db0
+    }
+    #[doc = "2.5 dB attenuation."]
+    #[inline(always)]
+    pub fn is_db2_5(&self) -> bool {
+        *self == ONETIME_ATTEN::Db2_5
+    }
+    #[doc = "6 dB attenuation."]
+    #[inline(always)]
+    pub fn is_db6(&self) -> bool {
+        *self == ONETIME_ATTEN::Db6
+    }
+    #[doc = "12 dB attenuation."]
+    #[inline(always)]
+    pub fn is_db12(&self) -> bool {
+        *self == ONETIME_ATTEN::Db12
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, ONETIME_ATTEN, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "0 dB attenuation."]
+    #[inline(always)]
+    pub fn db0(self) -> &'a mut REG::W {
+        self.variant(ONETIME_ATTEN::Db0)
+    }
+    #[doc = "2.5 dB attenuation."]
+    #[inline(always)]
+    pub fn db2_5(self) -> &'a mut REG::W {
+        self.variant(ONETIME_ATTEN::Db2_5)
+    }
+    #[doc = "6 dB attenuation."]
+    #[inline(always)]
+    pub fn db6(self) -> &'a mut REG::W {
+        self.variant(ONETIME_ATTEN::Db6)
+    }
+    #[doc = "12 dB attenuation."]
+    #[inline(always)]
+    pub fn db12(self) -> &'a mut REG::W {
+        self.variant(ONETIME_ATTEN::Db12)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +99,8 @@ impl R {
     }
     #[doc = "Bits 23:24 - configure onetime atten"]
     #[inline(always)]
-    pub fn onetime_atten(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 23) & 3) as u8)
+    pub fn onetime_atten(&self) -> crate::FieldReader<ONETIME_ATTEN> {
+        <crate::FieldReader<ONETIME_ATTEN>>::new(((self.bits >> 23) & 3) as u8)
     }
     #[doc = "Bits 25:28 - configure onetime channel"]
     #[inline(always)]
@@ -49,8 +132,10 @@ impl W {
     }
     #[doc = "Bits 23:24 - configure onetime atten"]
     #[inline(always)]
-    pub fn onetime_atten(&mut self) -> crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 2> {
-        <crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 2>>::new(self, 23)
+    pub fn onetime_atten(
+        &mut self,
+    ) -> crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 2, ONETIME_ATTEN, crate::Safe> {
+        <crate::FieldWriter<'_, ONETIME_SAMPLE_SPEC, 2, ONETIME_ATTEN, crate::Safe>>::new(self, 23)
     }
     #[doc = "Bits 25:28 - configure onetime channel"]
     #[inline(always)]

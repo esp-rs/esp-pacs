@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Select camera module source clock. 0: Clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CAM_CLK_SEL {
+    #[doc = "0: Camera clock source disabled."]
+    Disabled = 0,
+    #[doc = "1: XTAL_CLK."]
+    Xtal     = 1,
+    #[doc = "2: PLL_D2_CLK."]
+    PllD2    = 2,
+    #[doc = "3: PLL_F160M_CLK."]
+    PllF160m = 3,
+}
+impl From<CAM_CLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: CAM_CLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CAM_CLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for CAM_CLK_SEL {}
+impl crate::FieldReader<CAM_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CAM_CLK_SEL {
+        match self.bits {
+            0 => CAM_CLK_SEL::Disabled,
+            1 => CAM_CLK_SEL::Xtal,
+            2 => CAM_CLK_SEL::PllD2,
+            3 => CAM_CLK_SEL::PllF160m,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Camera clock source disabled."]
+    #[inline(always)]
+    pub fn is_disabled(&self) -> bool {
+        *self == CAM_CLK_SEL::Disabled
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == CAM_CLK_SEL::Xtal
+    }
+    #[doc = "PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn is_pll_d2(&self) -> bool {
+        *self == CAM_CLK_SEL::PllD2
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f160m(&self) -> bool {
+        *self == CAM_CLK_SEL::PllF160m
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CAM_CLK_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Camera clock source disabled."]
+    #[inline(always)]
+    pub fn disabled(self) -> &'a mut REG::W {
+        self.variant(CAM_CLK_SEL::Disabled)
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(CAM_CLK_SEL::Xtal)
+    }
+    #[doc = "PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn pll_d2(self) -> &'a mut REG::W {
+        self.variant(CAM_CLK_SEL::PllD2)
+    }
+    #[doc = "PLL_F160M_CLK."]
+    #[inline(always)]
+    pub fn pll_f160m(self) -> &'a mut REG::W {
+        self.variant(CAM_CLK_SEL::PllF160m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -66,8 +149,8 @@ impl R {
     }
     #[doc = "Bits 29:30 - Select camera module source clock. 0: Clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK."]
     #[inline(always)]
-    pub fn cam_clk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 29) & 3) as u8)
+    pub fn cam_clk_sel(&self) -> crate::FieldReader<CAM_CLK_SEL> {
+        <crate::FieldReader<CAM_CLK_SEL>>::new(((self.bits >> 29) & 3) as u8)
     }
 }
 impl W {
@@ -129,8 +212,10 @@ impl W {
     }
     #[doc = "Bits 29:30 - Select camera module source clock. 0: Clock source is disabled. 1: XTAL_CLK. 2: PLL_D2_CLK. 3: PLL_F160M_CLK."]
     #[inline(always)]
-    pub fn cam_clk_sel(&mut self) -> crate::FieldWriter<'_, CAM_CTRL_SPEC, 2> {
-        <crate::FieldWriter<'_, CAM_CTRL_SPEC, 2>>::new(self, 29)
+    pub fn cam_clk_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, CAM_CTRL_SPEC, 2, CAM_CLK_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, CAM_CTRL_SPEC, 2, CAM_CLK_SEL, crate::Safe>>::new(self, 29)
     }
 }
 #[doc = "`CAM_CTRL` register"]

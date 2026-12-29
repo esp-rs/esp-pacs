@@ -8,6 +8,176 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "0: select FSM to start SAR ADC. 1: select software to start SAR ADC.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum START_FORCE {
+    #[doc = "0: Select FSM to start SAR ADC."]
+    Fsm      = 0,
+    #[doc = "1: Select software to start SAR ADC."]
+    Software = 1,
+}
+impl From<START_FORCE> for bool {
+    #[inline(always)]
+    fn from(variant: START_FORCE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<START_FORCE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> START_FORCE {
+        match self.bits {
+            false => START_FORCE::Fsm,
+            true => START_FORCE::Software,
+        }
+    }
+    #[doc = "Select FSM to start SAR ADC."]
+    #[inline(always)]
+    pub fn is_fsm(&self) -> bool {
+        *self == START_FORCE::Fsm
+    }
+    #[doc = "Select software to start SAR ADC."]
+    #[inline(always)]
+    pub fn is_software(&self) -> bool {
+        *self == START_FORCE::Software
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, START_FORCE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Select FSM to start SAR ADC."]
+    #[inline(always)]
+    pub fn fsm(self) -> &'a mut REG::W {
+        self.variant(START_FORCE::Fsm)
+    }
+    #[doc = "Select software to start SAR ADC."]
+    #[inline(always)]
+    pub fn software(self) -> &'a mut REG::W {
+        self.variant(START_FORCE::Software)
+    }
+}
+#[doc = "0: single-channel scan mode. 1: double-channel scan mode. 2: alternate-channel scan mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum WORK_MODE {
+    #[doc = "0: Single-channel scan mode."]
+    Single    = 0,
+    #[doc = "1: Double-channel scan mode."]
+    Double    = 1,
+    #[doc = "2: Alternate-channel scan mode."]
+    Alternate = 2,
+}
+impl From<WORK_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: WORK_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for WORK_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for WORK_MODE {}
+impl crate::FieldReader<WORK_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<WORK_MODE> {
+        match self.bits {
+            0 => Some(WORK_MODE::Single),
+            1 => Some(WORK_MODE::Double),
+            2 => Some(WORK_MODE::Alternate),
+            _ => None,
+        }
+    }
+    #[doc = "Single-channel scan mode."]
+    #[inline(always)]
+    pub fn is_single(&self) -> bool {
+        *self == WORK_MODE::Single
+    }
+    #[doc = "Double-channel scan mode."]
+    #[inline(always)]
+    pub fn is_double(&self) -> bool {
+        *self == WORK_MODE::Double
+    }
+    #[doc = "Alternate-channel scan mode."]
+    #[inline(always)]
+    pub fn is_alternate(&self) -> bool {
+        *self == WORK_MODE::Alternate
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, WORK_MODE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Single-channel scan mode."]
+    #[inline(always)]
+    pub fn single(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::Single)
+    }
+    #[doc = "Double-channel scan mode."]
+    #[inline(always)]
+    pub fn double(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::Double)
+    }
+    #[doc = "Alternate-channel scan mode."]
+    #[inline(always)]
+    pub fn alternate(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::Alternate)
+    }
+}
+#[doc = "0: select SAR ADC1. 1: select SAR ADC2, only work for single-channel scan mode.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SAR_SEL {
+    #[doc = "0: Select SAR ADC1 (only effective in single-channel scan mode)."]
+    Sar1 = 0,
+    #[doc = "1: Select SAR ADC2 (only effective in single-channel scan mode)."]
+    Sar2 = 1,
+}
+impl From<SAR_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: SAR_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<SAR_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> SAR_SEL {
+        match self.bits {
+            false => SAR_SEL::Sar1,
+            true => SAR_SEL::Sar2,
+        }
+    }
+    #[doc = "Select SAR ADC1 (only effective in single-channel scan mode)."]
+    #[inline(always)]
+    pub fn is_sar1(&self) -> bool {
+        *self == SAR_SEL::Sar1
+    }
+    #[doc = "Select SAR ADC2 (only effective in single-channel scan mode)."]
+    #[inline(always)]
+    pub fn is_sar2(&self) -> bool {
+        *self == SAR_SEL::Sar2
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, SAR_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Select SAR ADC1 (only effective in single-channel scan mode)."]
+    #[inline(always)]
+    pub fn sar1(self) -> &'a mut REG::W {
+        self.variant(SAR_SEL::Sar1)
+    }
+    #[doc = "Select SAR ADC2 (only effective in single-channel scan mode)."]
+    #[inline(always)]
+    pub fn sar2(self) -> &'a mut REG::W {
+        self.variant(SAR_SEL::Sar2)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +186,8 @@ impl R {
     }
     #[doc = "Bit 0 - 0: select FSM to start SAR ADC. 1: select software to start SAR ADC."]
     #[inline(always)]
-    pub fn start_force(&self) -> crate::BitReader {
-        <crate::BitReader>::new((self.bits & 1) != 0)
+    pub fn start_force(&self) -> crate::BitReader<START_FORCE> {
+        <crate::BitReader<START_FORCE>>::new((self.bits & 1) != 0)
     }
     #[doc = "Bit 1 - Start SAR ADC by software."]
     #[inline(always)]
@@ -26,13 +196,13 @@ impl R {
     }
     #[doc = "Bits 3:4 - 0: single-channel scan mode. 1: double-channel scan mode. 2: alternate-channel scan mode."]
     #[inline(always)]
-    pub fn work_mode(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 3) & 3) as u8)
+    pub fn work_mode(&self) -> crate::FieldReader<WORK_MODE> {
+        <crate::FieldReader<WORK_MODE>>::new(((self.bits >> 3) & 3) as u8)
     }
     #[doc = "Bit 5 - 0: select SAR ADC1. 1: select SAR ADC2, only work for single-channel scan mode."]
     #[inline(always)]
-    pub fn sar_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 5) & 1) != 0)
+    pub fn sar_sel(&self) -> crate::BitReader<SAR_SEL> {
+        <crate::BitReader<SAR_SEL>>::new(((self.bits >> 5) & 1) != 0)
     }
     #[doc = "Bit 6 - SAR clock gate enable bit."]
     #[inline(always)]
@@ -94,8 +264,8 @@ impl W {
     }
     #[doc = "Bit 0 - 0: select FSM to start SAR ADC. 1: select software to start SAR ADC."]
     #[inline(always)]
-    pub fn start_force(&mut self) -> crate::BitWriter<'_, CTRL_SPEC> {
-        <crate::BitWriter<'_, CTRL_SPEC>>::new(self, 0)
+    pub fn start_force(&mut self) -> crate::BitWriter<'_, CTRL_SPEC, START_FORCE> {
+        <crate::BitWriter<'_, CTRL_SPEC, START_FORCE>>::new(self, 0)
     }
     #[doc = "Bit 1 - Start SAR ADC by software."]
     #[inline(always)]
@@ -104,13 +274,13 @@ impl W {
     }
     #[doc = "Bits 3:4 - 0: single-channel scan mode. 1: double-channel scan mode. 2: alternate-channel scan mode."]
     #[inline(always)]
-    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, CTRL_SPEC, 2> {
-        <crate::FieldWriter<'_, CTRL_SPEC, 2>>::new(self, 3)
+    pub fn work_mode(&mut self) -> crate::FieldWriter<'_, CTRL_SPEC, 2, WORK_MODE> {
+        <crate::FieldWriter<'_, CTRL_SPEC, 2, WORK_MODE>>::new(self, 3)
     }
     #[doc = "Bit 5 - 0: select SAR ADC1. 1: select SAR ADC2, only work for single-channel scan mode."]
     #[inline(always)]
-    pub fn sar_sel(&mut self) -> crate::BitWriter<'_, CTRL_SPEC> {
-        <crate::BitWriter<'_, CTRL_SPEC>>::new(self, 5)
+    pub fn sar_sel(&mut self) -> crate::BitWriter<'_, CTRL_SPEC, SAR_SEL> {
+        <crate::BitWriter<'_, CTRL_SPEC, SAR_SEL>>::new(self, 5)
     }
     #[doc = "Bit 6 - SAR clock gate enable bit."]
     #[inline(always)]

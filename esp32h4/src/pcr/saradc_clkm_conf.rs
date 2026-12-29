@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the clock source of SAR ADC.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CLKM_SEL {
+    #[doc = "0: XTAL_CLK (32 MHz)."]
+    Xtal   = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast = 1,
+}
+impl From<CLKM_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: CLKM_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<CLKM_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CLKM_SEL {
+        match self.bits {
+            false => CLKM_SEL::Xtal,
+            true => CLKM_SEL::RcFast,
+        }
+    }
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == CLKM_SEL::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == CLKM_SEL::RcFast
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, CLKM_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(CLKM_SEL::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(CLKM_SEL::RcFast)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -31,8 +81,8 @@ impl R {
     }
     #[doc = "Bit 20 - Configures the clock source of SAR ADC.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn saradc_clkm_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 20) & 1) != 0)
+    pub fn saradc_clkm_sel(&self) -> crate::BitReader<CLKM_SEL> {
+        <crate::BitReader<CLKM_SEL>>::new(((self.bits >> 20) & 1) != 0)
     }
     #[doc = "Bit 22 - Set 1 to enable saradc function clock"]
     #[inline(always)]
@@ -64,8 +114,8 @@ impl W {
     }
     #[doc = "Bit 20 - Configures the clock source of SAR ADC.\\\\ 0 (default): XTAL_CLK\\\\ 1: RC_FAST_CLK\\\\"]
     #[inline(always)]
-    pub fn saradc_clkm_sel(&mut self) -> crate::BitWriter<'_, SARADC_CLKM_CONF_SPEC> {
-        <crate::BitWriter<'_, SARADC_CLKM_CONF_SPEC>>::new(self, 20)
+    pub fn saradc_clkm_sel(&mut self) -> crate::BitWriter<'_, SARADC_CLKM_CONF_SPEC, CLKM_SEL> {
+        <crate::BitWriter<'_, SARADC_CLKM_CONF_SPEC, CLKM_SEL>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable saradc function clock"]
     #[inline(always)]

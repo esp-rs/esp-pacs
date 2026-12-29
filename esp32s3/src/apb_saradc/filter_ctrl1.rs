@@ -8,6 +8,115 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "apb saradc factor1\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum FILTER_FACTOR {
+    #[doc = "0: IIR filter disabled."]
+    Disabled = 0,
+    #[doc = "1: IIR filter coefficient 2."]
+    Coeff2   = 1,
+    #[doc = "2: IIR filter coefficient 4."]
+    Coeff4   = 2,
+    #[doc = "3: IIR filter coefficient 8."]
+    Coeff8   = 3,
+    #[doc = "4: IIR filter coefficient 16."]
+    Coeff16  = 4,
+    #[doc = "6: IIR filter coefficient 64."]
+    Coeff64  = 6,
+}
+impl From<FILTER_FACTOR> for u8 {
+    #[inline(always)]
+    fn from(variant: FILTER_FACTOR) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for FILTER_FACTOR {
+    type Ux = u8;
+}
+impl crate::IsEnum for FILTER_FACTOR {}
+impl crate::FieldReader<FILTER_FACTOR> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<FILTER_FACTOR> {
+        match self.bits {
+            0 => Some(FILTER_FACTOR::Disabled),
+            1 => Some(FILTER_FACTOR::Coeff2),
+            2 => Some(FILTER_FACTOR::Coeff4),
+            3 => Some(FILTER_FACTOR::Coeff8),
+            4 => Some(FILTER_FACTOR::Coeff16),
+            6 => Some(FILTER_FACTOR::Coeff64),
+            _ => None,
+        }
+    }
+    #[doc = "IIR filter disabled."]
+    #[inline(always)]
+    pub fn is_disabled(&self) -> bool {
+        *self == FILTER_FACTOR::Disabled
+    }
+    #[doc = "IIR filter coefficient 2."]
+    #[inline(always)]
+    pub fn is_coeff2(&self) -> bool {
+        *self == FILTER_FACTOR::Coeff2
+    }
+    #[doc = "IIR filter coefficient 4."]
+    #[inline(always)]
+    pub fn is_coeff4(&self) -> bool {
+        *self == FILTER_FACTOR::Coeff4
+    }
+    #[doc = "IIR filter coefficient 8."]
+    #[inline(always)]
+    pub fn is_coeff8(&self) -> bool {
+        *self == FILTER_FACTOR::Coeff8
+    }
+    #[doc = "IIR filter coefficient 16."]
+    #[inline(always)]
+    pub fn is_coeff16(&self) -> bool {
+        *self == FILTER_FACTOR::Coeff16
+    }
+    #[doc = "IIR filter coefficient 64."]
+    #[inline(always)]
+    pub fn is_coeff64(&self) -> bool {
+        *self == FILTER_FACTOR::Coeff64
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, FILTER_FACTOR>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "IIR filter disabled."]
+    #[inline(always)]
+    pub fn disabled(self) -> &'a mut REG::W {
+        self.variant(FILTER_FACTOR::Disabled)
+    }
+    #[doc = "IIR filter coefficient 2."]
+    #[inline(always)]
+    pub fn coeff2(self) -> &'a mut REG::W {
+        self.variant(FILTER_FACTOR::Coeff2)
+    }
+    #[doc = "IIR filter coefficient 4."]
+    #[inline(always)]
+    pub fn coeff4(self) -> &'a mut REG::W {
+        self.variant(FILTER_FACTOR::Coeff4)
+    }
+    #[doc = "IIR filter coefficient 8."]
+    #[inline(always)]
+    pub fn coeff8(self) -> &'a mut REG::W {
+        self.variant(FILTER_FACTOR::Coeff8)
+    }
+    #[doc = "IIR filter coefficient 16."]
+    #[inline(always)]
+    pub fn coeff16(self) -> &'a mut REG::W {
+        self.variant(FILTER_FACTOR::Coeff16)
+    }
+    #[doc = "IIR filter coefficient 64."]
+    #[inline(always)]
+    pub fn coeff64(self) -> &'a mut REG::W {
+        self.variant(FILTER_FACTOR::Coeff64)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,13 +125,13 @@ impl R {
     }
     #[doc = "Bits 26:28 - apb saradc factor1"]
     #[inline(always)]
-    pub fn filter_factor1(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 26) & 7) as u8)
+    pub fn filter_factor1(&self) -> crate::FieldReader<FILTER_FACTOR> {
+        <crate::FieldReader<FILTER_FACTOR>>::new(((self.bits >> 26) & 7) as u8)
     }
     #[doc = "Bits 29:31 - apb saradc factor0"]
     #[inline(always)]
-    pub fn filter_factor0(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 29) & 7) as u8)
+    pub fn filter_factor0(&self) -> crate::FieldReader<FILTER_FACTOR> {
+        <crate::FieldReader<FILTER_FACTOR>>::new(((self.bits >> 29) & 7) as u8)
     }
 }
 impl W {
@@ -34,13 +143,17 @@ impl W {
     }
     #[doc = "Bits 26:28 - apb saradc factor1"]
     #[inline(always)]
-    pub fn filter_factor1(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3> {
-        <crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3>>::new(self, 26)
+    pub fn filter_factor1(
+        &mut self,
+    ) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3, FILTER_FACTOR> {
+        <crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3, FILTER_FACTOR>>::new(self, 26)
     }
     #[doc = "Bits 29:31 - apb saradc factor0"]
     #[inline(always)]
-    pub fn filter_factor0(&mut self) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3> {
-        <crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3>>::new(self, 29)
+    pub fn filter_factor0(
+        &mut self,
+    ) -> crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3, FILTER_FACTOR> {
+        <crate::FieldWriter<'_, FILTER_CTRL1_SPEC, 3, FILTER_FACTOR>>::new(self, 29)
     }
 }
 #[doc = "`FILTER_CTRL1` register"]

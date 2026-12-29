@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "This bit is used to select SPI module clock source in master mode. 1: PLL_CLK_80M. 0: XTAL CLK.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MST_CLK_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: PLL_F80M_CLK."]
+    PllF80m = 1,
+}
+impl From<MST_CLK_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: MST_CLK_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MST_CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MST_CLK_SEL {
+        match self.bits {
+            false => MST_CLK_SEL::Xtal,
+            true => MST_CLK_SEL::PllF80m,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == MST_CLK_SEL::Xtal
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == MST_CLK_SEL::PllF80m
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MST_CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(MST_CLK_SEL::Xtal)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(MST_CLK_SEL::PllF80m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +76,8 @@ impl R {
     }
     #[doc = "Bit 2 - This bit is used to select SPI module clock source in master mode. 1: PLL_CLK_80M. 0: XTAL CLK."]
     #[inline(always)]
-    pub fn mst_clk_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
+    pub fn mst_clk_sel(&self) -> crate::BitReader<MST_CLK_SEL> {
+        <crate::BitReader<MST_CLK_SEL>>::new(((self.bits >> 2) & 1) != 0)
     }
 }
 impl W {
@@ -49,8 +99,8 @@ impl W {
     }
     #[doc = "Bit 2 - This bit is used to select SPI module clock source in master mode. 1: PLL_CLK_80M. 0: XTAL CLK."]
     #[inline(always)]
-    pub fn mst_clk_sel(&mut self) -> crate::BitWriter<'_, CLK_GATE_SPEC> {
-        <crate::BitWriter<'_, CLK_GATE_SPEC>>::new(self, 2)
+    pub fn mst_clk_sel(&mut self) -> crate::BitWriter<'_, CLK_GATE_SPEC, MST_CLK_SEL> {
+        <crate::BitWriter<'_, CLK_GATE_SPEC, MST_CLK_SEL>>::new(self, 2)
     }
 }
 #[doc = "`CLK_GATE` register"]

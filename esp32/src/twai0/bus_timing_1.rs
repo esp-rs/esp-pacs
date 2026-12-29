@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "The number of sample points. 0: the bus is sampled once; 1: the bus is sampled three times\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TIME_SAMP {
+    #[doc = "0: Sample bus once per bit."]
+    Single = 0,
+    #[doc = "1: Sample bus three times per bit."]
+    Triple = 1,
+}
+impl From<TIME_SAMP> for bool {
+    #[inline(always)]
+    fn from(variant: TIME_SAMP) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TIME_SAMP> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TIME_SAMP {
+        match self.bits {
+            false => TIME_SAMP::Single,
+            true => TIME_SAMP::Triple,
+        }
+    }
+    #[doc = "Sample bus once per bit."]
+    #[inline(always)]
+    pub fn is_single(&self) -> bool {
+        *self == TIME_SAMP::Single
+    }
+    #[doc = "Sample bus three times per bit."]
+    #[inline(always)]
+    pub fn is_triple(&self) -> bool {
+        *self == TIME_SAMP::Triple
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TIME_SAMP>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Sample bus once per bit."]
+    #[inline(always)]
+    pub fn single(self) -> &'a mut REG::W {
+        self.variant(TIME_SAMP::Single)
+    }
+    #[doc = "Sample bus three times per bit."]
+    #[inline(always)]
+    pub fn triple(self) -> &'a mut REG::W {
+        self.variant(TIME_SAMP::Triple)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +76,8 @@ impl R {
     }
     #[doc = "Bit 7 - The number of sample points. 0: the bus is sampled once; 1: the bus is sampled three times"]
     #[inline(always)]
-    pub fn time_samp(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
+    pub fn time_samp(&self) -> crate::BitReader<TIME_SAMP> {
+        <crate::BitReader<TIME_SAMP>>::new(((self.bits >> 7) & 1) != 0)
     }
 }
 impl W {
@@ -49,8 +99,8 @@ impl W {
     }
     #[doc = "Bit 7 - The number of sample points. 0: the bus is sampled once; 1: the bus is sampled three times"]
     #[inline(always)]
-    pub fn time_samp(&mut self) -> crate::BitWriter<'_, BUS_TIMING_1_SPEC> {
-        <crate::BitWriter<'_, BUS_TIMING_1_SPEC>>::new(self, 7)
+    pub fn time_samp(&mut self) -> crate::BitWriter<'_, BUS_TIMING_1_SPEC, TIME_SAMP> {
+        <crate::BitWriter<'_, BUS_TIMING_1_SPEC, TIME_SAMP>>::new(self, 7)
     }
 }
 #[doc = "`BUS_TIMING_1` register"]

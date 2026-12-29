@@ -8,6 +8,235 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "0:yuv444,1:yuv422, 2:yuv420\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum SAMPLE_SEL {
+    #[doc = "0: YUV444 sampling."]
+    Yuv444 = 0,
+    #[doc = "1: YUV422 sampling."]
+    Yuv422 = 1,
+    #[doc = "2: YUV420 sampling."]
+    Yuv420 = 2,
+}
+impl From<SAMPLE_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: SAMPLE_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for SAMPLE_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for SAMPLE_SEL {}
+impl crate::FieldReader<SAMPLE_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<SAMPLE_SEL> {
+        match self.bits {
+            0 => Some(SAMPLE_SEL::Yuv444),
+            1 => Some(SAMPLE_SEL::Yuv422),
+            2 => Some(SAMPLE_SEL::Yuv420),
+            _ => None,
+        }
+    }
+    #[doc = "YUV444 sampling."]
+    #[inline(always)]
+    pub fn is_yuv444(&self) -> bool {
+        *self == SAMPLE_SEL::Yuv444
+    }
+    #[doc = "YUV422 sampling."]
+    #[inline(always)]
+    pub fn is_yuv422(&self) -> bool {
+        *self == SAMPLE_SEL::Yuv422
+    }
+    #[doc = "YUV420 sampling."]
+    #[inline(always)]
+    pub fn is_yuv420(&self) -> bool {
+        *self == SAMPLE_SEL::Yuv420
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, SAMPLE_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "YUV444 sampling."]
+    #[inline(always)]
+    pub fn yuv444(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_SEL::Yuv444)
+    }
+    #[doc = "YUV422 sampling."]
+    #[inline(always)]
+    pub fn yuv422(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_SEL::Yuv422)
+    }
+    #[doc = "YUV420 sampling."]
+    #[inline(always)]
+    pub fn yuv420(self) -> &'a mut REG::W {
+        self.variant(SAMPLE_SEL::Yuv420)
+    }
+}
+#[doc = "configure picture's color space:0-rgb888,1-yuv422,2-rgb565,3-gray,4-yuv444,5-yuv420\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum COLOR_SPACE {
+    #[doc = "0: RGB888 color space."]
+    Rgb888 = 0,
+    #[doc = "1: YUV422 color space."]
+    Yuv422 = 1,
+    #[doc = "2: RGB565 color space."]
+    Rgb565 = 2,
+    #[doc = "3: Grayscale color space."]
+    Gray   = 3,
+    #[doc = "4: YUV444 color space."]
+    Yuv444 = 4,
+    #[doc = "5: YUV420 color space."]
+    Yuv420 = 5,
+}
+impl From<COLOR_SPACE> for u8 {
+    #[inline(always)]
+    fn from(variant: COLOR_SPACE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for COLOR_SPACE {
+    type Ux = u8;
+}
+impl crate::IsEnum for COLOR_SPACE {}
+impl crate::FieldReader<COLOR_SPACE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<COLOR_SPACE> {
+        match self.bits {
+            0 => Some(COLOR_SPACE::Rgb888),
+            1 => Some(COLOR_SPACE::Yuv422),
+            2 => Some(COLOR_SPACE::Rgb565),
+            3 => Some(COLOR_SPACE::Gray),
+            4 => Some(COLOR_SPACE::Yuv444),
+            5 => Some(COLOR_SPACE::Yuv420),
+            _ => None,
+        }
+    }
+    #[doc = "RGB888 color space."]
+    #[inline(always)]
+    pub fn is_rgb888(&self) -> bool {
+        *self == COLOR_SPACE::Rgb888
+    }
+    #[doc = "YUV422 color space."]
+    #[inline(always)]
+    pub fn is_yuv422(&self) -> bool {
+        *self == COLOR_SPACE::Yuv422
+    }
+    #[doc = "RGB565 color space."]
+    #[inline(always)]
+    pub fn is_rgb565(&self) -> bool {
+        *self == COLOR_SPACE::Rgb565
+    }
+    #[doc = "Grayscale color space."]
+    #[inline(always)]
+    pub fn is_gray(&self) -> bool {
+        *self == COLOR_SPACE::Gray
+    }
+    #[doc = "YUV444 color space."]
+    #[inline(always)]
+    pub fn is_yuv444(&self) -> bool {
+        *self == COLOR_SPACE::Yuv444
+    }
+    #[doc = "YUV420 color space."]
+    #[inline(always)]
+    pub fn is_yuv420(&self) -> bool {
+        *self == COLOR_SPACE::Yuv420
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, COLOR_SPACE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "RGB888 color space."]
+    #[inline(always)]
+    pub fn rgb888(self) -> &'a mut REG::W {
+        self.variant(COLOR_SPACE::Rgb888)
+    }
+    #[doc = "YUV422 color space."]
+    #[inline(always)]
+    pub fn yuv422(self) -> &'a mut REG::W {
+        self.variant(COLOR_SPACE::Yuv422)
+    }
+    #[doc = "RGB565 color space."]
+    #[inline(always)]
+    pub fn rgb565(self) -> &'a mut REG::W {
+        self.variant(COLOR_SPACE::Rgb565)
+    }
+    #[doc = "Grayscale color space."]
+    #[inline(always)]
+    pub fn gray(self) -> &'a mut REG::W {
+        self.variant(COLOR_SPACE::Gray)
+    }
+    #[doc = "YUV444 color space."]
+    #[inline(always)]
+    pub fn yuv444(self) -> &'a mut REG::W {
+        self.variant(COLOR_SPACE::Yuv444)
+    }
+    #[doc = "YUV420 color space."]
+    #[inline(always)]
+    pub fn yuv420(self) -> &'a mut REG::W {
+        self.variant(COLOR_SPACE::Yuv420)
+    }
+}
+#[doc = "0:encoder mode, 1: decoder mode\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MODE {
+    #[doc = "0: JPEG encoder mode."]
+    Encoder = 0,
+    #[doc = "1: JPEG decoder mode."]
+    Decoder = 1,
+}
+impl From<MODE> for bool {
+    #[inline(always)]
+    fn from(variant: MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> MODE {
+        match self.bits {
+            false => MODE::Encoder,
+            true => MODE::Decoder,
+        }
+    }
+    #[doc = "JPEG encoder mode."]
+    #[inline(always)]
+    pub fn is_encoder(&self) -> bool {
+        *self == MODE::Encoder
+    }
+    #[doc = "JPEG decoder mode."]
+    #[inline(always)]
+    pub fn is_decoder(&self) -> bool {
+        *self == MODE::Decoder
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "JPEG encoder mode."]
+    #[inline(always)]
+    pub fn encoder(self) -> &'a mut REG::W {
+        self.variant(MODE::Encoder)
+    }
+    #[doc = "JPEG decoder mode."]
+    #[inline(always)]
+    pub fn decoder(self) -> &'a mut REG::W {
+        self.variant(MODE::Decoder)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +255,8 @@ impl R {
     }
     #[doc = "Bits 4:5 - 0:yuv444,1:yuv422, 2:yuv420"]
     #[inline(always)]
-    pub fn sample_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 4) & 3) as u8)
+    pub fn sample_sel(&self) -> crate::FieldReader<SAMPLE_SEL> {
+        <crate::FieldReader<SAMPLE_SEL>>::new(((self.bits >> 4) & 3) as u8)
     }
     #[doc = "Bit 6 - 0:normal mode,1:debug mode for direct output from input"]
     #[inline(always)]
@@ -51,8 +280,8 @@ impl R {
     }
     #[doc = "Bits 12:14 - configure picture's color space:0-rgb888,1-yuv422,2-rgb565,3-gray,4-yuv444,5-yuv420"]
     #[inline(always)]
-    pub fn color_space(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 12) & 7) as u8)
+    pub fn color_space(&self) -> crate::FieldReader<COLOR_SPACE> {
+        <crate::FieldReader<COLOR_SPACE>>::new(((self.bits >> 12) & 7) as u8)
     }
     #[doc = "Bit 15 - 0:use non-fifo way to write dht len_total/codemin/value table,1:use fifo way to write dht len_total/codemin/value table. Reading dht len_total/codemin/value table only has nonfifo way"]
     #[inline(always)]
@@ -111,8 +340,8 @@ impl R {
     }
     #[doc = "Bit 31 - 0:encoder mode, 1: decoder mode"]
     #[inline(always)]
-    pub fn mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 31) & 1) != 0)
+    pub fn mode(&self) -> crate::BitReader<MODE> {
+        <crate::BitReader<MODE>>::new(((self.bits >> 31) & 1) != 0)
     }
 }
 impl W {
@@ -144,8 +373,8 @@ impl W {
     }
     #[doc = "Bits 4:5 - 0:yuv444,1:yuv422, 2:yuv420"]
     #[inline(always)]
-    pub fn sample_sel(&mut self) -> crate::FieldWriter<'_, CONFIG_SPEC, 2> {
-        <crate::FieldWriter<'_, CONFIG_SPEC, 2>>::new(self, 4)
+    pub fn sample_sel(&mut self) -> crate::FieldWriter<'_, CONFIG_SPEC, 2, SAMPLE_SEL> {
+        <crate::FieldWriter<'_, CONFIG_SPEC, 2, SAMPLE_SEL>>::new(self, 4)
     }
     #[doc = "Bit 6 - 0:normal mode,1:debug mode for direct output from input"]
     #[inline(always)]
@@ -169,8 +398,8 @@ impl W {
     }
     #[doc = "Bits 12:14 - configure picture's color space:0-rgb888,1-yuv422,2-rgb565,3-gray,4-yuv444,5-yuv420"]
     #[inline(always)]
-    pub fn color_space(&mut self) -> crate::FieldWriter<'_, CONFIG_SPEC, 3> {
-        <crate::FieldWriter<'_, CONFIG_SPEC, 3>>::new(self, 12)
+    pub fn color_space(&mut self) -> crate::FieldWriter<'_, CONFIG_SPEC, 3, COLOR_SPACE> {
+        <crate::FieldWriter<'_, CONFIG_SPEC, 3, COLOR_SPACE>>::new(self, 12)
     }
     #[doc = "Bit 15 - 0:use non-fifo way to write dht len_total/codemin/value table,1:use fifo way to write dht len_total/codemin/value table. Reading dht len_total/codemin/value table only has nonfifo way"]
     #[inline(always)]
@@ -229,8 +458,8 @@ impl W {
     }
     #[doc = "Bit 31 - 0:encoder mode, 1: decoder mode"]
     #[inline(always)]
-    pub fn mode(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC> {
-        <crate::BitWriter<'_, CONFIG_SPEC>>::new(self, 31)
+    pub fn mode(&mut self) -> crate::BitWriter<'_, CONFIG_SPEC, MODE> {
+        <crate::BitWriter<'_, CONFIG_SPEC, MODE>>::new(self, 31)
     }
 }
 #[doc = "`CONFIG` register"]

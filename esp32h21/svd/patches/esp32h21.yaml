@@ -33,6 +33,7 @@ _include:
   - "_uart.yml"
   - "_mmu_item_content.yml"
   - ../../../common_patches/ieee802154.yaml
+  - "enumerated_values.yml"
 
 _modify:
   SPI?:

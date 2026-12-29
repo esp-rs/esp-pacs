@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures use standard clock sampling edge or delay the sampling edge by half a cycle in master transfer.\\\\ 0: clock sampling edge is delayed by half a cycle.\\\\ 1: clock sampling edge is standard.\\\\ Can be configured in CONF state.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CLK_EDGE_SEL {
+    #[doc = "0: Delay sampling edge by half a clock cycle."]
+    HalfCycleDelay = 0,
+    #[doc = "1: Use standard clock sampling edge."]
+    Standard       = 1,
+}
+impl From<CLK_EDGE_SEL> for bool {
+    #[inline(always)]
+    fn from(variant: CLK_EDGE_SEL) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<CLK_EDGE_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> CLK_EDGE_SEL {
+        match self.bits {
+            false => CLK_EDGE_SEL::HalfCycleDelay,
+            true => CLK_EDGE_SEL::Standard,
+        }
+    }
+    #[doc = "Delay sampling edge by half a clock cycle."]
+    #[inline(always)]
+    pub fn is_half_cycle_delay(&self) -> bool {
+        *self == CLK_EDGE_SEL::HalfCycleDelay
+    }
+    #[doc = "Use standard clock sampling edge."]
+    #[inline(always)]
+    pub fn is_standard(&self) -> bool {
+        *self == CLK_EDGE_SEL::Standard
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, CLK_EDGE_SEL>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Delay sampling edge by half a clock cycle."]
+    #[inline(always)]
+    pub fn half_cycle_delay(self) -> &'a mut REG::W {
+        self.variant(CLK_EDGE_SEL::HalfCycleDelay)
+    }
+    #[doc = "Use standard clock sampling edge."]
+    #[inline(always)]
+    pub fn standard(self) -> &'a mut REG::W {
+        self.variant(CLK_EDGE_SEL::Standard)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +86,8 @@ impl R {
     }
     #[doc = "Bit 30 - Configures use standard clock sampling edge or delay the sampling edge by half a cycle in master transfer.\\\\ 0: clock sampling edge is delayed by half a cycle.\\\\ 1: clock sampling edge is standard.\\\\ Can be configured in CONF state."]
     #[inline(always)]
-    pub fn clk_edge_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 30) & 1) != 0)
+    pub fn clk_edge_sel(&self) -> crate::BitReader<CLK_EDGE_SEL> {
+        <crate::BitReader<CLK_EDGE_SEL>>::new(((self.bits >> 30) & 1) != 0)
     }
     #[doc = "Bit 31 - Configures whether or not the SPI_CLK is equal to APB_CLK in master transfer.\\\\ 0: SPI_CLK is divided from APB_CLK.\\\\ 1: SPI_CLK is eqaul to APB_CLK.\\\\ Can be configured in CONF state."]
     #[inline(always)]
@@ -74,8 +124,8 @@ impl W {
     }
     #[doc = "Bit 30 - Configures use standard clock sampling edge or delay the sampling edge by half a cycle in master transfer.\\\\ 0: clock sampling edge is delayed by half a cycle.\\\\ 1: clock sampling edge is standard.\\\\ Can be configured in CONF state."]
     #[inline(always)]
-    pub fn clk_edge_sel(&mut self) -> crate::BitWriter<'_, CLOCK_SPEC> {
-        <crate::BitWriter<'_, CLOCK_SPEC>>::new(self, 30)
+    pub fn clk_edge_sel(&mut self) -> crate::BitWriter<'_, CLOCK_SPEC, CLK_EDGE_SEL> {
+        <crate::BitWriter<'_, CLOCK_SPEC, CLK_EDGE_SEL>>::new(self, 30)
     }
     #[doc = "Bit 31 - Configures whether or not the SPI_CLK is equal to APB_CLK in master transfer.\\\\ 0: SPI_CLK is divided from APB_CLK.\\\\ 1: SPI_CLK is eqaul to APB_CLK.\\\\ Can be configured in CONF state."]
     #[inline(always)]

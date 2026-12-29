@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "set this field to select clock-source. 0(default): do not select anyone clock, 1: 80MHz, 2: FOSC, 3: XTAL.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum LEDC_SCLK_SEL {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: RC_FAST_CLK."]
+    RcFast  = 1,
+    #[doc = "2: PLL_F96M_CLK."]
+    PllF96m = 2,
+    #[doc = "3: No clock source."]
+    None    = 3,
+}
+impl From<LEDC_SCLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: LEDC_SCLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for LEDC_SCLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for LEDC_SCLK_SEL {}
+impl crate::FieldReader<LEDC_SCLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> LEDC_SCLK_SEL {
+        match self.bits {
+            0 => LEDC_SCLK_SEL::Xtal,
+            1 => LEDC_SCLK_SEL::RcFast,
+            2 => LEDC_SCLK_SEL::PllF96m,
+            3 => LEDC_SCLK_SEL::None,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == LEDC_SCLK_SEL::Xtal
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == LEDC_SCLK_SEL::RcFast
+    }
+    #[doc = "PLL_F96M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f96m(&self) -> bool {
+        *self == LEDC_SCLK_SEL::PllF96m
+    }
+    #[doc = "No clock source."]
+    #[inline(always)]
+    pub fn is_none(&self) -> bool {
+        *self == LEDC_SCLK_SEL::None
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, LEDC_SCLK_SEL, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(LEDC_SCLK_SEL::Xtal)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(LEDC_SCLK_SEL::RcFast)
+    }
+    #[doc = "PLL_F96M_CLK."]
+    #[inline(always)]
+    pub fn pll_f96m(self) -> &'a mut REG::W {
+        self.variant(LEDC_SCLK_SEL::PllF96m)
+    }
+    #[doc = "No clock source."]
+    #[inline(always)]
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(LEDC_SCLK_SEL::None)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +99,8 @@ impl R {
     }
     #[doc = "Bits 20:21 - set this field to select clock-source. 0(default): do not select anyone clock, 1: 80MHz, 2: FOSC, 3: XTAL."]
     #[inline(always)]
-    pub fn ledc_sclk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
+    pub fn ledc_sclk_sel(&self) -> crate::FieldReader<LEDC_SCLK_SEL> {
+        <crate::FieldReader<LEDC_SCLK_SEL>>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bit 22 - Set 1 to enable ledc function clock"]
     #[inline(always)]
@@ -34,8 +117,10 @@ impl W {
     }
     #[doc = "Bits 20:21 - set this field to select clock-source. 0(default): do not select anyone clock, 1: 80MHz, 2: FOSC, 3: XTAL."]
     #[inline(always)]
-    pub fn ledc_sclk_sel(&mut self) -> crate::FieldWriter<'_, LEDC_SCLK_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, LEDC_SCLK_CONF_SPEC, 2>>::new(self, 20)
+    pub fn ledc_sclk_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, LEDC_SCLK_CONF_SPEC, 2, LEDC_SCLK_SEL, crate::Safe> {
+        <crate::FieldWriter<'_, LEDC_SCLK_CONF_SPEC, 2, LEDC_SCLK_SEL, crate::Safe>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable ledc function clock"]
     #[inline(always)]

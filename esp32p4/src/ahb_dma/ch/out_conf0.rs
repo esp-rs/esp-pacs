@@ -8,6 +8,89 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures max burst size for TX channel0.\\\\2'b00: single\\\\ 2'b01: incr4\\\\ 2'b10: incr8\\\\ 2'b11: incr16\\\\\n\nValue on reset: 1"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum DATA_BURST_MODE {
+    #[doc = "0: Single transfer mode."]
+    Single = 0,
+    #[doc = "1: INCR4 burst transfer mode."]
+    Incr4  = 1,
+    #[doc = "2: INCR8 burst transfer mode."]
+    Incr8  = 2,
+    #[doc = "3: INCR16 burst transfer mode."]
+    Incr16 = 3,
+}
+impl From<DATA_BURST_MODE> for u8 {
+    #[inline(always)]
+    fn from(variant: DATA_BURST_MODE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for DATA_BURST_MODE {
+    type Ux = u8;
+}
+impl crate::IsEnum for DATA_BURST_MODE {}
+impl crate::FieldReader<DATA_BURST_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> DATA_BURST_MODE {
+        match self.bits {
+            0 => DATA_BURST_MODE::Single,
+            1 => DATA_BURST_MODE::Incr4,
+            2 => DATA_BURST_MODE::Incr8,
+            3 => DATA_BURST_MODE::Incr16,
+            _ => unreachable!(),
+        }
+    }
+    #[doc = "Single transfer mode."]
+    #[inline(always)]
+    pub fn is_single(&self) -> bool {
+        *self == DATA_BURST_MODE::Single
+    }
+    #[doc = "INCR4 burst transfer mode."]
+    #[inline(always)]
+    pub fn is_incr4(&self) -> bool {
+        *self == DATA_BURST_MODE::Incr4
+    }
+    #[doc = "INCR8 burst transfer mode."]
+    #[inline(always)]
+    pub fn is_incr8(&self) -> bool {
+        *self == DATA_BURST_MODE::Incr8
+    }
+    #[doc = "INCR16 burst transfer mode."]
+    #[inline(always)]
+    pub fn is_incr16(&self) -> bool {
+        *self == DATA_BURST_MODE::Incr16
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, DATA_BURST_MODE, crate::Safe>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Single transfer mode."]
+    #[inline(always)]
+    pub fn single(self) -> &'a mut REG::W {
+        self.variant(DATA_BURST_MODE::Single)
+    }
+    #[doc = "INCR4 burst transfer mode."]
+    #[inline(always)]
+    pub fn incr4(self) -> &'a mut REG::W {
+        self.variant(DATA_BURST_MODE::Incr4)
+    }
+    #[doc = "INCR8 burst transfer mode."]
+    #[inline(always)]
+    pub fn incr8(self) -> &'a mut REG::W {
+        self.variant(DATA_BURST_MODE::Incr8)
+    }
+    #[doc = "INCR16 burst transfer mode."]
+    #[inline(always)]
+    pub fn incr16(self) -> &'a mut REG::W {
+        self.variant(DATA_BURST_MODE::Incr16)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -51,8 +134,8 @@ impl R {
     }
     #[doc = "Bits 8:9 - Configures max burst size for TX channel0.\\\\2'b00: single\\\\ 2'b01: incr4\\\\ 2'b10: incr8\\\\ 2'b11: incr16\\\\"]
     #[inline(always)]
-    pub fn out_data_burst_mode_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 8) & 3) as u8)
+    pub fn out_data_burst_mode_sel(&self) -> crate::FieldReader<DATA_BURST_MODE> {
+        <crate::FieldReader<DATA_BURST_MODE>>::new(((self.bits >> 8) & 3) as u8)
     }
 }
 impl W {
@@ -99,8 +182,10 @@ impl W {
     }
     #[doc = "Bits 8:9 - Configures max burst size for TX channel0.\\\\2'b00: single\\\\ 2'b01: incr4\\\\ 2'b10: incr8\\\\ 2'b11: incr16\\\\"]
     #[inline(always)]
-    pub fn out_data_burst_mode_sel(&mut self) -> crate::FieldWriter<'_, OUT_CONF0_SPEC, 2> {
-        <crate::FieldWriter<'_, OUT_CONF0_SPEC, 2>>::new(self, 8)
+    pub fn out_data_burst_mode_sel(
+        &mut self,
+    ) -> crate::FieldWriter<'_, OUT_CONF0_SPEC, 2, DATA_BURST_MODE, crate::Safe> {
+        <crate::FieldWriter<'_, OUT_CONF0_SPEC, 2, DATA_BURST_MODE, crate::Safe>>::new(self, 8)
     }
 }
 #[doc = "`OUT_CONF0` register"]

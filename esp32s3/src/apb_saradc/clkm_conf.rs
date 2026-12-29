@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Set this bit to enable clk_apll\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CLK_SEL {
+    #[doc = "0: Clock off."]
+    Disabled = 0,
+    #[doc = "1: PLL_D2_CLK."]
+    PllD2    = 1,
+    #[doc = "2: APB_CLK."]
+    Apb      = 2,
+}
+impl From<CLK_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: CLK_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CLK_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for CLK_SEL {}
+impl crate::FieldReader<CLK_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<CLK_SEL> {
+        match self.bits {
+            0 => Some(CLK_SEL::Disabled),
+            1 => Some(CLK_SEL::PllD2),
+            2 => Some(CLK_SEL::Apb),
+            _ => None,
+        }
+    }
+    #[doc = "Clock off."]
+    #[inline(always)]
+    pub fn is_disabled(&self) -> bool {
+        *self == CLK_SEL::Disabled
+    }
+    #[doc = "PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn is_pll_d2(&self) -> bool {
+        *self == CLK_SEL::PllD2
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn is_apb(&self) -> bool {
+        *self == CLK_SEL::Apb
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CLK_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "Clock off."]
+    #[inline(always)]
+    pub fn disabled(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::Disabled)
+    }
+    #[doc = "PLL_D2_CLK."]
+    #[inline(always)]
+    pub fn pll_d2(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::PllD2)
+    }
+    #[doc = "APB_CLK."]
+    #[inline(always)]
+    pub fn apb(self) -> &'a mut REG::W {
+        self.variant(CLK_SEL::Apb)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +106,8 @@ impl R {
     }
     #[doc = "Bits 21:22 - Set this bit to enable clk_apll"]
     #[inline(always)]
-    pub fn clk_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 21) & 3) as u8)
+    pub fn clk_sel(&self) -> crate::FieldReader<CLK_SEL> {
+        <crate::FieldReader<CLK_SEL>>::new(((self.bits >> 21) & 3) as u8)
     }
 }
 impl W {
@@ -69,8 +139,8 @@ impl W {
     }
     #[doc = "Bits 21:22 - Set this bit to enable clk_apll"]
     #[inline(always)]
-    pub fn clk_sel(&mut self) -> crate::FieldWriter<'_, CLKM_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, CLKM_CONF_SPEC, 2>>::new(self, 21)
+    pub fn clk_sel(&mut self) -> crate::FieldWriter<'_, CLKM_CONF_SPEC, 2, CLK_SEL> {
+        <crate::FieldWriter<'_, CLKM_CONF_SPEC, 2, CLK_SEL>>::new(self, 21)
     }
 }
 #[doc = "`CLKM_CONF` register"]

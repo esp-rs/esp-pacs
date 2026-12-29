@@ -26,6 +26,7 @@ _include:
   - "_mmu_item_content.yml"
   - "_ieee802154.yml"
   - "../../../common_patches/ieee802154.yaml"
+  - "enumerated_values.yml"
 
 _modify:
   # SPI3 is a second instance of the general purpose SPI controller.

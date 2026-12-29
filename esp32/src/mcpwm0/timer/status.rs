@@ -3,6 +3,41 @@
 pub struct R {
     bits: u32,
 }
+#[doc = "\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DIRECTION {
+    #[doc = "0: Counting up."]
+    Increase = 0,
+    #[doc = "1: Counting down."]
+    Decrease = 1,
+}
+impl From<DIRECTION> for bool {
+    #[inline(always)]
+    fn from(variant: DIRECTION) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<DIRECTION> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> DIRECTION {
+        match self.bits {
+            false => DIRECTION::Increase,
+            true => DIRECTION::Decrease,
+        }
+    }
+    #[doc = "Counting up."]
+    #[inline(always)]
+    pub fn is_increase(&self) -> bool {
+        *self == DIRECTION::Increase
+    }
+    #[doc = "Counting down."]
+    #[inline(always)]
+    pub fn is_decrease(&self) -> bool {
+        *self == DIRECTION::Decrease
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -16,8 +51,8 @@ impl R {
     }
     #[doc = "Bit 16"]
     #[inline(always)]
-    pub fn direction(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 16) & 1) != 0)
+    pub fn direction(&self) -> crate::BitReader<DIRECTION> {
+        <crate::BitReader<DIRECTION>>::new(((self.bits >> 16) & 1) != 0)
     }
 }
 #[doc = "`STATUS` register"]

@@ -8,6 +8,76 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Configures the clock source of SPI2.\\\\ 0 (default): XTAL_CLK\\\\ 1: PLL_F160M_CLK\\\\ 2: RC_FAST_CLK\\\\ 3: PLL_F120M_CLK\\\\\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum CLKM_SEL {
+    #[doc = "0: XTAL_CLK (32 MHz)."]
+    Xtal    = 0,
+    #[doc = "1: PLL_F48M_CLK (48 MHz)."]
+    PllF48m = 1,
+    #[doc = "2: RC_FAST_CLK."]
+    RcFast  = 2,
+}
+impl From<CLKM_SEL> for u8 {
+    #[inline(always)]
+    fn from(variant: CLKM_SEL) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for CLKM_SEL {
+    type Ux = u8;
+}
+impl crate::IsEnum for CLKM_SEL {}
+impl crate::FieldReader<CLKM_SEL> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<CLKM_SEL> {
+        match self.bits {
+            0 => Some(CLKM_SEL::Xtal),
+            1 => Some(CLKM_SEL::PllF48m),
+            2 => Some(CLKM_SEL::RcFast),
+            _ => None,
+        }
+    }
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == CLKM_SEL::Xtal
+    }
+    #[doc = "PLL_F48M_CLK (48 MHz)."]
+    #[inline(always)]
+    pub fn is_pll_f48m(&self) -> bool {
+        *self == CLKM_SEL::PllF48m
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn is_rc_fast(&self) -> bool {
+        *self == CLKM_SEL::RcFast
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 2, CLKM_SEL>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "XTAL_CLK (32 MHz)."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(CLKM_SEL::Xtal)
+    }
+    #[doc = "PLL_F48M_CLK (48 MHz)."]
+    #[inline(always)]
+    pub fn pll_f48m(self) -> &'a mut REG::W {
+        self.variant(CLKM_SEL::PllF48m)
+    }
+    #[doc = "RC_FAST_CLK."]
+    #[inline(always)]
+    pub fn rc_fast(self) -> &'a mut REG::W {
+        self.variant(CLKM_SEL::RcFast)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +91,8 @@ impl R {
     }
     #[doc = "Bits 20:21 - Configures the clock source of SPI2.\\\\ 0 (default): XTAL_CLK\\\\ 1: PLL_F160M_CLK\\\\ 2: RC_FAST_CLK\\\\ 3: PLL_F120M_CLK\\\\"]
     #[inline(always)]
-    pub fn spi2_clkm_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 20) & 3) as u8)
+    pub fn spi2_clkm_sel(&self) -> crate::FieldReader<CLKM_SEL> {
+        <crate::FieldReader<CLKM_SEL>>::new(((self.bits >> 20) & 3) as u8)
     }
     #[doc = "Bit 22 - Set 1 to enable spi2 function clock"]
     #[inline(always)]
@@ -44,8 +114,8 @@ impl W {
     }
     #[doc = "Bits 20:21 - Configures the clock source of SPI2.\\\\ 0 (default): XTAL_CLK\\\\ 1: PLL_F160M_CLK\\\\ 2: RC_FAST_CLK\\\\ 3: PLL_F120M_CLK\\\\"]
     #[inline(always)]
-    pub fn spi2_clkm_sel(&mut self) -> crate::FieldWriter<'_, SPI2_CLKM_CONF_SPEC, 2> {
-        <crate::FieldWriter<'_, SPI2_CLKM_CONF_SPEC, 2>>::new(self, 20)
+    pub fn spi2_clkm_sel(&mut self) -> crate::FieldWriter<'_, SPI2_CLKM_CONF_SPEC, 2, CLKM_SEL> {
+        <crate::FieldWriter<'_, SPI2_CLKM_CONF_SPEC, 2, CLKM_SEL>>::new(self, 20)
     }
     #[doc = "Bit 22 - Set 1 to enable spi2 function clock"]
     #[inline(always)]

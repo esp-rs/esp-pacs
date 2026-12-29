@@ -8,6 +8,102 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "3'b000-3'b100:burst length 8byte~128byte\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum BURST_SIZE {
+    #[doc = "0: 8-byte burst size."]
+    Bytes8   = 0,
+    #[doc = "1: 16-byte burst size."]
+    Bytes16  = 1,
+    #[doc = "2: 32-byte burst size."]
+    Bytes32  = 2,
+    #[doc = "3: 64-byte burst size."]
+    Bytes64  = 3,
+    #[doc = "4: 128-byte burst size."]
+    Bytes128 = 4,
+}
+impl From<BURST_SIZE> for u8 {
+    #[inline(always)]
+    fn from(variant: BURST_SIZE) -> Self {
+        variant as _
+    }
+}
+impl crate::FieldSpec for BURST_SIZE {
+    type Ux = u8;
+}
+impl crate::IsEnum for BURST_SIZE {}
+impl crate::FieldReader<BURST_SIZE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> Option<BURST_SIZE> {
+        match self.bits {
+            0 => Some(BURST_SIZE::Bytes8),
+            1 => Some(BURST_SIZE::Bytes16),
+            2 => Some(BURST_SIZE::Bytes32),
+            3 => Some(BURST_SIZE::Bytes64),
+            4 => Some(BURST_SIZE::Bytes128),
+            _ => None,
+        }
+    }
+    #[doc = "8-byte burst size."]
+    #[inline(always)]
+    pub fn is_bytes8(&self) -> bool {
+        *self == BURST_SIZE::Bytes8
+    }
+    #[doc = "16-byte burst size."]
+    #[inline(always)]
+    pub fn is_bytes16(&self) -> bool {
+        *self == BURST_SIZE::Bytes16
+    }
+    #[doc = "32-byte burst size."]
+    #[inline(always)]
+    pub fn is_bytes32(&self) -> bool {
+        *self == BURST_SIZE::Bytes32
+    }
+    #[doc = "64-byte burst size."]
+    #[inline(always)]
+    pub fn is_bytes64(&self) -> bool {
+        *self == BURST_SIZE::Bytes64
+    }
+    #[doc = "128-byte burst size."]
+    #[inline(always)]
+    pub fn is_bytes128(&self) -> bool {
+        *self == BURST_SIZE::Bytes128
+    }
+}
+impl<'a, REG> crate::FieldWriter<'a, REG, 3, BURST_SIZE>
+where
+    REG: crate::RegisterSpec,
+    REG::Ux: From<u8>,
+{
+    #[doc = "8-byte burst size."]
+    #[inline(always)]
+    pub fn bytes8(self) -> &'a mut REG::W {
+        self.variant(BURST_SIZE::Bytes8)
+    }
+    #[doc = "16-byte burst size."]
+    #[inline(always)]
+    pub fn bytes16(self) -> &'a mut REG::W {
+        self.variant(BURST_SIZE::Bytes16)
+    }
+    #[doc = "32-byte burst size."]
+    #[inline(always)]
+    pub fn bytes32(self) -> &'a mut REG::W {
+        self.variant(BURST_SIZE::Bytes32)
+    }
+    #[doc = "64-byte burst size."]
+    #[inline(always)]
+    pub fn bytes64(self) -> &'a mut REG::W {
+        self.variant(BURST_SIZE::Bytes64)
+    }
+    #[doc = "128-byte burst size."]
+    #[inline(always)]
+    pub fn bytes128(self) -> &'a mut REG::W {
+        self.variant(BURST_SIZE::Bytes128)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -36,8 +132,8 @@ impl R {
     }
     #[doc = "Bits 4:6 - 3'b000-3'b100:burst length 8byte~128byte"]
     #[inline(always)]
-    pub fn in_burst_size_sel(&self) -> crate::FieldReader {
-        <crate::FieldReader>::new(((self.bits >> 4) & 7) as u8)
+    pub fn in_burst_size_sel(&self) -> crate::FieldReader<BURST_SIZE> {
+        <crate::FieldReader<BURST_SIZE>>::new(((self.bits >> 4) & 7) as u8)
     }
     #[doc = "Bit 7 - 1:mean disable cmd of this ch0"]
     #[inline(always)]
@@ -84,8 +180,8 @@ impl W {
     }
     #[doc = "Bits 4:6 - 3'b000-3'b100:burst length 8byte~128byte"]
     #[inline(always)]
-    pub fn in_burst_size_sel(&mut self) -> crate::FieldWriter<'_, IN_CONF0_SPEC, 3> {
-        <crate::FieldWriter<'_, IN_CONF0_SPEC, 3>>::new(self, 4)
+    pub fn in_burst_size_sel(&mut self) -> crate::FieldWriter<'_, IN_CONF0_SPEC, 3, BURST_SIZE> {
+        <crate::FieldWriter<'_, IN_CONF0_SPEC, 3, BURST_SIZE>>::new(self, 4)
     }
     #[doc = "Bit 7 - 1:mean disable cmd of this ch0"]
     #[inline(always)]

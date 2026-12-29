@@ -8,6 +8,156 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "0: Short response expected from card; 1: Long response expected from card.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RESPONSE_LENGTH {
+    #[doc = "0: Short response expected from card."]
+    Short = 0,
+    #[doc = "1: Long response expected from card."]
+    Long  = 1,
+}
+impl From<RESPONSE_LENGTH> for bool {
+    #[inline(always)]
+    fn from(variant: RESPONSE_LENGTH) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<RESPONSE_LENGTH> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> RESPONSE_LENGTH {
+        match self.bits {
+            false => RESPONSE_LENGTH::Short,
+            true => RESPONSE_LENGTH::Long,
+        }
+    }
+    #[doc = "Short response expected from card."]
+    #[inline(always)]
+    pub fn is_short(&self) -> bool {
+        *self == RESPONSE_LENGTH::Short
+    }
+    #[doc = "Long response expected from card."]
+    #[inline(always)]
+    pub fn is_long(&self) -> bool {
+        *self == RESPONSE_LENGTH::Long
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, RESPONSE_LENGTH>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Short response expected from card."]
+    #[inline(always)]
+    pub fn short(self) -> &'a mut REG::W {
+        self.variant(RESPONSE_LENGTH::Short)
+    }
+    #[doc = "Long response expected from card."]
+    #[inline(always)]
+    pub fn long(self) -> &'a mut REG::W {
+        self.variant(RESPONSE_LENGTH::Long)
+    }
+}
+#[doc = "0: Read from card; 1: Write to card. Don't care if no data is expected from card.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum READ_WRITE {
+    #[doc = "0: Read from card."]
+    Read  = 0,
+    #[doc = "1: Write to card."]
+    Write = 1,
+}
+impl From<READ_WRITE> for bool {
+    #[inline(always)]
+    fn from(variant: READ_WRITE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<READ_WRITE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> READ_WRITE {
+        match self.bits {
+            false => READ_WRITE::Read,
+            true => READ_WRITE::Write,
+        }
+    }
+    #[doc = "Read from card."]
+    #[inline(always)]
+    pub fn is_read(&self) -> bool {
+        *self == READ_WRITE::Read
+    }
+    #[doc = "Write to card."]
+    #[inline(always)]
+    pub fn is_write(&self) -> bool {
+        *self == READ_WRITE::Write
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, READ_WRITE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Read from card."]
+    #[inline(always)]
+    pub fn read(self) -> &'a mut REG::W {
+        self.variant(READ_WRITE::Read)
+    }
+    #[doc = "Write to card."]
+    #[inline(always)]
+    pub fn write(self) -> &'a mut REG::W {
+        self.variant(READ_WRITE::Write)
+    }
+}
+#[doc = "Block data transfer command; 1: Stream data transfer command. Don't care if no data expected.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TRANSFER_MODE {
+    #[doc = "0: Block data transfer command."]
+    Block  = 0,
+    #[doc = "1: Stream data transfer command."]
+    Stream = 1,
+}
+impl From<TRANSFER_MODE> for bool {
+    #[inline(always)]
+    fn from(variant: TRANSFER_MODE) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<TRANSFER_MODE> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> TRANSFER_MODE {
+        match self.bits {
+            false => TRANSFER_MODE::Block,
+            true => TRANSFER_MODE::Stream,
+        }
+    }
+    #[doc = "Block data transfer command."]
+    #[inline(always)]
+    pub fn is_block(&self) -> bool {
+        *self == TRANSFER_MODE::Block
+    }
+    #[doc = "Stream data transfer command."]
+    #[inline(always)]
+    pub fn is_stream(&self) -> bool {
+        *self == TRANSFER_MODE::Stream
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, TRANSFER_MODE>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Block data transfer command."]
+    #[inline(always)]
+    pub fn block(self) -> &'a mut REG::W {
+        self.variant(TRANSFER_MODE::Block)
+    }
+    #[doc = "Stream data transfer command."]
+    #[inline(always)]
+    pub fn stream(self) -> &'a mut REG::W {
+        self.variant(TRANSFER_MODE::Stream)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -26,8 +176,8 @@ impl R {
     }
     #[doc = "Bit 7 - 0: Short response expected from card; 1: Long response expected from card."]
     #[inline(always)]
-    pub fn response_length(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 7) & 1) != 0)
+    pub fn response_length(&self) -> crate::BitReader<RESPONSE_LENGTH> {
+        <crate::BitReader<RESPONSE_LENGTH>>::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 8 - 0: Do not check; 1: Check response CRC. Some of command responses do not return valid CRC bits. Software should disable CRC checks for those commands in order to disable CRC checking by controller."]
     #[inline(always)]
@@ -41,13 +191,13 @@ impl R {
     }
     #[doc = "Bit 10 - 0: Read from card; 1: Write to card. Don't care if no data is expected from card."]
     #[inline(always)]
-    pub fn read_write(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 10) & 1) != 0)
+    pub fn read_write(&self) -> crate::BitReader<READ_WRITE> {
+        <crate::BitReader<READ_WRITE>>::new(((self.bits >> 10) & 1) != 0)
     }
     #[doc = "Bit 11 - Block data transfer command; 1: Stream data transfer command. Don't care if no data expected."]
     #[inline(always)]
-    pub fn transfer_mode(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 11) & 1) != 0)
+    pub fn transfer_mode(&self) -> crate::BitReader<TRANSFER_MODE> {
+        <crate::BitReader<TRANSFER_MODE>>::new(((self.bits >> 11) & 1) != 0)
     }
     #[doc = "Bit 12 - 0: No stop command is sent at the end of data transfer; 1: Send stop command at the end of data transfer."]
     #[inline(always)]
@@ -119,8 +269,8 @@ impl W {
     }
     #[doc = "Bit 7 - 0: Short response expected from card; 1: Long response expected from card."]
     #[inline(always)]
-    pub fn response_length(&mut self) -> crate::BitWriter<'_, CMD_SPEC> {
-        <crate::BitWriter<'_, CMD_SPEC>>::new(self, 7)
+    pub fn response_length(&mut self) -> crate::BitWriter<'_, CMD_SPEC, RESPONSE_LENGTH> {
+        <crate::BitWriter<'_, CMD_SPEC, RESPONSE_LENGTH>>::new(self, 7)
     }
     #[doc = "Bit 8 - 0: Do not check; 1: Check response CRC. Some of command responses do not return valid CRC bits. Software should disable CRC checks for those commands in order to disable CRC checking by controller."]
     #[inline(always)]
@@ -134,13 +284,13 @@ impl W {
     }
     #[doc = "Bit 10 - 0: Read from card; 1: Write to card. Don't care if no data is expected from card."]
     #[inline(always)]
-    pub fn read_write(&mut self) -> crate::BitWriter<'_, CMD_SPEC> {
-        <crate::BitWriter<'_, CMD_SPEC>>::new(self, 10)
+    pub fn read_write(&mut self) -> crate::BitWriter<'_, CMD_SPEC, READ_WRITE> {
+        <crate::BitWriter<'_, CMD_SPEC, READ_WRITE>>::new(self, 10)
     }
     #[doc = "Bit 11 - Block data transfer command; 1: Stream data transfer command. Don't care if no data expected."]
     #[inline(always)]
-    pub fn transfer_mode(&mut self) -> crate::BitWriter<'_, CMD_SPEC> {
-        <crate::BitWriter<'_, CMD_SPEC>>::new(self, 11)
+    pub fn transfer_mode(&mut self) -> crate::BitWriter<'_, CMD_SPEC, TRANSFER_MODE> {
+        <crate::BitWriter<'_, CMD_SPEC, TRANSFER_MODE>>::new(self, 11)
     }
     #[doc = "Bit 12 - 0: No stop command is sent at the end of data transfer; 1: Send stop command at the end of data transfer."]
     #[inline(always)]

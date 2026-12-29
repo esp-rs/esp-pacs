@@ -8,6 +8,106 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IOMUX_CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal    = 0,
+    #[doc = "1: PLL_F80M_CLK."]
+    PllF80m = 1,
+}
+impl From<IOMUX_CLK_SRC> for bool {
+    #[inline(always)]
+    fn from(variant: IOMUX_CLK_SRC) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<IOMUX_CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> IOMUX_CLK_SRC {
+        match self.bits {
+            false => IOMUX_CLK_SRC::Xtal,
+            true => IOMUX_CLK_SRC::PllF80m,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == IOMUX_CLK_SRC::Xtal
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f80m(&self) -> bool {
+        *self == IOMUX_CLK_SRC::PllF80m
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, IOMUX_CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(IOMUX_CLK_SRC::Xtal)
+    }
+    #[doc = "PLL_F80M_CLK."]
+    #[inline(always)]
+    pub fn pll_f80m(self) -> &'a mut REG::W {
+        self.variant(IOMUX_CLK_SRC::PllF80m)
+    }
+}
+#[doc = "Reserved\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum H264CLK_SRC {
+    #[doc = "0: XTAL_CLK."]
+    Xtal     = 0,
+    #[doc = "1: PLL_F240M_CLK."]
+    PllF240m = 1,
+}
+impl From<H264CLK_SRC> for bool {
+    #[inline(always)]
+    fn from(variant: H264CLK_SRC) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<H264CLK_SRC> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> H264CLK_SRC {
+        match self.bits {
+            false => H264CLK_SRC::Xtal,
+            true => H264CLK_SRC::PllF240m,
+        }
+    }
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn is_xtal(&self) -> bool {
+        *self == H264CLK_SRC::Xtal
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn is_pll_f240m(&self) -> bool {
+        *self == H264CLK_SRC::PllF240m
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, H264CLK_SRC>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "XTAL_CLK."]
+    #[inline(always)]
+    pub fn xtal(self) -> &'a mut REG::W {
+        self.variant(H264CLK_SRC::Xtal)
+    }
+    #[doc = "PLL_F240M_CLK."]
+    #[inline(always)]
+    pub fn pll_f240m(self) -> &'a mut REG::W {
+        self.variant(H264CLK_SRC::PllF240m)
+    }
+}
 impl R {
     #[doc = r" Reads raw bits from register."]
     #[inline(always)]
@@ -21,8 +121,8 @@ impl R {
     }
     #[doc = "Bit 8 - Reserved"]
     #[inline(always)]
-    pub fn iomux_clk_src_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 8) & 1) != 0)
+    pub fn iomux_clk_src_sel(&self) -> crate::BitReader<IOMUX_CLK_SRC> {
+        <crate::BitReader<IOMUX_CLK_SRC>>::new(((self.bits >> 8) & 1) != 0)
     }
     #[doc = "Bit 9 - Reserved"]
     #[inline(always)]
@@ -36,8 +136,8 @@ impl R {
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]
-    pub fn h264_clk_src_sel(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 18) & 1) != 0)
+    pub fn h264_clk_src_sel(&self) -> crate::BitReader<H264CLK_SRC> {
+        <crate::BitReader<H264CLK_SRC>>::new(((self.bits >> 18) & 1) != 0)
     }
     #[doc = "Bit 19 - Reserved"]
     #[inline(always)]
@@ -74,8 +174,10 @@ impl W {
     }
     #[doc = "Bit 8 - Reserved"]
     #[inline(always)]
-    pub fn iomux_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC>>::new(self, 8)
+    pub fn iomux_clk_src_sel(
+        &mut self,
+    ) -> crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC, IOMUX_CLK_SRC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC, IOMUX_CLK_SRC>>::new(self, 8)
     }
     #[doc = "Bit 9 - Reserved"]
     #[inline(always)]
@@ -89,8 +191,8 @@ impl W {
     }
     #[doc = "Bit 18 - Reserved"]
     #[inline(always)]
-    pub fn h264_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC> {
-        <crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC>>::new(self, 18)
+    pub fn h264_clk_src_sel(&mut self) -> crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC, H264CLK_SRC> {
+        <crate::BitWriter<'_, PERI_CLK_CTRL26_SPEC, H264CLK_SRC>>::new(self, 18)
     }
     #[doc = "Bit 19 - Reserved"]
     #[inline(always)]
