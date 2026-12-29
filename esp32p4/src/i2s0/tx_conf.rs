@@ -12,10 +12,10 @@ pub struct W {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BIT_ORDER {
-    #[doc = "0: Do not reverse valid data bit order."]
-    Normal   = 0,
-    #[doc = "1: Reverse valid data bit order."]
-    Reversed = 1,
+    #[doc = "0: MSB first."]
+    MsbFirst = 0,
+    #[doc = "1: LSB first."]
+    LsbFirst = 1,
 }
 impl From<BIT_ORDER> for bool {
     #[inline(always)]
@@ -28,34 +28,34 @@ impl crate::BitReader<BIT_ORDER> {
     #[inline(always)]
     pub const fn variant(&self) -> BIT_ORDER {
         match self.bits {
-            false => BIT_ORDER::Normal,
-            true => BIT_ORDER::Reversed,
+            false => BIT_ORDER::MsbFirst,
+            true => BIT_ORDER::LsbFirst,
         }
     }
-    #[doc = "Do not reverse valid data bit order."]
+    #[doc = "MSB first."]
     #[inline(always)]
-    pub fn is_normal(&self) -> bool {
-        *self == BIT_ORDER::Normal
+    pub fn is_msb_first(&self) -> bool {
+        *self == BIT_ORDER::MsbFirst
     }
-    #[doc = "Reverse valid data bit order."]
+    #[doc = "LSB first."]
     #[inline(always)]
-    pub fn is_reversed(&self) -> bool {
-        *self == BIT_ORDER::Reversed
+    pub fn is_lsb_first(&self) -> bool {
+        *self == BIT_ORDER::LsbFirst
     }
 }
 impl<'a, REG> crate::BitWriter<'a, REG, BIT_ORDER>
 where
     REG: crate::RegisterSpec,
 {
-    #[doc = "Do not reverse valid data bit order."]
+    #[doc = "MSB first."]
     #[inline(always)]
-    pub fn normal(self) -> &'a mut REG::W {
-        self.variant(BIT_ORDER::Normal)
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::MsbFirst)
     }
-    #[doc = "Reverse valid data bit order."]
+    #[doc = "LSB first."]
     #[inline(always)]
-    pub fn reversed(self) -> &'a mut REG::W {
-        self.variant(BIT_ORDER::Reversed)
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::LsbFirst)
     }
 }
 impl R {

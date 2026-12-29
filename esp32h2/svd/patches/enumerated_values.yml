@@ -94,8 +94,8 @@ DMA:
 ECC:
   MULT_CONF:
     MOD_BASE:
-      ModN: [0, "Order of the base point (n)."]
-      ModP: [1, "Prime modulus of the curve (p)."]
+      OrderN: [0, "Order of the base point (n)."]
+      PrimeP: [1, "Prime modulus of the curve (p)."]
     WORK_MODE:
       PointMul: [0, "Affine point multiplication."]
       Verify: [2, "Affine point verification."]
@@ -360,6 +360,10 @@ PARL_IO:
       StartIncLenEnd: [4, "Positive pulse start (included) and bit-length end."]
       StartExcLenEnd: [5, "Positive pulse start (excluded) and bit-length end."]
   RX_DATA_CFG:
+    RX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Pack bits LSB first."]
+      MsbFirst: [1, "Pack bits MSB first."]
     RX_BUS_WID_SEL:
       Bits1: [0, "1-bit data bus."]
       Bits2: [1, "2-bit data bus."]
@@ -370,6 +374,10 @@ PARL_IO:
       DataLen: [0, "Generate EOF by configured data bit length."]
       ExternalEnable: [1, "Generate EOF by external enable signal."]
   TX_DATA_CFG:
+    TX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Unpack bits LSB first."]
+      MsbFirst: [1, "Unpack bits MSB first."]
     TX_BUS_WID_SEL:
       Bits1: [0, "1-bit data bus."]
       Bits2: [1, "2-bit data bus."]

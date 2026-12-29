@@ -64,13 +64,13 @@ where
 #[repr(u8)]
 pub enum BIT_NUM {
     #[doc = "0: 5 data bits."]
-    DataBits5 = 0,
+    Bits5 = 0,
     #[doc = "1: 6 data bits."]
-    DataBits6 = 1,
+    Bits6 = 1,
     #[doc = "2: 7 data bits."]
-    DataBits7 = 2,
+    Bits7 = 2,
     #[doc = "3: 8 data bits."]
-    DataBits8 = 3,
+    Bits8 = 3,
 }
 impl From<BIT_NUM> for u8 {
     #[inline(always)]
@@ -87,32 +87,32 @@ impl crate::FieldReader<BIT_NUM> {
     #[inline(always)]
     pub const fn variant(&self) -> BIT_NUM {
         match self.bits {
-            0 => BIT_NUM::DataBits5,
-            1 => BIT_NUM::DataBits6,
-            2 => BIT_NUM::DataBits7,
-            3 => BIT_NUM::DataBits8,
+            0 => BIT_NUM::Bits5,
+            1 => BIT_NUM::Bits6,
+            2 => BIT_NUM::Bits7,
+            3 => BIT_NUM::Bits8,
             _ => unreachable!(),
         }
     }
     #[doc = "5 data bits."]
     #[inline(always)]
-    pub fn is_data_bits5(&self) -> bool {
-        *self == BIT_NUM::DataBits5
+    pub fn is_bits5(&self) -> bool {
+        *self == BIT_NUM::Bits5
     }
     #[doc = "6 data bits."]
     #[inline(always)]
-    pub fn is_data_bits6(&self) -> bool {
-        *self == BIT_NUM::DataBits6
+    pub fn is_bits6(&self) -> bool {
+        *self == BIT_NUM::Bits6
     }
     #[doc = "7 data bits."]
     #[inline(always)]
-    pub fn is_data_bits7(&self) -> bool {
-        *self == BIT_NUM::DataBits7
+    pub fn is_bits7(&self) -> bool {
+        *self == BIT_NUM::Bits7
     }
     #[doc = "8 data bits."]
     #[inline(always)]
-    pub fn is_data_bits8(&self) -> bool {
-        *self == BIT_NUM::DataBits8
+    pub fn is_bits8(&self) -> bool {
+        *self == BIT_NUM::Bits8
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 2, BIT_NUM, crate::Safe>
@@ -122,23 +122,23 @@ where
 {
     #[doc = "5 data bits."]
     #[inline(always)]
-    pub fn data_bits5(self) -> &'a mut REG::W {
-        self.variant(BIT_NUM::DataBits5)
+    pub fn bits5(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits5)
     }
     #[doc = "6 data bits."]
     #[inline(always)]
-    pub fn data_bits6(self) -> &'a mut REG::W {
-        self.variant(BIT_NUM::DataBits6)
+    pub fn bits6(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits6)
     }
     #[doc = "7 data bits."]
     #[inline(always)]
-    pub fn data_bits7(self) -> &'a mut REG::W {
-        self.variant(BIT_NUM::DataBits7)
+    pub fn bits7(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits7)
     }
     #[doc = "8 data bits."]
     #[inline(always)]
-    pub fn data_bits8(self) -> &'a mut REG::W {
-        self.variant(BIT_NUM::DataBits8)
+    pub fn bits8(self) -> &'a mut REG::W {
+        self.variant(BIT_NUM::Bits8)
     }
 }
 #[doc = "Configures the number of stop bits.\\\\ 0: Invalid. No effect\\\\ 1: 1 bits\\\\ 2: 1.5 bits\\\\ 3: 2 bits\\\\\n\nValue on reset: 1"]
@@ -147,11 +147,11 @@ where
 #[repr(u8)]
 pub enum STOP_BIT_NUM {
     #[doc = "1: 1 stop bit."]
-    Stop1   = 1,
+    Bits1   = 1,
     #[doc = "2: 1.5 stop bits."]
-    Stop1_5 = 2,
+    Bits1_5 = 2,
     #[doc = "3: 2 stop bits."]
-    Stop2   = 3,
+    Bits2   = 3,
 }
 impl From<STOP_BIT_NUM> for u8 {
     #[inline(always)]
@@ -168,26 +168,26 @@ impl crate::FieldReader<STOP_BIT_NUM> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<STOP_BIT_NUM> {
         match self.bits {
-            1 => Some(STOP_BIT_NUM::Stop1),
-            2 => Some(STOP_BIT_NUM::Stop1_5),
-            3 => Some(STOP_BIT_NUM::Stop2),
+            1 => Some(STOP_BIT_NUM::Bits1),
+            2 => Some(STOP_BIT_NUM::Bits1_5),
+            3 => Some(STOP_BIT_NUM::Bits2),
             _ => None,
         }
     }
     #[doc = "1 stop bit."]
     #[inline(always)]
-    pub fn is_stop1(&self) -> bool {
-        *self == STOP_BIT_NUM::Stop1
+    pub fn is_bits1(&self) -> bool {
+        *self == STOP_BIT_NUM::Bits1
     }
     #[doc = "1.5 stop bits."]
     #[inline(always)]
-    pub fn is_stop1_5(&self) -> bool {
-        *self == STOP_BIT_NUM::Stop1_5
+    pub fn is_bits1_5(&self) -> bool {
+        *self == STOP_BIT_NUM::Bits1_5
     }
     #[doc = "2 stop bits."]
     #[inline(always)]
-    pub fn is_stop2(&self) -> bool {
-        *self == STOP_BIT_NUM::Stop2
+    pub fn is_bits2(&self) -> bool {
+        *self == STOP_BIT_NUM::Bits2
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 2, STOP_BIT_NUM>
@@ -197,18 +197,18 @@ where
 {
     #[doc = "1 stop bit."]
     #[inline(always)]
-    pub fn stop1(self) -> &'a mut REG::W {
-        self.variant(STOP_BIT_NUM::Stop1)
+    pub fn bits1(self) -> &'a mut REG::W {
+        self.variant(STOP_BIT_NUM::Bits1)
     }
     #[doc = "1.5 stop bits."]
     #[inline(always)]
-    pub fn stop1_5(self) -> &'a mut REG::W {
-        self.variant(STOP_BIT_NUM::Stop1_5)
+    pub fn bits1_5(self) -> &'a mut REG::W {
+        self.variant(STOP_BIT_NUM::Bits1_5)
     }
     #[doc = "2 stop bits."]
     #[inline(always)]
-    pub fn stop2(self) -> &'a mut REG::W {
-        self.variant(STOP_BIT_NUM::Stop2)
+    pub fn bits2(self) -> &'a mut REG::W {
+        self.variant(STOP_BIT_NUM::Bits2)
     }
 }
 impl R {

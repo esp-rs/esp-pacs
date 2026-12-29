@@ -14,13 +14,13 @@ pub struct W {
 #[repr(u8)]
 pub enum FIFO_MOD {
     #[doc = "0: 8/16-bit dual channel mode."]
-    Bits16dual = 0,
+    Dual16bit   = 0,
     #[doc = "1: 8/16-bit mono mode."]
-    Bits16mono = 1,
+    Single16bit = 1,
     #[doc = "2: 24/32-bit dual channel mode."]
-    Bits32dual = 2,
+    Dual32bit   = 2,
     #[doc = "3: 24/32-bit mono mode."]
-    Bits32mono = 3,
+    Single32bit = 3,
 }
 impl From<FIFO_MOD> for u8 {
     #[inline(always)]
@@ -37,32 +37,32 @@ impl crate::FieldReader<FIFO_MOD> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<FIFO_MOD> {
         match self.bits {
-            0 => Some(FIFO_MOD::Bits16dual),
-            1 => Some(FIFO_MOD::Bits16mono),
-            2 => Some(FIFO_MOD::Bits32dual),
-            3 => Some(FIFO_MOD::Bits32mono),
+            0 => Some(FIFO_MOD::Dual16bit),
+            1 => Some(FIFO_MOD::Single16bit),
+            2 => Some(FIFO_MOD::Dual32bit),
+            3 => Some(FIFO_MOD::Single32bit),
             _ => None,
         }
     }
     #[doc = "8/16-bit dual channel mode."]
     #[inline(always)]
-    pub fn is_bits16dual(&self) -> bool {
-        *self == FIFO_MOD::Bits16dual
+    pub fn is_dual16bit(&self) -> bool {
+        *self == FIFO_MOD::Dual16bit
     }
     #[doc = "8/16-bit mono mode."]
     #[inline(always)]
-    pub fn is_bits16mono(&self) -> bool {
-        *self == FIFO_MOD::Bits16mono
+    pub fn is_single16bit(&self) -> bool {
+        *self == FIFO_MOD::Single16bit
     }
     #[doc = "24/32-bit dual channel mode."]
     #[inline(always)]
-    pub fn is_bits32dual(&self) -> bool {
-        *self == FIFO_MOD::Bits32dual
+    pub fn is_dual32bit(&self) -> bool {
+        *self == FIFO_MOD::Dual32bit
     }
     #[doc = "24/32-bit mono mode."]
     #[inline(always)]
-    pub fn is_bits32mono(&self) -> bool {
-        *self == FIFO_MOD::Bits32mono
+    pub fn is_single32bit(&self) -> bool {
+        *self == FIFO_MOD::Single32bit
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 3, FIFO_MOD>
@@ -72,23 +72,23 @@ where
 {
     #[doc = "8/16-bit dual channel mode."]
     #[inline(always)]
-    pub fn bits16dual(self) -> &'a mut REG::W {
-        self.variant(FIFO_MOD::Bits16dual)
+    pub fn dual16bit(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Dual16bit)
     }
     #[doc = "8/16-bit mono mode."]
     #[inline(always)]
-    pub fn bits16mono(self) -> &'a mut REG::W {
-        self.variant(FIFO_MOD::Bits16mono)
+    pub fn single16bit(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Single16bit)
     }
     #[doc = "24/32-bit dual channel mode."]
     #[inline(always)]
-    pub fn bits32dual(self) -> &'a mut REG::W {
-        self.variant(FIFO_MOD::Bits32dual)
+    pub fn dual32bit(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Dual32bit)
     }
     #[doc = "24/32-bit mono mode."]
     #[inline(always)]
-    pub fn bits32mono(self) -> &'a mut REG::W {
-        self.variant(FIFO_MOD::Bits32mono)
+    pub fn single32bit(self) -> &'a mut REG::W {
+        self.variant(FIFO_MOD::Single32bit)
     }
 }
 impl R {

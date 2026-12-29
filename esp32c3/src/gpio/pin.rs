@@ -78,6 +78,56 @@ where
         self.variant(SYNC_BYPASS::PosEdge)
     }
 }
+#[doc = "set this bit to select pad driver. 1:open-drain. 0:normal.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PAD_DRIVER {
+    #[doc = "0: Normal push-pull output."]
+    Normal    = 0,
+    #[doc = "1: Open-drain output."]
+    OpenDrain = 1,
+}
+impl From<PAD_DRIVER> for bool {
+    #[inline(always)]
+    fn from(variant: PAD_DRIVER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PAD_DRIVER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PAD_DRIVER {
+        match self.bits {
+            false => PAD_DRIVER::Normal,
+            true => PAD_DRIVER::OpenDrain,
+        }
+    }
+    #[doc = "Normal push-pull output."]
+    #[inline(always)]
+    pub fn is_normal(&self) -> bool {
+        *self == PAD_DRIVER::Normal
+    }
+    #[doc = "Open-drain output."]
+    #[inline(always)]
+    pub fn is_open_drain(&self) -> bool {
+        *self == PAD_DRIVER::OpenDrain
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PAD_DRIVER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Normal push-pull output."]
+    #[inline(always)]
+    pub fn normal(self) -> &'a mut REG::W {
+        self.variant(PAD_DRIVER::Normal)
+    }
+    #[doc = "Open-drain output."]
+    #[inline(always)]
+    pub fn open_drain(self) -> &'a mut REG::W {
+        self.variant(PAD_DRIVER::OpenDrain)
+    }
+}
 #[doc = "set this value to choose interrupt mode. 0:disable GPIO interrupt. 1:trigger at posedge. 2:trigger at negedge. 3:trigger at any edge. 4:valid at low level. 5:valid at high level\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -200,8 +250,8 @@ impl R {
     }
     #[doc = "Bit 2 - set this bit to select pad driver. 1:open-drain. 0:normal."]
     #[inline(always)]
-    pub fn pad_driver(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
+    pub fn pad_driver(&self) -> crate::BitReader<PAD_DRIVER> {
+        <crate::BitReader<PAD_DRIVER>>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bits 3:4 - set GPIO input_sync1 signal mode. 0:disable. 1:trigger at negedge. 2or3:trigger at posedge."]
     #[inline(always)]
@@ -243,8 +293,8 @@ impl W {
     }
     #[doc = "Bit 2 - set this bit to select pad driver. 1:open-drain. 0:normal."]
     #[inline(always)]
-    pub fn pad_driver(&mut self) -> crate::BitWriter<'_, PIN_SPEC> {
-        <crate::BitWriter<'_, PIN_SPEC>>::new(self, 2)
+    pub fn pad_driver(&mut self) -> crate::BitWriter<'_, PIN_SPEC, PAD_DRIVER> {
+        <crate::BitWriter<'_, PIN_SPEC, PAD_DRIVER>>::new(self, 2)
     }
     #[doc = "Bits 3:4 - set GPIO input_sync1 signal mode. 0:disable. 1:trigger at negedge. 2or3:trigger at posedge."]
     #[inline(always)]

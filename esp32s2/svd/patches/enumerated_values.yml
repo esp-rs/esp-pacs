@@ -179,10 +179,10 @@ I2S0:
   FIFO_CONF:
     "TX_FIFO_MOD,RX_FIFO_MOD":
       _name: FifoMod
-      Bits16Dual: [0, "8/16-bit dual channel mode."]
-      Bits16Mono: [1, "8/16-bit mono mode."]
-      Bits32Dual: [2, "24/32-bit dual channel mode."]
-      Bits32Mono: [3, "24/32-bit mono mode."]
+      Dual16bit: [0, "8/16-bit dual channel mode."]
+      Single16bit: [1, "8/16-bit mono mode."]
+      Dual32bit: [2, "24/32-bit dual channel mode."]
+      Single32bit: [3, "24/32-bit mono mode."]
 
   LC_CONF:
     OUT_EOF_MODE:
@@ -346,10 +346,10 @@ SENS:
   SAR_DAC_CTRL2:
     "DAC_SCALE[12]":
       _name: DacScale
-      NoScale: [0, "No scaling (1x amplitude)."]
-      Half: [1, "Scale to 1/2 amplitude."]
-      Quarter: [2, "Scale to 1/4 amplitude."]
-      Eighth: [3, "Scale to 1/8 amplitude."]
+      Div1: [0, "No scaling (1x amplitude)."]
+      Div2: [1, "Scale to 1/2 amplitude."]
+      Div4: [2, "Scale to 1/4 amplitude."]
+      Div8: [3, "Scale to 1/8 amplitude."]
     "DAC_INV[12]":
       _name: DacInv
       None: [0, "Do not invert any bits."]

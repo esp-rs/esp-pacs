@@ -14,13 +14,13 @@ pub struct W {
 #[repr(u8)]
 pub enum SYNC_OUT_SEL {
     #[doc = "0: Sync input."]
-    SyncIn  = 0,
+    SyncIn = 0,
     #[doc = "1: Timer equals zero (TEZ)."]
-    Tez     = 1,
+    Tez    = 1,
     #[doc = "2: Timer equals period (TEP)."]
-    Tep     = 2,
+    Tep    = 2,
     #[doc = "3: Disable sync output (always 0)."]
-    Disable = 3,
+    None   = 3,
 }
 impl From<SYNC_OUT_SEL> for u8 {
     #[inline(always)]
@@ -40,7 +40,7 @@ impl crate::FieldReader<SYNC_OUT_SEL> {
             0 => SYNC_OUT_SEL::SyncIn,
             1 => SYNC_OUT_SEL::Tez,
             2 => SYNC_OUT_SEL::Tep,
-            3 => SYNC_OUT_SEL::Disable,
+            3 => SYNC_OUT_SEL::None,
             _ => unreachable!(),
         }
     }
@@ -61,8 +61,8 @@ impl crate::FieldReader<SYNC_OUT_SEL> {
     }
     #[doc = "Disable sync output (always 0)."]
     #[inline(always)]
-    pub fn is_disable(&self) -> bool {
-        *self == SYNC_OUT_SEL::Disable
+    pub fn is_none(&self) -> bool {
+        *self == SYNC_OUT_SEL::None
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 2, SYNC_OUT_SEL, crate::Safe>
@@ -87,8 +87,8 @@ where
     }
     #[doc = "Disable sync output (always 0)."]
     #[inline(always)]
-    pub fn disable(self) -> &'a mut REG::W {
-        self.variant(SYNC_OUT_SEL::Disable)
+    pub fn none(self) -> &'a mut REG::W {
+        self.variant(SYNC_OUT_SEL::None)
     }
 }
 #[doc = "\n\nValue on reset: 0"]

@@ -14,11 +14,11 @@ pub struct W {
 #[repr(u8)]
 pub enum SSP_SRC {
     #[doc = "0: SSP position is measured transmitter delay plus SSP_OFFSET."]
-    MeasAndOffset = 0,
+    MeasuredAndOffset = 0,
     #[doc = "1: SSP is not used."]
-    NoSsp         = 1,
+    Disabled          = 1,
     #[doc = "2: SSP position is SSP_OFFSET only (measured delay ignored)."]
-    OffsetOnly    = 2,
+    OffsetOnly        = 2,
 }
 impl From<SSP_SRC> for u8 {
     #[inline(always)]
@@ -35,21 +35,21 @@ impl crate::FieldReader<SSP_SRC> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<SSP_SRC> {
         match self.bits {
-            0 => Some(SSP_SRC::MeasAndOffset),
-            1 => Some(SSP_SRC::NoSsp),
+            0 => Some(SSP_SRC::MeasuredAndOffset),
+            1 => Some(SSP_SRC::Disabled),
             2 => Some(SSP_SRC::OffsetOnly),
             _ => None,
         }
     }
     #[doc = "SSP position is measured transmitter delay plus SSP_OFFSET."]
     #[inline(always)]
-    pub fn is_meas_and_offset(&self) -> bool {
-        *self == SSP_SRC::MeasAndOffset
+    pub fn is_measured_and_offset(&self) -> bool {
+        *self == SSP_SRC::MeasuredAndOffset
     }
     #[doc = "SSP is not used."]
     #[inline(always)]
-    pub fn is_no_ssp(&self) -> bool {
-        *self == SSP_SRC::NoSsp
+    pub fn is_disabled(&self) -> bool {
+        *self == SSP_SRC::Disabled
     }
     #[doc = "SSP position is SSP_OFFSET only (measured delay ignored)."]
     #[inline(always)]
@@ -64,13 +64,13 @@ where
 {
     #[doc = "SSP position is measured transmitter delay plus SSP_OFFSET."]
     #[inline(always)]
-    pub fn meas_and_offset(self) -> &'a mut REG::W {
-        self.variant(SSP_SRC::MeasAndOffset)
+    pub fn measured_and_offset(self) -> &'a mut REG::W {
+        self.variant(SSP_SRC::MeasuredAndOffset)
     }
     #[doc = "SSP is not used."]
     #[inline(always)]
-    pub fn no_ssp(self) -> &'a mut REG::W {
-        self.variant(SSP_SRC::NoSsp)
+    pub fn disabled(self) -> &'a mut REG::W {
+        self.variant(SSP_SRC::Disabled)
     }
     #[doc = "SSP position is SSP_OFFSET only (measured delay ignored)."]
     #[inline(always)]

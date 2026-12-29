@@ -14,17 +14,17 @@ pub struct W {
 #[repr(u8)]
 pub enum RX_PULSE_SUBMODE {
     #[doc = "0: Start pulse included, end pulse included."]
-    StartIncEndInc    = 0,
+    StartIncEndInc = 0,
     #[doc = "1: Start pulse included, end pulse excluded."]
-    StartIncEndExc    = 1,
+    StartIncEndExc = 1,
     #[doc = "2: Start pulse excluded, end pulse included."]
-    StartExcEndInc    = 2,
+    StartExcEndInc = 2,
     #[doc = "3: Start pulse excluded, end pulse excluded."]
-    StartExcEndExc    = 3,
+    StartExcEndExc = 3,
     #[doc = "4: Start pulse included, end by data length."]
-    StartIncLengthEnd = 4,
+    StartIncLenEnd = 4,
     #[doc = "5: Start pulse excluded, end by data length."]
-    StartExcLengthEnd = 5,
+    StartExcLenEnd = 5,
 }
 impl From<RX_PULSE_SUBMODE> for u8 {
     #[inline(always)]
@@ -45,8 +45,8 @@ impl crate::FieldReader<RX_PULSE_SUBMODE> {
             1 => Some(RX_PULSE_SUBMODE::StartIncEndExc),
             2 => Some(RX_PULSE_SUBMODE::StartExcEndInc),
             3 => Some(RX_PULSE_SUBMODE::StartExcEndExc),
-            4 => Some(RX_PULSE_SUBMODE::StartIncLengthEnd),
-            5 => Some(RX_PULSE_SUBMODE::StartExcLengthEnd),
+            4 => Some(RX_PULSE_SUBMODE::StartIncLenEnd),
+            5 => Some(RX_PULSE_SUBMODE::StartExcLenEnd),
             _ => None,
         }
     }
@@ -72,13 +72,13 @@ impl crate::FieldReader<RX_PULSE_SUBMODE> {
     }
     #[doc = "Start pulse included, end by data length."]
     #[inline(always)]
-    pub fn is_start_inc_length_end(&self) -> bool {
-        *self == RX_PULSE_SUBMODE::StartIncLengthEnd
+    pub fn is_start_inc_len_end(&self) -> bool {
+        *self == RX_PULSE_SUBMODE::StartIncLenEnd
     }
     #[doc = "Start pulse excluded, end by data length."]
     #[inline(always)]
-    pub fn is_start_exc_length_end(&self) -> bool {
-        *self == RX_PULSE_SUBMODE::StartExcLengthEnd
+    pub fn is_start_exc_len_end(&self) -> bool {
+        *self == RX_PULSE_SUBMODE::StartExcLenEnd
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 3, RX_PULSE_SUBMODE>
@@ -108,13 +108,13 @@ where
     }
     #[doc = "Start pulse included, end by data length."]
     #[inline(always)]
-    pub fn start_inc_length_end(self) -> &'a mut REG::W {
-        self.variant(RX_PULSE_SUBMODE::StartIncLengthEnd)
+    pub fn start_inc_len_end(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE::StartIncLenEnd)
     }
     #[doc = "Start pulse excluded, end by data length."]
     #[inline(always)]
-    pub fn start_exc_length_end(self) -> &'a mut REG::W {
-        self.variant(RX_PULSE_SUBMODE::StartExcLengthEnd)
+    pub fn start_exc_len_end(self) -> &'a mut REG::W {
+        self.variant(RX_PULSE_SUBMODE::StartExcLenEnd)
     }
 }
 #[doc = "Configures the rxd sampling mode. 0: external level enable mode 1: external pulse enable mode 2: internal software enable mode\n\nValue on reset: 0"]

@@ -8,6 +8,56 @@ pub struct R {
 pub struct W {
     bits: u32,
 }
+#[doc = "Write 1 to invert bit order of one byte sent from RX_FIFO to DMA.\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BIT_PACK_ORDER {
+    #[doc = "0: Pack bits LSB first."]
+    LsbFirst = 0,
+    #[doc = "1: Pack bits MSB first."]
+    MsbFirst = 1,
+}
+impl From<BIT_PACK_ORDER> for bool {
+    #[inline(always)]
+    fn from(variant: BIT_PACK_ORDER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<BIT_PACK_ORDER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> BIT_PACK_ORDER {
+        match self.bits {
+            false => BIT_PACK_ORDER::LsbFirst,
+            true => BIT_PACK_ORDER::MsbFirst,
+        }
+    }
+    #[doc = "Pack bits LSB first."]
+    #[inline(always)]
+    pub fn is_lsb_first(&self) -> bool {
+        *self == BIT_PACK_ORDER::LsbFirst
+    }
+    #[doc = "Pack bits MSB first."]
+    #[inline(always)]
+    pub fn is_msb_first(&self) -> bool {
+        *self == BIT_PACK_ORDER::MsbFirst
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, BIT_PACK_ORDER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Pack bits LSB first."]
+    #[inline(always)]
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_PACK_ORDER::LsbFirst)
+    }
+    #[doc = "Pack bits MSB first."]
+    #[inline(always)]
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_PACK_ORDER::MsbFirst)
+    }
+}
 #[doc = "Configures the rxd bus width. 0: bus width is 1. 1: bus width is 2. 2: bus width is 4. 3: bus width is 8.\n\nValue on reset: 3"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -104,8 +154,8 @@ impl R {
     }
     #[doc = "Bit 28 - Write 1 to invert bit order of one byte sent from RX_FIFO to DMA."]
     #[inline(always)]
-    pub fn rx_data_order_inv(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 28) & 1) != 0)
+    pub fn rx_data_order_inv(&self) -> crate::BitReader<BIT_PACK_ORDER> {
+        <crate::BitReader<BIT_PACK_ORDER>>::new(((self.bits >> 28) & 1) != 0)
     }
     #[doc = "Bits 29:31 - Configures the rxd bus width. 0: bus width is 1. 1: bus width is 2. 2: bus width is 4. 3: bus width is 8."]
     #[inline(always)]
@@ -127,8 +177,8 @@ impl W {
     }
     #[doc = "Bit 28 - Write 1 to invert bit order of one byte sent from RX_FIFO to DMA."]
     #[inline(always)]
-    pub fn rx_data_order_inv(&mut self) -> crate::BitWriter<'_, RX_DATA_CFG_SPEC> {
-        <crate::BitWriter<'_, RX_DATA_CFG_SPEC>>::new(self, 28)
+    pub fn rx_data_order_inv(&mut self) -> crate::BitWriter<'_, RX_DATA_CFG_SPEC, BIT_PACK_ORDER> {
+        <crate::BitWriter<'_, RX_DATA_CFG_SPEC, BIT_PACK_ORDER>>::new(self, 28)
     }
     #[doc = "Bits 29:31 - Configures the rxd bus width. 0: bus width is 1. 1: bus width is 2. 2: bus width is 4. 3: bus width is 8."]
     #[inline(always)]

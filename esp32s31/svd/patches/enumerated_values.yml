@@ -287,6 +287,30 @@ DMA2D:
       Size16x16: [2, "16x16 pixel macro block."]
       None: [3, "No macro block."]
 
+  "OUT_COLOR_CONVERT_CH%s":
+    OUT_COLOR_INPUT_SEL_CH:
+      _name: ColorInputSel
+      Rgb565ToRgb888: [0, "RGB565 to RGB888."]
+      Yuv422ToYuv444: [1, "YUV422 to YUV444."]
+      Other2Byte: [2, "Other 2-byte/pixel format."]
+      Other3Byte: [3, "Other 3-byte/pixel format."]
+      Disabled: [7, "Color space conversion disabled."]
+    OUT_COLOR_OUTPUT_SEL_CH:
+      _name: ColorOutputSel
+      Rgb888ToRgb565: [0, "RGB888 to RGB565."]
+      Yuv444ToYuv422: [1, "YUV444 to YUV422."]
+      Direct: [2, "Direct output."]
+
+  "OUT_SCRAMBLE_CH%s":
+    OUT_SCRAMBLE_SEL_PRE_CH:
+      _name: ScrambleOrder
+      Byte210: [0, "BYTE2-1-0 (identity)."]
+      Byte201: [1, "BYTE2-0-1."]
+      Byte102: [2, "BYTE1-0-2."]
+      Byte120: [3, "BYTE1-2-0."]
+      Byte021: [4, "BYTE0-2-1."]
+      Byte012: [5, "BYTE0-1-2."]
+
   "IN_PERI_SEL_CH%s":
     IN_PERI_SEL_CH:
       _name: InPeriSel
@@ -1095,18 +1119,24 @@ PPA:
       Yuyv: [2, "YUYV."]
       Yvyu: [3, "YVYU."]
 
+  SRM_BYTE_ORDER:
+    SRM_BK_SIZE_SEL:
+      _name: MacroBlockSize
+      Size32x32: [0, "32x32 pixel macro block."]
+      Size16x16: [1, "16x16 pixel macro block."]
+
   SRM_FIX_ALPHA:
     SRM_RX_ALPHA_MOD:
       _name: AlphaMod
       NoChange: [0, "Do not modify alpha value."]
-      FixValue: [1, "Replace alpha value with fixed value."]
+      Replace: [1, "Replace alpha value with fixed value."]
       Scale: [2, "Scale alpha value by fixed value / 256."]
 
   BLEND_FIX_ALPHA:
     "BLEND[01]_RX_ALPHA_MOD":
       _name: AlphaMod
       NoChange: [0, "Do not modify alpha value."]
-      FixValue: [1, "Replace alpha value with fixed value."]
+      Replace: [1, "Replace alpha value with fixed value."]
       Scale: [2, "Scale alpha value by fixed value / 256."]
 
   SRM_SCAL_ROTATE:
@@ -1228,6 +1258,11 @@ TWAI0:
       MeasuredAndOffset: [0, "Measured transmitter delay plus SSP_OFFSET."]
       Disabled: [1, "Secondary sampling point disabled."]
       OffsetOnly: [2, "SSP_OFFSET only (ignore measured transmitter delay)."]
+
+  TIMER_CFG:
+    TIMER_UP_DN:
+      CountDown: [0, "Timer counts down."]
+      CountUp: [1, "Timer counts up."]
 
 "UART0,LP_UART":
   CONF0:

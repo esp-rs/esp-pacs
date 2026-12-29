@@ -12,10 +12,10 @@ pub struct W {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TX_BIT_ORDER {
-    #[doc = "0: Do not reverse output bit order."]
-    Normal  = 0,
-    #[doc = "1: Reverse output bit order."]
-    Reverse = 1,
+    #[doc = "0: MSB first."]
+    MsbFirst = 0,
+    #[doc = "1: LSB first."]
+    LsbFirst = 1,
 }
 impl From<TX_BIT_ORDER> for bool {
     #[inline(always)]
@@ -28,34 +28,34 @@ impl crate::BitReader<TX_BIT_ORDER> {
     #[inline(always)]
     pub const fn variant(&self) -> TX_BIT_ORDER {
         match self.bits {
-            false => TX_BIT_ORDER::Normal,
-            true => TX_BIT_ORDER::Reverse,
+            false => TX_BIT_ORDER::MsbFirst,
+            true => TX_BIT_ORDER::LsbFirst,
         }
     }
-    #[doc = "Do not reverse output bit order."]
+    #[doc = "MSB first."]
     #[inline(always)]
-    pub fn is_normal(&self) -> bool {
-        *self == TX_BIT_ORDER::Normal
+    pub fn is_msb_first(&self) -> bool {
+        *self == TX_BIT_ORDER::MsbFirst
     }
-    #[doc = "Reverse output bit order."]
+    #[doc = "LSB first."]
     #[inline(always)]
-    pub fn is_reverse(&self) -> bool {
-        *self == TX_BIT_ORDER::Reverse
+    pub fn is_lsb_first(&self) -> bool {
+        *self == TX_BIT_ORDER::LsbFirst
     }
 }
 impl<'a, REG> crate::BitWriter<'a, REG, TX_BIT_ORDER>
 where
     REG: crate::RegisterSpec,
 {
-    #[doc = "Do not reverse output bit order."]
+    #[doc = "MSB first."]
     #[inline(always)]
-    pub fn normal(self) -> &'a mut REG::W {
-        self.variant(TX_BIT_ORDER::Normal)
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(TX_BIT_ORDER::MsbFirst)
     }
-    #[doc = "Reverse output bit order."]
+    #[doc = "LSB first."]
     #[inline(always)]
-    pub fn reverse(self) -> &'a mut REG::W {
-        self.variant(TX_BIT_ORDER::Reverse)
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(TX_BIT_ORDER::LsbFirst)
     }
 }
 impl R {

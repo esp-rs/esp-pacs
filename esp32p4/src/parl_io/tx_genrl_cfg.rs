@@ -13,9 +13,9 @@ pub struct W {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TX_EOF_GEN_SEL {
     #[doc = "0: Generate TX EOF by configured data bit length."]
-    DataLength = 0,
+    DataLen = 0,
     #[doc = "1: Generate TX EOF by GDMA EOF signal."]
-    DmaEof     = 1,
+    DmaEof  = 1,
 }
 impl From<TX_EOF_GEN_SEL> for bool {
     #[inline(always)]
@@ -28,14 +28,14 @@ impl crate::BitReader<TX_EOF_GEN_SEL> {
     #[inline(always)]
     pub const fn variant(&self) -> TX_EOF_GEN_SEL {
         match self.bits {
-            false => TX_EOF_GEN_SEL::DataLength,
+            false => TX_EOF_GEN_SEL::DataLen,
             true => TX_EOF_GEN_SEL::DmaEof,
         }
     }
     #[doc = "Generate TX EOF by configured data bit length."]
     #[inline(always)]
-    pub fn is_data_length(&self) -> bool {
-        *self == TX_EOF_GEN_SEL::DataLength
+    pub fn is_data_len(&self) -> bool {
+        *self == TX_EOF_GEN_SEL::DataLen
     }
     #[doc = "Generate TX EOF by GDMA EOF signal."]
     #[inline(always)]
@@ -49,8 +49,8 @@ where
 {
     #[doc = "Generate TX EOF by configured data bit length."]
     #[inline(always)]
-    pub fn data_length(self) -> &'a mut REG::W {
-        self.variant(TX_EOF_GEN_SEL::DataLength)
+    pub fn data_len(self) -> &'a mut REG::W {
+        self.variant(TX_EOF_GEN_SEL::DataLen)
     }
     #[doc = "Generate TX EOF by GDMA EOF signal."]
     #[inline(always)]

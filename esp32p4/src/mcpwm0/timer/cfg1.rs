@@ -14,15 +14,15 @@ pub struct W {
 #[repr(u8)]
 pub enum TIMER_START {
     #[doc = "0: Stop timer at TEZ."]
-    StopAtTez     = 0,
+    StopAtTez      = 0,
     #[doc = "1: Stop timer at TEP."]
-    StopAtTep     = 1,
+    StopAtTep      = 1,
     #[doc = "2: Run timer continuously."]
-    Run           = 2,
+    StartFreeRun   = 2,
     #[doc = "3: Start and stop at next TEZ."]
-    StopAtNextTez = 3,
+    StartStopAtTez = 3,
     #[doc = "4: Start and stop at next TEP."]
-    StopAtNextTep = 4,
+    StartStopAtTep = 4,
 }
 impl From<TIMER_START> for u8 {
     #[inline(always)]
@@ -41,9 +41,9 @@ impl crate::FieldReader<TIMER_START> {
         match self.bits {
             0 => Some(TIMER_START::StopAtTez),
             1 => Some(TIMER_START::StopAtTep),
-            2 => Some(TIMER_START::Run),
-            3 => Some(TIMER_START::StopAtNextTez),
-            4 => Some(TIMER_START::StopAtNextTep),
+            2 => Some(TIMER_START::StartFreeRun),
+            3 => Some(TIMER_START::StartStopAtTez),
+            4 => Some(TIMER_START::StartStopAtTep),
             _ => None,
         }
     }
@@ -59,18 +59,18 @@ impl crate::FieldReader<TIMER_START> {
     }
     #[doc = "Run timer continuously."]
     #[inline(always)]
-    pub fn is_run(&self) -> bool {
-        *self == TIMER_START::Run
+    pub fn is_start_free_run(&self) -> bool {
+        *self == TIMER_START::StartFreeRun
     }
     #[doc = "Start and stop at next TEZ."]
     #[inline(always)]
-    pub fn is_stop_at_next_tez(&self) -> bool {
-        *self == TIMER_START::StopAtNextTez
+    pub fn is_start_stop_at_tez(&self) -> bool {
+        *self == TIMER_START::StartStopAtTez
     }
     #[doc = "Start and stop at next TEP."]
     #[inline(always)]
-    pub fn is_stop_at_next_tep(&self) -> bool {
-        *self == TIMER_START::StopAtNextTep
+    pub fn is_start_stop_at_tep(&self) -> bool {
+        *self == TIMER_START::StartStopAtTep
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 3, TIMER_START>
@@ -90,18 +90,18 @@ where
     }
     #[doc = "Run timer continuously."]
     #[inline(always)]
-    pub fn run(self) -> &'a mut REG::W {
-        self.variant(TIMER_START::Run)
+    pub fn start_free_run(self) -> &'a mut REG::W {
+        self.variant(TIMER_START::StartFreeRun)
     }
     #[doc = "Start and stop at next TEZ."]
     #[inline(always)]
-    pub fn stop_at_next_tez(self) -> &'a mut REG::W {
-        self.variant(TIMER_START::StopAtNextTez)
+    pub fn start_stop_at_tez(self) -> &'a mut REG::W {
+        self.variant(TIMER_START::StartStopAtTez)
     }
     #[doc = "Start and stop at next TEP."]
     #[inline(always)]
-    pub fn stop_at_next_tep(self) -> &'a mut REG::W {
-        self.variant(TIMER_START::StopAtNextTep)
+    pub fn start_stop_at_tep(self) -> &'a mut REG::W {
+        self.variant(TIMER_START::StartStopAtTep)
     }
 }
 #[doc = "Configures the working mode of PWM timer%s.\\\\0: Freeze\\\\1: Increase mode\\\\2: Decrease mode\\\\3: Up-down mode\n\nValue on reset: 0"]

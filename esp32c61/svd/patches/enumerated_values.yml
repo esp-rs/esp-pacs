@@ -76,8 +76,8 @@ DMA:
 ECC:
   MULT_CONF:
     MOD_BASE:
-      Order: [0, "Curve order n (order of base point)."]
-      Prime: [1, "Curve prime modulus p."]
+      OrderN: [0, "Curve order n (order of base point)."]
+      PrimeP: [1, "Curve prime modulus p."]
     WORK_MODE:
       PointMul: [0, "Affine point multiplication mode."]
       Verify: [2, "Affine point verification mode."]

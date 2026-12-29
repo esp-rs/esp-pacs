@@ -101,10 +101,24 @@ BITSCRAMBLER:
       IgnoreReadData: [1, "Ignore read data wait condition (dummy read)."]
 
 DMA:
+  "IN_CONF0_CH%s":
+    IN_DATA_BURST_MODE_SEL:
+      _name: BurstMode
+      Single: [0, "Single transfer (no burst)."]
+      Incr4: [1, "INCR4 burst transfer (16 bytes)."]
+      Incr8: [2, "INCR8 burst transfer (32 bytes)."]
+      Incr16: [3, "INCR16 burst transfer (64 bytes)."]
+
   "OUT_CONF0_CH%s":
     OUT_EOF_MODE:
       PushToFifo: [0, "Generate EOF flag when data is pushed into TX FIFO."]
       PopFromFifo: [1, "Generate EOF flag when data is popped from TX FIFO."]
+    OUT_DATA_BURST_MODE_SEL:
+      _name: BurstMode
+      Single: [0, "Single transfer (no burst)."]
+      Incr4: [1, "INCR4 burst transfer (16 bytes)."]
+      Incr8: [2, "INCR8 burst transfer (32 bytes)."]
+      Incr16: [3, "INCR16 burst transfer (64 bytes)."]
 
   "IN_PERI_SEL_CH%s":
     PERI_IN_SEL:
@@ -536,6 +550,10 @@ PARL_IO:
       StartExcLenEnd: [5, "Pulse start (data excluded) and length end."]
 
   RX_DATA_CFG:
+    RX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Pack bits LSB first."]
+      MsbFirst: [1, "Pack bits MSB first."]
     RX_BUS_WID_SEL:
       _name: BusWidth
       Bits1: [0, "1-bit data bus."]
@@ -549,6 +567,10 @@ PARL_IO:
       ExternalEnable: [1, "Generate GDMA SUC EOF by external enable signal."]
 
   TX_DATA_CFG:
+    TX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Unpack bits LSB first."]
+      MsbFirst: [1, "Unpack bits MSB first."]
     TX_BUS_WID_SEL:
       _name: BusWidth
       Bits1: [0, "1-bit data bus."]
@@ -576,6 +598,12 @@ PCR:
       RcFast: [1, "RC_FAST_CLK."]
       PllF160m: [2, "PLL_F160M_CLK."]
       PllF240m: [3, "PLL_F240M_CLK."]
+
+  "UART?_SCLK_CONF":
+    SCLK_SEL:
+      Xtal: [0, "XTAL_CLK."]
+      RcFast: [1, "RC_FAST_CLK."]
+      PllF80m: [2, "PLL_F80M_CLK."]
 
   I2C0_SCLK_CONF:
     I2C_SCLK_SEL:
@@ -656,6 +684,13 @@ RMT:
     MEM_OWNER:
       Sw: [0, "APB bus (software) owns the channel RAM block."]
       Hw: [1, "RMT receiver (hardware) owns the channel RAM block."]
+
+SHA:
+  MODE:
+    MODE:
+      Sha1: [0, "SHA-1."]
+      Sha224: [1, "SHA-224."]
+      Sha256: [2, "SHA-256."]
 
 SPI2:
   CTRL:

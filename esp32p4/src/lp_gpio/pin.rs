@@ -14,17 +14,17 @@ pub struct W {
 #[repr(u8)]
 pub enum INT_TYPE {
     #[doc = "0: LP GPIO interrupt disabled."]
-    Disabled    = 0,
+    Disable   = 0,
     #[doc = "1: Rising edge trigger."]
-    RisingEdge  = 1,
+    PosEdge   = 1,
     #[doc = "2: Falling edge trigger."]
-    FallingEdge = 2,
+    NegEdge   = 2,
     #[doc = "3: Any edge trigger."]
-    AnyEdge     = 3,
+    AnyEdge   = 3,
     #[doc = "4: Low level trigger."]
-    LowLevel    = 4,
+    LowLevel  = 4,
     #[doc = "5: High level trigger."]
-    HighLevel   = 5,
+    HighLevel = 5,
 }
 impl From<INT_TYPE> for u8 {
     #[inline(always)]
@@ -41,9 +41,9 @@ impl crate::FieldReader<INT_TYPE> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<INT_TYPE> {
         match self.bits {
-            0 => Some(INT_TYPE::Disabled),
-            1 => Some(INT_TYPE::RisingEdge),
-            2 => Some(INT_TYPE::FallingEdge),
+            0 => Some(INT_TYPE::Disable),
+            1 => Some(INT_TYPE::PosEdge),
+            2 => Some(INT_TYPE::NegEdge),
             3 => Some(INT_TYPE::AnyEdge),
             4 => Some(INT_TYPE::LowLevel),
             5 => Some(INT_TYPE::HighLevel),
@@ -52,18 +52,18 @@ impl crate::FieldReader<INT_TYPE> {
     }
     #[doc = "LP GPIO interrupt disabled."]
     #[inline(always)]
-    pub fn is_disabled(&self) -> bool {
-        *self == INT_TYPE::Disabled
+    pub fn is_disable(&self) -> bool {
+        *self == INT_TYPE::Disable
     }
     #[doc = "Rising edge trigger."]
     #[inline(always)]
-    pub fn is_rising_edge(&self) -> bool {
-        *self == INT_TYPE::RisingEdge
+    pub fn is_pos_edge(&self) -> bool {
+        *self == INT_TYPE::PosEdge
     }
     #[doc = "Falling edge trigger."]
     #[inline(always)]
-    pub fn is_falling_edge(&self) -> bool {
-        *self == INT_TYPE::FallingEdge
+    pub fn is_neg_edge(&self) -> bool {
+        *self == INT_TYPE::NegEdge
     }
     #[doc = "Any edge trigger."]
     #[inline(always)]
@@ -88,18 +88,18 @@ where
 {
     #[doc = "LP GPIO interrupt disabled."]
     #[inline(always)]
-    pub fn disabled(self) -> &'a mut REG::W {
-        self.variant(INT_TYPE::Disabled)
+    pub fn disable(self) -> &'a mut REG::W {
+        self.variant(INT_TYPE::Disable)
     }
     #[doc = "Rising edge trigger."]
     #[inline(always)]
-    pub fn rising_edge(self) -> &'a mut REG::W {
-        self.variant(INT_TYPE::RisingEdge)
+    pub fn pos_edge(self) -> &'a mut REG::W {
+        self.variant(INT_TYPE::PosEdge)
     }
     #[doc = "Falling edge trigger."]
     #[inline(always)]
-    pub fn falling_edge(self) -> &'a mut REG::W {
-        self.variant(INT_TYPE::FallingEdge)
+    pub fn neg_edge(self) -> &'a mut REG::W {
+        self.variant(INT_TYPE::NegEdge)
     }
     #[doc = "Any edge trigger."]
     #[inline(always)]

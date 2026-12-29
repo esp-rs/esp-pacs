@@ -235,7 +235,7 @@ MCPWM0:
       _name: Start
       StopAtTez: [0, "Stop at TEZ."]
       StopAtTep: [1, "Stop at TEP."]
-      StartRun: [2, "Start and run continuously."]
+      StartFreeRun: [2, "Start and run continuously."]
       StartStopAtTez: [3, "Start and stop at next TEZ."]
       StartStopAtTep: [4, "Start and stop at next TEP."]
     "TIMER?_MOD":
@@ -250,7 +250,7 @@ MCPWM0:
       SyncIn: [0, "Sync input."]
       Tez: [1, "Timer equals zero (TEZ)."]
       Tep: [2, "Timer equals period (TEP)."]
-      Disable: [3, "Disable sync output (always 0)."]
+      None: [3, "Disable sync output (always 0)."]
     "TIMER?_PHASE_DIRECTION":
       _name: PhaseDirection
       Increase: [0, "Increase direction."]
@@ -258,8 +258,8 @@ MCPWM0:
   "TIMER?_STATUS":
     "TIMER?_DIRECTION":
       _name: Direction
-      Increment: [0, "Counting up."]
-      Decrement: [1, "Counting down."]
+      Increase: [0, "Counting up."]
+      Decrease: [1, "Counting down."]
   TIMER_SYNCI_CFG:
     "TIMER?_SYNCISEL":
       _name: TimerSyncInSel

@@ -166,6 +166,9 @@ ECDSA:
 
 GPIO:
   "PIN%s":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       Disable: [0, "Disable GPIO interrupt."]
       PosEdge: [1, "Trigger on rising edge."]
@@ -330,6 +333,9 @@ LP_CLKRST:
 
 LP_GPIO:
   "PIN%s":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       Disable: [0, "Disable LP GPIO interrupt."]
       PosEdge: [1, "Trigger on rising edge."]
@@ -486,6 +492,10 @@ PARL_IO:
       StartExcLenEnd: [5, "Positive pulse start (data excluded) and length end."]
 
   RX_DATA_CFG:
+    RX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Pack bits LSB first."]
+      MsbFirst: [1, "Pack bits MSB first."]
     RX_BUS_WID_SEL:
       Bits1: [0, "1-bit bus width."]
       Bits2: [1, "2-bit bus width."]
@@ -498,6 +508,10 @@ PARL_IO:
       ExternalEnable: [1, "Generate RX EOF by external enable signal becoming inactive."]
 
   TX_DATA_CFG:
+    TX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Unpack bits LSB first."]
+      MsbFirst: [1, "Unpack bits MSB first."]
     TX_BUS_WID_SEL:
       Bits1: [0, "1-bit bus width."]
       Bits2: [1, "2-bit bus width."]
@@ -757,23 +771,23 @@ TWAI0:
   ERR_CAPT_RETR_CTR_ALC_TS_INFO:
     ERR_POS:
       Sof: [0, "Error in start of frame."]
-      Arb: [1, "Error in arbitration field."]
-      Ctrl: [2, "Error in control field."]
+      Arbitration: [1, "Error in arbitration field."]
+      Control: [2, "Error in control field."]
       Data: [3, "Error in data field."]
       Crc: [4, "Error in CRC field."]
       Ack: [5, "Error in CRC delimiter, ACK field, or ACK delimiter."]
       Eof: [6, "Error in end of frame field."]
-      Err: [7, "Error during error frame."]
-      Ovrl: [8, "Error in overload frame."]
+      ErrorFrame: [7, "Error during error frame."]
+      OverloadFrame: [8, "Error in overload frame."]
       Other: [31, "Error at other position (or reset default)."]
     ERR_TYPE:
-      BitErr: [0, "Bit error."]
-      CrcErr: [1, "CRC error."]
-      FrmErr: [2, "Form error."]
-      AckErr: [3, "ACK error."]
-      StufErr: [4, "Stuff error."]
+      BitError: [0, "Bit error."]
+      CrcError: [1, "CRC error."]
+      FormError: [2, "Form error."]
+      AckError: [3, "ACK error."]
+      StuffError: [4, "Stuff error."]
     ALC_ID_FIELD:
-      None: [0, "Arbitration was not lost since last reset."]
+      NotLost: [0, "Arbitration was not lost since last reset."]
       BaseId: [1, "Arbitration lost during base identifier."]
       SrrRtr: [2, "Arbitration lost during SRR/RTR bit after base identifier."]
       Ide: [3, "Arbitration lost during IDE bit."]
@@ -782,8 +796,8 @@ TWAI0:
 
   TRV_DELAY_SSP_CFG:
     SSP_SRC:
-      MeasAndOffset: [0, "SSP position is measured transmitter delay plus SSP_OFFSET."]
-      NoSsp: [1, "SSP is not used."]
+      MeasuredAndOffset: [0, "SSP position is measured transmitter delay plus SSP_OFFSET."]
+      Disabled: [1, "SSP is not used."]
       OffsetOnly: [2, "SSP position is SSP_OFFSET only (measured delay ignored)."]
 
   TIMER_CFG:
@@ -797,19 +811,19 @@ UART0:
       Even: [0, "Even parity."]
       Odd: [1, "Odd parity."]
     BIT_NUM:
-      DataBits5: [0, "5 data bits."]
-      DataBits6: [1, "6 data bits."]
-      DataBits7: [2, "7 data bits."]
-      DataBits8: [3, "8 data bits."]
+      Bits5: [0, "5 data bits."]
+      Bits6: [1, "6 data bits."]
+      Bits7: [2, "7 data bits."]
+      Bits8: [3, "8 data bits."]
     STOP_BIT_NUM:
-      Stop1: [1, "1 stop bit."]
-      Stop1_5: [2, "1.5 stop bits."]
-      Stop2: [3, "2 stop bits."]
+      Bits1: [1, "1 stop bit."]
+      Bits1_5: [2, "1.5 stop bits."]
+      Bits2: [3, "2 stop bits."]
 
   SLEEP_CONF2:
     WK_MODE_SEL:
-      ActiveThresh: [0, "Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
-      FifoThresh: [1, "Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
+      ActiveThreshold: [0, "Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
+      FifoThreshold: [1, "Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
       StartBit: [2, "Wake up when RXD detects a start bit."]
       CharSeq: [3, "Wake up when received data matches the configured character sequence."]
 

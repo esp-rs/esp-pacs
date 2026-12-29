@@ -16,7 +16,7 @@ pub enum PDM_SHIFT {
     #[doc = "0: Right-shift by 1 (divide by 2)."]
     Div2 = 0,
     #[doc = "1: No shift (multiply by 1)."]
-    None = 1,
+    Mul1 = 1,
     #[doc = "2: Left-shift by 1 (multiply by 2)."]
     Mul2 = 2,
     #[doc = "3: Left-shift by 2 (multiply by 4)."]
@@ -38,7 +38,7 @@ impl crate::FieldReader<PDM_SHIFT> {
     pub const fn variant(&self) -> PDM_SHIFT {
         match self.bits {
             0 => PDM_SHIFT::Div2,
-            1 => PDM_SHIFT::None,
+            1 => PDM_SHIFT::Mul1,
             2 => PDM_SHIFT::Mul2,
             3 => PDM_SHIFT::Mul4,
             _ => unreachable!(),
@@ -51,8 +51,8 @@ impl crate::FieldReader<PDM_SHIFT> {
     }
     #[doc = "No shift (multiply by 1)."]
     #[inline(always)]
-    pub fn is_none(&self) -> bool {
-        *self == PDM_SHIFT::None
+    pub fn is_mul1(&self) -> bool {
+        *self == PDM_SHIFT::Mul1
     }
     #[doc = "Left-shift by 1 (multiply by 2)."]
     #[inline(always)]
@@ -77,8 +77,8 @@ where
     }
     #[doc = "No shift (multiply by 1)."]
     #[inline(always)]
-    pub fn none(self) -> &'a mut REG::W {
-        self.variant(PDM_SHIFT::None)
+    pub fn mul1(self) -> &'a mut REG::W {
+        self.variant(PDM_SHIFT::Mul1)
     }
     #[doc = "Left-shift by 1 (multiply by 2)."]
     #[inline(always)]

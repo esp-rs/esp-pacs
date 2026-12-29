@@ -101,6 +101,9 @@ ECC:
 
 GPIO:
   "PIN%s":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       Disable: [0, "Disable GPIO interrupt."]
       PosEdge: [1, "Trigger on rising edge."]
@@ -241,6 +244,9 @@ LP_CLKRST:
 
 LP_IO:
   "PIN?":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       Disable: [0, "Disable LP GPIO interrupt."]
       PosEdge: [1, "Trigger on rising edge."]

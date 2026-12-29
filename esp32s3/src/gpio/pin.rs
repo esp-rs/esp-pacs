@@ -14,7 +14,7 @@ pub struct W {
 #[repr(u8)]
 pub enum SYNC_BYPASS {
     #[doc = "0: No synchronization (bypass)."]
-    Bypass  = 0,
+    Disable = 0,
     #[doc = "1: Synchronized on APB clock falling edge."]
     NegEdge = 1,
     #[doc = "2: Synchronized on APB clock rising edge."]
@@ -35,7 +35,7 @@ impl crate::FieldReader<SYNC_BYPASS> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<SYNC_BYPASS> {
         match self.bits {
-            0 => Some(SYNC_BYPASS::Bypass),
+            0 => Some(SYNC_BYPASS::Disable),
             1 => Some(SYNC_BYPASS::NegEdge),
             2 => Some(SYNC_BYPASS::PosEdge),
             _ => None,
@@ -43,8 +43,8 @@ impl crate::FieldReader<SYNC_BYPASS> {
     }
     #[doc = "No synchronization (bypass)."]
     #[inline(always)]
-    pub fn is_bypass(&self) -> bool {
-        *self == SYNC_BYPASS::Bypass
+    pub fn is_disable(&self) -> bool {
+        *self == SYNC_BYPASS::Disable
     }
     #[doc = "Synchronized on APB clock falling edge."]
     #[inline(always)]
@@ -64,8 +64,8 @@ where
 {
     #[doc = "No synchronization (bypass)."]
     #[inline(always)]
-    pub fn bypass(self) -> &'a mut REG::W {
-        self.variant(SYNC_BYPASS::Bypass)
+    pub fn disable(self) -> &'a mut REG::W {
+        self.variant(SYNC_BYPASS::Disable)
     }
     #[doc = "Synchronized on APB clock falling edge."]
     #[inline(always)]

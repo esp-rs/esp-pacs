@@ -12,6 +12,12 @@ APB_SARADC:
     CLK_SEL:
       RcFast: [0, "RC_FAST_CLK."]
       Xtal: [1, "XTAL_CLK."]
+  ONETIME_SAMPLE:
+    ONETIME_ATTEN:
+      Db0: [0, "0 dB attenuation."]
+      Db2_5: [1, "2.5 dB attenuation."]
+      Db6: [2, "6 dB attenuation."]
+      Db12: [3, "12 dB attenuation."]
 
 DMA:
   OUT_CONF0_CH0:
@@ -59,6 +65,9 @@ EFUSE:
 
 GPIO:
   "PIN*":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       Disable: [0, "Disable GPIO interrupt."]
       PosEdge: [1, "Trigger on rising edge."]
@@ -74,6 +83,9 @@ GPIO:
 
 I2C0:
   CTR:
+    MS_MODE:
+      Slave: [0, "Slave mode."]
+      Master: [1, "Master mode."]
     "TX_LSB_FIRST,RX_LSB_FIRST":
       _name: BitOrder
       MsbFirst: [0, "MSB first."]

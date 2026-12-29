@@ -11,6 +11,56 @@ pub struct W {
 #[doc = "need des\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PAD_DRIVER {
+    #[doc = "0: Normal push-pull output."]
+    Normal    = 0,
+    #[doc = "1: Open-drain output."]
+    OpenDrain = 1,
+}
+impl From<PAD_DRIVER> for bool {
+    #[inline(always)]
+    fn from(variant: PAD_DRIVER) -> Self {
+        variant as u8 != 0
+    }
+}
+impl crate::BitReader<PAD_DRIVER> {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub const fn variant(&self) -> PAD_DRIVER {
+        match self.bits {
+            false => PAD_DRIVER::Normal,
+            true => PAD_DRIVER::OpenDrain,
+        }
+    }
+    #[doc = "Normal push-pull output."]
+    #[inline(always)]
+    pub fn is_normal(&self) -> bool {
+        *self == PAD_DRIVER::Normal
+    }
+    #[doc = "Open-drain output."]
+    #[inline(always)]
+    pub fn is_open_drain(&self) -> bool {
+        *self == PAD_DRIVER::OpenDrain
+    }
+}
+impl<'a, REG> crate::BitWriter<'a, REG, PAD_DRIVER>
+where
+    REG: crate::RegisterSpec,
+{
+    #[doc = "Normal push-pull output."]
+    #[inline(always)]
+    pub fn normal(self) -> &'a mut REG::W {
+        self.variant(PAD_DRIVER::Normal)
+    }
+    #[doc = "Open-drain output."]
+    #[inline(always)]
+    pub fn open_drain(self) -> &'a mut REG::W {
+        self.variant(PAD_DRIVER::OpenDrain)
+    }
+}
+#[doc = "need des\n\nValue on reset: 0"]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum INT_TYPE {
     #[doc = "0: Disable LP GPIO interrupt."]
@@ -130,8 +180,8 @@ impl R {
     }
     #[doc = "Bit 2 - need des"]
     #[inline(always)]
-    pub fn pad_driver(&self) -> crate::BitReader {
-        <crate::BitReader>::new(((self.bits >> 2) & 1) != 0)
+    pub fn pad_driver(&self) -> crate::BitReader<PAD_DRIVER> {
+        <crate::BitReader<PAD_DRIVER>>::new(((self.bits >> 2) & 1) != 0)
     }
     #[doc = "Bits 7:9 - need des"]
     #[inline(always)]
@@ -163,8 +213,8 @@ impl W {
     }
     #[doc = "Bit 2 - need des"]
     #[inline(always)]
-    pub fn pad_driver(&mut self) -> crate::BitWriter<'_, PIN_SPEC> {
-        <crate::BitWriter<'_, PIN_SPEC>>::new(self, 2)
+    pub fn pad_driver(&mut self) -> crate::BitWriter<'_, PIN_SPEC, PAD_DRIVER> {
+        <crate::BitWriter<'_, PIN_SPEC, PAD_DRIVER>>::new(self, 2)
     }
     #[doc = "Bit 3 - need des"]
     #[inline(always)]

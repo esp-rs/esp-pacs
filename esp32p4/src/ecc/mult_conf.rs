@@ -134,27 +134,27 @@ where
 #[repr(u8)]
 pub enum WORK_MODE {
     #[doc = "0: Affine point multiplication."]
-    AffinePointMul                  = 0,
+    PointMul                   = 0,
     #[doc = "2: Affine point verification."]
-    AffinePointVerify               = 2,
+    Verify                     = 2,
     #[doc = "3: Affine point verification and multiplication."]
-    AffinePointVerifyAndMul         = 3,
+    VerifyThenPointMul         = 3,
     #[doc = "4: Jacobian point multiplication."]
-    JacobianPointMul                = 4,
+    JacobianPointMul           = 4,
     #[doc = "5: Point addition."]
-    PointAdd                        = 5,
+    PointAdd                   = 5,
     #[doc = "6: Jacobian point verification."]
-    JacobianPointVerify             = 6,
+    JacobianVerify             = 6,
     #[doc = "7: Affine point verification and Jacobian point multiplication."]
-    AffinePointVerifyAndJacobianMul = 7,
+    VerifyThenJacobianPointMul = 7,
     #[doc = "8: Finite field modular addition."]
-    ModAdd                          = 8,
+    ModAdd                     = 8,
     #[doc = "9: Finite field modular subtraction."]
-    ModSub                          = 9,
+    ModSub                     = 9,
     #[doc = "10: Finite field modular multiplication."]
-    ModMul                          = 10,
+    ModMul                     = 10,
     #[doc = "11: Finite field modular division."]
-    ModDiv                          = 11,
+    ModDiv                     = 11,
 }
 impl From<WORK_MODE> for u8 {
     #[inline(always)]
@@ -171,13 +171,13 @@ impl crate::FieldReader<WORK_MODE> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<WORK_MODE> {
         match self.bits {
-            0 => Some(WORK_MODE::AffinePointMul),
-            2 => Some(WORK_MODE::AffinePointVerify),
-            3 => Some(WORK_MODE::AffinePointVerifyAndMul),
+            0 => Some(WORK_MODE::PointMul),
+            2 => Some(WORK_MODE::Verify),
+            3 => Some(WORK_MODE::VerifyThenPointMul),
             4 => Some(WORK_MODE::JacobianPointMul),
             5 => Some(WORK_MODE::PointAdd),
-            6 => Some(WORK_MODE::JacobianPointVerify),
-            7 => Some(WORK_MODE::AffinePointVerifyAndJacobianMul),
+            6 => Some(WORK_MODE::JacobianVerify),
+            7 => Some(WORK_MODE::VerifyThenJacobianPointMul),
             8 => Some(WORK_MODE::ModAdd),
             9 => Some(WORK_MODE::ModSub),
             10 => Some(WORK_MODE::ModMul),
@@ -187,18 +187,18 @@ impl crate::FieldReader<WORK_MODE> {
     }
     #[doc = "Affine point multiplication."]
     #[inline(always)]
-    pub fn is_affine_point_mul(&self) -> bool {
-        *self == WORK_MODE::AffinePointMul
+    pub fn is_point_mul(&self) -> bool {
+        *self == WORK_MODE::PointMul
     }
     #[doc = "Affine point verification."]
     #[inline(always)]
-    pub fn is_affine_point_verify(&self) -> bool {
-        *self == WORK_MODE::AffinePointVerify
+    pub fn is_verify(&self) -> bool {
+        *self == WORK_MODE::Verify
     }
     #[doc = "Affine point verification and multiplication."]
     #[inline(always)]
-    pub fn is_affine_point_verify_and_mul(&self) -> bool {
-        *self == WORK_MODE::AffinePointVerifyAndMul
+    pub fn is_verify_then_point_mul(&self) -> bool {
+        *self == WORK_MODE::VerifyThenPointMul
     }
     #[doc = "Jacobian point multiplication."]
     #[inline(always)]
@@ -212,13 +212,13 @@ impl crate::FieldReader<WORK_MODE> {
     }
     #[doc = "Jacobian point verification."]
     #[inline(always)]
-    pub fn is_jacobian_point_verify(&self) -> bool {
-        *self == WORK_MODE::JacobianPointVerify
+    pub fn is_jacobian_verify(&self) -> bool {
+        *self == WORK_MODE::JacobianVerify
     }
     #[doc = "Affine point verification and Jacobian point multiplication."]
     #[inline(always)]
-    pub fn is_affine_point_verify_and_jacobian_mul(&self) -> bool {
-        *self == WORK_MODE::AffinePointVerifyAndJacobianMul
+    pub fn is_verify_then_jacobian_point_mul(&self) -> bool {
+        *self == WORK_MODE::VerifyThenJacobianPointMul
     }
     #[doc = "Finite field modular addition."]
     #[inline(always)]
@@ -248,18 +248,18 @@ where
 {
     #[doc = "Affine point multiplication."]
     #[inline(always)]
-    pub fn affine_point_mul(self) -> &'a mut REG::W {
-        self.variant(WORK_MODE::AffinePointMul)
+    pub fn point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::PointMul)
     }
     #[doc = "Affine point verification."]
     #[inline(always)]
-    pub fn affine_point_verify(self) -> &'a mut REG::W {
-        self.variant(WORK_MODE::AffinePointVerify)
+    pub fn verify(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::Verify)
     }
     #[doc = "Affine point verification and multiplication."]
     #[inline(always)]
-    pub fn affine_point_verify_and_mul(self) -> &'a mut REG::W {
-        self.variant(WORK_MODE::AffinePointVerifyAndMul)
+    pub fn verify_then_point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::VerifyThenPointMul)
     }
     #[doc = "Jacobian point multiplication."]
     #[inline(always)]
@@ -273,13 +273,13 @@ where
     }
     #[doc = "Jacobian point verification."]
     #[inline(always)]
-    pub fn jacobian_point_verify(self) -> &'a mut REG::W {
-        self.variant(WORK_MODE::JacobianPointVerify)
+    pub fn jacobian_verify(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::JacobianVerify)
     }
     #[doc = "Affine point verification and Jacobian point multiplication."]
     #[inline(always)]
-    pub fn affine_point_verify_and_jacobian_mul(self) -> &'a mut REG::W {
-        self.variant(WORK_MODE::AffinePointVerifyAndJacobianMul)
+    pub fn verify_then_jacobian_point_mul(self) -> &'a mut REG::W {
+        self.variant(WORK_MODE::VerifyThenJacobianPointMul)
     }
     #[doc = "Finite field modular addition."]
     #[inline(always)]

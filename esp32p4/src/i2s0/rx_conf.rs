@@ -14,11 +14,11 @@ pub struct W {
 #[repr(u8)]
 pub enum RX_STOP_MODE {
     #[doc = "0: Stop RX only when RX_START is cleared."]
-    OnStartClear = 0,
+    ClearStart           = 0,
     #[doc = "1: Stop RX when RX_START is cleared or received bytes reach RX_EOF_NUM."]
-    OnEof        = 1,
+    EofOrClearStart      = 1,
     #[doc = "2: Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
-    OnFifoFull   = 2,
+    FifoFullOrClearStart = 2,
 }
 impl From<RX_STOP_MODE> for u8 {
     #[inline(always)]
@@ -35,26 +35,26 @@ impl crate::FieldReader<RX_STOP_MODE> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<RX_STOP_MODE> {
         match self.bits {
-            0 => Some(RX_STOP_MODE::OnStartClear),
-            1 => Some(RX_STOP_MODE::OnEof),
-            2 => Some(RX_STOP_MODE::OnFifoFull),
+            0 => Some(RX_STOP_MODE::ClearStart),
+            1 => Some(RX_STOP_MODE::EofOrClearStart),
+            2 => Some(RX_STOP_MODE::FifoFullOrClearStart),
             _ => None,
         }
     }
     #[doc = "Stop RX only when RX_START is cleared."]
     #[inline(always)]
-    pub fn is_on_start_clear(&self) -> bool {
-        *self == RX_STOP_MODE::OnStartClear
+    pub fn is_clear_start(&self) -> bool {
+        *self == RX_STOP_MODE::ClearStart
     }
     #[doc = "Stop RX when RX_START is cleared or received bytes reach RX_EOF_NUM."]
     #[inline(always)]
-    pub fn is_on_eof(&self) -> bool {
-        *self == RX_STOP_MODE::OnEof
+    pub fn is_eof_or_clear_start(&self) -> bool {
+        *self == RX_STOP_MODE::EofOrClearStart
     }
     #[doc = "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
     #[inline(always)]
-    pub fn is_on_fifo_full(&self) -> bool {
-        *self == RX_STOP_MODE::OnFifoFull
+    pub fn is_fifo_full_or_clear_start(&self) -> bool {
+        *self == RX_STOP_MODE::FifoFullOrClearStart
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 2, RX_STOP_MODE>
@@ -64,28 +64,28 @@ where
 {
     #[doc = "Stop RX only when RX_START is cleared."]
     #[inline(always)]
-    pub fn on_start_clear(self) -> &'a mut REG::W {
-        self.variant(RX_STOP_MODE::OnStartClear)
+    pub fn clear_start(self) -> &'a mut REG::W {
+        self.variant(RX_STOP_MODE::ClearStart)
     }
     #[doc = "Stop RX when RX_START is cleared or received bytes reach RX_EOF_NUM."]
     #[inline(always)]
-    pub fn on_eof(self) -> &'a mut REG::W {
-        self.variant(RX_STOP_MODE::OnEof)
+    pub fn eof_or_clear_start(self) -> &'a mut REG::W {
+        self.variant(RX_STOP_MODE::EofOrClearStart)
     }
     #[doc = "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
     #[inline(always)]
-    pub fn on_fifo_full(self) -> &'a mut REG::W {
-        self.variant(RX_STOP_MODE::OnFifoFull)
+    pub fn fifo_full_or_clear_start(self) -> &'a mut REG::W {
+        self.variant(RX_STOP_MODE::FifoFullOrClearStart)
     }
 }
 #[doc = "I2S Rx bit endian. 1:small endian, the LSB is received first. 0:big endian, the MSB is received first.\n\nValue on reset: 0"]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BIT_ORDER {
-    #[doc = "0: Do not reverse valid data bit order."]
-    Normal   = 0,
-    #[doc = "1: Reverse valid data bit order."]
-    Reversed = 1,
+    #[doc = "0: MSB first."]
+    MsbFirst = 0,
+    #[doc = "1: LSB first."]
+    LsbFirst = 1,
 }
 impl From<BIT_ORDER> for bool {
     #[inline(always)]
@@ -98,34 +98,34 @@ impl crate::BitReader<BIT_ORDER> {
     #[inline(always)]
     pub const fn variant(&self) -> BIT_ORDER {
         match self.bits {
-            false => BIT_ORDER::Normal,
-            true => BIT_ORDER::Reversed,
+            false => BIT_ORDER::MsbFirst,
+            true => BIT_ORDER::LsbFirst,
         }
     }
-    #[doc = "Do not reverse valid data bit order."]
+    #[doc = "MSB first."]
     #[inline(always)]
-    pub fn is_normal(&self) -> bool {
-        *self == BIT_ORDER::Normal
+    pub fn is_msb_first(&self) -> bool {
+        *self == BIT_ORDER::MsbFirst
     }
-    #[doc = "Reverse valid data bit order."]
+    #[doc = "LSB first."]
     #[inline(always)]
-    pub fn is_reversed(&self) -> bool {
-        *self == BIT_ORDER::Reversed
+    pub fn is_lsb_first(&self) -> bool {
+        *self == BIT_ORDER::LsbFirst
     }
 }
 impl<'a, REG> crate::BitWriter<'a, REG, BIT_ORDER>
 where
     REG: crate::RegisterSpec,
 {
-    #[doc = "Do not reverse valid data bit order."]
+    #[doc = "MSB first."]
     #[inline(always)]
-    pub fn normal(self) -> &'a mut REG::W {
-        self.variant(BIT_ORDER::Normal)
+    pub fn msb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::MsbFirst)
     }
-    #[doc = "Reverse valid data bit order."]
+    #[doc = "LSB first."]
     #[inline(always)]
-    pub fn reversed(self) -> &'a mut REG::W {
-        self.variant(BIT_ORDER::Reversed)
+    pub fn lsb_first(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::LsbFirst)
     }
 }
 impl R {

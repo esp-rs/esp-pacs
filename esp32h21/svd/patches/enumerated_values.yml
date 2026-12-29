@@ -127,6 +127,9 @@ ECDSA:
 
 GPIO:
   "PIN%s":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       Disable: [0, "Disable GPIO interrupt."]
       PosEdge: [1, "Trigger on rising edge."]
@@ -199,17 +202,17 @@ I2C0:
 I2S0:
   RX_CONF:
     RX_STOP_MODE:
-      StartClear: [0, "Stop RX only when RX_START is cleared."]
-      StartClearOrEof: [1, "Stop RX when RX_START is cleared or RX_EOF_NUM bytes are received."]
-      StartClearOrFifoFull: [2, "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
+      ClearStart: [0, "Stop RX only when RX_START is cleared."]
+      EofOrClearStart: [1, "Stop RX when RX_START is cleared or RX_EOF_NUM bytes are received."]
+      FifoFullOrClearStart: [2, "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
     RX_BIT_ORDER:
-      Normal: [0, "Do not reverse input bit order."]
-      Reverse: [1, "Reverse input bit order."]
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
 
   TX_CONF:
     TX_BIT_ORDER:
-      Normal: [0, "Do not reverse output bit order."]
-      Reverse: [1, "Reverse output bit order."]
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
 
   TX_PCM2PDM_CONF:
     "TX_PDM_HP_IN_SHIFT,TX_PDM_LP_IN_SHIFT,TX_PDM_SINC_IN_SHIFT,TX_PDM_SIGMADELTA_IN_SHIFT":
@@ -373,6 +376,10 @@ PARL_IO:
       StartExcLenEnd: [5, "Pulse start (data excluded) and length end."]
 
   RX_DATA_CFG:
+    RX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Pack bits LSB first."]
+      MsbFirst: [1, "Pack bits MSB first."]
     RX_BUS_WID_SEL:
       _name: BusWidth
       Bits1: [0, "1-bit data bus."]
@@ -386,6 +393,10 @@ PARL_IO:
       ExternalEnable: [1, "Generate GDMA SUC EOF by external enable signal."]
 
   TX_DATA_CFG:
+    TX_DATA_ORDER_INV:
+      _name: BitPackOrder
+      LsbFirst: [0, "Unpack bits LSB first."]
+      MsbFirst: [1, "Unpack bits MSB first."]
     TX_BUS_WID_SEL:
       _name: BusWidth
       Bits1: [0, "1-bit data bus."]

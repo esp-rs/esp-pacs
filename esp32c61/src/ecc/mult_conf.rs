@@ -63,9 +63,9 @@ where
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MOD_BASE {
     #[doc = "0: Curve order n (order of base point)."]
-    Order = 0,
+    OrderN = 0,
     #[doc = "1: Curve prime modulus p."]
-    Prime = 1,
+    PrimeP = 1,
 }
 impl From<MOD_BASE> for bool {
     #[inline(always)]
@@ -78,19 +78,19 @@ impl crate::BitReader<MOD_BASE> {
     #[inline(always)]
     pub const fn variant(&self) -> MOD_BASE {
         match self.bits {
-            false => MOD_BASE::Order,
-            true => MOD_BASE::Prime,
+            false => MOD_BASE::OrderN,
+            true => MOD_BASE::PrimeP,
         }
     }
     #[doc = "Curve order n (order of base point)."]
     #[inline(always)]
-    pub fn is_order(&self) -> bool {
-        *self == MOD_BASE::Order
+    pub fn is_order_n(&self) -> bool {
+        *self == MOD_BASE::OrderN
     }
     #[doc = "Curve prime modulus p."]
     #[inline(always)]
-    pub fn is_prime(&self) -> bool {
-        *self == MOD_BASE::Prime
+    pub fn is_prime_p(&self) -> bool {
+        *self == MOD_BASE::PrimeP
     }
 }
 impl<'a, REG> crate::BitWriter<'a, REG, MOD_BASE>
@@ -99,13 +99,13 @@ where
 {
     #[doc = "Curve order n (order of base point)."]
     #[inline(always)]
-    pub fn order(self) -> &'a mut REG::W {
-        self.variant(MOD_BASE::Order)
+    pub fn order_n(self) -> &'a mut REG::W {
+        self.variant(MOD_BASE::OrderN)
     }
     #[doc = "Curve prime modulus p."]
     #[inline(always)]
-    pub fn prime(self) -> &'a mut REG::W {
-        self.variant(MOD_BASE::Prime)
+    pub fn prime_p(self) -> &'a mut REG::W {
+        self.variant(MOD_BASE::PrimeP)
     }
 }
 #[doc = "Configures the work mode of ECC Accelerator.\\\\ 0: Point Multi mode\\\\ 1: Reserved\\\\ 2: Point Verif mode\\\\ 3: Point Verif + Multi mode\\\\ 4: Jacobian Point Multi mode\\\\ 5: Reserved\\\\ 6: Jacobian Point Verif mode\\\\ 7: Point Verif + Jacobian Point Multi mode\\\\ 8: Mod Add mode\\\\ 9. Mod Sub mode\\\\ 10: Mod Multi mode\\\\ 11: Mod Div mode\\\\\n\nValue on reset: 0"]

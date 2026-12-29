@@ -16,7 +16,7 @@ pub enum ALPHA_MOD {
     #[doc = "0: Do not modify alpha value."]
     NoChange = 0,
     #[doc = "1: Replace alpha value with fixed value."]
-    FixValue = 1,
+    Replace  = 1,
     #[doc = "2: Scale alpha value by fixed value / 256."]
     Scale    = 2,
 }
@@ -36,7 +36,7 @@ impl crate::FieldReader<ALPHA_MOD> {
     pub const fn variant(&self) -> Option<ALPHA_MOD> {
         match self.bits {
             0 => Some(ALPHA_MOD::NoChange),
-            1 => Some(ALPHA_MOD::FixValue),
+            1 => Some(ALPHA_MOD::Replace),
             2 => Some(ALPHA_MOD::Scale),
             _ => None,
         }
@@ -48,8 +48,8 @@ impl crate::FieldReader<ALPHA_MOD> {
     }
     #[doc = "Replace alpha value with fixed value."]
     #[inline(always)]
-    pub fn is_fix_value(&self) -> bool {
-        *self == ALPHA_MOD::FixValue
+    pub fn is_replace(&self) -> bool {
+        *self == ALPHA_MOD::Replace
     }
     #[doc = "Scale alpha value by fixed value / 256."]
     #[inline(always)]
@@ -69,8 +69,8 @@ where
     }
     #[doc = "Replace alpha value with fixed value."]
     #[inline(always)]
-    pub fn fix_value(self) -> &'a mut REG::W {
-        self.variant(ALPHA_MOD::FixValue)
+    pub fn replace(self) -> &'a mut REG::W {
+        self.variant(ALPHA_MOD::Replace)
     }
     #[doc = "Scale alpha value by fixed value / 256."]
     #[inline(always)]

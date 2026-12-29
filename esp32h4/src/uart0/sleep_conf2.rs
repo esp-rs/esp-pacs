@@ -14,13 +14,13 @@ pub struct W {
 #[repr(u8)]
 pub enum WK_MODE_SEL {
     #[doc = "0: Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
-    ActiveThresh = 0,
+    ActiveThreshold = 0,
     #[doc = "1: Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
-    FifoThresh   = 1,
+    FifoThreshold   = 1,
     #[doc = "2: Wake up when RXD detects a start bit."]
-    StartBit     = 2,
+    StartBit        = 2,
     #[doc = "3: Wake up when received data matches the configured character sequence."]
-    CharSeq      = 3,
+    CharSeq         = 3,
 }
 impl From<WK_MODE_SEL> for u8 {
     #[inline(always)]
@@ -37,8 +37,8 @@ impl crate::FieldReader<WK_MODE_SEL> {
     #[inline(always)]
     pub const fn variant(&self) -> WK_MODE_SEL {
         match self.bits {
-            0 => WK_MODE_SEL::ActiveThresh,
-            1 => WK_MODE_SEL::FifoThresh,
+            0 => WK_MODE_SEL::ActiveThreshold,
+            1 => WK_MODE_SEL::FifoThreshold,
             2 => WK_MODE_SEL::StartBit,
             3 => WK_MODE_SEL::CharSeq,
             _ => unreachable!(),
@@ -46,13 +46,13 @@ impl crate::FieldReader<WK_MODE_SEL> {
     }
     #[doc = "Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
     #[inline(always)]
-    pub fn is_active_thresh(&self) -> bool {
-        *self == WK_MODE_SEL::ActiveThresh
+    pub fn is_active_threshold(&self) -> bool {
+        *self == WK_MODE_SEL::ActiveThreshold
     }
     #[doc = "Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
     #[inline(always)]
-    pub fn is_fifo_thresh(&self) -> bool {
-        *self == WK_MODE_SEL::FifoThresh
+    pub fn is_fifo_threshold(&self) -> bool {
+        *self == WK_MODE_SEL::FifoThreshold
     }
     #[doc = "Wake up when RXD detects a start bit."]
     #[inline(always)]
@@ -72,13 +72,13 @@ where
 {
     #[doc = "Wake up when RXD edge count exceeds ACTIVE_THRESHOLD."]
     #[inline(always)]
-    pub fn active_thresh(self) -> &'a mut REG::W {
-        self.variant(WK_MODE_SEL::ActiveThresh)
+    pub fn active_threshold(self) -> &'a mut REG::W {
+        self.variant(WK_MODE_SEL::ActiveThreshold)
     }
     #[doc = "Wake up when RX FIFO byte count exceeds RX_WAKE_UP_THRHD."]
     #[inline(always)]
-    pub fn fifo_thresh(self) -> &'a mut REG::W {
-        self.variant(WK_MODE_SEL::FifoThresh)
+    pub fn fifo_threshold(self) -> &'a mut REG::W {
+        self.variant(WK_MODE_SEL::FifoThreshold)
     }
     #[doc = "Wake up when RXD detects a start bit."]
     #[inline(always)]

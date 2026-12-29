@@ -63,9 +63,9 @@ where
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MOD_BASE {
     #[doc = "0: Order of the base point (n)."]
-    ModN = 0,
+    OrderN = 0,
     #[doc = "1: Prime modulus of the curve (p)."]
-    ModP = 1,
+    PrimeP = 1,
 }
 impl From<MOD_BASE> for bool {
     #[inline(always)]
@@ -78,19 +78,19 @@ impl crate::BitReader<MOD_BASE> {
     #[inline(always)]
     pub const fn variant(&self) -> MOD_BASE {
         match self.bits {
-            false => MOD_BASE::ModN,
-            true => MOD_BASE::ModP,
+            false => MOD_BASE::OrderN,
+            true => MOD_BASE::PrimeP,
         }
     }
     #[doc = "Order of the base point (n)."]
     #[inline(always)]
-    pub fn is_mod_n(&self) -> bool {
-        *self == MOD_BASE::ModN
+    pub fn is_order_n(&self) -> bool {
+        *self == MOD_BASE::OrderN
     }
     #[doc = "Prime modulus of the curve (p)."]
     #[inline(always)]
-    pub fn is_mod_p(&self) -> bool {
-        *self == MOD_BASE::ModP
+    pub fn is_prime_p(&self) -> bool {
+        *self == MOD_BASE::PrimeP
     }
 }
 impl<'a, REG> crate::BitWriter<'a, REG, MOD_BASE>
@@ -99,13 +99,13 @@ where
 {
     #[doc = "Order of the base point (n)."]
     #[inline(always)]
-    pub fn mod_n(self) -> &'a mut REG::W {
-        self.variant(MOD_BASE::ModN)
+    pub fn order_n(self) -> &'a mut REG::W {
+        self.variant(MOD_BASE::OrderN)
     }
     #[doc = "Prime modulus of the curve (p)."]
     #[inline(always)]
-    pub fn mod_p(self) -> &'a mut REG::W {
-        self.variant(MOD_BASE::ModP)
+    pub fn prime_p(self) -> &'a mut REG::W {
+        self.variant(MOD_BASE::PrimeP)
     }
 }
 #[doc = "The work mode bits of ECC Accelerator. 0: Point Mult Mode. 1: Reserved. 2: Point verification mode. 3: Point Verif+mult mode. 4: Jacobian Point Mult Mode. 5: Point Add Mode. 6: Jacobian Point Verification Mode. 7: Point Verif + Jacobian Mult Mode. 8: mod addition. 9. mod substraction. 10: mod multiplication. 11: mod division.\n\nValue on reset: 0"]

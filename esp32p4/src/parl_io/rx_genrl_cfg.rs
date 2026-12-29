@@ -13,7 +13,7 @@ pub struct W {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RX_EOF_GEN_SEL {
     #[doc = "0: Generate DMA SUC EOF by configured data bit length."]
-    DataLength     = 0,
+    DataLen        = 0,
     #[doc = "1: Generate DMA SUC EOF by external enable signal."]
     ExternalEnable = 1,
 }
@@ -28,14 +28,14 @@ impl crate::BitReader<RX_EOF_GEN_SEL> {
     #[inline(always)]
     pub const fn variant(&self) -> RX_EOF_GEN_SEL {
         match self.bits {
-            false => RX_EOF_GEN_SEL::DataLength,
+            false => RX_EOF_GEN_SEL::DataLen,
             true => RX_EOF_GEN_SEL::ExternalEnable,
         }
     }
     #[doc = "Generate DMA SUC EOF by configured data bit length."]
     #[inline(always)]
-    pub fn is_data_length(&self) -> bool {
-        *self == RX_EOF_GEN_SEL::DataLength
+    pub fn is_data_len(&self) -> bool {
+        *self == RX_EOF_GEN_SEL::DataLen
     }
     #[doc = "Generate DMA SUC EOF by external enable signal."]
     #[inline(always)]
@@ -49,8 +49,8 @@ where
 {
     #[doc = "Generate DMA SUC EOF by configured data bit length."]
     #[inline(always)]
-    pub fn data_length(self) -> &'a mut REG::W {
-        self.variant(RX_EOF_GEN_SEL::DataLength)
+    pub fn data_len(self) -> &'a mut REG::W {
+        self.variant(RX_EOF_GEN_SEL::DataLen)
     }
     #[doc = "Generate DMA SUC EOF by external enable signal."]
     #[inline(always)]

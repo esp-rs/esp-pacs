@@ -320,13 +320,13 @@ ECC:
   MULT_CONF:
     WORK_MODE:
       _name: WorkMode
-      AffinePointMul: [0, "Affine point multiplication."]
-      AffinePointVerify: [2, "Affine point verification."]
-      AffinePointVerifyAndMul: [3, "Affine point verification and multiplication."]
+      PointMul: [0, "Affine point multiplication."]
+      Verify: [2, "Affine point verification."]
+      VerifyThenPointMul: [3, "Affine point verification and multiplication."]
       JacobianPointMul: [4, "Jacobian point multiplication."]
       PointAdd: [5, "Point addition."]
-      JacobianPointVerify: [6, "Jacobian point verification."]
-      AffinePointVerifyAndJacobianMul: [7, "Affine point verification and Jacobian point multiplication."]
+      JacobianVerify: [6, "Jacobian point verification."]
+      VerifyThenJacobianPointMul: [7, "Affine point verification and Jacobian point multiplication."]
       ModAdd: [8, "Finite field modular addition."]
       ModSub: [9, "Finite field modular subtraction."]
       ModMul: [10, "Finite field modular multiplication."]
@@ -360,18 +360,18 @@ GPIO:
   PIN%s:
     "SYNC[12]_BYPASS":
       _name: SyncBypass
-      Bypass: [0, "Bypass input synchronization."]
-      FallingEdge: [1, "Synchronize on falling edge of IO MUX clock."]
-      RisingEdge: [2, "Synchronize on rising edge of IO MUX clock (3 also aliases rising edge)."]
+      Disable: [0, "Bypass input synchronization."]
+      NegEdge: [1, "Synchronize on falling edge of IO MUX clock."]
+      PosEdge: [2, "Synchronize on rising edge of IO MUX clock (3 also aliases rising edge)."]
     PAD_DRIVER:
       _name: PadDriver
       Normal: [0, "Normal push-pull output."]
       OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       _name: IntType
-      Disabled: [0, "GPIO interrupt disabled."]
-      RisingEdge: [1, "Rising edge trigger."]
-      FallingEdge: [2, "Falling edge trigger."]
+      Disable: [0, "GPIO interrupt disabled."]
+      PosEdge: [1, "Rising edge trigger."]
+      NegEdge: [2, "Falling edge trigger."]
       AnyEdge: [3, "Any edge trigger."]
       LowLevel: [4, "Low level trigger."]
       HighLevel: [5, "High level trigger."]
@@ -647,23 +647,23 @@ I2S0:
   RX_CONF:
     RX_STOP_MODE:
       _name: RxStopMode
-      OnStartClear: [0, "Stop RX only when RX_START is cleared."]
-      OnEof: [1, "Stop RX when RX_START is cleared or received bytes reach RX_EOF_NUM."]
-      OnFifoFull: [2, "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
+      ClearStart: [0, "Stop RX only when RX_START is cleared."]
+      EofOrClearStart: [1, "Stop RX when RX_START is cleared or received bytes reach RX_EOF_NUM."]
+      FifoFullOrClearStart: [2, "Stop RX when RX_START is cleared or GDMA RX FIFO is full."]
     RX_BIT_ORDER:
       _name: BitOrder
-      Normal: [0, "Do not reverse valid data bit order."]
-      Reversed: [1, "Reverse valid data bit order."]
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
   TX_CONF:
     TX_BIT_ORDER:
       _name: BitOrder
-      Normal: [0, "Do not reverse valid data bit order."]
-      Reversed: [1, "Reverse valid data bit order."]
+      MsbFirst: [0, "MSB first."]
+      LsbFirst: [1, "LSB first."]
   TX_PCM2PDM_CONF:
     "TX_PDM_*_IN_SHIFT":
       _name: PdmShift
       Div2: [0, "Right-shift by 1 (divide by 2)."]
-      None: [1, "No shift (multiply by 1)."]
+      Mul1: [1, "No shift (multiply by 1)."]
       Mul2: [2, "Left-shift by 1 (multiply by 2)."]
       Mul4: [3, "Left-shift by 2 (multiply by 4)."]
   RX_TIMING:
@@ -773,6 +773,24 @@ LP_AON_CLKRST:
       PllF25m: [1, "PLL_F25M_CLK."]
       Pad: [2, "PAD_USB_HSPHY_REFCLK."]
 
+JPEG:
+  CONFIG:
+    MODE:
+      _name: Mode
+      Encoder: [0, "Encoder mode."]
+      Decoder: [1, "Decoder mode."]
+    COLOR_SPACE:
+      _name: ColorSpace
+      Rgb888: [0, "RGB888."]
+      Yuv422: [1, "YUV422."]
+      Rgb565: [2, "RGB565."]
+      Gray: [3, "Grayscale."]
+    SAMPLE_SEL:
+      _name: SampleSel
+      Yuv444: [0, "YUV444."]
+      Yuv422: [1, "YUV422."]
+      Yuv420: [2, "YUV420."]
+
 LP_GPIO:
   PIN%s:
     PAD_DRIVER:
@@ -781,9 +799,9 @@ LP_GPIO:
       OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       _name: IntType
-      Disabled: [0, "LP GPIO interrupt disabled."]
-      RisingEdge: [1, "Rising edge trigger."]
-      FallingEdge: [2, "Falling edge trigger."]
+      Disable: [0, "LP GPIO interrupt disabled."]
+      PosEdge: [1, "Rising edge trigger."]
+      NegEdge: [2, "Falling edge trigger."]
       AnyEdge: [3, "Any edge trigger."]
       LowLevel: [4, "Low level trigger."]
       HighLevel: [5, "High level trigger."]
@@ -924,9 +942,9 @@ MCPWM0:
       _name: TimerStart
       StopAtTez: [0, "Stop timer at TEZ."]
       StopAtTep: [1, "Stop timer at TEP."]
-      Run: [2, "Run timer continuously."]
-      StopAtNextTez: [3, "Start and stop at next TEZ."]
-      StopAtNextTep: [4, "Start and stop at next TEP."]
+      StartFreeRun: [2, "Run timer continuously."]
+      StartStopAtTez: [3, "Start and stop at next TEZ."]
+      StartStopAtTep: [4, "Start and stop at next TEP."]
     TIMER_MOD:
       _name: TimerMod
       Freeze: [0, "Freeze timer."]
@@ -1022,8 +1040,8 @@ PARL_IO:
       StartIncEndExc: [1, "Start pulse included, end pulse excluded."]
       StartExcEndInc: [2, "Start pulse excluded, end pulse included."]
       StartExcEndExc: [3, "Start pulse excluded, end pulse excluded."]
-      StartIncLengthEnd: [4, "Start pulse included, end by data length."]
-      StartExcLengthEnd: [5, "Start pulse excluded, end by data length."]
+      StartIncLenEnd: [4, "Start pulse included, end by data length."]
+      StartExcLenEnd: [5, "Start pulse excluded, end by data length."]
   RX_DATA_CFG:
     RX_DATA_ORDER_INV:
       _name: BitPackOrder
@@ -1039,7 +1057,7 @@ PARL_IO:
   RX_GENRL_CFG:
     RX_EOF_GEN_SEL:
       _name: RxEofGenSel
-      DataLength: [0, "Generate DMA SUC EOF by configured data bit length."]
+      DataLen: [0, "Generate DMA SUC EOF by configured data bit length."]
       ExternalEnable: [1, "Generate DMA SUC EOF by external enable signal."]
   TX_DATA_CFG:
     TX_DATA_ORDER_INV:
@@ -1056,7 +1074,7 @@ PARL_IO:
   TX_GENRL_CFG:
     TX_EOF_GEN_SEL:
       _name: TxEofGenSel
-      DataLength: [0, "Generate TX EOF by configured data bit length."]
+      DataLen: [0, "Generate TX EOF by configured data bit length."]
       DmaEof: [1, "Generate TX EOF by GDMA EOF signal."]
 
 PCNT:
@@ -1195,8 +1213,8 @@ SPI2:
       _name: BitOrder
       MsbFirst: [0, "MSB first."]
       LsbFirst: [1, "LSB first."]
-      MsbFirstReversed: [2, "MSB first with reversed multi-bit lane order."]
-      LsbFirstReversed: [3, "LSB first with reversed multi-bit lane order."]
+      MsbFirstSwapped: [2, "MSB first with reversed multi-bit lane order."]
+      LsbFirstSwapped: [3, "LSB first with reversed multi-bit lane order."]
   SLAVE:
     CLK_MODE:
       _name: ClkMode

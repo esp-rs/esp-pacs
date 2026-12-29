@@ -105,9 +105,18 @@ GPIO:
       HighLevel: [5, "Trigger on high level."]
     "SYNC1_BYPASS,SYNC2_BYPASS":
       _name: SyncBypass
-      Bypass: [0, "No synchronization (bypass)."]
+      Disable: [0, "No synchronization (bypass)."]
       NegEdge: [1, "Synchronized on APB clock falling edge."]
       PosEdge: [2, "Synchronized on APB clock rising edge."]
+
+IO_MUX:
+  "GPIO*":
+    FUN_DRV:
+      _name: DriveStrength
+      Ma5: [0, "~5 mA."]
+      Ma10: [1, "~10 mA."]
+      Ma20: [2, "~20 mA."]
+      Ma40: [3, "~40 mA."]
 
 HMAC:
   SET_PARA_PURPOSE:

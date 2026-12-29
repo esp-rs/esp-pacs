@@ -9,25 +9,25 @@ pub struct R {
 #[repr(u8)]
 pub enum ERR_POS {
     #[doc = "0: Error in start of frame."]
-    Sof   = 0,
+    Sof           = 0,
     #[doc = "1: Error in arbitration field."]
-    Arb   = 1,
+    Arbitration   = 1,
     #[doc = "2: Error in control field."]
-    Ctrl  = 2,
+    Control       = 2,
     #[doc = "3: Error in data field."]
-    Data  = 3,
+    Data          = 3,
     #[doc = "4: Error in CRC field."]
-    Crc   = 4,
+    Crc           = 4,
     #[doc = "5: Error in CRC delimiter, ACK field, or ACK delimiter."]
-    Ack   = 5,
+    Ack           = 5,
     #[doc = "6: Error in end of frame field."]
-    Eof   = 6,
+    Eof           = 6,
     #[doc = "7: Error during error frame."]
-    Err   = 7,
+    ErrorFrame    = 7,
     #[doc = "8: Error in overload frame."]
-    Ovrl  = 8,
+    OverloadFrame = 8,
     #[doc = "31: Error at other position (or reset default)."]
-    Other = 31,
+    Other         = 31,
 }
 impl From<ERR_POS> for u8 {
     #[inline(always)]
@@ -45,14 +45,14 @@ impl crate::FieldReader<ERR_POS> {
     pub const fn variant(&self) -> Option<ERR_POS> {
         match self.bits {
             0 => Some(ERR_POS::Sof),
-            1 => Some(ERR_POS::Arb),
-            2 => Some(ERR_POS::Ctrl),
+            1 => Some(ERR_POS::Arbitration),
+            2 => Some(ERR_POS::Control),
             3 => Some(ERR_POS::Data),
             4 => Some(ERR_POS::Crc),
             5 => Some(ERR_POS::Ack),
             6 => Some(ERR_POS::Eof),
-            7 => Some(ERR_POS::Err),
-            8 => Some(ERR_POS::Ovrl),
+            7 => Some(ERR_POS::ErrorFrame),
+            8 => Some(ERR_POS::OverloadFrame),
             31 => Some(ERR_POS::Other),
             _ => None,
         }
@@ -64,13 +64,13 @@ impl crate::FieldReader<ERR_POS> {
     }
     #[doc = "Error in arbitration field."]
     #[inline(always)]
-    pub fn is_arb(&self) -> bool {
-        *self == ERR_POS::Arb
+    pub fn is_arbitration(&self) -> bool {
+        *self == ERR_POS::Arbitration
     }
     #[doc = "Error in control field."]
     #[inline(always)]
-    pub fn is_ctrl(&self) -> bool {
-        *self == ERR_POS::Ctrl
+    pub fn is_control(&self) -> bool {
+        *self == ERR_POS::Control
     }
     #[doc = "Error in data field."]
     #[inline(always)]
@@ -94,13 +94,13 @@ impl crate::FieldReader<ERR_POS> {
     }
     #[doc = "Error during error frame."]
     #[inline(always)]
-    pub fn is_err(&self) -> bool {
-        *self == ERR_POS::Err
+    pub fn is_error_frame(&self) -> bool {
+        *self == ERR_POS::ErrorFrame
     }
     #[doc = "Error in overload frame."]
     #[inline(always)]
-    pub fn is_ovrl(&self) -> bool {
-        *self == ERR_POS::Ovrl
+    pub fn is_overload_frame(&self) -> bool {
+        *self == ERR_POS::OverloadFrame
     }
     #[doc = "Error at other position (or reset default)."]
     #[inline(always)]
@@ -114,15 +114,15 @@ impl crate::FieldReader<ERR_POS> {
 #[repr(u8)]
 pub enum ERR_TYPE {
     #[doc = "0: Bit error."]
-    BitErr  = 0,
+    BitError   = 0,
     #[doc = "1: CRC error."]
-    CrcErr  = 1,
+    CrcError   = 1,
     #[doc = "2: Form error."]
-    FrmErr  = 2,
+    FormError  = 2,
     #[doc = "3: ACK error."]
-    AckErr  = 3,
+    AckError   = 3,
     #[doc = "4: Stuff error."]
-    StufErr = 4,
+    StuffError = 4,
 }
 impl From<ERR_TYPE> for u8 {
     #[inline(always)]
@@ -139,38 +139,38 @@ impl crate::FieldReader<ERR_TYPE> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<ERR_TYPE> {
         match self.bits {
-            0 => Some(ERR_TYPE::BitErr),
-            1 => Some(ERR_TYPE::CrcErr),
-            2 => Some(ERR_TYPE::FrmErr),
-            3 => Some(ERR_TYPE::AckErr),
-            4 => Some(ERR_TYPE::StufErr),
+            0 => Some(ERR_TYPE::BitError),
+            1 => Some(ERR_TYPE::CrcError),
+            2 => Some(ERR_TYPE::FormError),
+            3 => Some(ERR_TYPE::AckError),
+            4 => Some(ERR_TYPE::StuffError),
             _ => None,
         }
     }
     #[doc = "Bit error."]
     #[inline(always)]
-    pub fn is_bit_err(&self) -> bool {
-        *self == ERR_TYPE::BitErr
+    pub fn is_bit_error(&self) -> bool {
+        *self == ERR_TYPE::BitError
     }
     #[doc = "CRC error."]
     #[inline(always)]
-    pub fn is_crc_err(&self) -> bool {
-        *self == ERR_TYPE::CrcErr
+    pub fn is_crc_error(&self) -> bool {
+        *self == ERR_TYPE::CrcError
     }
     #[doc = "Form error."]
     #[inline(always)]
-    pub fn is_frm_err(&self) -> bool {
-        *self == ERR_TYPE::FrmErr
+    pub fn is_form_error(&self) -> bool {
+        *self == ERR_TYPE::FormError
     }
     #[doc = "ACK error."]
     #[inline(always)]
-    pub fn is_ack_err(&self) -> bool {
-        *self == ERR_TYPE::AckErr
+    pub fn is_ack_error(&self) -> bool {
+        *self == ERR_TYPE::AckError
     }
     #[doc = "Stuff error."]
     #[inline(always)]
-    pub fn is_stuf_err(&self) -> bool {
-        *self == ERR_TYPE::StufErr
+    pub fn is_stuff_error(&self) -> bool {
+        *self == ERR_TYPE::StuffError
     }
 }
 #[doc = "Part of CAN Identifier in which arbitration was lost. 0b000 - ALC_RSVD - Unit did not loose arbitration since last reset. 0b001 - ALC_BASE_ID - Arbitration was lost during base identifier. 0b010 - ALC_SRR_RTR - Arbitration was lost during first bit after base identifier (SRR of Extended Frame, RTR bit of CAN 2.0 Base Frame) 0b011 - ALC_IDE - Arbitration was lost during IDE bit. 0b100 - ALC_EXTENSION - Arbitration was lost during Identifier extension. 0b101 - ALC_RTR - Arbitration was lost during RTR bit after Identifier extension!\n\nValue on reset: 0"]
@@ -179,7 +179,7 @@ impl crate::FieldReader<ERR_TYPE> {
 #[repr(u8)]
 pub enum ALC_ID_FIELD {
     #[doc = "0: Arbitration was not lost since last reset."]
-    None      = 0,
+    NotLost   = 0,
     #[doc = "1: Arbitration lost during base identifier."]
     BaseId    = 1,
     #[doc = "2: Arbitration lost during SRR/RTR bit after base identifier."]
@@ -206,7 +206,7 @@ impl crate::FieldReader<ALC_ID_FIELD> {
     #[inline(always)]
     pub const fn variant(&self) -> Option<ALC_ID_FIELD> {
         match self.bits {
-            0 => Some(ALC_ID_FIELD::None),
+            0 => Some(ALC_ID_FIELD::NotLost),
             1 => Some(ALC_ID_FIELD::BaseId),
             2 => Some(ALC_ID_FIELD::SrrRtr),
             3 => Some(ALC_ID_FIELD::Ide),
@@ -217,8 +217,8 @@ impl crate::FieldReader<ALC_ID_FIELD> {
     }
     #[doc = "Arbitration was not lost since last reset."]
     #[inline(always)]
-    pub fn is_none(&self) -> bool {
-        *self == ALC_ID_FIELD::None
+    pub fn is_not_lost(&self) -> bool {
+        *self == ALC_ID_FIELD::NotLost
     }
     #[doc = "Arbitration lost during base identifier."]
     #[inline(always)]

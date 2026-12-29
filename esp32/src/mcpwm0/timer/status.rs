@@ -8,9 +8,9 @@ pub struct R {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DIRECTION {
     #[doc = "0: Counting up."]
-    Increment = 0,
+    Increase = 0,
     #[doc = "1: Counting down."]
-    Decrement = 1,
+    Decrease = 1,
 }
 impl From<DIRECTION> for bool {
     #[inline(always)]
@@ -23,19 +23,19 @@ impl crate::BitReader<DIRECTION> {
     #[inline(always)]
     pub const fn variant(&self) -> DIRECTION {
         match self.bits {
-            false => DIRECTION::Increment,
-            true => DIRECTION::Decrement,
+            false => DIRECTION::Increase,
+            true => DIRECTION::Decrease,
         }
     }
     #[doc = "Counting up."]
     #[inline(always)]
-    pub fn is_increment(&self) -> bool {
-        *self == DIRECTION::Increment
+    pub fn is_increase(&self) -> bool {
+        *self == DIRECTION::Increase
     }
     #[doc = "Counting down."]
     #[inline(always)]
-    pub fn is_decrement(&self) -> bool {
-        *self == DIRECTION::Decrement
+    pub fn is_decrease(&self) -> bool {
+        *self == DIRECTION::Decrease
     }
 }
 impl R {

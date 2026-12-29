@@ -14,13 +14,13 @@ pub struct W {
 #[repr(u8)]
 pub enum DAC_SCALE {
     #[doc = "0: No scaling (1x amplitude)."]
-    NoScale = 0,
+    Div1 = 0,
     #[doc = "1: Scale to 1/2 amplitude."]
-    Half    = 1,
+    Div2 = 1,
     #[doc = "2: Scale to 1/4 amplitude."]
-    Quarter = 2,
+    Div4 = 2,
     #[doc = "3: Scale to 1/8 amplitude."]
-    Eighth  = 3,
+    Div8 = 3,
 }
 impl From<DAC_SCALE> for u8 {
     #[inline(always)]
@@ -37,32 +37,32 @@ impl crate::FieldReader<DAC_SCALE> {
     #[inline(always)]
     pub const fn variant(&self) -> DAC_SCALE {
         match self.bits {
-            0 => DAC_SCALE::NoScale,
-            1 => DAC_SCALE::Half,
-            2 => DAC_SCALE::Quarter,
-            3 => DAC_SCALE::Eighth,
+            0 => DAC_SCALE::Div1,
+            1 => DAC_SCALE::Div2,
+            2 => DAC_SCALE::Div4,
+            3 => DAC_SCALE::Div8,
             _ => unreachable!(),
         }
     }
     #[doc = "No scaling (1x amplitude)."]
     #[inline(always)]
-    pub fn is_no_scale(&self) -> bool {
-        *self == DAC_SCALE::NoScale
+    pub fn is_div1(&self) -> bool {
+        *self == DAC_SCALE::Div1
     }
     #[doc = "Scale to 1/2 amplitude."]
     #[inline(always)]
-    pub fn is_half(&self) -> bool {
-        *self == DAC_SCALE::Half
+    pub fn is_div2(&self) -> bool {
+        *self == DAC_SCALE::Div2
     }
     #[doc = "Scale to 1/4 amplitude."]
     #[inline(always)]
-    pub fn is_quarter(&self) -> bool {
-        *self == DAC_SCALE::Quarter
+    pub fn is_div4(&self) -> bool {
+        *self == DAC_SCALE::Div4
     }
     #[doc = "Scale to 1/8 amplitude."]
     #[inline(always)]
-    pub fn is_eighth(&self) -> bool {
-        *self == DAC_SCALE::Eighth
+    pub fn is_div8(&self) -> bool {
+        *self == DAC_SCALE::Div8
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 2, DAC_SCALE, crate::Safe>
@@ -72,23 +72,23 @@ where
 {
     #[doc = "No scaling (1x amplitude)."]
     #[inline(always)]
-    pub fn no_scale(self) -> &'a mut REG::W {
-        self.variant(DAC_SCALE::NoScale)
+    pub fn div1(self) -> &'a mut REG::W {
+        self.variant(DAC_SCALE::Div1)
     }
     #[doc = "Scale to 1/2 amplitude."]
     #[inline(always)]
-    pub fn half(self) -> &'a mut REG::W {
-        self.variant(DAC_SCALE::Half)
+    pub fn div2(self) -> &'a mut REG::W {
+        self.variant(DAC_SCALE::Div2)
     }
     #[doc = "Scale to 1/4 amplitude."]
     #[inline(always)]
-    pub fn quarter(self) -> &'a mut REG::W {
-        self.variant(DAC_SCALE::Quarter)
+    pub fn div4(self) -> &'a mut REG::W {
+        self.variant(DAC_SCALE::Div4)
     }
     #[doc = "Scale to 1/8 amplitude."]
     #[inline(always)]
-    pub fn eighth(self) -> &'a mut REG::W {
-        self.variant(DAC_SCALE::Eighth)
+    pub fn div8(self) -> &'a mut REG::W {
+        self.variant(DAC_SCALE::Div8)
     }
 }
 #[doc = "Invert DAC%s. 00: do not invert any bits. 01: invert all bits. 10: invert MSB. 11: invert all bits except MSB.\n\nValue on reset: 0"]

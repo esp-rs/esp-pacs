@@ -18,7 +18,7 @@ pub enum START {
     #[doc = "1: Stop at TEP."]
     StopAtTep      = 1,
     #[doc = "2: Start and run continuously."]
-    StartRun       = 2,
+    StartFreeRun   = 2,
     #[doc = "3: Start and stop at next TEZ."]
     StartStopAtTez = 3,
     #[doc = "4: Start and stop at next TEP."]
@@ -41,7 +41,7 @@ impl crate::FieldReader<START> {
         match self.bits {
             0 => Some(START::StopAtTez),
             1 => Some(START::StopAtTep),
-            2 => Some(START::StartRun),
+            2 => Some(START::StartFreeRun),
             3 => Some(START::StartStopAtTez),
             4 => Some(START::StartStopAtTep),
             _ => None,
@@ -59,8 +59,8 @@ impl crate::FieldReader<START> {
     }
     #[doc = "Start and run continuously."]
     #[inline(always)]
-    pub fn is_start_run(&self) -> bool {
-        *self == START::StartRun
+    pub fn is_start_free_run(&self) -> bool {
+        *self == START::StartFreeRun
     }
     #[doc = "Start and stop at next TEZ."]
     #[inline(always)]
@@ -90,8 +90,8 @@ where
     }
     #[doc = "Start and run continuously."]
     #[inline(always)]
-    pub fn start_run(self) -> &'a mut REG::W {
-        self.variant(START::StartRun)
+    pub fn start_free_run(self) -> &'a mut REG::W {
+        self.variant(START::StartFreeRun)
     }
     #[doc = "Start and stop at next TEZ."]
     #[inline(always)]

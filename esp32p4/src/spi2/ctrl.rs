@@ -14,13 +14,13 @@ pub struct W {
 #[repr(u8)]
 pub enum BIT_ORDER {
     #[doc = "0: MSB first."]
-    MsbFirst         = 0,
+    MsbFirst        = 0,
     #[doc = "1: LSB first."]
-    LsbFirst         = 1,
+    LsbFirst        = 1,
     #[doc = "2: MSB first with reversed multi-bit lane order."]
-    MsbFirstReversed = 2,
+    MsbFirstSwapped = 2,
     #[doc = "3: LSB first with reversed multi-bit lane order."]
-    LsbFirstReversed = 3,
+    LsbFirstSwapped = 3,
 }
 impl From<BIT_ORDER> for u8 {
     #[inline(always)]
@@ -39,8 +39,8 @@ impl crate::FieldReader<BIT_ORDER> {
         match self.bits {
             0 => BIT_ORDER::MsbFirst,
             1 => BIT_ORDER::LsbFirst,
-            2 => BIT_ORDER::MsbFirstReversed,
-            3 => BIT_ORDER::LsbFirstReversed,
+            2 => BIT_ORDER::MsbFirstSwapped,
+            3 => BIT_ORDER::LsbFirstSwapped,
             _ => unreachable!(),
         }
     }
@@ -56,13 +56,13 @@ impl crate::FieldReader<BIT_ORDER> {
     }
     #[doc = "MSB first with reversed multi-bit lane order."]
     #[inline(always)]
-    pub fn is_msb_first_reversed(&self) -> bool {
-        *self == BIT_ORDER::MsbFirstReversed
+    pub fn is_msb_first_swapped(&self) -> bool {
+        *self == BIT_ORDER::MsbFirstSwapped
     }
     #[doc = "LSB first with reversed multi-bit lane order."]
     #[inline(always)]
-    pub fn is_lsb_first_reversed(&self) -> bool {
-        *self == BIT_ORDER::LsbFirstReversed
+    pub fn is_lsb_first_swapped(&self) -> bool {
+        *self == BIT_ORDER::LsbFirstSwapped
     }
 }
 impl<'a, REG> crate::FieldWriter<'a, REG, 2, BIT_ORDER, crate::Safe>
@@ -82,13 +82,13 @@ where
     }
     #[doc = "MSB first with reversed multi-bit lane order."]
     #[inline(always)]
-    pub fn msb_first_reversed(self) -> &'a mut REG::W {
-        self.variant(BIT_ORDER::MsbFirstReversed)
+    pub fn msb_first_swapped(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::MsbFirstSwapped)
     }
     #[doc = "LSB first with reversed multi-bit lane order."]
     #[inline(always)]
-    pub fn lsb_first_reversed(self) -> &'a mut REG::W {
-        self.variant(BIT_ORDER::LsbFirstReversed)
+    pub fn lsb_first_swapped(self) -> &'a mut REG::W {
+        self.variant(BIT_ORDER::LsbFirstSwapped)
     }
 }
 impl R {

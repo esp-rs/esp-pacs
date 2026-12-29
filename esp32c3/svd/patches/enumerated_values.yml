@@ -111,6 +111,9 @@ EFUSE:
 
 GPIO:
   "PIN*":
+    PAD_DRIVER:
+      Normal: [0, "Normal push-pull output."]
+      OpenDrain: [1, "Open-drain output."]
     INT_TYPE:
       Disable: [0, "Disable GPIO interrupt."]
       PosEdge: [1, "Trigger on rising edge."]
@@ -123,6 +126,15 @@ GPIO:
       Disable: [0, "Disable input synchronization."]
       NegEdge: [1, "Synchronize on falling edge."]
       PosEdge: [2, "Synchronize on rising edge."]
+
+IO_MUX:
+  "GPIO*":
+    FUN_DRV:
+      _name: DriveStrength
+      Ma5: [0, "~5 mA."]
+      Ma10: [1, "~10 mA."]
+      Ma20: [2, "~20 mA."]
+      Ma40: [3, "~40 mA."]
 
 HMAC:
   SET_PARA_PURPOSE:
@@ -244,6 +256,11 @@ RMT:
     CARRIER_OUT_LV:
       Low: [0, "Add carrier wave on low level."]
       High: [1, "Add carrier wave on high level."]
+
+  "CH%s_RX_CONF1":
+    MEM_OWNER:
+      Sw: [0, "APB bus (software) owns the channel RAM block."]
+      Hw: [1, "RMT receiver (hardware) owns the channel RAM block."]
 
   SYS_CONF:
     SCLK_SEL:
